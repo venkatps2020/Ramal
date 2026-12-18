@@ -20,7 +20,6 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 18 | Strength: Sopan Chakra | The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading. | Not computed; to be shown in the Reference (Phase 7). | -- |
 
 
-| 22 | Ethical boundaries vs readings the app offers | Notes 1.1.2 forbids (a) predicting the sex of an unborn foetus (PCPNDT Act), (b) using Ramal for gambling, lottery or betting, and (c) casting on Amavasya, Purnima and Tuesdays. The app still offers classical rule 5.8 (boy or girl), the 16-question chart's Q12, the H5 Q16 / markets readings, and casting on any day. | Shows a caution on 5.8 and Q12; shows the six boundaries in "Before you cast". Should these readings be hidden, and should casting on Tuesdays warn? | `data/house-rules.ts` SEX_CAUTION, `components/BeforeCasting.tsx` |
 
 ## Source gaps (app reports them; confirm or supply a value)
 
@@ -59,4 +58,6 @@ Reference tabs. Details and open rulings for each: `roadmap-phases-3-7.md`.
 | 19 | Chakravali lords | Follow the Final book p. 97 (Sthir Kundali): Kabjatul Kharij = Ketu (Sunday night), Utpatul Kharij = Rahu (Saturday night). Notes 11.10's swapped table is not followed; the app says so on the reading. |
 | 20 | 16-question chart, questions 6 and 7 | Agreed: each question is paired with the answers that address it (6 = stolen property, 7 = sincerity). |
 | 21 | 16-question chart, duplicate sheets | Agreed: Page 10 (a repeat of Page 9) is skipped; Pages 8/9 = ri/ree, 11/12 = lri/lree. |
-
+| 22a | Unborn child's sex (rule 5.8, 16-question chart Q12) | Give the reading. A one-line note cites notes 1.1.2 boundary 3. |
+| 22b | Gambling, lottery, betting, markets readings | Follow the notes and the book and interpret them (rule 5.16 and the markets questions stay as the sources give them). |
+| 22c | Casting on Amavasya, Purnima and Tuesdays | Do not block; show a message. New Prediction shows it when the current lunar day is Amavasya or Purnima, or today is Tuesday (`lib/casting-day.ts`). The chart-based ban (Jamaat / Tariq in Place 1 or 15) is unchanged. |

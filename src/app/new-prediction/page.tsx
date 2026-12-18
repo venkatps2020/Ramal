@@ -15,6 +15,7 @@ import SelectedQuestion from "@/components/SelectedQuestion";
 import StrengthPanel from "@/components/StrengthPanel";
 import RemedyHints from "@/components/RemedyHints";
 import BeforeCasting from "@/components/BeforeCasting";
+import CastingDayMessage from "@/components/CastingDayMessage";
 import { vijadahTiming } from "@/lib/engines/quick-methods";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
@@ -328,7 +329,8 @@ export default function NewPredictionPage() {
           </button>
         </div>
         <div>
-          <div className="mb-3">
+          <div className="mb-3 space-y-2">
+            <CastingDayMessage />
             <BeforeCasting />
           </div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">1. Casting method</label>

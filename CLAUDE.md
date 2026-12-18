@@ -92,8 +92,9 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
   the casting method; `components/RemedyHints.tsx` on the result (`data-testid="remedy-hints"`): the planets of the
   result figure and the question-house figure (Sthir lords, book p. 97), their "how this planet helps" line, the
   Mercury House 3/8/12 remedy when it applies, and a link to the planet's remedies. Logic in `lib/remedies.ts`.
-- Caution (notes 1.1.2 boundary 3) on classical rule 5.8 and the 16-question chart's Q12 (unborn child's sex);
-  open question in `docs/decisions-pending.md` item 22. `PageBlocks` renders "x.y.z" sub-headings and long bullets.
+- Owner rulings (item 22): unborn-child sex readings given with a one-line note (`SEX_CAUTION`); gambling / markets
+  readings as the sources give them; Amavasya / Purnima / Tuesday casting shown as a message, never blocked
+  (`lib/casting-day.ts` works out the lunar day from Sun and Moon longitudes; `components/CastingDayMessage.tsx`). `PageBlocks` renders "x.y.z" sub-headings and long bullets.
 
 ### Quick methods and Vijadah timing (Phase 5, 2026-12-18)
 - `/quick-methods` (`app/quick-methods/page.tsx`, navbar "Quick methods"): four tabs.

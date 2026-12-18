@@ -141,7 +141,7 @@ function ShodashiTab() {
       <FigurePicker value={id} onChange={setId} label="2. Draw one figure" />
       {r && (
         <Answer title={`Vowel "${r.vowelLabel}"`}>
-          {row === 12 && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{SEX_CAUTION}</p>}
+          {row === 12 && <p className="text-xs text-black/50 dark:text-white/50">{SEX_CAUTION}</p>}
           <p className="text-base font-semibold">{r.answer}</p>
           <p className="text-xs text-black/55 dark:text-white/55">{r.working}</p>
         </Answer>

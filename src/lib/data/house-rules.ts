@@ -70,9 +70,8 @@ const S: FigureNature = "SABIT";
 const K: FigureNature = "KHARIJ";
 const M: FigureNature = "MUNQALIB";
 const SAME = "Same rule and figures as the notes.";
-/** Notes 1.1.2, boundary 3: never predict or disclose the sex of an unborn foetus (illegal under India's PCPNDT Act). */
-export const SEX_CAUTION =
-  "Caution (notes 1.1.2, boundary 3): never predict or disclose the sex of an unborn foetus; it is illegal under India's PCPNDT Act and the notes forbid it. Shown only because the classical rule exists.";
+/** Notes 1.1.2, boundary 3 (unborn child's sex). Owner ruling 2026-12-18: give the reading; keep a short note. */
+export const SEX_CAUTION = "Note: notes 1.1.2 (boundary 3) advise against disclosing an unborn child's sex; the reading is given by the owner's choice.";
 const ok = (when: Sel, text: string): Outcome => ({ when, text, tone: "good" });
 const mid = (when: Sel, text: string): Outcome => ({ when, text, tone: "mid" });
 const bad = (when: Sel, text: string): Outcome => ({ when, text, tone: "bad" });
