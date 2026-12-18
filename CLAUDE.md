@@ -59,7 +59,8 @@ the notes' values are used.
   compares with the queried house. A direct witness read (13-16) is not a Yes/No: it shows the notes' 9.1 grade
   (`witnessGrade`): auspicious figure or the house's own Sthir figure = "Rock-solid", inauspicious = "Shaky /
   average", moderate (#4 Jamaat, #15 Ijtima) = "Average". Owner ruling 2026-12-18 ("do as per notes"). Internally
-  `status` is YES only for rock-solid (oracle unchanged); no timing is shown for a witness read.
+  `status` is YES only for rock-solid (oracle unchanged); timing and quick duration are shown for a rock-solid grade
+  only (owner ruling 2026-12-18).
 - `casting.ts` (notes 2.3 methods 3-5), `inqilab.ts` (H1=H13+H1, H2=H14+H4, H3=H15+H7, H4=H16+H10; `inqilabSteps`),
   `chaining.ts` (Start + N - 1), `prastar.ts` (Places 13/14/15 -> Prastar 1-128).
 - `procedures.ts`: the 108 guided notes questions (technique tables, 5-step check, house counts, witness anatomy,
@@ -113,7 +114,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 46/46 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 47/47 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow: 9/9 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing
@@ -198,7 +199,7 @@ src/
       judgement.ts              -- The 42-rule practical judgement library (PDF-sourced)
       casting.ts, inqilab.ts, chaining.ts, prastar.ts, procedures.ts, scenario.ts
                                 -- see "Engine behaviour added" above
-      __tests__/                -- engine tests; 224 Vitest tests in total across src/
+      __tests__/                -- engine tests; 228 Vitest tests in total across src/
     data/
       house-ppt-notes.ts        -- PPT slides 24-35 (Houses 1-12), phrase-split verbatim.
                                     Kept as retained source data (data-integrity.test.ts

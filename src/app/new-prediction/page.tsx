@@ -632,6 +632,11 @@ export default function NewPredictionPage() {
                   rock-solid, inauspicious = shaky / average (notes 9.1). Ask the question in its topic house first.
                 </p>
               )}
+              {result.witnessGrade && result.witnessGrade !== "ROCK_SOLID" && (
+                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
+                  Timing is shown only for a rock-solid grade.
+                </p>
+              )}
               {result.status === "NO" && !result.witnessGrade && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
                   Timing is not shown when the answer is No.
@@ -640,7 +645,7 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {result.timing && !shortTiming && result.status === "YES" && !result.witnessGrade && (
+          {result.timing && !shortTiming && result.status === "YES" && (
             <div>
               <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
                 Timing (Short Timing: No)
@@ -685,7 +690,7 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {result.quickDuration && shortTiming && result.status === "YES" && !result.witnessGrade && (
+          {result.quickDuration && shortTiming && result.status === "YES" && (
             <div>
               <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
                 Quick duration (Short Timing: Yes)

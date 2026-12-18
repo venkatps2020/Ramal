@@ -85,3 +85,19 @@ describe("witness grade follows the notes' wording (section 9.1)", () => {
     expect(calculateQuestion(13, "AGAM", chartWith({ 13: 1 }), { method: "ADD_H1" }).witnessGrade).toBeNull();
   });
 });
+
+describe("timing for witness reads", () => {
+  it("is computed exactly when the grade is rock-solid (status YES)", async () => {
+    const { runPrediction } = await import("@/lib/engines/predict");
+    let rock = 0;
+    for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b += 5) {
+      for (const h of [13, 14, 15, 16]) {
+        const r = runPrediction({ draw: { figureIds: [a, b, 4, 9] }, questionHouse: h, questionType: "AGAM" });
+        if (!r.witnessGrade) continue;
+        expect(r.status === "YES").toBe(r.witnessGrade === "ROCK_SOLID");
+        if (r.witnessGrade === "ROCK_SOLID") { rock++; expect(r.timing).not.toBeNull(); expect(r.quickDuration).not.toBeNull(); }
+      }
+    }
+    expect(rock).toBeGreaterThan(0);
+  });
+});

@@ -134,6 +134,11 @@ await page.locator("#house-combobox-listbox").getByRole("option", { name: /House
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 ok("witness house shows the notes grade, not Yes/No", (await has("Witness grade:")) && (await has("does not answer Yes/No")) && !(await has("Final Outcome")));
+{
+  const rock = await has("Witness grade: Rock-solid");
+  const timing = (await has("Timing (Short Timing: No)")) || (await has("Quick duration (Short Timing: Yes)"));
+  ok("witness timing shown exactly when rock-solid", rock === timing, rock ? "rock-solid, timing shown" : "not rock-solid, no timing");
+}
 
 // chaining
 await page.getByRole("button", { name: /Relationship chaining/ }).click();
