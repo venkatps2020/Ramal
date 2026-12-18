@@ -84,7 +84,8 @@ below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4
 (notes 2.4). The notice resets on every Calculate.
 
 ### Not finished
-- Prastar answer wording: full read against the Hindi in progress (see docs/prastar-translation-check.md).
+- Prastar answer wording: full read against the Hindi in progress -- Prastars 1-6 read, no discrepancies; 7-128 not
+  yet read. Progress table and the side-by-side source file: `docs/prastar-full-read/`.
 
 ### Inqilab in the oracle
 `oracle.py inqilab` applies the re-cast rule written from the notes' text (H1 = H13 + H1, H2 = H14 + H4,
