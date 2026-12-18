@@ -18,7 +18,9 @@
     "electron:install": "bash scripts/install-electron-app.sh",
     "extract-notes": "python3 scripts/extract-notes.py",
     "extract-sangraha": "python3 scripts/extract-sangraha.py",
-    "extract-data": "tsx scripts/extract-workbook.ts"
+    "extract-data": "tsx scripts/extract-workbook.ts",
+    "check:browser": "node scripts/browser-check/web-check.mjs",
+    "check:app": "node scripts/browser-check/app-check.mjs"
   },
   "build": {
     "appId": "com.ramal.app",

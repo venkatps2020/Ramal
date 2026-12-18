@@ -109,15 +109,22 @@ export function runPrediction(input: PredictionInput): PredictionResult {
     };
   }
 
-  const judgement = calculateQuestion(questionHouse, questionType as AgamNirgam, chart);
-
+  const judgement = calculateQuestion(questionHouse, questionType as AgamNirgam, chart, {
+    method: input.method,
+    formulaHouses: input.formulaHouses,
+  });
+  const formulaText = judgement.formulaHouses.map((h) => `H${h}`).join(" + ");
   trace.push({
-    label: "House-5 exception",
+    label: "Question formula",
     detail:
-      questionHouse === 5
-        ? "Question house is 5 -- House 1 is NOT added; the house's own figure is the result."
-        : "Question house is not 5 -- result = questionHouseFigure + house1Figure.",
-    output: { resultFigure: judgement.resultFigure },
+      input.formulaHouses && input.formulaHouses.length > 0
+        ? `Scenario formula ${formulaText} (figures added tier by tier).`
+        : judgement.formulaHouses.length === 1
+          ? questionHouse === 5
+            ? "Question house is 5 -- House 1 is NOT added (never +1); the house's own figure is the result."
+            : `House ${questionHouse} is read directly (no +1); the house's own figure is the result.`
+          : `Result = ${formulaText} (Target House + House 1, figures added tier by tier).`,
+    output: { formulaHouses: judgement.formulaHouses, resultFigure: judgement.resultFigure },
   });
 
   trace.push({

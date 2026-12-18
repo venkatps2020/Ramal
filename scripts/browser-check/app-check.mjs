@@ -1,0 +1,40 @@
+// Launch the installed /Applications/Ramal.app and check the new features render and calculate inside Electron.
+import { createRequire } from "node:module";
+const require = createRequire(new URL("../../package.json", import.meta.url));
+const { _electron } = require("playwright");
+
+const app = await _electron.launch({ executablePath: "/Applications/Ramal.app/Contents/MacOS/Ramal" });
+const win = await app.firstWindow();
+const errors = [];
+win.on("pageerror", (e) => errors.push(e.message));
+win.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+await win.waitForLoadState("domcontentloaded");
+const lower = async () => (await win.locator("body").innerText()).toLowerCase();
+const res = [];
+const ok = (n, c, d = "") => { res.push(c); console.log(`${c ? "PASS" : "FAIL"}  ${n}${d ? "  -- " + d : ""}`); };
+
+ok("app window opens", true, win.url());
+await win.getByRole("link", { name: "New Prediction" }).first().click();
+await win.waitForTimeout(800);
+ok("casting method step present", (await lower()).includes("1. casting method"));
+await win.getByRole("button", { name: "Dice marks" }).click();
+ok("dice grid present", (await lower()).includes("one throw gives all four shakals"));
+await win.getByRole("button", { name: "16 cards" }).click();
+const sels = win.locator("section").first().locator("select");
+for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+await win.getByPlaceholder(/job abroad/).fill("job abroad");
+await win.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
+await win.getByRole("button", { name: "Calculate", exact: true }).click();
+await win.waitForTimeout(500);
+const t = await lower();
+ok("result calculates", t.includes("final outcome"));
+ok("scenario formula applied", t.includes("house 10:") && t.includes("house 12:"));
+ok("prastar panel", t.includes("prastar answers"));
+await win.getByRole("link", { name: "Reference" }).first().click();
+await win.waitForTimeout(500);
+await win.getByRole("button", { name: "Relationships", exact: true }).click();
+ok("relationships tab", (await lower()).includes("124 of 124 shown"));
+await win.screenshot({ path: "/tmp/ramal-e2e-app.png" });
+await app.close();
+console.log(`${res.filter(Boolean).length}/${res.length} passed; ${errors.length} errors`);
+errors.forEach((e) => console.log("  " + e));

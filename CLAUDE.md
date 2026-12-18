@@ -82,8 +82,21 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
 - Amavasya/Purnima label assignment awaits an owner decision (`docs/source-checks.md`).
 - Inqilab is unit-tested but not in the oracle run. Prastar answer wording checked only by sample (1 error in 70
   found and fixed) and numbers/weekdays/benefit-polarity checks; a full read is not done.
-- Not yet opened in a browser after these changes (server-render smoke tests and `next build` only).
-  `Ramal.app` not rebuilt.
+- The ban-repeats-after-Inqilab case (e.g. draw 4,4,4,4) is still blocked correctly, but the page does not yet
+  say the reading is abandoned (the trace does). Part of the Inqilab flow above.
+
+### Browser and desktop-app checks (2026-12-18)
+`npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
+first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 36/37 pass (the one failure is the abandon
+message above), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+Playwright's Electron driver: 7/7 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
+
+**Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing
+`method` and `formulaHouses` to `calculateQuestion`, so the page silently ignored the Direct method and every
+multi-house scenario formula. Unit tests and the oracle missed it because both call `calculateQuestion` directly.
+`engines/__tests__/pipeline.test.ts` now checks `runPrediction` against `calculateQuestion` for every house, method
+and type, and that formulas and Direct reach the judgement.
 
 ## Project structure
 
@@ -161,7 +174,7 @@ src/
       judgement.ts              -- The 42-rule practical judgement library (PDF-sourced)
       casting.ts, inqilab.ts, chaining.ts, prastar.ts, procedures.ts, scenario.ts
                                 -- see "Engine behaviour added" above
-      __tests__/                -- engine tests; 212 Vitest tests in total across src/
+      __tests__/                -- engine tests; 215 Vitest tests in total across src/
     data/
       house-ppt-notes.ts        -- PPT slides 24-35 (Houses 1-12), phrase-split verbatim.
                                     Kept as retained source data (data-integrity.test.ts
@@ -1249,7 +1262,9 @@ genuinely working, not just serving a static HTML shell).
 npm run dev      # Dev server at http://localhost:3001
 npm run build    # Production build
 npm run start    # Serve production build (also port 3001)
-npm test         # Run all 212 Vitest tests
+npm test         # Run all 215 Vitest tests
+npm run check:browser    # Playwright check of the web build on :3001
+npm run check:app        # Playwright check of the installed Ramal.app
 npm run test:watch
 npm run validate:oracle  # Independent cross-check, 4,063,232 cases: 16 houses x methods x 4 formulas (~60s)
 npm run extract-notes     # Re-audit the notes and regenerate notes data

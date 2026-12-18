@@ -1,0 +1,207 @@
+// Browser check of the Ramal web app (production build on :3001) with Playwright Chromium.
+// Exercises every new feature, records console errors / page errors, and saves screenshots.
+import { createRequire } from "node:module";
+import fs from "node:fs";
+const require = createRequire(new URL("../../package.json", import.meta.url));
+const { chromium } = require("playwright");
+
+const BASE = "http://localhost:3001";
+const OUT = "/tmp/ramal-e2e/shots";
+fs.mkdirSync(OUT, { recursive: true });
+const results = [];
+const errors = [];
+function ok(name, cond, detail = "") {
+  results.push({ name, pass: !!cond, detail });
+  console.log(`${cond ? "PASS" : "FAIL"}  ${name}${detail ? "  -- " + detail : ""}`);
+}
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+const page = await ctx.newPage();
+page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
+page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+
+const shot = (n) => page.screenshot({ path: `${OUT}/${n}.png`, fullPage: true });
+const text = async () => (await page.locator("body").innerText()).toLowerCase();
+const has = async (t) => (await text()).includes(t.toLowerCase());
+
+// ---- Home
+await page.goto(BASE + "/");
+ok("home page loads", (await page.title()).length > 0 && (await text()).length > 20);
+
+// ---- New Prediction: casting methods
+await page.goto(BASE + "/new-prediction");
+await page.waitForLoadState("networkidle");
+ok("casting step 1 shown", await page.getByText("1. Casting method").isVisible());
+await shot("01-new-prediction");
+
+// Cards: choose card 9 for Card 1
+const firstSelect = page.locator("select").first();
+await firstSelect.selectOption("9");
+ok("card choice updates Shakals cast", (await has("#9 Bayaz")));
+ok("card explanation line", (await has("Card 9 chosen")));
+
+// Dice
+await page.getByRole("button", { name: "Dice marks" }).click();
+ok("dice grid shown", await page.getByText("One throw gives all four Shakals").isVisible());
+const s1 = page.getByText("Shakal 1 (House 1)", { exact: true }).locator("..");
+// Shakal 1 currently #9 Bayaz (--0-). Set Fire die to 1 dot -> 0-0- = #3 Qabz-ul-Kharij
+await s1.getByRole("button", { name: "1 dot" }).first().click();
+ok("dice toggle changes Shakal 1", (await s1.innerText()).includes("Shakal #3"), (await s1.innerText()).split("\n").pop());
+const order = await page.getByText(/^Shakal \d \(House \d\)$/).allInnerTexts();
+ok("dice grid reads right to left", /4/.test(order[0] ?? "") && /1/.test(order[3] ?? "") && order.length === 4, order.join(" | "));
+await shot("02-dice");
+
+// 4 numbers
+await page.getByRole("button", { name: "4 numbers", exact: true }).click();
+await page.getByPlaceholder(/4 numbers, e\.g\./).fill("25 17 19 64");
+ok("4-number cast shows Shakals", (await has("Shakal #16 Tariq")));
+await page.getByRole("button", { name: "How were these Shakals worked out?" }).click();
+ok("4-number working shown", (await has("25 ÷ 16 = 1 remainder 9")));
+await page.getByRole("button", { name: "Use these figures" }).click();
+ok("Use these figures applies cast", (await has("#9 Bayaz")) && (await has("#16 Tariq")));
+
+// 16 numbers
+await page.getByRole("button", { name: "16 numbers (odd/even)" }).click();
+await page.getByPlaceholder(/16 numbers/).fill("47 82 19 304 12 55 68 91 76 40 23 88 13 29 44 57");
+ok("16-number cast", (await has("Shakal #3")) && (await has("Shakal #5")));
+// circles
+await page.getByRole("button", { name: "Circle zero counts" }).click();
+await page.getByPlaceholder(/zero counts/).fill("19 20 20 23");
+ok("circle cast", (await has("Shakal #10")) && (await has("Shakal #14")));
+await page.getByRole("button", { name: "Use these figures" }).click();
+
+// back to cards and set the benchmark draw 2,8,4,9
+await page.getByRole("button", { name: "16 cards" }).click();
+const sels = page.locator("section").first().locator("select");
+for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+
+// ---- Question: topic picker
+const topic = page.locator("select").filter({ hasText: "Choose a topic" });
+await topic.selectOption("16");
+ok("topic picker sets the question", (await has("Selected: Marriage")));
+
+// search
+await page.getByPlaceholder(/job abroad/).fill("job abroad");
+const hit = page.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first();
+ok("search finds scenarios", await hit.isVisible());
+await hit.click();
+ok("scenario sets formula", (await has("formula H12 + H10 + H1")));
+
+// Calculate
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+ok("result shown", (await has("Final Outcome")));
+ok("scenario panel shown", (await has("Scenario: House 12")));
+ok("scenario formula used in the result", (await has("House 10:")) && (await has("House 12:")));
+ok("prastar panel shown", (await has("Prastar answers")));
+await page.getByRole("button", { name: "Why this answer?" }).click();
+{
+  const why = page.getByRole("button", { name: "Hide explanation" }).first().locator("..");
+  const wt = await why.innerText();
+  ok("result explanation", wt.toLowerCase().includes("scenario formula h12 + h10 + h1"), wt.split("\n").slice(0, 3).join(" / "));
+}
+await page.getByRole("button", { name: "How were the 16 places built?" }).click();
+ok("chart explanation table", (await has("Transpose: the Fire row")));
+await page.getByRole("button", { name: "How was the Prastar found?" }).click();
+ok("prastar explanation", (await has("Prastar")) && (await has("of 128")));
+await shot("03-result-scenario");
+
+// guided question: 5-step check
+await page.getByPlaceholder(/job abroad/).fill("deposits investments safe");
+await page.getByRole("button", { name: /Safety & Profit of Deposits/ }).first().click();
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+ok("guided procedure panel", (await has("Guided procedure: 5-step H9 & H2 investment check")));
+await shot("04-guided");
+
+// witness house 14 via combobox
+const combo = page.getByRole("combobox", { name: /Search by keyword/ });
+await combo.click();
+await combo.fill("witness");
+await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 14/ }).first().click();
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+ok("witness house judged by auspiciousness", (await has("Witness house read directly")));
+
+// chaining
+await page.getByRole("button", { name: /Relationship chaining/ }).click();
+await page.getByRole("button", { name: "Add step" }).click();
+ok("chaining calculator", (await has("Use House")));
+
+// timing explanation: benchmark draw house 7 Agam
+await combo.click();
+await combo.fill("spouse");
+await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 7/ }).first().click();
+await page.getByRole("button", { name: "Agam (incoming)" }).click();
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+const t = await text();
+if (t.includes("Final Outcome: Yes")) {
+  const tb = page.getByRole("button", { name: /How was the (timing|duration) worked out\?/ });
+  if (await tb.count()) { await tb.first().click(); ok("timing explanation", (await has("Harfa")) || (await has("Abjad"))); }
+} else ok("timing explanation (answer No, timing hidden)", true, "answer was No");
+
+// Judgement library + CSV
+await page.getByRole("button", { name: "Show Judgement Library" }).click();
+ok("judgement library renders", (await text()).length > 2000);
+const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download CSV" }).click()]);
+const csvPath = `${OUT}/export.csv`;
+await dl.saveAs(csvPath);
+const csv = fs.readFileSync(csvPath, "utf8");
+ok("CSV has method and formula", csv.includes("Method,") && csv.includes("Formula,H7 + H1"));
+
+// ---- Amavasya/Purnima ban + Inqilab
+await page.getByRole("button", { name: "16 cards" }).click();
+for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+ok("ban shown (1,1,4,9: four identical in Place 1 or 15)", await has("Can't Predict Today"));
+await shot("05-ban");
+const inq = page.getByRole("button", { name: /Inqilab/i });
+ok("Inqilab offered", (await inq.count()) > 0);
+if (await inq.count()) {
+  await inq.first().click();
+  await page.waitForTimeout(300);
+  ok("Inqilab re-cast gives an answer", await has("Final Outcome") && await has("Re-cast with Inqilab: the Mother Figures"));
+  await shot("06-inqilab");
+}
+// Jamaat x4: Inqilab cannot clear it (every new figure is Jamaat again)
+for (let i = 0; i < 4; i++) await sels.nth(i).selectOption("4");
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+await page.getByRole("button", { name: /Inqilab/i }).first().click();
+await page.waitForTimeout(300);
+const afterInq = await text();
+ok("4,4,4,4 after Inqilab still blocked", afterInq.includes("can't predict today"));
+ok("4,4,4,4 after Inqilab says the reading is abandoned", afterInq.includes("abandon"));
+
+// history
+await page.getByRole("button", { name: /Show recent predictions/ }).click();
+ok("history lists formula", (await has("Formula H")));
+
+// ---- Reference
+await page.goto(BASE + "/reference");
+for (const tab of ["Stihir Kundali", "Figures", "Houses", "Timings", "Relationships", "Glossary"]) {
+  await page.getByRole("button", { name: tab, exact: true }).click();
+  await page.waitForTimeout(100);
+}
+await page.getByRole("button", { name: "Relationships", exact: true }).click();
+ok("relationships 124", (await has("124 of 124 shown")));
+await page.getByPlaceholder(/father, sister/).fill("father");
+const shown = (await text()).match(/(\d+) of 124 shown/)?.[1];
+ok("relationship search filters", shown && Number(shown) < 124 && Number(shown) > 0, `${shown} shown`);
+await shot("07-relationships");
+
+// mobile layout
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(BASE + "/new-prediction");
+await shot("08-mobile");
+const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+ok("no horizontal overflow on mobile", overflow <= 1, `${overflow}px`);
+
+await browser.close();
+fs.mkdirSync("/tmp/ramal-e2e", { recursive: true });
+fs.writeFileSync("/tmp/ramal-e2e/report.json", JSON.stringify({ results, errors }, null, 1));
+console.log(`\n${results.filter((r) => r.pass).length}/${results.length} passed; ${errors.length} browser errors`);
+for (const e of errors) console.log("  " + e);
