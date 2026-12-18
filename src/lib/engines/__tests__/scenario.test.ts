@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { buildPrashnaKundali, getFigurePattern } from "@/lib/engines/kundali";
 import { runScenario, scenarioSetup } from "@/lib/engines/scenario";
+import { SCENARIO_FRAMING } from "@/lib/data/scenario-framing";
 import type { PrashnaChart } from "@/lib/types";
 
 const idx = (re: RegExp) => NOTES_SCENARIOS.findIndex((s) => re.test(s.scenario));
@@ -32,10 +33,37 @@ describe("scenario engine (notes section 3.4)", () => {
     for (let i = 0; i < NOTES_SCENARIOS.length; i++) expect(scenarioSetup(i).formula.length).toBeGreaterThan(0);
   });
 
-  it("foreign / release matters default to Nirgam, ordinary ones to Agam", () => {
-    expect(scenarioSetup(idx(/Getting a job abroad \(Querent\)/)).type).toBe("NIRGAM");
-    expect(scenarioSetup(idx(/Disease cure/)).type).toBe("NIRGAM");
-    expect(scenarioSetup(idx(/Getting a job, job vs/)).type).toBe("AGAM");
+  it("incoming is Agam, outgoing is Nirgam (owner rule; notes 2.2.2 and the question bank)", () => {
+    const t = (re: RegExp) => scenarioSetup(idx(re)).type;
+    // incoming
+    expect(t(/Getting a job abroad \(Querent\)/)).toBe("AGAM");
+    expect(t(/Child custody/)).toBe("AGAM");
+    expect(t(/Buying a house or property abroad/)).toBe("AGAM");
+    expect(t(/Marrying a foreign national/)).toBe("AGAM");
+    expect(t(/Divorce decree/)).toBe("AGAM");
+    expect(t(/Recovery of money/)).toBe("AGAM");
+    expect(t(/Missing\/runaway person/)).toBe("AGAM");
+    // outgoing
+    expect(t(/Disease cure/)).toBe("NIRGAM");
+    expect(t(/General prisoner release/)).toBe("NIRGAM");
+    expect(t(/Foreign travel, visa/)).toBe("NIRGAM");
+    expect(t(/Child overcoming addiction/)).toBe("NIRGAM");
+    expect(t(/Sacred pilgrimage/)).toBe("NIRGAM");
+    expect(t(/Short-distance travel/)).toBe("NIRGAM");
+    expect(t(/Quitting addictions/)).toBe("NIRGAM");
+  });
+
+  it("every framing entry names a real scenario", () => {
+    const names = new Set(NOTES_SCENARIOS.map((s) => s.scenario));
+    for (const k of Object.keys(SCENARIO_FRAMING)) expect(names.has(k), k).toBe(true);
+  });
+
+  it("two-direction scenarios also show the opposite reading", () => {
+    const r = runScenario(idx(/Getting a job abroad \(Querent\)/), chartWith({}));
+    expect(r.setup.type).toBe("AGAM");
+    expect(r.sections.some((s) => /Other direction: Nirgam/.test(s.title))).toBe(true);
+    const one = runScenario(idx(/Disease cure/), chartWith({}));
+    expect(one.sections.some((s) => /Other direction/.test(s.title))).toBe(false);
   });
 
   it("multi-house formulas come straight from the rule", () => {

@@ -9,6 +9,7 @@ import { NOTES_MATRIX } from "@/lib/data/notes-matrix";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { AGE_EXPECTANCY_TABLE, TROUBLESOME_YEARS_TABLE } from "@/lib/data/judgement-reference";
 import { techniqueRows } from "@/lib/data/technique-tables";
+import { DEFAULT_FRAMING, SCENARIO_FRAMING } from "@/lib/data/scenario-framing";
 import { natureOf } from "@/lib/engines/judgement";
 import { calculateQuestion } from "@/lib/engines/prediction";
 import { addFigure } from "@/lib/engines/figure";
@@ -66,13 +67,10 @@ const SCENARIO_COUNT = NOTES_SCENARIOS.length;
 export const scenarioAt = (index: number): NotesScenario | undefined => NOTES_SCENARIOS[index];
 export { SCENARIO_COUNT };
 
-/** Scenarios that are about leaving, going away or ending something are Nirgam; everything else is Aagam. */
+/** Agam/Nirgam framing: incoming = Agam, outgoing = Nirgam (owner rule; table in data/scenario-framing.ts). */
 function typeFor(s: NotesScenario): { type: AgamNirgam; basis: string } {
-  if (/\(Nirgam\)/i.test(s.scenario)) return { type: "NIRGAM", basis: "the scenario is labelled Nirgam in the notes" };
-  if (s.house === 12 || /abroad|foreign|overseas|migration|visa|jail|custody|release|Bandi|addiction|quit/i.test(s.scenario)) {
-    return { type: "NIRGAM", basis: "the matter is a departure or release (notes: foreign-job and release questions are Nirgam)" };
-  }
-  return { type: "AGAM", basis: "the matter is an arrival or acquisition (default)" };
+  const f = SCENARIO_FRAMING[s.scenario] ?? DEFAULT_FRAMING;
+  return { type: f.type, basis: f.basis };
 }
 
 /** Plain formula parsed from the rule's leading part, if it has one. */
@@ -312,6 +310,18 @@ export function runScenario(index: number, chart: PrashnaChart, override?: { typ
     label: labelOf(chart[w]),
     ...witnessConfirmation(chart, w),
   }));
+  const framing = SCENARIO_FRAMING[s.scenario];
+  const sections = [...specialSections(s, chart), ...sectionsFromRule(s, chart, type)];
+  if (framing?.other && setup.formula.length > 0) {
+    const otherType: AgamNirgam = type === "AGAM" ? "NIRGAM" : "AGAM";
+    const o = calculateQuestion(setup.house, otherType, chart, { formulaHouses: setup.formula });
+    sections.push({
+      title: `Other direction: ${framing.other}`,
+      headline: `${o.status === "YES" ? "Yes" : "No"}: ${sumText(setup.formula)} = ${labelOf(o.resultFigure)} read as ${otherType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}${o.sthanBali ? " (Sthan Bali)" : ""}.`,
+      lines: ["This scenario covers both directions; pick the reading that matches how the question is framed (notes 2.2.2)."],
+      coverage: "FULL",
+    });
+  }
   return {
     setup,
     rule: s.rule,
@@ -324,7 +334,7 @@ export function runScenario(index: number, chart: PrashnaChart, override?: { typ
       text: `${sumText(setup.formula)} = ${labelOf(r.resultFigure)} (${ausp(r.resultFigure)}); ${type === "AGAM" ? "Agam" : "Nirgam"} question${r.sthanBali ? ", Sthan Bali" : ""}.`,
     },
     witnesses,
-    sections: [...specialSections(s, chart), ...sectionsFromRule(s, chart, type)],
+    sections,
   };
 }
 

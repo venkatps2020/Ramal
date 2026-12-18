@@ -66,8 +66,9 @@ the notes' values are used.
 - `procedures.ts`: the 108 guided notes questions (technique tables, 5-step check, house counts, witness anatomy,
   chaining, trikona audits, parity / timing filter, 31-Q index, Line/Dot dual framing, relocation, classical
   placement). Each result is FULL or PARTIAL (the notes leave a step undefined).
-- `scenario.ts`: all 102 section 3.4 scenarios -- formula, Agam/Nirgam default (Nirgam for foreign / release /
-  departure; a labelled inference), witness confirmations, every alternative reading the rule names, and the special
+- `scenario.ts`: all 102 section 3.4 scenarios -- formula, Agam/Nirgam framing (owner rule 2026-12-18: incoming =
+  Agam, outgoing = Nirgam; explicit table with notes question-bank basis in `data/scenario-framing.ts`, 12 Nirgam;
+  two-direction scenarios such as jobs abroad also show the opposite reading), witness confirmations, every alternative reading the rule names, and the special
   procedure (dream card, 1st-card romance, newborn tables, lifespan, trikona audits). Lo Shu needs a DOB (note only).
 - `explain.ts`: plain-language working for casting, all 16 places, the result, timing, quick duration and Prastar.
 - `PredictionResult` now also carries `formulaHouses`, `motherFigureIds`, `inqilabApplied`, `originalChart`,
@@ -199,7 +200,7 @@ src/
       judgement.ts              -- The 42-rule practical judgement library (PDF-sourced)
       casting.ts, inqilab.ts, chaining.ts, prastar.ts, procedures.ts, scenario.ts
                                 -- see "Engine behaviour added" above
-      __tests__/                -- engine tests; 228 Vitest tests in total across src/
+      __tests__/                -- engine tests; 230 Vitest tests in total across src/
     data/
       house-ppt-notes.ts        -- PPT slides 24-35 (Houses 1-12), phrase-split verbatim.
                                     Kept as retained source data (data-integrity.test.ts
