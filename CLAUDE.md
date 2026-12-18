@@ -83,6 +83,19 @@ procedure panel, scenario panel, Prastar answers, "How was this worked out?" exp
 witness-house note. History and CSV store method, formula, topic, picked question, scenario, Inqilab, gender.
 Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
+### Question picking on New Prediction (2026-12-18, "more user friendly")
+- `components/QuestionPicker.tsx` replaces QuestionFinder + QuestionSearch: one "What do you want to ask?" box over
+  `lib/question-index.ts` (800 questions, 102 scenarios, 31 topics, 124 relatives, 16 houses). Forgiving search:
+  stemming, everyday-word synonym groups (wife -> spouse, abroad -> foreign, sick -> illness...), phrases ("come back" ->
+  return), full matches before partial ones ("Not found: ..."), witness-house checks after topic-house questions,
+  matched words highlighted, kind filter chips, arrow keys + Enter. With an empty box: Recently asked (from history),
+  Browse by life area (15 areas, grouped by house), Browse by house (16 tiles -> the house's questions, scenarios and
+  relatives with a filter, or "Ask about House N in general"), and the 31 classic topics.
+- `components/SelectedQuestion.tsx`: the chosen question in plain words with its house, type and guided flag, "Change
+  question" and a link to the house page. Once a question is chosen the browse lists fold behind a button.
+- House, method, type, short timing, gender and relationship chaining sit in a "Question settings" box (filled in
+  from the pick). Tests: `lib/__tests__/question-index.test.ts`; browser check 65/65.
+
 ### House pages (Phase 3, 2026-12-18)
 - Routes: `/houses` (16 cards + notes 3.5 cheat sheet) and `/houses/[id]` (static, 1-16; `components/HousePageView.tsx`).
   Tabs: Classical rules (houses 1-12), About the house, Questions (50), Scenarios & relationships. Navbar has "Houses".
@@ -179,7 +192,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 60/60 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 65/65 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow and a house page: 10/10 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing

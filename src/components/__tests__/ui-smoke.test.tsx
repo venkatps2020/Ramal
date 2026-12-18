@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import NewPredictionPage from "@/app/new-prediction/page";
-import QuestionFinder from "@/components/QuestionFinder";
+import QuestionPicker from "@/components/QuestionPicker";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
 import PrastarPanel from "@/components/PrastarPanel";
@@ -24,7 +24,7 @@ import { WITHHELD_NOTICE } from "@/lib/data/sangraha-topic-map";
 describe("new UI renders", () => {
   it("New Prediction page", () => {
     const html = renderToStaticMarkup(<NewPredictionPage />);
-    expect(html).toContain("Question topic (31 classic questions)");
+    expect(html).toContain("Or one of the 31 classic questions");
     expect(html).toContain("Relationship chaining");
     expect(html).toContain("1. Casting method");
     // right to left: Card 4 is drawn before Card 1 in both the picker and the Shakals cast strip
@@ -33,8 +33,12 @@ describe("new UI renders", () => {
     expect(first4).toBeLessThan(html.indexOf("Card 1 (House 1)"));
     expect(html.lastIndexOf("Card 4 (House 4)")).toBeLessThan(html.lastIndexOf("Card 1 (House 1)"));
   });
-  it("QuestionFinder lists all 31 topics", () => {
-    const html = renderToStaticMarkup(<QuestionFinder onPick={() => {}} />);
+  it("QuestionPicker: search box, life areas, 16 houses and the 31 topics", () => {
+    const html = renderToStaticMarkup(<QuestionPicker onPick={() => {}} />);
+    expect(html).toContain("What do you want to ask?");
+    expect(html).toContain("Browse by life area");
+    expect(html).toContain("Job &amp; career");
+    for (let h = 1; h <= 16; h++) expect(html).toContain(`>${h}</span>`);
     expect(html).toContain("31. Trade / Commerce (Vyapar)");
   });
   it("ChainCalculator and CastInputs", () => {

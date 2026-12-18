@@ -99,6 +99,31 @@ ok("search finds scenarios", await hit.isVisible());
 await hit.click();
 ok("scenario sets formula", (await has("formula H12 + H10 + H1")));
 
+// friendlier question picking: everyday words, keyboard, life areas, houses
+{
+  const box = page.getByPlaceholder(/job abroad/);
+  await box.fill("will my wife come back");
+  const first = (await page.locator("#question-results button.block").first().innerText()).toLowerCase();
+  ok("everyday words find spouse questions", /spouse|marri|partner|wife/.test(first), first.split("\n")[0]);
+  await box.fill("court case");
+  await box.press("ArrowDown");
+  await box.press("Enter");
+  ok("keyboard Enter picks a result", (await has("Selected:")) && (await page.getByPlaceholder(/job abroad/).inputValue()) === "");
+  await page.getByRole("button", { name: "Browse questions by life area or house" }).click();
+  await page.getByRole("button", { name: "Health", exact: true }).click();
+  ok("life area lists questions by house", (await has("House 6:")) && (await page.locator("button.block").count()) > 10);
+  await page.getByRole("button", { name: "Back to all ways of choosing" }).click();
+  await page.getByRole("button", { name: /^7 / }).first().click();
+  ok("browse by house lists its questions", (await has("Ask about House 7 in general")));
+  await page.getByPlaceholder("Filter House 7's questions").fill("thief");
+  await page.locator("button.block").first().click();
+  ok("house list picks a question", (await has("Selected:")) && (await has("House 7")));
+  await shot("03b-question-picker");
+  // back to the scenario used below
+  await box.fill("job abroad");
+  await page.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
+}
+
 // Calculate
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);

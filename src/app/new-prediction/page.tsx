@@ -10,8 +10,8 @@ import HouseCombobox from "@/components/HouseCombobox";
 import HouseDetailPanel from "@/components/HouseDetailPanel";
 import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import JudgementResults from "@/components/JudgementResults";
-import QuestionSearch from "@/components/QuestionSearch";
-import QuestionFinder from "@/components/QuestionFinder";
+import QuestionPicker from "@/components/QuestionPicker";
+import SelectedQuestion from "@/components/SelectedQuestion";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
 import DiceEntry from "@/components/DiceEntry";
@@ -407,25 +407,27 @@ export default function NewPredictionPage() {
           <span className="step-badge">2</span>
           <h2 className="section-title">Question</h2>
         </div>
-        <QuestionFinder onPick={applySetup} />
-        <ChainCalculator
-          onUse={(h, desc) => {
-            setQuestionHouse(h);
-            setMethod("ADD_H1");
-            setFormulaHouses(null);
-            setTopicNo(null);
-            setQuestionKey(null);
-            setScenarioIndex(null);
-            setPickedLabel(desc);
-          }}
-        />
-        <QuestionSearch onSelect={chooseHouse} />
-        {pickedLabel && (
-          <p className="rounded-lg border border-[#4f46e5]/30 bg-[#4f46e5]/5 px-3 py-2 text-sm dark:border-[#a5b4fc]/30 dark:bg-[#a5b4fc]/10">
-            Selected: {pickedLabel}
-            {formulaHouses ? ` -- formula ${formulaHouses.map((h) => `H${h}`).join(" + ")}` : ""}
+        {pickedLabel ? (
+          <SelectedQuestion
+            label={pickedLabel}
+            questionKey={questionKey}
+            scenarioIndex={scenarioIndex}
+            house={questionHouse}
+            type={questionType}
+            formulaHouses={formulaHouses}
+            onClear={() => chooseHouse(questionHouse)}
+          />
+        ) : (
+          <p className="rounded-xl bg-indigo-50/70 px-4 py-3 text-sm text-indigo-900 ring-1 ring-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-100 dark:ring-indigo-400/20">
+            No question chosen yet: the answer will use House {questionHouse} with the standard rule. Search or browse below to pick one.
           </p>
         )}
+        <QuestionPicker onPick={applySetup} history={history} compact={Boolean(pickedLabel)} />
+        <div className="rounded-2xl bg-black/[0.02] p-4 ring-1 ring-black/5 dark:bg-white/[0.03] dark:ring-white/10">
+          <p className="field-label">Question settings</p>
+          <p className="mb-3 mt-0.5 text-xs text-black/50 dark:text-white/50">
+            Filled in from the question you pick. Change them only if you know the rule you want.
+          </p>
         <div className="flex flex-wrap gap-4">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">House</label>
@@ -539,6 +541,20 @@ export default function NewPredictionPage() {
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+          <div className="mt-4">
+            <ChainCalculator
+              onUse={(h, desc) => {
+                setQuestionHouse(h);
+                setMethod("ADD_H1");
+                setFormulaHouses(null);
+                setTopicNo(null);
+                setQuestionKey(null);
+                setScenarioIndex(null);
+                setPickedLabel(desc);
+              }}
+            />
           </div>
         </div>
       </section>
