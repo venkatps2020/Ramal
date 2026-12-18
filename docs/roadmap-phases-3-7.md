@@ -1,12 +1,12 @@
 # Roadmap: Phases 3 to 7
 
-Phases 0-2 are done (source audit, notes extraction, 16-house engine, casting, Inqilab, chaining, Prastar, guided
-procedures, scenarios, explanations, multi-cast tools). This note sets out what Phases 3 to 7 contain.
+Status (2026-12-18): all phases are done. Phases 0-2 (source audit, notes extraction, 16-house engine, casting,
+Inqilab, chaining, Prastar, guided procedures, scenarios, explanations, multi-cast tools) came first; each phase
+below is marked DONE with what was built. Open owner decisions are in `decisions-pending.md`.
 
 The phase names come from the upgrade plan agreed in December 2026. That plan's detailed text was not saved, so the
 contents below are rebuilt from the notes' own structure (section numbers refer to
-`Ramal_Shastra_Notes_Final.docx`) and from what the app already has. Treat each phase as a proposal to confirm before
-it is built. Standing rules apply throughout: the notes override every other source, the Final Ramal book fills the
+`Ramal_Shastra_Notes_Final.docx`) and from what the app already has. Each phase was confirmed and built in order. Standing rules apply throughout: the notes override every other source, the Final Ramal book fills the
 notes' gaps, English only on screen, every answer shows its working and its source.
 
 ## Phase 3: House pages -- DONE (2026-12-18)

@@ -166,12 +166,11 @@ export const DECISIONS: DecisionSection[] = [
   ]
  },
  {
-  "title": "Not started (plan phases 3-7)",
+  "title": "Plan phases 3-7",
   "head": null,
   "rows": [],
   "text": [
-   "House pages, strength layer, alternative methods and the Vowel/Swar module, practitioner guide and remedies,",
-   "Reference tabs. Details and open rulings for each: roadmap-phases-3-7.md."
+   "All built (2026-12-18); see roadmap-phases-3-7.md."
   ]
  },
  {

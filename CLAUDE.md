@@ -1390,15 +1390,19 @@ genuinely working, not just serving a static HTML shell).
 npm run dev      # Dev server at http://localhost:3001
 npm run build    # Production build
 npm run start    # Serve production build (also port 3001)
-npm test         # Run all 224 Vitest tests
-npm run check:browser    # Playwright check of the web build on :3001
-npm run check:app        # Playwright check of the installed Ramal.app
+npm test         # Run all 301 Vitest tests
+npm run check:browser    # Playwright check of the web build on :3001 (81 checks; start `npx next start -p 3001` after the build)
+npm run check:app        # Playwright check of the installed Ramal.app (10 checks)
 npm run test:watch
 npm run validate:oracle  # Independent cross-check, 4,063,232 cases: 16 houses x methods x 4 formulas (~60s)
 npm run validate:oracle:inqilab  # Every draw re-cast with Inqilab, 2,097,152 cases, via runPrediction (~30s)
 npm run validate:oracle:all      # both
 npm run extract-notes     # Re-audit the notes and regenerate notes data
 npm run extract-sangraha  # Regenerate the 128 Prastars
+python3 scripts/extract-house-pages.py    # House pages, classical rule texts, cheat sheet (Phase 3)
+python3 scripts/extract-quick-methods.py  # Quick methods, Vijadah, Sopan, vowel chart (Phase 5)
+python3 scripts/extract-guide.py          # Practitioner guide and remedies (Phase 6)
+python3 scripts/extract-decisions.py      # Reference > Sources from docs/decisions-pending.md (Phase 7)
 
 npm run electron:install     # Rebuild + repackage + install/refresh /Applications/Ramal.app
 npm run electron:dev         # Run the packaged app without installing it (quick local check)

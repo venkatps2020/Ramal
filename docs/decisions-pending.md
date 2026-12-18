@@ -1,7 +1,8 @@
 # Decisions pending (owner)
 
 Open questions where the sources are silent, disagree, or need an owner ruling. Until decided, the app does what the
-"Current behaviour" column says. Last updated 2026-12-18 (Phase 3).
+"Current behaviour" column says. Last updated 2026-12-18 (after Phase 7). The app shows this list in Reference > Sources; after editing, run
+`python3 scripts/extract-decisions.py` to refresh it.
 
 ## Needs a ruling
 
@@ -46,10 +47,9 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 - Ramal-jyotish p. 17: today's forecast from H1 + H11 (auspicious = gain). The notes' H9 + H1 table is used.
 - Ramal-jyotish pp. 15-16: the old methods for items 16 and 26.
 
-## Not started (plan phases 3-7)
+## Plan phases 3-7
 
-House pages, strength layer, alternative methods and the Vowel/Swar module, practitioner guide and remedies,
-Reference tabs. Details and open rulings for each: `roadmap-phases-3-7.md`.
+All built (2026-12-18); see `roadmap-phases-3-7.md`.
 
 ## Decided (owner rulings)
 
