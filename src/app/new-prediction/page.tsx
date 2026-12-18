@@ -12,6 +12,7 @@ import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import JudgementResults from "@/components/JudgementResults";
 import QuestionPicker from "@/components/QuestionPicker";
 import SelectedQuestion from "@/components/SelectedQuestion";
+import StrengthPanel from "@/components/StrengthPanel";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
 import DiceEntry from "@/components/DiceEntry";
@@ -713,6 +714,9 @@ export default function NewPredictionPage() {
             </div>
           )}
 
+          {result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <StrengthPanel chart={result.chart} house={calculatedInputs!.questionHouse} result={result.resultFigure} />
+          )}
           {result.timing && !shortTiming && result.status === "YES" && (
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">

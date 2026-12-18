@@ -129,6 +129,12 @@ await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 ok("result shown", (await has("Final Outcome")));
 ok("scenario panel shown", (await has("Scenario: House 12")));
+{
+  const sp = page.getByTestId("strength-panel");
+  ok("strength panel on the result", (await sp.isVisible()) && /readings support it/.test(await sp.innerText()));
+  await sp.getByRole("button", { name: /Element strength/ }).click();
+  ok("strength factor opens with its source", /Source: Notes 2\.5/.test(await sp.innerText()));
+}
 ok("scenario formula used in the result", (await has("House 10:")) && (await has("House 12:")));
 ok("prastar panel shown", (await has("Prastar answers")));
 await page.getByRole("button", { name: "Why this answer?" }).click();

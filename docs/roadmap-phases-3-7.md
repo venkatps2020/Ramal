@@ -44,7 +44,12 @@ result and the Reference.
 **Already in the app to reuse:** `HouseDetailPanel`, `WitnessHousePanel`, `data/houses.ts`, the notes question bank,
 `technique-tables.ts`, `notes-matrix.ts`.
 
-## Phase 4: Strength layer
+## Phase 4: Strength layer -- DONE (2026-12-18)
+
+Built: a "Strength of the answer" card on every result with element strength, the opposition aspect, the witness
+house, Avdah life status of the question-house and result figures, repetition, own-house figures, Dhuank pace, and
+(for House 7) the Avdah friend / enemy pair. Sopan Chakra is not computed (no rule in the notes). Details in CLAUDE.md.
+
 
 Readings that grade how strong a result is, shown next to the Yes/No and never changing it unless the notes say so.
 

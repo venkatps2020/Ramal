@@ -83,6 +83,18 @@ procedure panel, scenario panel, Prastar answers, "How was this worked out?" exp
 witness-house note. History and CSV store method, formula, topic, picked question, scenario, Inqilab, gender.
 Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
+### Strength layer (Phase 4, 2026-12-18)
+- `engines/strength.ts` `strengthReport(chart, house, result)` -> factors, each Supports / Weakens / Neutral with a
+  verdict, working and source; `components/StrengthPanel.tsx` shows them on the result ("Strength of the answer",
+  `data-testid="strength-panel"`). They never change the Yes/No.
+- Factors: element strength of the question-house figure (notes 2.5/2.6/2.6.2/2.11; own or friendly element = strong,
+  moderate = medium, enemy = weak; the book's trikona house scheme shown when it differs), Mukabil Drishti from the
+  7th house (2.12), witness house of the trikona (9.1), Avdah life status of the question-house and result figures
+  (2.7), Takrarikaran (3.0), own-house figures (2.1/2.6), Dhuank pace (11.8: Fire + Air dots vs Water + Earth), and for
+  House 7 the Avdah friend / enemy pair of H1 and H7 (2.9).
+- Tables: `data/strength-tables.ts`; notes-vs-book differences in `docs/source-checks.md` section 7 and
+  `docs/decisions-pending.md` items 16-18. Tests: `engines/__tests__/strength.test.ts` (incl. the notes' worked examples).
+
 ### Question picking on New Prediction (2026-12-18, "more user friendly")
 - `components/QuestionPicker.tsx` replaces QuestionFinder + QuestionSearch: one "What do you want to ask?" box over
   `lib/question-index.ts` (800 questions, 102 scenarios, 31 topics, 124 relatives, 16 houses). Forgiving search:
@@ -192,7 +204,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 65/65 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 67/67 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow and a house page: 10/10 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing

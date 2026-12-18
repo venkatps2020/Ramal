@@ -80,3 +80,24 @@ Differences found (the notes are followed in every case):
 
 An automated test (`engines/__tests__/house-rules.test.ts`) checks that every figure named in each rule's notes text
 is in the encoded lists and that the lists name no other figure.
+
+## 7. Strength layer: notes chapter 2 and 11.8 vs Final book (Phase 4, 2026-12-18)
+Tables in `src/lib/data/strength-tables.ts`; engine `src/lib/engines/strength.ts`.
+
+- **Element relations** (notes 2.5, 2.6, 2.6.2; book p. 316): agree. Fire-Air friends, Water-Earth friends, Fire-Water
+  and Earth-Air enemies, Fire-Earth and Water-Air moderate. Notes table 2.5 has a typo (row 2 labelled Water instead
+  of Air); 2.6.2 is clean and is used.
+- **Element of each house**: two schemes. Notes 2.6 and the 2.11 master table: Fire 1, 3, 10, 12; Air 5, 8, 14, 15;
+  Water 9, 11, 13, 16; Earth 2, 4, 6, 7 (each house takes its own Sthir figure's element). Notes 2.6.2 worked example
+  and book p. 316: houses by trikona, Fire 1, 5, 9, 13; Water 3, 7, 11, 15; Earth 4, 8, 12, 16. The app uses 2.6 /
+  2.11 and shows the second scheme's grade when it differs (decisions-pending item 16).
+- **Figure elements** (notes 2.6.1 = book p. 315): agree with the Sthir Kundali data.
+- **Avdah life status** (notes 2.7 = book p. 272): agree on all 16. Result row: the book gives position 9 (Ukla)
+  auspicious where the notes give inauspicious; the notes are used.
+- **Avdah friend / enemy / neutral** (notes 2.9 vs book p. 279, read at high resolution): three cells differ. Friend of
+  7: book 00-0, notes 0--0. Friend of 8: book --00, notes -000. Neutral of 4: book -00-, notes -000. The notes are used
+  (decisions-pending item 17).
+- **Mukabil Drishti** (notes 2.12, 2.12.1 = book p. 316): agree; the 7th house from a house (1-7, 2-8 ... 6-12).
+- **Takrarikaran** (notes 3.0 = book p. 316): agree.
+- **Dhuank** (notes 11.8): no book counterpart found. Sopan Chakra (2.8, 11.8): the notes give the ladder but no rule
+  that can be computed; not used in the strength card (decisions-pending item 18).

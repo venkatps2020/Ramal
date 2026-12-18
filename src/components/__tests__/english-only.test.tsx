@@ -25,6 +25,7 @@ import { FIGURES } from "@/lib/data/figures";
 import HousesIndex from "@/app/houses/page";
 import HousePageView from "@/components/HousePageView";
 import PageBlocks from "@/components/PageBlocks";
+import StrengthPanel from "@/components/StrengthPanel";
 import { CHEAT_SHEET, CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
 import { CLASSICAL_RULES } from "@/lib/data/house-rules";
 import { readRule } from "@/lib/engines/house-rules";
@@ -80,6 +81,7 @@ describe("no Hindi on screen", () => {
     for (const [k, t] of Object.entries(CLASSICAL_RULE_TEXT)) expect(DEV.test(t.join(" ")), k).toBe(false);
     for (const d of [[2, 8, 4, 9], [3, 6, 10, 12], [5, 5, 11, 14], [16, 15, 9, 8]] as [number, number, number, number][]) {
       const { chart } = buildPrashnaKundali(d);
+      for (let h = 1; h <= 16; h++) noHindi(renderToStaticMarkup(<StrengthPanel chart={chart} house={h} result={chart[h]} />), `strength ${h}`);
       for (const r of CLASSICAL_RULES) {
         const out = readRule(r, chart, { second: chart });
         expect(DEV.test([...out.working, ...out.lines.map((l) => l.text), r.question, r.check, r.advice ?? ""].join(" ")), r.key).toBe(false);
