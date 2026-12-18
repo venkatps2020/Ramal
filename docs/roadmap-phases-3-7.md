@@ -118,6 +118,9 @@ Built: Reference regrouped (Figures / Houses / Timing & answers / More) with new
 Prastar index (search + 128 charts), Vowel chart, Remedies and Sources (documents + decisions). `?tab=` opens a tab.
 All seven phases of this roadmap are now done.
 
+Follow-up: `/prastar` walks through the 31 Sangraha answers for the current chart (one at a time or all on one
+page, grouped, printable, each linking to the Yes / No question for its house).
+
 
 Extend the Reference page (today: Sthir Kundali, Figures, Houses, Timings, Relationships, Glossary).
 

@@ -19,7 +19,7 @@ import ScenarioPanel from "@/components/ScenarioPanel";
 import RelationshipDirectory from "@/components/RelationshipDirectory";
 import ReferencePage from "@/app/reference/page";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";
-import { WITHHELD_NOTICE } from "@/lib/data/sangraha-topic-map";
+import { TOPIC_NOTES } from "@/lib/data/sangraha-topic-map";
 
 // Server-render smoke tests: catch import/runtime errors in the new Phase 1-2 UI without a browser.
 describe("new UI renders", () => {
@@ -52,9 +52,9 @@ describe("new UI renders", () => {
     expect(renderToStaticMarkup(<CastInputs mode="NUMBERS" onUse={() => {}} />)).toContain("Four numbers");
     expect(renderToStaticMarkup(<NewPredictionPage />)).toContain("Card 1 chosen");
   });
-  it("PrastarPanel shows the withheld notice for topic 13 and the answer for topic 3", () => {
+  it("PrastarPanel shows topic 13's answer with its note (ruling 22a) and the answer for topic 3", () => {
     const { chart } = buildPrashnaKundali([2, 13, 14, 5]);
-    expect(renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={13} />)).toContain(WITHHELD_NOTICE.slice(0, 40));
+    expect(renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={13} />)).toContain(TOPIC_NOTES[13].slice(0, 40).replace("'", "&#x27;"));
     const html = renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={3} />);
     expect(html).toContain("Prastar 93 of 128");
     expect(html).toContain("Wealth (Dhan)");

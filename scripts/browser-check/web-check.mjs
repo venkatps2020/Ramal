@@ -190,6 +190,31 @@ await page.waitForTimeout(300);
   await shot("04c-bracketing");
 }
 
+// ---- 31 answers walk-through
+{
+  const back = page.url();
+  await page.goto(BASE + "/prastar?cast=2,13,14,5&q=3");
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
+  ok("31-answer page finds the Prastar", /Prastar\s*93\b/i.test(await page.getByTestId("prastar-hero").innerText()));
+  ok("31-answer page opens on the asked question", /Wealth/i.test(await page.locator('[data-testid="answer-3"]:visible').innerText()));
+  await page.getByRole("button", { name: "Next" }).click();
+  ok("Next steps to question 4", (await page.locator('[data-testid="answer-4"]:visible').count()) === 1);
+  await page.getByRole("button", { name: "All on one page" }).click();
+  ok("all 31 answers on one page", (await page.locator('[data-testid^="answer-"]:visible').count()) === 31);
+  await page.getByRole("button", { name: /^Health/ }).click();
+  ok("group filter narrows the list", (await page.locator('[data-testid^="answer-"]:visible').count()) === 1);
+  await page.locator('[data-testid="answer-12"]:visible').getByRole("link", { name: /Ask as a Yes/ }).click();
+  await page.waitForURL(/new-prediction/);
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(400);
+  ok("Ask as Yes / No sets the classic topic", (await has("Selected:")) && (await has("Sangraha question 12")));
+  await shot("04g-prastar-walkthrough");
+  await page.goto(back);
+  await page.waitForLoadState("networkidle");
+  for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await page.getByLabel(`Card ${i + 1}`, { exact: true }).selectOption(v);
+}
+
 // ---- Guide & remedies (Phase 6)
 {
   const back = page.url();

@@ -44,7 +44,7 @@ Audit and check reports (read these before changing data):
 | `scripts/verify-notes-questions.py` | nothing; re-reads the 800 questions by a different parse path and diffs (0 mismatches) |
 
 Hand-authored (not generated): `technique-tables.ts` (Direct technique tables transcribed from notes Ch 5-8),
-`sangraha-topic-map.ts` (owner-confirmed). Topic 13 (sex of an unborn child) is withheld by design (notes 1.1.2).
+`sangraha-topic-map.ts` (owner-confirmed). Topic 13 (sex of an unborn child) is shown with a one-line note (`TOPIC_NOTES`, owner ruling item 22; replaced the old `WITHHELD_SANGRAHA_TOPICS`).
 
 ### What the audit changed in existing data
 Tariq (#16) element Air -> Water (4 figures per element). Auspiciousness and gender wording from notes 2.1
@@ -104,6 +104,14 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
 - Owner rulings (item 22): unborn-child sex readings given with a one-line note (`SEX_CAUTION`); gambling / markets
   readings as the sources give them; Amavasya / Purnima / Tuesday casting shown as a message, never blocked
   (`lib/casting-day.ts` works out the lunar day from Sun and Moon longitudes; `components/CastingDayMessage.tsx`). `PageBlocks` renders "x.y.z" sub-headings and long bullets.
+
+### 31-answer walk-through (`/prastar`, 2026-12-18)
+- `app/prastar/page.tsx`: the chart's Prastar (hero `data-testid="prastar-hero"`, Places 14/15/13, book pages, "How was
+  the Prastar found?") and its 31 Sangraha answers as cards (`data-testid="answer-N"`). Modes "One at a time" (Previous /
+  Next, number strip) and "All on one page"; nine group chips; Print. Each card has "Ask as a Yes / No (House N)" ->
+  `/new-prediction?t=N&cast=...` (`setupForTopic` reads `?t=`).
+- Cast from `?cast=a,b,c,d` (and `&q=N` to open on a question), else `localStorage` `ramal.lastCast` (`LAST_CAST_KEY`).
+- Linked from `PrastarPanel` ("Walk through all 31 answers for this chart") and Reference > Prastar index.
 
 ### Quick methods and Vijadah timing (Phase 5, 2026-12-18)
 - `/quick-methods` (`app/quick-methods/page.tsx`, navbar "Quick methods"): four tabs.
@@ -1391,7 +1399,7 @@ npm run dev      # Dev server at http://localhost:3001
 npm run build    # Production build
 npm run start    # Serve production build (also port 3001)
 npm test         # Run all 301 Vitest tests
-npm run check:browser    # Playwright check of the web build on :3001 (81 checks; start `npx next start -p 3001` after the build)
+npm run check:browser    # Playwright check of the web build on :3001 (87 checks; start `npx next start -p 3001` after the build)
 npm run check:app        # Playwright check of the installed Ramal.app (10 checks)
 npm run test:watch
 npm run validate:oracle  # Independent cross-check, 4,063,232 cases: 16 houses x methods x 4 formulas (~60s)

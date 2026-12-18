@@ -388,6 +388,9 @@ export function PrastarIndex() {
   return (
     <div className="space-y-4" data-testid="ref-prastar">
       <Lead>The 128 Prastars (Ramal Jyotish Sangraha), each fixed by the figures in Places 13, 14 and 15, with 31 answers. Search the answers or open a Prastar.</Lead>
+      <Link href="/prastar" className="btn-secondary">
+        Walk through the 31 answers for my last chart
+      </Link>
       <div className="grid gap-2 sm:grid-cols-2">
         <input aria-label="Search the answers" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search answers, e.g. marriage, wealth" className={input} />
         <select aria-label="Question" value={topic} onChange={(e) => setTopic(e.target.value ? Number(e.target.value) : "")} className={input}>

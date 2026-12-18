@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PRASTARS } from "@/lib/data/prastar";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
-import { SANGRAHA_TOPIC_SETUP, WITHHELD_SANGRAHA_TOPICS } from "@/lib/data/sangraha-topic-map";
+import { SANGRAHA_TOPIC_SETUP, TOPIC_NOTES } from "@/lib/data/sangraha-topic-map";
 import { prastarByNumber, prastarForChart } from "@/lib/engines/prastar";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";
 import { addFigure } from "@/lib/engines/figure";
@@ -30,7 +30,7 @@ describe("Prastar data", () => {
   });
   it("covers every sangraha topic in the topic map exactly once", () => {
     expect(SANGRAHA_TOPIC_SETUP.map((t) => t.topicNo)).toEqual(Array.from({ length: 31 }, (_, i) => i + 1));
-    expect(WITHHELD_SANGRAHA_TOPICS).toEqual([13]);
+    expect(Object.keys(TOPIC_NOTES)).toEqual(["13"]);
   });
 });
 

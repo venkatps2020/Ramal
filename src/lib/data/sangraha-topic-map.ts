@@ -47,7 +47,10 @@ export const SANGRAHA_TOPIC_SETUP: SangrahaTopicSetup[] = [
   { topicNo: 31, house: 2, type: "AGAM", method: "ADD_H1", basis: "H2 daily trade." },
 ];
 
-/** Topic whose answer the notes forbid stating: the sex of an unborn child (PCPNDT Act, notes section 1.1.2). */
-export const WITHHELD_SANGRAHA_TOPICS = [13] as const;
-export const WITHHELD_NOTICE =
-  "Not shown. The notes forbid predicting or disclosing the sex of an unborn child (illegal under the PCPNDT Act and karmically severe in the classical tradition).";
+/**
+ * Topics whose answer carries a note. Topic 13 (childbirth) can state an unborn child's sex: shown by owner ruling
+ * 2026-12-18 (decision 22a), with the notes' caution (notes 1.1.2, boundary 3). Nothing is withheld.
+ */
+export const TOPIC_NOTES: Record<number, string> = {
+  13: "Note: notes 1.1.2 (boundary 3) advise against disclosing an unborn child's sex; the answer is shown by the owner's choice.",
+};

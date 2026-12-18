@@ -26,7 +26,7 @@ import ScenarioPanel from "@/components/ScenarioPanel";
 import WitnessHousePanel from "@/components/WitnessHousePanel";
 import { isWitnessHouse } from "@/lib/witness-houses";
 import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
-import { scenarioSetupToQuestion, type QuestionSetup } from "@/lib/question-search";
+import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/lib/question-search";
 import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
 import Link from "next/link";
@@ -143,6 +143,11 @@ export default function NewPredictionPage() {
     const q = qk ? NOTES_QUESTIONS.find((x) => `${x.house}.${x.no}` === qk) : undefined;
     if (q)
       applySetup({ label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${q.no}` });
+    const tk = Number(params.get("t"));
+    if (tk >= 1 && tk <= 31) {
+      const ts = setupForTopic(tk);
+      if (ts) applySetup(ts);
+    }
     const si = params.get("s");
     if (si !== null && /^\d+$/.test(si)) {
       try {

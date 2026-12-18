@@ -5,7 +5,9 @@ import Explain from "@/components/Explain";
 import { explainPrastar } from "@/lib/explain";
 import { prastarForChart } from "@/lib/engines/prastar";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
-import { WITHHELD_NOTICE, WITHHELD_SANGRAHA_TOPICS } from "@/lib/data/sangraha-topic-map";
+import { TOPIC_NOTES } from "@/lib/data/sangraha-topic-map";
+import Link from "next/link";
+import { patternToFigureId } from "@/lib/engines/casting";
 import type { FigurePattern, PrashnaChart } from "@/lib/types";
 
 const toPattern = (s: string) => s.split("") as FigurePattern;
@@ -17,7 +19,6 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
   if (!prastar) {
     return <p className="text-sm text-black/60 dark:text-white/60">No Prastar matches this chart.</p>;
   }
-  const withheld = (no: number) => (WITHHELD_SANGRAHA_TOPICS as readonly number[]).includes(no);
   const highlighted = highlightTopic ? SANGRAHA_QUESTIONS.find((q) => q.no === highlightTopic) : null;
   return (
     <div>
@@ -32,10 +33,17 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
         The classic answers to 31 questions for the chart these figures fall on (Places 14, 15 and 13).
       </p>
       <Explain lines={explainPrastar(chart, prastar.number)} label="How was the Prastar found?" />
+      <Link
+        href={`/prastar?cast=${[1, 2, 3, 4].map((h) => patternToFigureId(chart[h])).join(",")}${highlightTopic ? `&q=${highlightTopic}` : ""}`}
+        className="mt-1 inline-flex items-center gap-1 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 ring-1 ring-violet-100 transition hover:bg-violet-100 dark:bg-violet-400/10 dark:text-violet-200 dark:ring-violet-400/20 print:hidden"
+      >
+        Walk through all 31 answers for this chart
+      </Link>
       {highlighted && !open && (
         <p className="mt-2 text-sm">
           <span className="font-medium">{highlighted.topic}:</span>{" "}
-          {withheld(highlighted.no) ? WITHHELD_NOTICE : prastar.answers[highlighted.no - 1]}
+          {prastar.answers[highlighted.no - 1]}
+          {TOPIC_NOTES[highlighted.no] && <span className="block text-xs text-black/50 dark:text-white/50">{TOPIC_NOTES[highlighted.no]}</span>}
         </p>
       )}
       {open && (
@@ -63,7 +71,8 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
                 <div className="text-xs font-medium text-black/60 dark:text-white/60">
                   {q.no}. {q.topic} -- {q.fullQuestion}
                 </div>
-                <div className="mt-0.5">{withheld(q.no) ? WITHHELD_NOTICE : prastar.answers[q.no - 1]}</div>
+                <div className="mt-0.5">{prastar.answers[q.no - 1]}</div>
+                {TOPIC_NOTES[q.no] && <div className="mt-0.5 text-xs text-black/50 dark:text-white/50">{TOPIC_NOTES[q.no]}</div>}
               </li>
             ))}
           </ol>
