@@ -1298,7 +1298,7 @@ only appears after the `calculate()` click handler actually runs the
 engine -- proof the `app://` protocol, the bundled JS, and React are all
 genuinely working, not just serving a static HTML shell).
 
-## Not yet built (see project plan for the full phased roadmap)
+## Not yet built (Phases 3-7: `docs/roadmap-phases-3-7.md`)
 
 - Excel import/versioning/admin approval workflow (spec §18) -- v1 ships
   the workbook's data pre-extracted as static TS, not a runtime importer.

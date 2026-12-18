@@ -36,4 +36,4 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 ## Not started (plan phases 3-7)
 
 House pages, strength layer, alternative methods and the Vowel/Swar module, practitioner guide and remedies,
-Reference tabs.
+Reference tabs. Details and open rulings for each: `roadmap-phases-3-7.md`.
