@@ -118,7 +118,8 @@ below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4
   - Tests: `engines/__tests__/multi-cast.test.ts`; browser check covers the comparison and bracketing tools (52/52).
 
 ### Not finished
-- Nothing outstanding from the owner's requests as of 2026-12-18.
+- Owner decisions, source gaps and derived rules awaiting confirmation: `docs/decisions-pending.md` (keep it current
+  when a ruling arrives or a new gap is found).
 
 ### Prastar answers: full read done (2026-12-18)
 All 128 Prastars x 31 answers (3,968) read against the Hindi typeset edition (Prastars 7-128 by a parallel
