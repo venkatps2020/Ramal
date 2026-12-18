@@ -13,6 +13,8 @@ import JudgementResults from "@/components/JudgementResults";
 import QuestionPicker from "@/components/QuestionPicker";
 import SelectedQuestion from "@/components/SelectedQuestion";
 import StrengthPanel from "@/components/StrengthPanel";
+import RemedyHints from "@/components/RemedyHints";
+import BeforeCasting from "@/components/BeforeCasting";
 import { vijadahTiming } from "@/lib/engines/quick-methods";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
@@ -326,6 +328,9 @@ export default function NewPredictionPage() {
           </button>
         </div>
         <div>
+          <div className="mb-3">
+            <BeforeCasting />
+          </div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">1. Casting method</label>
           <div className="mt-1 flex flex-wrap gap-2">
             {CAST_METHODS.map(([m, label]) => (
@@ -717,6 +722,9 @@ export default function NewPredictionPage() {
 
           {result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
             <StrengthPanel chart={result.chart} house={calculatedInputs!.questionHouse} result={result.resultFigure} />
+          )}
+          {result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <RemedyHints house={calculatedInputs!.questionHouse} houseFigure={result.chart[calculatedInputs!.questionHouse]} result={result.resultFigure} />
           )}
           {result.timing && !shortTiming && result.status === "YES" && (
             <div>

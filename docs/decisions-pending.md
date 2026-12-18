@@ -20,6 +20,8 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 18 | Strength: Sopan Chakra | The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading. | Not computed; to be shown in the Reference (Phase 7). | -- |
 
 
+| 22 | Ethical boundaries vs readings the app offers | Notes 1.1.2 forbids (a) predicting the sex of an unborn foetus (PCPNDT Act), (b) using Ramal for gambling, lottery or betting, and (c) casting on Amavasya, Purnima and Tuesdays. The app still offers classical rule 5.8 (boy or girl), the 16-question chart's Q12, the H5 Q16 / markets readings, and casting on any day. | Shows a caution on 5.8 and Q12; shows the six boundaries in "Before you cast". Should these readings be hidden, and should casting on Tuesdays warn? | `data/house-rules.ts` SEX_CAUTION, `components/BeforeCasting.tsx` |
+
 ## Source gaps (app reports them; confirm or supply a value)
 
 | # | Topic | Gap | Current behaviour |

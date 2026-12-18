@@ -135,6 +135,7 @@ ok("scenario panel shown", (await has("Scenario: House 12")));
   await sp.getByRole("button", { name: /Element strength/ }).click();
   ok("strength factor opens with its source", /Source: Notes 2\.5/.test(await sp.innerText()));
   ok("Vijadah alternative timing shown with the timing", !(await has("Timing (Short Timing: No)")) || (await page.getByTestId("vijadah-timing").count()) > 0);
+  ok("remedy hints on the result", /remedies/i.test(await page.getByTestId("remedy-hints").innerText()));
 }
 ok("scenario formula used in the result", (await has("House 10:")) && (await has("House 12:")));
 ok("prastar panel shown", (await has("Prastar answers")));
@@ -187,6 +188,25 @@ await page.waitForTimeout(300);
   const n = await tool.locator("ol li").count();
   ok("bracketing records a second cast", n === 2, `${n} steps`);
   await shot("04c-bracketing");
+}
+
+// ---- Guide & remedies (Phase 6)
+{
+  const back = page.url();
+  await page.getByRole("button", { name: /Before you cast/ }).click();
+  ok("before-casting rules on New Prediction", (await has("3-6-9 invocation")) && (await has("six ethical boundaries")));
+  await page.goto(BASE + "/guide?tab=remedies&planet=Mercury");
+  await page.waitForLoadState("networkidle");
+  const pr = await page.getByTestId("planet-remedies").innerText();
+  ok("guide opens Mercury's remedies from a link", /Mercury \(Budh\)/.test(pr) && /House-Specific Mercury Remedies/i.test(pr));
+  await page.getByRole("button", { name: /^Practitioner guide/ }).click();
+  ok("practitioner guide sections", (await has("Origins, Lineage")) && (await has("27 Nakshatra")));
+  await page.getByRole("button", { name: /^Special rituals/ }).click();
+  ok("special rituals", await has("Supari"));
+  await shot("04f-guide");
+  await page.goto(back);
+  await page.waitForLoadState("networkidle");
+  for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await page.getByLabel(`Card ${i + 1}`, { exact: true }).selectOption(v);
 }
 
 // ---- Quick methods (Phase 5)

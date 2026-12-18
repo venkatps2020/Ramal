@@ -70,6 +70,9 @@ const S: FigureNature = "SABIT";
 const K: FigureNature = "KHARIJ";
 const M: FigureNature = "MUNQALIB";
 const SAME = "Same rule and figures as the notes.";
+/** Notes 1.1.2, boundary 3: never predict or disclose the sex of an unborn foetus (illegal under India's PCPNDT Act). */
+export const SEX_CAUTION =
+  "Caution (notes 1.1.2, boundary 3): never predict or disclose the sex of an unborn foetus; it is illegal under India's PCPNDT Act and the notes forbid it. Shown only because the classical rule exists.";
 const ok = (when: Sel, text: string): Outcome => ({ when, text, tone: "good" });
 const mid = (when: Sel, text: string): Outcome => ({ when, text, tone: "mid" });
 const bad = (when: Sel, text: string): Outcome => ({ when, text, tone: "bad" });
@@ -174,7 +177,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     parts: [{ outcomes: [ok([1, 2, 5, 16], "Success is certain.")] }, { outcomes: [ok([1, 5, 12], "This figure brings the highest level of success.")], otherwise: "" }],
     check: SAME,
   },
-  { key: "5.8", house: 5, no: 8, question: "Will the baby be a boy or a girl?", custom: "CHILD_GENDER", book: [329], check: SAME },
+  { key: "5.8", house: 5, no: 8, question: "Will the baby be a boy or a girl?", custom: "CHILD_GENDER", book: [329], check: SAME, advice: SEX_CAUTION },
   {
     key: "5.9", house: 5, no: 9, question: "Is the news I received true or false?", formula: [5], book: [329],
     parts: [{ outcomes: [ok({ nature: [D, S], grade: ["SHUBH"] }, "The news is true.")] }],

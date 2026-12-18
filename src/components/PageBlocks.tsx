@@ -4,7 +4,22 @@ import type { PageBlock } from "@/lib/types/house-pages";
 function Para({ text }: { text: string }) {
   const bullet = text.startsWith("•");
   const t = bullet ? text.replace(/^•\s*/, "") : text;
-  if (bullet) return <h4 className="mt-3 text-sm font-semibold text-indigo-700 dark:text-indigo-300">{t}</h4>;
+  if (bullet && t.length < 80) return <h4 className="mt-3 text-sm font-semibold text-indigo-700 dark:text-indigo-300">{t}</h4>;
+  if (bullet) {
+    const b = t.match(/^([^:]{3,70}):\s(.+)$/);
+    return (
+      <p className="relative pl-4 text-sm leading-relaxed text-black/75 before:absolute before:left-0 before:text-indigo-500 before:content-['•'] dark:text-white/75">
+        {b ? (
+          <>
+            <span className="font-semibold text-black/85 dark:text-white/85">{b[1]}:</span> {b[2]}
+          </>
+        ) : (
+          t
+        )}
+      </p>
+    );
+  }
+  if (/^\d+\.\d+\.\d+\s/.test(t)) return <h3 className="mt-4 font-display text-base font-semibold text-black/85 dark:text-white/85">{t.replace(/^\d+\.\d+\.\d+\s+/, "")}</h3>;
   const m = t.match(/^([^:]{3,70}):\s(.+)$/);
   if (m) {
     return (

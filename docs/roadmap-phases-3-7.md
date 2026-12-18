@@ -89,7 +89,12 @@ Other ways of reading a question, each as its own tool.
   only ai sheet is itself marked "second printed copy". The earlier source review
   also found a vowel-order conflict to settle.
 
-## Phase 6: Practitioner guide and remedies
+## Phase 6: Practitioner guide and remedies -- DONE (2026-12-18)
+
+Built: `/guide` (practitioner guide 1.1-1.5, remedies by planet 4.0-4.1, special rituals 4.2), "Before you cast" on New
+Prediction (golden casting rule, 3-6-9 invocation, six ethical boundaries) and "Remedies to consider" on each result
+(planets of the result and question-house figures, with the Mercury house-specific remedies). Details in CLAUDE.md.
+
 
 Guidance for the person giving the reading, and remedies to suggest after it.
 
