@@ -25,6 +25,11 @@ describe("new UI renders", () => {
     expect(html).toContain("Question topic (31 classic questions)");
     expect(html).toContain("Relationship chaining");
     expect(html).toContain("1. Casting method");
+    // right to left: Card 4 is drawn before Card 1 in both the picker and the Shakals cast strip
+    const first4 = html.indexOf("Card 4 (House 4)");
+    expect(first4).toBeGreaterThan(-1);
+    expect(first4).toBeLessThan(html.indexOf("Card 1 (House 1)"));
+    expect(html.lastIndexOf("Card 4 (House 4)")).toBeLessThan(html.lastIndexOf("Card 1 (House 1)"));
   });
   it("QuestionFinder lists all 31 topics", () => {
     const html = renderToStaticMarkup(<QuestionFinder onPick={() => {}} />);

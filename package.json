@@ -20,7 +20,9 @@
     "extract-sangraha": "python3 scripts/extract-sangraha.py",
     "extract-data": "tsx scripts/extract-workbook.ts",
     "check:browser": "node scripts/browser-check/web-check.mjs",
-    "check:app": "node scripts/browser-check/app-check.mjs"
+    "check:app": "node scripts/browser-check/app-check.mjs",
+    "validate:oracle:inqilab": "python3 scripts/oracle.py inqilab | npx tsx scripts/oracle-diff-inqilab.mts",
+    "validate:oracle:all": "npm run validate:oracle && npm run validate:oracle:inqilab"
   },
   "build": {
     "appId": "com.ramal.app",

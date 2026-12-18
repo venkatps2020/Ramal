@@ -58,6 +58,8 @@ function randomFigureId(): number {
 
 type MethodChoice = "AUTO" | "ADD_H1" | "DIRECT";
 type CastMethod = "CARDS" | "DICE" | "NUMBERS" | "DIGITS" | "CIRCLES";
+/** House 1 at the right edge: the notes read H1 to H4 from right to left. */
+const RIGHT_TO_LEFT = [3, 2, 1, 0] as const;
 const CAST_METHODS: Array<[CastMethod, string]> = [
   ["CARDS", "16 cards"],
   ["DICE", "Dice marks"],
@@ -311,10 +313,13 @@ export default function NewPredictionPage() {
           <div className="mt-1">
             {castMethod === "CARDS" && (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {figureIds.map((id, i) => (
+                {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
                   <div key={i} className="rounded border border-black/10 p-3 dark:border-white/10">
-                    <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1}</label>
+                    <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+                      Card {i + 1} (House {i + 1})
+                    </label>
                     <select
+                      aria-label={`Card ${i + 1}`}
                       value={id}
                       onChange={(e) => setFigureAt(i, Number(e.target.value))}
                       className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
@@ -338,9 +343,11 @@ export default function NewPredictionPage() {
         <div>
           <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">3. Shakals cast</label>
           <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {figureIds.map((id, i) => (
+            {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
               <div key={i} className="rounded border border-black/10 p-3 text-center dark:border-white/10">
-                <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1}</div>
+                <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+                  Card {i + 1} (House {i + 1})
+                </div>
                 <div className="mt-1 flex justify-center text-[#3b4a6b] dark:text-[#93a6d8]">
                   <FigureGlyph pattern={figureById(id).pattern} />
                 </div>
@@ -355,7 +362,8 @@ export default function NewPredictionPage() {
           </div>
         </div>
         <p className="text-xs text-black/45 dark:text-white/45">
-          Repetition is allowed -- the same figure may be drawn more than once. "Draw random" replaces the four figures at once.
+          Read right to left: Card 1 (House 1) is at the right, as in the notes. Repetition is allowed -- the same figure
+          may be drawn more than once. "Draw random" replaces the four figures at once.
         </p>
       </section>
 

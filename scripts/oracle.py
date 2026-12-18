@@ -111,6 +111,15 @@ def guard_status(chart):
     return "OK"
 
 
+# Inqilab re-cast, written from the notes' text (section 2.4 rule 4, and the Prediction sheet's own Rules block:
+# "House 1: 13 + 1, House 2: 14 + 4, House 3: 15 + 7, House 4: 16 + 10"), not from the TypeScript engine.
+INQILAB_RULE = {1: (13, 1), 2: (14, 4), 3: (15, 7), 4: (16, 10)}
+
+
+def inqilab_mothers(chart):
+    return tuple(PATTERN_TO_ID[add_figure(chart[a], chart[b])] for a, b in (INQILAB_RULE[h] for h in (1, 2, 3, 4)))
+
+
 def formula_for(house, method, formula):
     """Notes sec. 2.4 rule 5 / 9.1: Target + H1 by default; House 5 and witness houses 13-16 read directly;
     method DIRECT forces a direct read; a scenario formula (sec. 3.4) overrides everything."""
@@ -279,6 +288,29 @@ if __name__ == "__main__":
                                     "quickDurationNormal": qd_normal,
                                     "quickDurationShort": qd_short,
                                 }
+                                out.write(json.dumps(rec, sort_keys=True) + "\n")
+    elif mode == "inqilab":
+        # Every draw re-cast once with Inqilab, then judged for 16 houses x 2 types (2,097,152 cases).
+        for a in range(1, 17):
+            for b in range(1, 17):
+                for c in range(1, 17):
+                    for d in range(1, 17):
+                        first = build_chart((a, b, c, d))
+                        mothers = inqilab_mothers(first)
+                        chart = build_chart(mothers)
+                        status = guard_status(chart)
+                        for house in range(1, 17):
+                            for qtype in ("AGAM", "NIRGAM"):
+                                rec = {"draw": [a, b, c, d], "house": house, "type": qtype, "mothers": list(mothers),
+                                       "chart": {str(k): "".join(v) for k, v in chart.items()}, "guardStatus": status}
+                                if status == "OK":
+                                    j = calculate_question(house, qtype, chart)
+                                    t = compute_timing(j["resultFigure"], chart)
+                                    rec.update({"status": j["status"], "sthanBali": j["sthanBali"],
+                                                "resultFigure": "".join(j["resultFigure"]), "formulaHouses": j["formulaHouses"],
+                                                "totalDays": t["totalDays"], "totalMonths": t["totalMonths"], "totalYears": t["totalYears"]})
+                                else:
+                                    rec["status"] = status
                                 out.write(json.dumps(rec, sort_keys=True) + "\n")
     elif mode == "benchmark":
         print(json.dumps(full_case((2, 8, 4, 9), 7, "NIRGAM"), indent=2, sort_keys=True))

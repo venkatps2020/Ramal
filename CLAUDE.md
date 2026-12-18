@@ -84,14 +84,23 @@ below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4
 (notes 2.4). The notice resets on every Calculate.
 
 ### Not finished
-- Inqilab is unit-tested and browser-checked but not in the oracle run. Prastar answer wording was checked only by
-  sample (1 error in 70 found and fixed) plus numbers / weekdays / benefit-polarity checks; a full read is not done.
-- Cosmetic: the dice grid reads right to left (Shakal 4 to 1); the "Shakals cast" strip reads left to right.
+- Prastar answer wording: full read against the Hindi in progress (see docs/prastar-translation-check.md).
+
+### Inqilab in the oracle
+`oracle.py inqilab` applies the re-cast rule written from the notes' text (H1 = H13 + H1, H2 = H14 + H4,
+H3 = H15 + H7, H4 = H16 + H10) to every one of the 65,536 draws, rebuilds and guards the chart, and judges 16
+houses x 2 types. `oracle-diff-inqilab.mts` runs the same cases through `runPrediction({ inqilab: true })` -- the
+page's own code path -- and compares new Mother Figures, all 16 places, the guard, Yes/No, Sthan Bali, result and
+timing. 2,097,152 cases, 0 mismatches. A deliberately wrong rule (H14 + H3) is caught (18,752 of a 20,000 sample).
+
+### Casting display order
+The card picker, the "Shakals cast" strip, the number-casting strip and the dice grid all read right to left:
+Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry `aria-label="Card N"`.
 
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 44/44 pass, 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 45/45 pass, 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow: 9/9 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing
@@ -1269,6 +1278,8 @@ npm run check:browser    # Playwright check of the web build on :3001
 npm run check:app        # Playwright check of the installed Ramal.app
 npm run test:watch
 npm run validate:oracle  # Independent cross-check, 4,063,232 cases: 16 houses x methods x 4 formulas (~60s)
+npm run validate:oracle:inqilab  # Every draw re-cast with Inqilab, 2,097,152 cases, via runPrediction (~30s)
+npm run validate:oracle:all      # both
 npm run extract-notes     # Re-audit the notes and regenerate notes data
 npm run extract-sangraha  # Regenerate the 128 Prastars
 

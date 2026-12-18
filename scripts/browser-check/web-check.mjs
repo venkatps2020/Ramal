@@ -36,7 +36,7 @@ ok("casting step 1 shown", await page.getByText("1. Casting method").isVisible()
 await shot("01-new-prediction");
 
 // Cards: choose card 9 for Card 1
-const firstSelect = page.locator("select").first();
+const firstSelect = page.getByLabel("Card 1", { exact: true });
 await firstSelect.selectOption("9");
 ok("card choice updates Shakals cast", (await has("#9 Bayaz")));
 ok("card explanation line", (await has("Card 9 chosen")));
@@ -73,9 +73,14 @@ await page.getByRole("button", { name: "Use these figures" }).click();
 
 // back to cards and set the benchmark draw 2,8,4,9
 await page.getByRole("button", { name: "16 cards" }).click();
-const sels = page.locator("section").first().locator("select");
-for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+const sels = (i) => page.getByLabel(`Card ${i + 1}`, { exact: true });
+for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
 
+{
+  const strip = await page.getByText(/^Card \d \(House \d\)$/).allInnerTexts();
+  // card picker (4) then Shakals cast strip (4): both read Card 4 .. Card 1 from left to right
+  ok("card picker and Shakals cast strip read right to left", strip.length >= 8 && strip.slice(0, 4).join("").match(/4.*3.*2.*1/) && strip.slice(4, 8).join("").match(/4.*3.*2.*1/), strip.slice(0, 8).join(" | "));
+}
 // ---- Question: topic picker
 const topic = page.locator("select").filter({ hasText: "Choose a topic" });
 await topic.selectOption("16");
@@ -153,7 +158,7 @@ ok("CSV has method and formula", csv.includes("Method,") && csv.includes("Formul
 
 // ---- Amavasya/Purnima ban + Inqilab flow
 await page.getByRole("button", { name: "16 cards" }).click();
-for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 ok("ban: refuses to answer", await has("Do not give an answer today."));
@@ -180,7 +185,7 @@ await page.getByRole("button", { name: "Show the addition" }).first().click();
 ok("Inqilab: addition explained", await has("same, so Rekha") || await has("different, so Bindu"));
 await shot("06-inqilab");
 // ban repeats after Inqilab: 4,4,4,4
-for (let i = 0; i < 4; i++) await sels.nth(i).selectOption("4");
+for (let i = 0; i < 4; i++) await sels(i).selectOption("4");
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 await page.getByRole("button", { name: "I still want to proceed" }).click();

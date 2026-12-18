@@ -20,8 +20,8 @@ ok("casting method step present", (await lower()).includes("1. casting method"))
 await win.getByRole("button", { name: "Dice marks" }).click();
 ok("dice grid present", (await lower()).includes("one throw gives all four shakals"));
 await win.getByRole("button", { name: "16 cards" }).click();
-const sels = win.locator("section").first().locator("select");
-for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+const sels = (i) => win.getByLabel(`Card ${i + 1}`, { exact: true });
+for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
 await win.getByPlaceholder(/job abroad/).fill("job abroad");
 await win.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
 await win.getByRole("button", { name: "Calculate", exact: true }).click();
@@ -31,7 +31,7 @@ ok("result calculates", t.includes("final outcome"));
 ok("scenario formula applied", t.includes("house 10:") && t.includes("house 12:"));
 ok("prastar panel", t.includes("prastar answers"));
 // Amavasya/Purnima ban and Inqilab inside the app
-for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
 await win.getByRole("button", { name: "Calculate", exact: true }).click();
 await win.waitForTimeout(400);
 ok("ban refuses and names Purnima", (await lower()).includes("do not give an answer today") && (await lower()).includes("purnima"));
