@@ -26,7 +26,7 @@ export const SANGRAHA_TOPIC_SETUP: SangrahaTopicSetup[] = [
   { topicNo: 10, house: 5, type: "AGAM", method: "DIRECT", basis: "H5 love, secret affairs." },
   { topicNo: 11, house: 5, type: "AGAM", method: "DIRECT", basis: "H5 news and rumour." },
   { topicNo: 12, house: 6, type: "NIRGAM", method: "ADD_H1", basis: "H6 disease cure (Nirgam)." },
-  { topicNo: 13, house: 5, type: "AGAM", method: "DIRECT", basis: "H5 pregnancy / childbirth. The sex of an unborn child is never stated (notes section 1.1.2)." },
+  { topicNo: 13, house: 5, type: "AGAM", method: "DIRECT", basis: "H5 pregnancy / childbirth." },
   { topicNo: 14, house: 3, type: "AGAM", method: "ADD_H1", basis: "H3 servants and staff." },
   { topicNo: 15, house: 4, type: "AGAM", method: "ADD_H1", basis: "H4 missing / runaway person." },
   { topicNo: 16, house: 7, type: "AGAM", method: "ADD_H1", basis: "H7 marriage." },
