@@ -85,7 +85,8 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
 ### Quick methods and Vijadah timing (Phase 5, 2026-12-18)
 - `/quick-methods` (`app/quick-methods/page.tsx`, navbar "Quick methods"): four tabs.
-  First figure: notes 11.9 Shakunavali + Prashnavali + takeaway, and 11.10 Chakravali (lord from 11.10's own table,
+  First figure: notes 11.9 Shakunavali + Prashnavali + takeaway, and 11.10 Chakravali (lord from the Sthir Kundali,
+  book p. 97, by owner ruling -- 11.10's table swaps Rahu/Ketu;
   its text, lord's weekday daytime or the 5th weekday's night; Rahu Saturday night, Ketu Sunday night; "today is the
   lord's day" note). 16-question chart: Trifala Ramal Ramal Shodashi (question x figure -> vowel -> that vowel's
   answer for the figure). Number grid (11.11.1: two touches 1-5, answer, weekday = number mod 7 with Sunday = 1).
@@ -96,7 +97,7 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
 - Vijadah row time chart (notes 2.10 = book p. 277): `vijadahTiming` gives the value at each place the result figure
   holds (places 1-4 days, 5-8 weeks, 9-12 months, 13-16 years), shown under the main timing
   (`data-testid="vijadah-timing"`).
-- Open points: `docs/decisions-pending.md` items 19-21. Tests: `engines/__tests__/quick-methods.test.ts`.
+- Owner rulings 2026-12-18 on items 19-21 (lords per p. 97; Q6/Q7 pairing; vowel sheet order): `docs/decisions-pending.md`. Tests: `engines/__tests__/quick-methods.test.ts`.
 
 ### Strength layer (Phase 4, 2026-12-18)
 - `engines/strength.ts` `strengthReport(chart, house, result)` -> factors, each Supports / Weakens / Neutral with a

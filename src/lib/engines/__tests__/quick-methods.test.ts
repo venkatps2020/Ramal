@@ -17,11 +17,12 @@ describe("method A + B: first figure alone and Chakravali", () => {
     expect(firstFigure(1).timing).toMatch(/Thursday.*Monday/);
     expect(firstFigure(2, new Date(2026, 11, 20)).todayIsLordDay).toBe(true);
   });
-  it("section 11.10 gives Kabjatul Kharij to Rahu and Utpatul Kharij to Ketu, and says it differs from 2.1", () => {
-    expect(firstFigure(3).lord).toBe("Rahu");
-    expect(firstFigure(3).timing).toMatch(/Saturday night/);
-    expect(firstFigure(12).lord).toBe("Ketu");
-    expect(firstFigure(3).lordNote).toMatch(/Ketu/);
+  it("lords follow the Sthir Kundali (book p. 97): Kabjatul Kharij Ketu, Utpatul Kharij Rahu (owner ruling)", () => {
+    expect(firstFigure(3).lord).toBe("Ketu");
+    expect(firstFigure(3).timing).toMatch(/Sunday night/);
+    expect(firstFigure(12).lord).toBe("Rahu");
+    expect(firstFigure(12).timing).toMatch(/Saturday night/);
+    expect(firstFigure(3).lordNote).toMatch(/11\.10 names Rahu/);
     expect(firstFigure(1).lordNote).toBeNull();
   });
 });

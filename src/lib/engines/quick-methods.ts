@@ -39,7 +39,9 @@ export interface FirstFigureReading {
 }
 export function firstFigure(id: number, date = new Date()): FirstFigureReading {
   const t = QUICK.first[String(id)];
-  const lord = QUICK.chakravaliLord[String(id)];
+  // Owner ruling 2026-12-18: the lord follows the Sthir Kundali (Final book p. 97, notes 2.1), not 11.10's own table,
+  // which swaps Rahu and Ketu for Kabjatul Kharij and Utpatul Kharij.
+  const lord = FIGURES.find((f) => f.id === id)!.lord;
   const today = WEEKDAYS[date.getDay()];
   const day = PLANET_DAY[lord];
   const timing = day
@@ -47,7 +49,7 @@ export function firstFigure(id: number, date = new Date()): FirstFigureReading {
     : lord === "Rahu"
       ? "Rahu indicates Saturday night."
       : "Ketu indicates Sunday night.";
-  const sthirLord = FIGURES.find((f) => f.id === id)!.lord;
+  const tableLord = QUICK.chakravaliLord[String(id)];
   return {
     id,
     ...t,
@@ -57,8 +59,8 @@ export function firstFigure(id: number, date = new Date()): FirstFigureReading {
     todayIsLordDay: day === today,
     today,
     lordNote:
-      sthirLord !== lord
-        ? `Section 11.10 names ${lord} as the lord of ${figName(id)}; the Sthir Kundali (notes 2.1) gives ${sthirLord}. The Chakravali reading follows section 11.10.`
+      tableLord !== lord
+        ? `The lord is ${lord}, as in the Sthir Kundali (Final book p. 97). Notes section 11.10 names ${tableLord} instead (its text says "Rahu rules Kabjul-Khariz, Ketu rules Atab-e-Khariz"); not followed.`
         : null,
   };
 }
