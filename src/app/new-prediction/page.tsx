@@ -13,6 +13,7 @@ import JudgementResults from "@/components/JudgementResults";
 import QuestionPicker from "@/components/QuestionPicker";
 import SelectedQuestion from "@/components/SelectedQuestion";
 import StrengthPanel from "@/components/StrengthPanel";
+import { vijadahTiming } from "@/lib/engines/quick-methods";
 import ChainCalculator from "@/components/ChainCalculator";
 import CastInputs from "@/components/CastInputs";
 import DiceEntry from "@/components/DiceEntry";
@@ -750,6 +751,7 @@ export default function NewPredictionPage() {
                   </p>
                 </>
               )}
+              <VijadahLine chart={result.chart!} result={result.resultFigure!} />
               <Explain
                 lines={[
                   ...explainTiming(result.timing, result.resultFigure!),
@@ -840,5 +842,16 @@ export default function NewPredictionPage() {
         <HistorySummary entries={history} onClear={clearAllHistory} />
       </div>
     </div>
+  );
+}
+
+/** Alternative timing from the Vijadah row time chart (notes 2.10): the result figure at each place it holds. */
+function VijadahLine({ chart, result }: { chart: NonNullable<PredictionResult["chart"]>; result: FigurePattern }) {
+  const v = vijadahTiming(chart, result);
+  return (
+    <p className="mt-1 text-xs text-black/55 dark:text-white/55" data-testid="vijadah-timing">
+      Vijadah row time chart (notes 2.10, Final book p. 277):{" "}
+      {v.length ? v.map((x) => `${x.value} ${x.unit} (place ${x.place})`).join("; ") : "the result figure is in no place of this chart, so the chart gives no value."}
+    </p>
   );
 }

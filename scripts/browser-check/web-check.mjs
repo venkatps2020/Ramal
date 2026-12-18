@@ -134,6 +134,7 @@ ok("scenario panel shown", (await has("Scenario: House 12")));
   ok("strength panel on the result", (await sp.isVisible()) && /readings support it/.test(await sp.innerText()));
   await sp.getByRole("button", { name: /Element strength/ }).click();
   ok("strength factor opens with its source", /Source: Notes 2\.5/.test(await sp.innerText()));
+  ok("Vijadah alternative timing shown with the timing", !(await has("Timing (Short Timing: No)")) || (await page.getByTestId("vijadah-timing").count()) > 0);
 }
 ok("scenario formula used in the result", (await has("House 10:")) && (await has("House 12:")));
 ok("prastar panel shown", (await has("Prastar answers")));
@@ -186,6 +187,30 @@ await page.waitForTimeout(300);
   const n = await tool.locator("ol li").count();
   ok("bracketing records a second cast", n === 2, `${n} steps`);
   await shot("04c-bracketing");
+}
+
+// ---- Quick methods (Phase 5)
+{
+  const back = page.url();
+  await page.goto(BASE + "/quick-methods");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Figure 1 Lahyan" }).click();
+  ok("first figure: Shakunavali, Prashnavali, Chakravali", (await has("Shakunavali")) && (await has("Prashnavali")) && (await has("ruling planet Jupiter")));
+  await page.getByRole("button", { name: /^16-question chart/ }).click();
+  await page.getByRole("button", { name: /Will my desired undertaking/ }).click();
+  await page.getByRole("button", { name: "Figure 16 Tariq" }).click();
+  ok("16-question chart answers", (await page.getByTestId("quick-answer").innerText()).includes("Your wish will be fulfilled soon."));
+  await page.getByRole("button", { name: /^Number grid/ }).click();
+  await page.getByRole("button", { name: "3", exact: true }).first().click();
+  await page.getByRole("button", { name: "2", exact: true }).nth(1).click();
+  ok("number grid: 32 = success after initial failure, Wednesday", /Success after initial failure[\s\S]*Wednesday/.test(await page.getByTestId("quick-answer").innerText()));
+  await page.getByRole("button", { name: /^Four yantras/ }).click();
+  for (const [i, n] of [[1, 9], [2, 5], [3, 4], [4, 9]]) await page.getByRole("button", { name: `Yantra ${i} number ${n}` }).click();
+  ok("four yantras: remainder 9", /remainder 9[\s\S]*Greater success or profit/i.test(await page.getByTestId("quick-answer").innerText()));
+  await shot("04e-quick-methods");
+  await page.goto(back);
+  await page.waitForLoadState("networkidle");
+  for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await page.getByLabel(`Card ${i + 1}`, { exact: true }).selectOption(v);
 }
 
 // ---- House pages (Phase 3)

@@ -25,7 +25,7 @@ const REFERENCE = [
   { title: "Sthir Kundali", text: "The 16 fixed figures with lord, sign, element and direction." },
   { title: "Houses", text: "A page per house: meanings, techniques and classical rules on your chart.", href: "/houses" },
   { title: "Timings", text: "Timing tables for every figure and place." },
-  { title: "Relationships", text: "124 relatives mapped to their houses." },
+  { title: "Quick methods", text: "One figure, a 16-question chart, a number grid or four yantras.", href: "/quick-methods" },
 ];
 
 export default function Home() {

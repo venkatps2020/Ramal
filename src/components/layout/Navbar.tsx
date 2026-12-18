@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/", label: "Home" },
   { href: "/new-prediction", label: "New Prediction" },
   { href: "/houses", label: "Houses" },
+  { href: "/quick-methods", label: "Quick methods" },
   { href: "/reference", label: "Reference" },
 ];
 

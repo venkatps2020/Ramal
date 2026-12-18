@@ -19,6 +19,10 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 17 | Strength: Avdah friend / enemy table | Three cells differ between notes 2.9 and book p. 279 (Friend of 7 and 8, Neutral of 4). | Uses the notes. | `data/strength-tables.ts` AVDAH_RELATION |
 | 18 | Strength: Sopan Chakra | The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading. | Not computed; to be shown in the Reference (Phase 7). | -- |
 
+| 19 | Chakravali lords | Notes 11.10 gives Kabjatul Kharij to Rahu and Utpatul Kharij to Ketu; the Sthir Kundali (notes 2.1, book p. 97) gives Kabjatul Kharij Ketu and Utpatul Kharij Rahu. | The Chakravali reading follows 11.10 and says so; everything else follows 2.1. | `engines/quick-methods.ts` |
+| 20 | 16-question chart, questions 6 and 7 | In the Trifala Ramal chart (workbook and PDF), question 6 is "Is the person sincere?" and 7 "Will stolen property be recovered?", but every vowel table answers row 6 about stolen property and row 7 about sincerity. | Pairs each question with the answers that address it (6 = stolen property, 7 = sincerity). | `engines/quick-methods.ts` |
+| 21 | 16-question chart, duplicate sheets | The workbook's Page 10 repeats Page 9 (ree) and is skipped. Pages 8/9 are read as ri/ree and 11/12 as lri/lree (the printed chart writes each pair with the same letter); this order fits the questions best. | As stated. | `scripts/extract-quick-methods.py` |
+
 ## Source gaps (app reports them; confirm or supply a value)
 
 | # | Topic | Gap | Current behaviour |

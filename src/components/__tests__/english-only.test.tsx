@@ -26,6 +26,8 @@ import HousesIndex from "@/app/houses/page";
 import HousePageView from "@/components/HousePageView";
 import PageBlocks from "@/components/PageBlocks";
 import StrengthPanel from "@/components/StrengthPanel";
+import QuickMethodsPage from "@/app/quick-methods/page";
+import { QUICK } from "@/lib/data/quick-methods";
 import { CHEAT_SHEET, CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
 import { CLASSICAL_RULES } from "@/lib/data/house-rules";
 import { readRule } from "@/lib/engines/house-rules";
@@ -73,6 +75,8 @@ describe("no Hindi on screen", () => {
   });
   it("house pages: index, every house, every notes section and every classical rule reading", () => {
     noHindi(renderToStaticMarkup(<HousesIndex />), "houses index");
+    noHindi(renderToStaticMarkup(<QuickMethodsPage />), "quick methods");
+    expect(DEV.test(JSON.stringify(QUICK))).toBe(false);
     noHindi(renderToStaticMarkup(<PageBlocks blocks={CHEAT_SHEET} />), "cheat sheet");
     for (let h = 1; h <= 16; h++) {
       noHindi(renderToStaticMarkup(<HousePageView house={h} />), `house page ${h}`);

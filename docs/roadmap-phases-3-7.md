@@ -65,7 +65,12 @@ Readings that grade how strong a result is, shown next to the Yes/No and never c
 - Parent reversal and supporting triads (3.0).
 - Output: a "Strength" card on the result with each factor, its rule and its source.
 
-## Phase 5: Alternative methods and the Vowel / Swar module
+## Phase 5: Alternative methods and the Vowel / Swar module -- DONE (2026-12-18)
+
+Built: `/quick-methods` with First figure (Shakunavali, Prashnavali, Chakravali with weekday / 5th-night timing),
+the 16-question Ramal Shodashi chart (vowel tables), the number grid and the four yantras with 18 topic tables; the
+Vijadah row time chart as an alternative timing line on the result. Details in CLAUDE.md.
+
 
 Other ways of reading a question, each as its own tool.
 
