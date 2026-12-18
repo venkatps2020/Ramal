@@ -18,9 +18,11 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 
 | 16 | Strength: element of each house | Notes 2.6 / 2.11 make each house the element of its own Sthir figure (Fire 1, 3, 10, 12...). The notes' 2.6.2 example and the Final book p. 316 group houses by trikona (Fire 1, 5, 9, 13...). | Uses 2.6 / 2.11; shows the other scheme's grade when it differs. | `data/strength-tables.ts` |
 | 17 | Strength: Avdah friend / enemy table | Three cells differ between notes 2.9 and book p. 279 (Friend of 7 and 8, Neutral of 4). | Uses the notes. | `data/strength-tables.ts` AVDAH_RELATION |
-| 18 | Strength: Sopan Chakra | The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading. | Not computed; to be shown in the Reference (Phase 7). | -- |
+| 18 | Strength: Sopan Chakra | The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading. | Not computed; the ladder is shown in Reference > Charts & tables. | -- |
 
 
+
+| 23 | Element of Tarikh (#16) | The Final book's Sthir Kundali (p. 97) gives Tarikh the Air element; the notes and the book's own p. 315 put it in Water. | Uses Water. | `data/figures.ts` |
 
 ## Source gaps (app reports them; confirm or supply a value)
 

@@ -76,8 +76,15 @@ export const DECISIONS: DecisionSection[] = [
     "18",
     "Strength: Sopan Chakra",
     "The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading.",
-    "Not computed; to be shown in the Reference (Phase 7).",
+    "Not computed; the ladder is shown in Reference > Charts & tables.",
     "--"
+   ],
+   [
+    "23",
+    "Element of Tarikh (#16)",
+    "The Final book's Sthir Kundali (p. 97) gives Tarikh the Air element; the notes and the book's own p. 315 put it in Water.",
+    "Uses Water.",
+    "data/figures.ts"
    ]
   ],
   "text": []
