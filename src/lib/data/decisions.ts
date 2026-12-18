@@ -219,7 +219,8 @@ export const DECISIONS: DecisionSection[] = [
   "head": null,
   "rows": [],
   "text": [
-   "All built (2026-12-18); see roadmap-phases-3-7.md."
+   "All built (2026-12-18); see roadmap-phases-3-7.md. Follow-up built: /prastar walks through the 31 Sangraha answers",
+   "for the current chart (one at a time or all on one page, grouped, printable, each linking to its Yes / No question)."
   ]
  },
  {
@@ -247,8 +248,8 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "22a",
-    "Unborn child's sex (rule 5.8, 16-question chart Q12)",
-    "Give the reading. A one-line note cites notes 1.1.2 boundary 3."
+    "Unborn child's sex (rule 5.8, 16-question chart Q12, Sangraha question 13)",
+    "Give the reading. A one-line note cites notes 1.1.2 boundary 3. Sangraha question 13 is no longer withheld; its Prastar answer shows with the same note (TOPIC_NOTES)."
    ],
    [
     "22b",
