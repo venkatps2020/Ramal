@@ -7,6 +7,48 @@ export interface DecisionSection {
 }
 export const DECISIONS: DecisionSection[] = [
  {
+  "title": "Summary (2026-12-18)",
+  "head": [
+   "Group",
+   "Items"
+  ],
+  "rows": [
+   [
+    "Not yet built",
+    "Spreadsheet import inside the app (load a new workbook, keep versions, approve changes)"
+   ],
+   [
+    "Needs a ruling (10)",
+    "1 thief in House 9/10; 2 children rules 15 vs 16; 3 workbook cell P31 Q31; 11 rule 7.2 H1 + H2 or H1 + H12; 12 rule 10.3 H1 + H3 or H1 + H10; 13 rule 5.8 mixed-gender figures; 16 element of each house; 17 Avdah friend / enemy cells; 18 Sopan ladder; 23 element of Tarikh"
+   ],
+   [
+    "Source gaps (6)",
+    "4 child count for Rahu / Ketu; 5 today's line for Farha; 6 deity for Utpatul Kharij; 7 deity question under House 9; 14 figures a rule does not cover; 15 partial names in the book"
+   ],
+   [
+    "Derived rules to confirm (3)",
+    "8 comparing options; 9 DOB tie-break; 10 bracketing step"
+   ]
+  ],
+  "text": []
+ },
+ {
+  "title": "Not yet built",
+  "head": [
+   "Item",
+   "What it would do",
+   "Current state"
+  ],
+  "rows": [
+   [
+    "Spreadsheet import",
+    "Load a new or corrected workbook inside the app, keep versions, and approve changes before they go live (spec section 18).",
+    "Data is extracted once by scripts (scripts/extract-*.py) and built into the app; re-run the script and rebuild after a workbook changes."
+   ]
+  ],
+  "text": []
+ },
+ {
   "title": "Needs a ruling",
   "head": [
    "#",

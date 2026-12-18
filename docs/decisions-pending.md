@@ -4,6 +4,21 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 "Current behaviour" column says. Last updated 2026-12-18 (after Phase 7). The app shows this list in Reference > Sources; after editing, run
 `python3 scripts/extract-decisions.py` to refresh it.
 
+## Summary (2026-12-18)
+
+| Group | Items |
+|---|---|
+| Not yet built | Spreadsheet import inside the app (load a new workbook, keep versions, approve changes) |
+| Needs a ruling (10) | 1 thief in House 9/10; 2 children rules 15 vs 16; 3 workbook cell P31 Q31; 11 rule 7.2 H1 + H2 or H1 + H12; 12 rule 10.3 H1 + H3 or H1 + H10; 13 rule 5.8 mixed-gender figures; 16 element of each house; 17 Avdah friend / enemy cells; 18 Sopan ladder; 23 element of Tarikh |
+| Source gaps (6) | 4 child count for Rahu / Ketu; 5 today's line for Farha; 6 deity for Utpatul Kharij; 7 deity question under House 9; 14 figures a rule does not cover; 15 partial names in the book |
+| Derived rules to confirm (3) | 8 comparing options; 9 DOB tie-break; 10 bracketing step |
+
+## Not yet built
+
+| Item | What it would do | Current state |
+|---|---|---|
+| Spreadsheet import | Load a new or corrected workbook inside the app, keep versions, and approve changes before they go live (spec section 18). | Data is extracted once by scripts (scripts/extract-*.py) and built into the app; re-run the script and rebuild after a workbook changes. |
+
 ## Needs a ruling
 
 | # | Topic | Question | Current behaviour | Where |
