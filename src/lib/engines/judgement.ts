@@ -714,7 +714,7 @@ export const JUDGEMENT_RULES: JudgementRule[] = [
     category: "theft",
     sourceStatus: "NEEDS_CONFIRMATION",
     sourceNote:
-      "The book's own formula (Ramal-jyotish.pdf p.16: hidden-tattva count + revealed-tattva count, divide by 3) is mathematically degenerate -- 16 places x 4 symbols = 64 total, always, regardless of the chart, so it always gives remainder 1 (re-verified 2026-08-26: the operative word is definitely \"add\"/मेल करें, not a misread of \"subtract\"). Owner supplied an alternate formula from a different, independent source instead (2026-08-26): (hidden-tattva count x 2) + revealed-tattva count, divide by 3 -- verified computationally to actually vary by chart (0/1/2), unlike the book's version. Not confirmed against the primary Ramal-jyotish.pdf lineage this app otherwise follows -- ships flagged NEEDS_CONFIRMATION pending that.",
+      "The book's own formula (Ramal-jyotish.pdf p.16: hidden-tattva count + revealed-tattva count, divide by 3) is mathematically degenerate -- 16 places x 4 symbols = 64 total, always, regardless of the chart, so it always gives remainder 1 (re-verified 2026-08-26: the operative word is definitely \"add\" (mel karen), not a misread of \"subtract\"). Owner supplied an alternate formula from a different, independent source instead (2026-08-26): (hidden-tattva count x 2) + revealed-tattva count, divide by 3 -- verified computationally to actually vary by chart (0/1/2), unlike the book's version. Not confirmed against the primary Ramal-jyotish.pdf lineage this app otherwise follows -- ships flagged NEEDS_CONFIRMATION pending that.",
     compute: (chart) => {
       const places = allPlaces(chart);
       const hidden = countRekha(places);

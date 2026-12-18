@@ -22,7 +22,13 @@ page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 
 const shot = (n) => page.screenshot({ path: `${OUT}/${n}.png`, fullPage: true });
-const text = async () => (await page.locator("body").innerText()).toLowerCase();
+// Owner ruling: English only on screen. Every text read also records any Devanagari that reaches the page.
+const hindiSeen = new Set();
+const text = async () => {
+  const t = await page.locator("body").innerText();
+  for (const m of t.matchAll(/.{0,30}[\u0900-\u097F]+.{0,15}/g)) hindiSeen.add(`${page.url()}: ${m[0]}`);
+  return t.toLowerCase();
+};
 const has = async (t) => (await text()).includes(t.toLowerCase());
 
 // ---- Home
@@ -219,6 +225,13 @@ await shot("08-mobile");
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 ok("no horizontal overflow on mobile", overflow <= 1, `${overflow}px`);
 
+for (const tab of ["Glossary", "Stihir Kundali", "Figures", "Houses", "Timings"]) {
+  await page.goto(BASE + "/reference");
+  await page.getByRole("button", { name: tab, exact: true }).click();
+  await page.waitForTimeout(100);
+  await text();
+}
+ok("no Hindi (Devanagari) on any screen visited", hindiSeen.size === 0, [...hindiSeen].slice(0, 3).join(" || "));
 await browser.close();
 fs.mkdirSync("/tmp/ramal-e2e", { recursive: true });
 fs.writeFileSync("/tmp/ramal-e2e/report.json", JSON.stringify({ results, errors }, null, 1));

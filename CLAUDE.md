@@ -24,6 +24,9 @@ Owner rulings (2026-12-18):
 4. Yes/No accepts all 16 houses.
 5. The 31-topic -> house/type/method mapping (`sangraha-topic-map.ts`) is confirmed.
 6. Prastar 78 Q20 = 4 months 6 days.
+8. English only on screen: no Devanagari is rendered anywhere (Glossary shows the Roman transliteration; the Hindi
+   source fields such as `glossary.ts` `term` and `judgement.ts` `questionHi` are kept in data but never displayed).
+   Guarded by `components/__tests__/english-only.test.tsx` and the browser check.
 7. Amavasya/Purnima labels follow the Final Ramal book p. 98: Jamaat (four Rekhas) = Amavasya, Tariq (four Bindus) =
    Purnima (`engines/ban.ts`). Notes 2.4 assigns them the other way round and is not followed here.
 

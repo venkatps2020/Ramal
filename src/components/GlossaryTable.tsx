@@ -1,14 +1,14 @@
 import { GLOSSARY } from "@/lib/data/glossary";
 import { GLOSSARY_TRANSLITERATION } from "@/lib/data/glossary-transliteration";
 
-/** Read-only table of GLOSSARY terms, each with a bracketed Roman-script transliteration. */
+/** Read-only table of GLOSSARY terms in Roman script with their English meanings. English only on screen
+ * (owner ruling 2026-12-18): the source Devanagari term (glossary.ts) is not displayed. */
 export default function GlossaryTable() {
   return (
     <div className="space-y-6">
       <p className="max-w-prose text-sm text-black/60 dark:text-white/60">
-        Terminology and technical terms used throughout the app, with their English meanings.
-        Roman-script transliterations in brackets are a hand-added reading aid, not part of the
-        original source terms.
+        Terminology and technical terms used throughout the app, with their English meanings. Terms are shown
+        in Roman script (a hand-added transliteration of the source terms).
       </p>
 
       <div className="overflow-hidden rounded border border-black/10 dark:border-white/10">
@@ -23,12 +23,7 @@ export default function GlossaryTable() {
             {GLOSSARY.map((entry, i) => (
               <tr key={i} className="border-b border-black/5 last:border-0 dark:border-white/5">
                 <td className="px-3 py-2 font-medium">
-                  {entry.term}
-                  {GLOSSARY_TRANSLITERATION[i] && (
-                    <span className="ml-1 font-normal text-black/45 dark:text-white/45">
-                      ({GLOSSARY_TRANSLITERATION[i]})
-                    </span>
-                  )}
+                  {GLOSSARY_TRANSLITERATION[i] ?? "(no transliteration)"}
                 </td>
                 <td className="px-3 py-2 text-black/70 dark:text-white/70">{entry.meaning}</td>
               </tr>

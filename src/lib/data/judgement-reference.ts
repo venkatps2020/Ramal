@@ -78,11 +78,11 @@ export const CHILDREN_COUNT_BY_LORD_ALT: Record<string, number> = {
 /** Item 2 (आयु मर्यादा / life expectancy), keyed by [nature, isShubh]. */
 export const AGE_EXPECTANCY_TABLE: Record<string, { age: string; health: string }> = {
   "DAKHIL:shubh": { age: "80+ years", health: "good" },
-  "DAKHIL:ashubh": { age: "80+ years", health: "so-so (नरमगरम)" },
+  "DAKHIL:ashubh": { age: "80+ years", health: "so-so (naram-garam)" },
   "SABIT:shubh": { age: "70+ years", health: "good" },
-  "SABIT:ashubh": { age: "70+ years", health: "so-so (नरमगरम)" },
+  "SABIT:ashubh": { age: "70+ years", health: "so-so (naram-garam)" },
   "MUNQALIB:shubh": { age: "50+ years", health: "good" },
-  "MUNQALIB:ashubh": { age: "50+ years", health: "so-so (नरमगरम)" },
+  "MUNQALIB:ashubh": { age: "50+ years", health: "so-so (naram-garam)" },
   "KHARIJ:shubh": { age: "short life span", health: "ok" },
   "KHARIJ:ashubh": { age: "short life span", health: "poor" },
 };
