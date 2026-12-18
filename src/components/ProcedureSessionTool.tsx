@@ -6,9 +6,9 @@ import { bracketSession, compareOptions, dobSession, figureLabel, MONTHS } from 
 import type { ProcedureSession } from "@/lib/engines/procedures";
 import type { PrashnaChart } from "@/lib/types";
 
-const box = "mt-3 space-y-3 rounded border border-black/10 p-3 dark:border-white/10";
-const h4 = "text-xs uppercase tracking-wide text-black/50 dark:text-white/50";
-const input = "rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15";
+const box = "mt-3 space-y-3 rounded-lg border border-black/10 p-3 dark:border-white/10";
+const h4 = "text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80";
+const input = "rounded-lg border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15";
 const castText = (ids: FourIds) => `(Card 4 to 1) ${[3, 2, 1, 0].map((i) => `#${ids[i]}`).join(" ")}`;
 
 /** The mother figures of the chart already calculated on the page (its first cast). */
@@ -52,7 +52,7 @@ function ComparisonTool({ house, formula, first }: { house: number; formula: num
               </button>
             )}
             {r.leaders.length === 1 && r.leaders[0] === i && options.length > 1 && (
-              <span className="rounded bg-emerald-700/10 px-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">better</span>
+              <span className="rounded-lg bg-emerald-700/10 px-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">better</span>
             )}
           </li>
         ))}
@@ -61,7 +61,7 @@ function ComparisonTool({ house, formula, first }: { house: number; formula: num
       {options.length < 4 && (
         <div>
           <h4 className={h4}>Cast for {nextLabel}</h4>
-          <NextCastEntry buttonLabel={`Record ${nextLabel}`} onAdd={(ids) => setOptions((prev) => [...prev, { label: nextLabel, ids }])} />
+          <NextCastEntry initial={options[options.length - 1].ids} buttonLabel={`Record ${nextLabel}`} onAdd={(ids) => setOptions((prev) => [...prev, { label: nextLabel, ids }])} />
         </div>
       )}
     </div>
@@ -117,6 +117,7 @@ function BracketTool({ first }: { first: FourIds }) {
             <input aria-label="Next value" inputMode="decimal" value={nextText} onChange={(e) => setNextText(e.target.value)} placeholder={r.next !== null ? String(r.next) : ""} className={`${input} w-24`} />
           </label>
           <NextCastEntry
+            initial={steps.length ? steps[steps.length - 1].ids : first}
             buttonLabel={`Record the cast for ${nextValue ?? "this value"}`}
             onAdd={(ids) => {
               if (nextValue === null || !Number.isFinite(nextValue)) return;
@@ -177,7 +178,7 @@ function DobTool({ first }: { first: FourIds }) {
           {r!.nextQuestion && (
             <div>
               <h4 className={h4}>Next question: {r!.nextQuestion.question}</h4>
-              <NextCastEntry onAdd={(ids) => setLater((prev) => [...prev, ids])} />
+              <NextCastEntry initial={later.length ? later[later.length - 1] : first} onAdd={(ids) => setLater((prev) => [...prev, ids])} />
             </div>
           )}
           {later.length > 0 && (

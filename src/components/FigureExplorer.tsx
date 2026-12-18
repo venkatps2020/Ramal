@@ -22,13 +22,13 @@ export default function FigureExplorer() {
             key={figure.id}
             type="button"
             onClick={() => setSelected((prev) => (prev === figure.id ? null : figure.id))}
-            className={`flex items-center gap-2 rounded border p-2 text-left transition ${
+            className={`flex items-center gap-2 rounded-lg border p-2 text-left transition ${
               selected === figure.id
-                ? "border-[#3b4a6b] bg-[#3b4a6b]/10 dark:border-[#93a6d8] dark:bg-[#93a6d8]/10"
-                : "border-black/10 hover:border-[#3b4a6b]/40 dark:border-white/10 dark:hover:border-[#93a6d8]/40"
+                ? "border-[#4f46e5] bg-[#4f46e5]/10 dark:border-[#a5b4fc] dark:bg-[#a5b4fc]/10"
+                : "border-black/10 hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
             }`}
           >
-            <FigureGlyph pattern={figure.pattern} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+            <FigureGlyph pattern={figure.pattern} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
             <div>
               <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">{figure.id}</p>
               <p className="text-sm font-medium text-black/85 dark:text-white/85">{figure.sourceName}</p>

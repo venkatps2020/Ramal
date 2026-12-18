@@ -25,7 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <Navbar />
-        <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>
+        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <footer className="mx-auto max-w-5xl px-4 pb-8 pt-2 text-center text-xs text-black/40 dark:text-white/40 print:hidden">
+          Ramal Astrology -- rules from the Ramal Shastra notes and the Final Ramal book. Every answer shows its working.
+        </footer>
       </body>
     </html>
   );

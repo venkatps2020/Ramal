@@ -9,8 +9,8 @@ export default function QuestionSearch({ onSelect }: { onSelect: (houseId: numbe
   const results = useMemo(() => searchHousesByQuestion(query).slice(0, 5), [query]);
 
   return (
-    <div className="rounded border border-black/10 p-3 dark:border-white/10">
-      <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+    <div className="rounded-lg border border-black/10 p-3 dark:border-white/10">
+      <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
         Describe your question
       </label>
       <input
@@ -18,7 +18,7 @@ export default function QuestionSearch({ onSelect }: { onSelect: (houseId: numbe
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="e.g. &quot;will I get the job&quot; or &quot;will I have children&quot;"
-        className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+        className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
       />
       {query.trim() && (
         <div className="mt-2 space-y-1.5">
@@ -32,7 +32,7 @@ export default function QuestionSearch({ onSelect }: { onSelect: (houseId: numbe
                 key={r.house.id}
                 type="button"
                 onClick={() => onSelect(r.house.id)}
-                className="block w-full rounded border border-black/10 p-2 text-left text-sm hover:border-[#3b4a6b]/40 dark:border-white/10 dark:hover:border-[#93a6d8]/40"
+                className="block w-full rounded-lg border border-black/10 p-2 text-left text-sm hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
               >
                 <span className="font-medium">
                   House {r.house.id} -- {r.house.primaryTheme}

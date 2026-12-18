@@ -5,7 +5,7 @@ import type { PrashnaChart } from "@/lib/types";
 
 const STATUS_PILL: Record<string, string> = {
   SOURCE_DIRECT: "border-emerald-600/40 text-emerald-700 dark:text-emerald-400",
-  SOURCE_DERIVED: "border-[#8a6a3c]/40 text-[#8a6a3c]",
+  SOURCE_DERIVED: "border-[#d97706]/40 text-[#d97706]",
   NEEDS_CONFIRMATION: "border-red-600/40 text-red-700 dark:text-red-400",
 };
 
@@ -27,7 +27,7 @@ export default function JudgementResults({ chart, ctx }: { chart: PrashnaChart; 
           <a
             key={category}
             href={`#${categoryAnchor(category)}`}
-            className="rounded border border-black/15 px-2 py-1 text-[11px] uppercase tracking-wide hover:border-[#3b4a6b]/40 hover:text-[#3b4a6b] dark:border-white/15 dark:hover:border-[#93a6d8]/40 dark:hover:text-[#93a6d8]"
+            className="rounded-lg border border-black/15 px-2 py-1 text-[11px] uppercase tracking-wide hover:border-[#4f46e5]/40 hover:text-[#4f46e5] dark:border-white/15 dark:hover:border-[#a5b4fc]/40 dark:hover:text-[#a5b4fc]"
           >
             {CATEGORY_LABEL[category]}
           </a>
@@ -38,19 +38,19 @@ export default function JudgementResults({ chart, ctx }: { chart: PrashnaChart; 
           <h3 className="font-display text-base font-semibold">{CATEGORY_LABEL[category]}</h3>
           <div className="space-y-2">
             {rows.map(({ rule, outcome }) => (
-              <div key={rule.id} className="rounded border border-black/10 p-3 dark:border-white/10">
+              <div key={rule.id} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <span className="mono text-xs text-black/40 dark:text-white/40">#{rule.itemNo}</span>{" "}
                     <span className="font-medium">{rule.questionEn}</span>
                   </div>
-                  <span className={`rounded border px-2 py-0.5 text-[10px] uppercase tracking-wide ${STATUS_PILL[rule.sourceStatus]}`}>
+                  <span className={`rounded-lg border px-2 py-0.5 text-[10px] uppercase tracking-wide ${STATUS_PILL[rule.sourceStatus]}`}>
                     {rule.sourceStatus.replace("_", " ")}
                   </span>
                 </div>
                 {outcome ? (
                   <div className="mt-2 text-sm">
-                    <span className="font-medium text-[#3b4a6b] dark:text-[#93a6d8]">{outcome.answer}</span>
+                    <span className="font-medium text-[#4f46e5] dark:text-[#a5b4fc]">{outcome.answer}</span>
                     <p className="mt-0.5 text-xs text-black/50 dark:text-white/50">{outcome.detail}</p>
                   </div>
                 ) : (

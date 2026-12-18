@@ -20,7 +20,7 @@ export function BanNotice({ result, onInqilab }: { result: PredictionResult; onI
   if (result.status !== "CANT_PREDICT_TODAY" || result.inqilabApplied || !result.chart) return null;
   const reasons = banReasons(result.chart);
   return (
-    <div className="space-y-3 rounded border border-amber-600/40 bg-amber-500/10 p-4 text-sm print:hidden">
+    <div className="space-y-3 rounded-lg border border-amber-600/40 bg-amber-500/10 p-4 text-sm print:hidden">
       <p className="font-semibold text-amber-900 dark:text-amber-200">Do not give an answer today.</p>
       <ul className="space-y-0.5 text-amber-900 dark:text-amber-200">
         {reasons.map((r) => (
@@ -35,13 +35,13 @@ export function BanNotice({ result, onInqilab }: { result: PredictionResult; onI
         <button
           type="button"
           onClick={() => setStep("ASK")}
-          className="rounded border border-amber-700/40 px-3 py-1.5 text-xs uppercase tracking-wide text-amber-900 hover:bg-amber-500/10 dark:text-amber-200"
+          className="rounded-lg border border-amber-700/40 px-3 py-1.5 text-xs uppercase tracking-wide text-amber-900 hover:bg-amber-500/10 dark:text-amber-200"
         >
           I still want to proceed
         </button>
       )}
       {step === "ASK" && (
-        <div className="space-y-2 rounded border border-amber-700/30 p-3">
+        <div className="space-y-2 rounded-lg border border-amber-700/30 p-3">
           <p className="font-medium">Do you want to use the Inqilab method?</p>
           <p className="text-xs text-black/60 dark:text-white/60">
             Inqilab makes four new Mother Figures from this chart: new H1 = H13 + H1, new H2 = H14 + H4, new H3 = H15 + H7,
@@ -52,14 +52,14 @@ export function BanNotice({ result, onInqilab }: { result: PredictionResult; onI
             <button
               type="button"
               onClick={onInqilab}
-              className="rounded bg-[#3b4a6b] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2f3c58]"
+              className="rounded-lg bg-[#4f46e5] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#4338ca]"
             >
               Yes, use Inqilab
             </button>
             <button
               type="button"
               onClick={() => setStep("POSTPONED")}
-              className="rounded border border-black/15 px-3 py-1.5 text-xs dark:border-white/15"
+              className="rounded-lg border border-black/15 px-3 py-1.5 text-xs dark:border-white/15"
             >
               No, postpone
             </button>
@@ -79,7 +79,7 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
           Original 16 Shakals (not read: {banReasons(original).map((r) => `${r.moonPhase}, Place ${r.place}`).join("; ")})
         </h3>
         <div className="mt-2">
@@ -87,14 +87,14 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
         </div>
       </div>
       <div>
-        <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Inqilab: new Mother Figures H1 to H4</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Inqilab: new Mother Figures H1 to H4</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {result.inqilabSteps.map((s) => (
-            <div key={s.newHouse} className="rounded border border-black/10 p-3 text-sm dark:border-white/10">
+            <div key={s.newHouse} className="rounded-lg border border-black/10 p-3 text-sm dark:border-white/10">
               <div className="font-mono text-xs font-semibold">
                 New H{s.newHouse} = H{s.a} + H{s.b}
               </div>
-              <div className="mt-2 flex items-center justify-between gap-1 text-[#3b4a6b] dark:text-[#93a6d8]">
+              <div className="mt-2 flex items-center justify-between gap-1 text-[#4f46e5] dark:text-[#a5b4fc]">
                 <span className="flex flex-col items-center text-[11px]">
                   <FigureGlyph pattern={s.aFigure} />H{s.a}
                 </span>
@@ -114,7 +114,7 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
         </div>
       </div>
       <div>
-        <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
           New 16 Shakals after Inqilab (built from the new H1 to H4)
         </h3>
         <div className="mt-2">
@@ -122,7 +122,7 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
         </div>
       </div>
       {stillBlocked && (
-        <div className="rounded border border-red-600/40 bg-red-600/10 p-4 text-sm">
+        <div className="rounded-lg border border-red-600/40 bg-red-600/10 p-4 text-sm">
           <p className="font-semibold text-red-800 dark:text-red-300">The ban repeats after Inqilab: abandon the reading.</p>
           <ul className="mt-1 space-y-0.5">
             {banReasons(result.chart).map((r) => (

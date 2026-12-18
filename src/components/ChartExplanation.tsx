@@ -13,7 +13,7 @@ export default function ChartExplanation({ chart, motherIds, inqilab = false }: 
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="text-[11px] font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+        className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
       >
         {open ? "Hide how the 16 places were built" : "How were the 16 places built?"}
       </button>

@@ -34,8 +34,8 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
           const id = ids[t];
           const f = FIGURES.find((x) => x.id === id)!;
           return (
-            <div key={t} className="rounded border border-black/10 p-3 dark:border-white/10">
-              <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+            <div key={t} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
+              <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                 Shakal {t + 1} (House {t + 1})
               </div>
               <div className="mt-2 space-y-1.5">
@@ -48,10 +48,10 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
                         type="button"
                         aria-pressed={f.pattern[d] === s}
                         onClick={() => setDie(t, d, s)}
-                        className={`rounded border px-2 py-1 text-xs ${
+                        className={`rounded-lg border px-2 py-1 text-xs ${
                           f.pattern[d] === s
-                            ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                            : "border-black/15 dark:border-white/15"
+                            ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                            : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                         }`}
                       >
                         {s === "0" ? "1 dot" : "2 dots"}
@@ -60,7 +60,7 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
                   </div>
                 ))}
               </div>
-              <div className="mt-2 rounded bg-[#3b4a6b]/5 px-2 py-1 text-sm font-medium dark:bg-[#93a6d8]/10">
+              <div className="mt-2 rounded-lg bg-[#4f46e5]/5 px-2 py-1 text-sm font-medium dark:bg-[#a5b4fc]/10">
                 Shakal #{f.id} {f.sourceName}
               </div>
             </div>

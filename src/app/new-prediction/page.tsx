@@ -37,6 +37,11 @@ const STATUS_LABEL: Record<PredictionResult["status"], string> = {
   CALCULATION_ERROR: "Calculation Error",
 };
 
+/** Colour of the outcome banner: green for Yes / rock-solid, rose for No, amber for an average witness grade. */
+function outcomeTone(r: PredictionResult): string {
+  if (r.witnessGrade) return r.witnessGrade === "ROCK_SOLID" ? "bg-gradient-to-r from-emerald-500 to-teal-600" : "bg-gradient-to-r from-amber-500 to-orange-500";
+  return r.status === "YES" ? "bg-gradient-to-r from-emerald-500 to-teal-600" : "bg-gradient-to-r from-rose-500 to-pink-600";
+}
 const STATUS_STYLE: Record<PredictionResult["status"], string> = {
   YES: "bg-emerald-600/10 text-emerald-800 border-emerald-600/30 dark:text-emerald-300",
   NO: "bg-black/5 text-black/70 border-black/20 dark:bg-white/5 dark:text-white/70 dark:border-white/20",
@@ -273,25 +278,32 @@ export default function NewPredictionPage() {
   return (
     <div className="space-y-8">
       <div className="print:hidden">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">New Prediction</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">New Prediction</h1>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
           Draw the four Mother Figures, choose the question&apos;s house and type, then calculate.
         </p>
+        <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+          {["Cast the figures", "Choose the question", "Calculate and read"].map((t, i) => (
+            <li key={t} className="flex items-center gap-2 rounded-full bg-white/80 py-1 pl-1 pr-3 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white">{i + 1}</span>
+              {t}
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <section className="space-y-3 print:hidden">
+      <section className="card space-y-4 print:hidden">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold">Four Mother Figures</h2>
-          <button
-            type="button"
-            onClick={drawRandom}
-            className="rounded border border-black/15 px-3 py-1.5 text-xs uppercase tracking-wide hover:border-black/30 dark:border-white/15 dark:hover:border-white/30"
-          >
+          <div className="step-header">
+            <span className="step-badge">1</span>
+            <h2 className="section-title">Four Mother Figures</h2>
+          </div>
+          <button type="button" onClick={drawRandom} className="btn-secondary">
             Draw random
           </button>
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">1. Casting method</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">1. Casting method</label>
           <div className="mt-1 flex flex-wrap gap-2">
             {CAST_METHODS.map(([m, label]) => (
               <button
@@ -299,10 +311,10 @@ export default function NewPredictionPage() {
                 type="button"
                 onClick={() => setCastMethod(m)}
                 aria-pressed={castMethod === m}
-                className={`rounded border px-3 py-1.5 text-sm ${
+                className={`rounded-lg border px-3 py-1.5 text-sm ${
                   castMethod === m
-                    ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                    : "border-black/15 dark:border-white/15"
+                    ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                    : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                 }`}
               >
                 {label}
@@ -311,20 +323,20 @@ export default function NewPredictionPage() {
           </div>
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">2. Enter the cast</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">2. Enter the cast</label>
           <div className="mt-1">
             {castMethod === "CARDS" && (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
-                  <div key={i} className="rounded border border-black/10 p-3 dark:border-white/10">
-                    <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+                  <div key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                       Card {i + 1} (House {i + 1})
                     </label>
                     <select
                       aria-label={`Card ${i + 1}`}
                       value={id}
                       onChange={(e) => setFigureAt(i, Number(e.target.value))}
-                      className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
+                      className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
                     >
                       {FIGURES.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -343,14 +355,14 @@ export default function NewPredictionPage() {
           </div>
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">3. Shakals cast</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">3. Shakals cast</label>
           <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
-              <div key={i} className="rounded border border-black/10 p-3 text-center dark:border-white/10">
-                <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+              <div key={i} className="rounded-lg border border-black/10 p-3 text-center dark:border-white/10">
+                <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                   Card {i + 1} (House {i + 1})
                 </div>
-                <div className="mt-1 flex justify-center text-[#3b4a6b] dark:text-[#93a6d8]">
+                <div className="mt-1 flex justify-center text-[#4f46e5] dark:text-[#a5b4fc]">
                   <FigureGlyph pattern={figureById(id).pattern} />
                 </div>
                 <div className="mt-1 text-sm font-medium">
@@ -369,8 +381,11 @@ export default function NewPredictionPage() {
         </p>
       </section>
 
-      <section className="space-y-3 print:hidden">
-        <h2 className="font-display text-lg font-semibold">Question</h2>
+      <section className="card space-y-4 print:hidden">
+        <div className="step-header">
+          <span className="step-badge">2</span>
+          <h2 className="section-title">Question</h2>
+        </div>
         <QuestionFinder onPick={applySetup} />
         <ChainCalculator
           onUse={(h, desc) => {
@@ -385,21 +400,21 @@ export default function NewPredictionPage() {
         />
         <QuestionSearch onSelect={chooseHouse} />
         {pickedLabel && (
-          <p className="rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 px-3 py-2 text-sm dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
+          <p className="rounded-lg border border-[#4f46e5]/30 bg-[#4f46e5]/5 px-3 py-2 text-sm dark:border-[#a5b4fc]/30 dark:bg-[#a5b4fc]/10">
             Selected: {pickedLabel}
             {formulaHouses ? ` -- formula ${formulaHouses.map((h) => `H${h}`).join(" + ")}` : ""}
           </p>
         )}
         <div className="flex flex-wrap gap-4">
           <div>
-            <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">House</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">House</label>
             <div className="mt-1">
               <HouseCombobox value={questionHouse} onChange={chooseHouse} />
             </div>
             <button
               type="button"
               onClick={() => setHouseDetailOpen((v) => !v)}
-              className="mt-1 text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+              className="mt-1 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
             >
               {houseDetailOpen ? "Hide house detail" : "Show house detail"}
             </button>
@@ -412,7 +427,7 @@ export default function NewPredictionPage() {
           </div>
           {!formulaHouses && questionHouse !== 5 && (
             <div>
-              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Method</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Method</label>
               <div className="mt-1 flex gap-2">
                 {(
                   (isWitnessHouse(questionHouse)
@@ -430,10 +445,10 @@ export default function NewPredictionPage() {
                       key={m}
                       type="button"
                       onClick={() => setMethod(m)}
-                      className={`rounded border px-3 py-1.5 text-sm ${
+                      className={`rounded-lg border px-3 py-1.5 text-sm ${
                         method === m
-                          ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                          : "border-black/15 dark:border-white/15"
+                          ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                          : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                       }`}
                     >
                       {label}
@@ -446,17 +461,17 @@ export default function NewPredictionPage() {
             </div>
           )}
           <div>
-            <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Type</label>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Type</label>
             <div className="mt-1 flex gap-2">
               {(["AGAM", "NIRGAM"] as AgamNirgam[]).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setQuestionType(t)}
-                  className={`rounded border px-3 py-1.5 text-sm ${
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${
                     questionType === t
-                      ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                      : "border-black/15 dark:border-white/15"
+                      ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                      : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                   }`}
                 >
                   {t === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
@@ -465,23 +480,23 @@ export default function NewPredictionPage() {
             </div>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
               Short Timing (within one day)
             </label>
             <button
               type="button"
               onClick={() => setShortTiming((v) => !v)}
-              className={`mt-1 rounded border px-3 py-1.5 text-sm ${
+              className={`mt-1 rounded-lg border px-3 py-1.5 text-sm ${
                 shortTiming
-                  ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                  : "border-black/15 dark:border-white/15"
+                  ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                  : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
               }`}
             >
               {shortTiming ? "Yes" : "No"}
             </button>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
               Gender (for Judgement Library item 21)
             </label>
             <div className="mt-1 flex gap-2">
@@ -490,10 +505,10 @@ export default function NewPredictionPage() {
                   key={g}
                   type="button"
                   onClick={() => setGender(g)}
-                  className={`rounded border px-3 py-1.5 text-sm ${
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${
                     gender === g
-                      ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
-                      : "border-black/15 dark:border-white/15"
+                      ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                      : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                   }`}
                 >
                   {g === "FEMALE" ? "Female" : "Male"}
@@ -504,16 +519,24 @@ export default function NewPredictionPage() {
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={() => calculate()}
-        className="rounded bg-[#3b4a6b] px-5 py-2 text-sm font-medium text-white hover:bg-[#2f3c58] print:hidden"
-      >
-        Calculate
-      </button>
+      <div className="card flex flex-wrap items-center justify-between gap-4 print:hidden">
+        <div className="step-header">
+          <span className="step-badge">3</span>
+          <div>
+            <h2 className="section-title">Calculate</h2>
+            <p className="text-xs text-black/55 dark:text-white/55">
+              House {questionHouse} -- {questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
+              {pickedLabel ? ` -- ${pickedLabel}` : ""}
+            </p>
+          </div>
+        </div>
+        <button type="button" onClick={() => calculate()} className="btn-primary px-8 text-base">
+          Calculate
+        </button>
+      </div>
 
       {result && (
-        <section className="space-y-5 rounded border border-black/10 p-5 dark:border-white/10">
+        <section className="card space-y-6">
           <div className="hidden print:block">
             <h2 className="font-display text-lg font-semibold">Ramal Prediction Report</h2>
             <p className="text-xs text-black/60">
@@ -528,18 +551,10 @@ export default function NewPredictionPage() {
           </div>
 
           <div className="flex flex-wrap gap-2 print:hidden">
-            <button
-              type="button"
-              onClick={exportCsv}
-              className="rounded border border-black/15 px-3 py-1.5 text-xs uppercase tracking-wide hover:border-black/30 dark:border-white/15 dark:hover:border-white/30"
-            >
+            <button type="button" onClick={exportCsv} className="btn-secondary">
               Download CSV
             </button>
-            <button
-              type="button"
-              onClick={exportPdf}
-              className="rounded border border-black/15 px-3 py-1.5 text-xs uppercase tracking-wide hover:border-black/30 dark:border-white/15 dark:hover:border-white/30"
-            >
+            <button type="button" onClick={exportPdf} className="btn-secondary">
               Export PDF
             </button>
           </div>
@@ -547,12 +562,12 @@ export default function NewPredictionPage() {
           {(!result.resultFigure || result.sthanBali) && (
             <div className="flex flex-wrap items-center gap-3">
               {!result.resultFigure && (
-                <span className={`rounded border px-3 py-1 font-mono text-sm uppercase ${STATUS_STYLE[result.status]}`}>
+                <span className={`rounded-lg border px-3 py-1 font-mono text-sm uppercase ${STATUS_STYLE[result.status]}`}>
                   {STATUS_LABEL[result.status]}
                 </span>
               )}
               {result.sthanBali && (
-                <span className="rounded border border-[#8a6a3c]/40 bg-[#8a6a3c]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#8a6a3c]">
+                <span className="rounded-lg border border-[#d97706]/40 bg-[#d97706]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#d97706]">
                   Sthan Bali
                 </span>
               )}
@@ -568,7 +583,7 @@ export default function NewPredictionPage() {
           ) : (
             result.chart && (
               <div>
-                <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                   16-place Prashna Kundali
                 </h3>
                 <div className="mt-2">
@@ -581,20 +596,20 @@ export default function NewPredictionPage() {
 
           {result.resultFigure && (
             <div>
-              <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Result figure</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Result figure</h3>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
                 {result.formulaHouses.map((h, i) => (
                   <span key={`${h}-${i}`} className="flex items-center gap-1.5">
                     {i > 0 && <span className="text-black/40 dark:text-white/40">+</span>}
-                    <span className="flex items-center gap-1.5 rounded border border-black/10 px-2 py-1 dark:border-white/10">
-                      <FigureGlyph pattern={result.chart![h]} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+                    <span className="flex items-center gap-1.5 rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
+                      <FigureGlyph pattern={result.chart![h]} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
                       House {h}: {shakalName(result.chart![h])}
                     </span>
                   </span>
                 ))}
                 <span className="text-black/40 dark:text-white/40">=</span>
-                <span className="flex items-center gap-1.5 rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 px-2 py-1 dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
-                  <FigureGlyph pattern={result.resultFigure} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+                <span className="flex items-center gap-1.5 rounded-lg border border-[#4f46e5]/30 bg-[#4f46e5]/5 px-2 py-1 dark:border-[#a5b4fc]/30 dark:bg-[#a5b4fc]/10">
+                  <FigureGlyph pattern={result.resultFigure} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
                   Result: {shakalName(result.resultFigure)}
                 </span>
               </div>
@@ -613,15 +628,25 @@ export default function NewPredictionPage() {
               <div className="mt-1 flex items-center gap-3">
                 <span className="font-mono text-sm">{result.resultFigure.join(" ")}</span>
               </div>
-              <p
-                className={`mt-2 text-base font-bold ${
-                  result.status === "YES" ? "text-emerald-700 dark:text-emerald-400" : "text-black/80 dark:text-white/80"
-                }`}
+              <div
+                data-testid="outcome-banner"
+                className={`mt-3 flex items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg ${outcomeTone(result)}`}
               >
-                {result.witnessGrade
-                  ? `Witness grade: ${WITNESS_GRADE_LABEL[result.witnessGrade]}`
-                  : `Final Outcome: ${STATUS_LABEL[result.status]}`}
-              </p>
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 text-2xl font-bold">
+                  {result.witnessGrade ? (result.witnessGrade === "ROCK_SOLID" ? "\u2713" : "~") : result.status === "YES" ? "\u2713" : "\u2715"}
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
+                    {result.witnessGrade ? "Witness house" : "Answer"}
+                  </p>
+                  <p className="text-2xl font-bold leading-tight">
+                    {result.witnessGrade
+                      ? `Witness grade: ${WITNESS_GRADE_LABEL[result.witnessGrade]}`
+                      : `Final Outcome: ${STATUS_LABEL[result.status]}`}
+                  </p>
+                  {result.sthanBali && <p className="text-sm text-white/85">Sthan Bali: the house&apos;s own figure, a strong Yes.</p>}
+                </div>
+              </div>
               <Explain
                 lines={explainResult(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType)}
                 label="Why this answer?"
@@ -647,7 +672,7 @@ export default function NewPredictionPage() {
 
           {result.timing && !shortTiming && result.status === "YES" && (
             <div>
-              <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                 Timing (Short Timing: No)
               </h3>
               {result.timing.unavailable ? (
@@ -692,7 +717,7 @@ export default function NewPredictionPage() {
 
           {result.quickDuration && shortTiming && result.status === "YES" && (
             <div>
-              <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                 Quick duration (Short Timing: Yes)
               </h3>
               {result.quickDuration.sthirHouseId === null ? (
@@ -722,7 +747,7 @@ export default function NewPredictionPage() {
             <button
               type="button"
               onClick={() => setTraceOpen((v) => !v)}
-              className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+              className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
             >
               {traceOpen ? "Hide calculation trace" : "Show calculation trace"}
             </button>
@@ -743,7 +768,7 @@ export default function NewPredictionPage() {
               <button
                 type="button"
                 onClick={() => setJudgementOpen((v) => !v)}
-                className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+                className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
               >
                 {judgementOpen ? "Hide Judgement Library" : "Show Judgement Library"}
               </button>

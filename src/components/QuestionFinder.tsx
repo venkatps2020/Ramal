@@ -18,9 +18,9 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
     [browseHouse]
   );
   return (
-    <div className="space-y-3 rounded border border-black/10 p-3 dark:border-white/10">
+    <div className="space-y-3 rounded-lg border border-black/10 p-3 dark:border-white/10">
       <div>
-        <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
           Question topic (31 classic questions)
         </label>
         <select
@@ -33,7 +33,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
               onPick({ label: "Silent question", house: 1, type: "AGAM", method: "DIRECT", formulaHouses: null, topicNo: 1, questionKey: null, scenarioIndex: null, source: "Sangraha question 1" });
             }
           }}
-          className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+          className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
         >
           <option value="">Choose a topic...</option>
           {SANGRAHA_QUESTIONS.map((q) => (
@@ -44,7 +44,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
         </select>
       </div>
       <div>
-        <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
           Or search 800 questions and 102 scenarios
         </label>
         <input
@@ -52,7 +52,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g. job abroad, loan, court case, house purchase"
-          className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+          className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
         />
         {query.trim() && (
           <div className="mt-2 space-y-1.5">
@@ -64,7 +64,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
                   key={i}
                   type="button"
                   onClick={() => onPick(h.setup)}
-                  className="block w-full rounded border border-black/10 p-2 text-left text-sm hover:border-[#3b4a6b]/40 dark:border-white/10 dark:hover:border-[#93a6d8]/40"
+                  className="block w-full rounded-lg border border-black/10 p-2 text-left text-sm hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
                 >
                   <span className="font-medium">{h.setup.label}</span>
                   <span className="mt-0.5 block text-xs text-black/50 dark:text-white/50">
@@ -86,7 +86,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
         <button
           type="button"
           onClick={() => setBrowseOpen((v) => !v)}
-          className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+          className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
         >
           {browseOpen ? "Hide scenario table" : "Browse the 102 scenarios (multi-house formulas)"}
         </button>
@@ -95,7 +95,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
             <select
               value={browseHouse ?? ""}
               onChange={(e) => setBrowseHouse(e.target.value ? Number(e.target.value) : null)}
-              className="rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
+              className="rounded-lg border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
             >
               <option value="">All primary houses</option>
               {Array.from({ length: 16 }, (_, i) => i + 1).map((h) => (
@@ -110,7 +110,7 @@ export default function QuestionFinder({ onPick }: { onPick: (setup: QuestionSet
                   key={i}
                   type="button"
                   onClick={() => onPick(scenarioSetupToQuestion(i))}
-                  className="block w-full rounded border border-black/10 p-2 text-left text-sm hover:border-[#3b4a6b]/40 dark:border-white/10 dark:hover:border-[#93a6d8]/40"
+                  className="block w-full rounded-lg border border-black/10 p-2 text-left text-sm hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
                 >
                   <span className="font-medium">
                     House {sc.house}: {sc.scenario}

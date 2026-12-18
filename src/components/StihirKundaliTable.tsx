@@ -42,12 +42,12 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="mt-2 text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+        className="mt-2 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
       >
         {open ? "Hide table" : "Show table"}
       </button>
       {open && (
-      <div className="mt-3 overflow-x-auto rounded border border-black/10 dark:border-white/10">
+      <div className="mt-3 overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
         <table className="w-full min-w-[1180px] text-sm">
           <thead>
             <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wide text-black/50 dark:border-white/10 dark:text-white/50">
@@ -76,11 +76,11 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
                 <tr
                   key={f.id}
                   className={`border-b border-black/5 last:border-0 dark:border-white/5 ${
-                    isMatch ? "bg-[#3b4a6b]/5 dark:bg-[#93a6d8]/10" : ""
+                    isMatch ? "bg-[#4f46e5]/5 dark:bg-[#a5b4fc]/10" : ""
                   }`}
                 >
                   <td className="px-3 py-2 text-black/50 dark:text-white/50">{f.id}</td>
-                  <td className="px-3 py-2 text-[#3b4a6b] dark:text-[#93a6d8]">
+                  <td className="px-3 py-2 text-[#4f46e5] dark:text-[#a5b4fc]">
                     <FigureGlyph pattern={f.pattern} />
                   </td>
                   <td className="px-3 py-2 font-medium">{f.sourceName}</td>
@@ -101,7 +101,7 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
                   <td className="px-3 py-2">{f.raashi}</td>
                   <td className="px-3 py-2 font-mono">{f.timingNumber}</td>
                   {chart && (
-                    <td className="px-3 py-2 font-mono text-xs text-[#3b4a6b] dark:text-[#93a6d8]">
+                    <td className="px-3 py-2 font-mono text-xs text-[#4f46e5] dark:text-[#a5b4fc]">
                       {places.join(", ")}
                     </td>
                   )}

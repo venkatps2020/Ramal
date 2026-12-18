@@ -15,21 +15,21 @@ export default function RelationshipDirectory() {
       </p>
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-[16rem] flex-1">
-          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Search</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Search</label>
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="e.g. father, sister, in-law, uncle"
-            className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+            className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
           />
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Target house</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Target house</label>
           <select
             value={house ?? ""}
             onChange={(e) => setHouse(e.target.value ? Number(e.target.value) : null)}
-            className="mt-1 rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+            className="mt-1 rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
           >
             <option value="">All</option>
             {Array.from({ length: 16 }, (_, i) => i + 1).map((h) => (
@@ -43,7 +43,7 @@ export default function RelationshipDirectory() {
           {rows.length} of 124 shown
         </p>
       </div>
-      <div className="overflow-x-auto rounded border border-black/10 dark:border-white/10">
+      <div className="overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
         <table className="w-full text-left text-sm">
           <thead className="bg-black/5 text-xs uppercase tracking-wide dark:bg-white/5">
             <tr>

@@ -14,8 +14,8 @@ export default function ScenarioPanel({ index, chart, type }: { index: number; c
   if (!sc) return null;
   const r = runScenario(index, chart, { type });
   return (
-    <div className="space-y-3 rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 p-4 dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
-      <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+    <div className="space-y-3 card-accent">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
         Scenario: House {sc.house} -- {sc.scenario}
       </h3>
       <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
@@ -34,7 +34,7 @@ export default function ScenarioPanel({ index, chart, type }: { index: number; c
       </dl>
       {r.witnesses.length > 0 && (
         <div>
-          <h4 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Witness houses</h4>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Witness houses</h4>
           <ul className="mt-1 space-y-1 text-sm">
             {r.witnesses.map((w) => (
               <li key={w.house}>
@@ -46,8 +46,8 @@ export default function ScenarioPanel({ index, chart, type }: { index: number; c
         </div>
       )}
       {r.sections.map((sec, i) => (
-        <div key={i} className="rounded border border-black/10 p-3 dark:border-white/10">
-          <h4 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">{sec.title}</h4>
+        <div key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">{sec.title}</h4>
           <p className="mt-1 font-semibold">{sec.headline}</p>
           <ul className="mt-1 space-y-0.5 text-sm text-black/70 dark:text-white/70">
             {sec.lines.map((l, j) => (

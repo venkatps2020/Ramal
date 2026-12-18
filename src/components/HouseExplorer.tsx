@@ -21,10 +21,10 @@ export default function HouseExplorer() {
             key={house.id}
             type="button"
             onClick={() => setSelected((prev) => (prev === house.id ? null : house.id))}
-            className={`rounded border p-3 text-left transition ${
+            className={`rounded-lg border p-3 text-left transition ${
               selected === house.id
-                ? "border-[#3b4a6b] bg-[#3b4a6b]/10 dark:border-[#93a6d8] dark:bg-[#93a6d8]/10"
-                : "border-black/10 hover:border-[#3b4a6b]/40 dark:border-white/10 dark:hover:border-[#93a6d8]/40"
+                ? "border-[#4f46e5] bg-[#4f46e5]/10 dark:border-[#a5b4fc] dark:bg-[#a5b4fc]/10"
+                : "border-black/10 hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
             }`}
           >
             <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">

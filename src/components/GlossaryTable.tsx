@@ -11,7 +11,7 @@ export default function GlossaryTable() {
         in Roman script (a hand-added transliteration of the source terms).
       </p>
 
-      <div className="overflow-hidden rounded border border-black/10 dark:border-white/10">
+      <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wide text-black/50 dark:border-white/10 dark:text-white/50">

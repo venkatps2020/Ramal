@@ -26,7 +26,7 @@ export default function FigureDetailPanel({ figureId }: { figureId: number }) {
   return (
     <div className="mt-3 divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/10">
       <div className="flex items-start gap-4 p-4">
-        <FigureGlyph pattern={figure.pattern} className="mt-0.5 text-[#3b4a6b] dark:text-[#93a6d8]" />
+        <FigureGlyph pattern={figure.pattern} className="mt-0.5 text-[#4f46e5] dark:text-[#a5b4fc]" />
         <div>
           <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
             Figure {figure.id} &middot; Sthir house {figure.id}

@@ -55,14 +55,14 @@ export default function CastInputs({ mode, onUse }: { mode: CastNumberMode; onUs
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={mode === "DIGITS" ? "16 numbers, e.g. 47 82 19 304 ..." : mode === "CIRCLES" ? "4 zero counts, e.g. 19 20 20 23" : "4 numbers, e.g. 25 17 19 66"}
-        className="w-full rounded border border-black/15 bg-transparent px-2 py-1.5 dark:border-white/15"
+        className="w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 dark:border-white/15"
       />
       {result.error && <p className="text-xs text-red-700 dark:text-red-400">{result.error}</p>}
       {result.ids && (
         <div className="space-y-2">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[3, 2, 1, 0].map((i) => ({ id: result.ids![i], i })).map(({ id, i }) => (
-              <div key={i} className="rounded border border-black/10 px-2 py-1 dark:border-white/10">
+              <div key={i} className="rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
                 <div className="text-[11px] uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1} (House {i + 1})</div>
                 <div className="font-medium">
                   Shakal #{id} {FIGURES.find((f) => f.id === id)!.sourceName}
@@ -74,7 +74,7 @@ export default function CastInputs({ mode, onUse }: { mode: CastNumberMode; onUs
           <button
             type="button"
             onClick={() => onUse(result.ids!)}
-            className="rounded bg-[#3b4a6b] px-3 py-1 text-xs font-medium text-white hover:bg-[#2f3c58]"
+            className="rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-1 text-xs font-semibold text-white shadow-sm hover:brightness-110"
           >
             Use these figures
           </button>

@@ -35,19 +35,19 @@ export default function HistorySummary({ entries, onClear }: { entries: HistoryE
   }
 
   return (
-    <section className="rounded border border-black/10 p-4 dark:border-white/10">
+    <section className="rounded-lg border border-black/10 p-4 dark:border-white/10">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+          className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
         >
           {open ? "Hide" : "Show"} recent predictions ({entries.length})
         </button>
         <button
           type="button"
           onClick={handleClear}
-          className="rounded border border-black/15 px-2 py-1 text-[11px] uppercase tracking-wide text-black/60 hover:border-red-600/40 hover:text-red-700 dark:border-white/15 dark:text-white/60 dark:hover:text-red-400"
+          className="rounded-lg border border-black/15 px-2 py-1 text-[11px] uppercase tracking-wide text-black/60 hover:border-red-600/40 hover:text-red-700 dark:border-white/15 dark:text-white/60 dark:hover:text-red-400"
         >
           Clear history
         </button>
@@ -60,7 +60,7 @@ export default function HistorySummary({ entries, onClear }: { entries: HistoryE
               .map((id) => `${id} ${FIGURES.find((f) => f.id === id)?.sourceName ?? "?"}`)
               .join(", ");
             return (
-              <li key={entry.id} className="rounded border border-black/10 p-2 text-sm dark:border-white/10">
+              <li key={entry.id} className="rounded-lg border border-black/10 p-2 text-sm dark:border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-medium">
                     House {entry.questionHouse} -- {house?.primaryTheme ?? "?"}

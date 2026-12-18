@@ -15,7 +15,7 @@ export default function TimingsChart() {
         Prashna Kundali places the result figure could be found at.
       </p>
 
-      <div className="divide-y divide-black/10 rounded border border-black/10 dark:divide-white/10 dark:border-white/10">
+      <div className="divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/10">
         {TIMING_BLOCKS.map((block) => {
           const open = openBlock === block.timingNumber;
           return (
@@ -31,7 +31,7 @@ export default function TimingsChart() {
                     &middot; {block.shakalName} &middot; original house {block.originalHouse}
                   </span>
                 </span>
-                <span className="text-xs uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
                   {open ? "Hide" : "Show"}
                 </span>
               </button>

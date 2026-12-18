@@ -87,13 +87,13 @@ export default function HouseCombobox({ value, onChange }: { value: number; onCh
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={onKeyDown}
         placeholder="Search by keyword (e.g. debt, thief, promotion)..."
-        className="w-full rounded border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
+        className="w-full rounded-lg border border-black/15 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"
       />
       {open && (
         <ul
           id="house-combobox-listbox"
           role="listbox"
-          className="absolute z-10 mt-1 max-h-80 w-full overflow-y-auto rounded border border-black/15 bg-[#f7f4eb] shadow-lg dark:border-white/15 dark:bg-[#201d16]"
+          className="absolute z-10 mt-1 max-h-80 w-full overflow-y-auto rounded-lg border border-black/15 bg-[#ffffff] shadow-lg dark:border-white/15 dark:bg-[#1b1b30]"
         >
           {results.length === 0 && (
             <li className="px-3 py-2 text-sm text-black/50 dark:text-white/50">No houses match &quot;{query}&quot;.</li>
@@ -108,7 +108,7 @@ export default function HouseCombobox({ value, onChange }: { value: number; onCh
                 choose(r.house.id);
               }}
               className={`cursor-pointer px-3 py-2 text-sm ${
-                i === activeIndex ? "bg-[#3b4a6b]/10 dark:bg-[#93a6d8]/10" : ""
+                i === activeIndex ? "bg-[#4f46e5]/10 dark:bg-[#a5b4fc]/10" : ""
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -116,7 +116,7 @@ export default function HouseCombobox({ value, onChange }: { value: number; onCh
                   House {r.house.id} -- {r.house.primaryTheme}
                 </span>
                 {r.matchedField && (
-                  <span className="shrink-0 rounded border border-black/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-black/50 dark:border-white/15 dark:text-white/50">
+                  <span className="shrink-0 rounded-lg border border-black/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-black/50 dark:border-white/15 dark:text-white/50">
                     {r.matchedField}
                   </span>
                 )}

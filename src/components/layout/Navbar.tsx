@@ -1,40 +1,75 @@
 "use client";
-
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export default function Navbar() {
-  const [dark, setDark] = useState(false);
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/new-prediction", label: "New Prediction" },
+  { href: "/reference", label: "Reference" },
+];
 
+/** Brand mark: a Ramal figure (Lahyan, 0 - - -) inside a gradient tile. */
+export function BrandMark({ size = 36 }: { size?: number }) {
+  return (
+    <span
+      aria-hidden
+      className="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-500 shadow-md shadow-orange-500/30"
+      style={{ width: size, height: size }}
+    >
+      <span className="flex flex-col items-center gap-[3px]">
+        <span className="h-[5px] w-[5px] rounded-full bg-white" />
+        <span className="h-[2px] w-[14px] rounded bg-white" />
+        <span className="h-[2px] w-[14px] rounded bg-white" />
+        <span className="h-[2px] w-[14px] rounded bg-white" />
+      </span>
+    </span>
+  );
+}
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [dark, setDark] = useState(false);
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
-
   function toggleDark() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
     window.localStorage.setItem("ramal.theme", next ? "dark" : "light");
   }
-
   return (
-    <header className="border-b border-black/10 dark:border-white/10 print:hidden">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-display text-lg font-semibold tracking-tight">
-          Ramal Astrology
+    <header className="sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white shadow-lg shadow-indigo-900/20 print:hidden">
+      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <Link href="/" className="flex items-center gap-3">
+          <BrandMark />
+          <span className="leading-tight">
+            <span className="block font-display text-lg font-semibold tracking-tight">Ramal Astrology</span>
+            <span className="block text-[11px] uppercase tracking-[0.18em] text-white/70">Prashna Kundali</span>
+          </span>
         </Link>
-        <div className="flex items-center gap-4 text-sm">
-          <Link href="/new-prediction" className="hover:text-[#3b4a6b] dark:hover:text-[#93a6d8]">
-            New Prediction
-          </Link>
-          <Link href="/reference" className="hover:text-[#3b4a6b] dark:hover:text-[#93a6d8]">
-            Reference
-          </Link>
+        <div className="flex items-center gap-1 text-sm">
+          {LINKS.map((l) => {
+            const active = l.href === "/" ? pathname === "/" : pathname?.startsWith(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3.5 py-1.5 font-medium transition ${
+                  active ? "bg-white text-indigo-700 shadow" : "text-white/85 hover:bg-white/15 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
           <button
             type="button"
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="rounded border border-black/15 px-2 py-1 text-xs uppercase tracking-wide hover:border-black/30 dark:border-white/15 dark:hover:border-white/30"
+            className="ml-2 rounded-full border border-white/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/15"
           >
             {dark ? "Light" : "Dark"}
           </button>

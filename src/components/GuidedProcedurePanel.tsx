@@ -15,8 +15,8 @@ export default function GuidedProcedurePanel({ questionKey, chart }: { questionK
   const r = q ? runProcedure(q, chart) : null;
   if (!q || !r) return null;
   return (
-    <div className="rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 p-4 dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
-      <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Guided procedure: {r.title}</h3>
+    <div className="card-accent">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Guided procedure: {r.title}</h3>
       <p className="mt-1 text-base font-semibold">{r.headline}</p>
       <ul className="mt-2 space-y-1 text-sm text-black/70 dark:text-white/70">
         {r.lines.map((l, i) => (

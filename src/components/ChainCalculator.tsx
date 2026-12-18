@@ -13,11 +13,11 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
   const labelFor = (house: number) => BASE_RELATIVES.find((r) => r.house === house)?.relation ?? `+${house}`;
   const description = `${start}${steps.map((n, i) => ` -> ${chain.path[i + 1]} (${labelFor(n)} +${n})`).join("")}`;
   return (
-    <div className="rounded border border-black/10 p-3 dark:border-white/10">
+    <div className="rounded-lg border border-black/10 p-3 dark:border-white/10">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+        className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
       >
         {open ? "Hide relationship chaining" : "Relationship chaining (e.g. father's brother's marriage)"}
       </button>
@@ -29,11 +29,11 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
           </p>
           <div className="flex flex-wrap items-end gap-3">
             <div>
-              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Start house</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Start house</label>
               <select
                 value={start}
                 onChange={(e) => setStart(Number(e.target.value))}
-                className="mt-1 rounded border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
+                className="mt-1 rounded-lg border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
               >
                 {Array.from({ length: 16 }, (_, i) => i + 1).map((h) => (
                   <option key={h} value={h}>
@@ -43,11 +43,11 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
               </select>
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Add relative</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Add relative</label>
               <select
                 value={pick}
                 onChange={(e) => setPick(Number(e.target.value))}
-                className="mt-1 max-w-[16rem] rounded border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
+                className="mt-1 max-w-[16rem] rounded-lg border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
               >
                 {BASE_RELATIVES.map((r) => (
                   <option key={r.relation} value={r.house}>
@@ -59,7 +59,7 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
             <button
               type="button"
               onClick={() => steps.length < 8 && setSteps([...steps, pick])}
-              className="rounded border border-black/15 px-3 py-1 text-xs uppercase tracking-wide dark:border-white/15"
+              className="rounded-lg border border-black/15 px-3 py-1 text-xs uppercase tracking-wide dark:border-white/15"
             >
               Add step
             </button>
@@ -67,7 +67,7 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
               type="button"
               onClick={() => setSteps(steps.slice(0, -1))}
               disabled={steps.length === 0}
-              className="rounded border border-black/15 px-3 py-1 text-xs uppercase tracking-wide disabled:opacity-40 dark:border-white/15"
+              className="rounded-lg border border-black/15 px-3 py-1 text-xs uppercase tracking-wide disabled:opacity-40 dark:border-white/15"
             >
               Undo
             </button>
@@ -76,7 +76,7 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
           <button
             type="button"
             onClick={() => onUse(chain.final, `Chain ${description}, then + House 1`)}
-            className="rounded bg-[#3b4a6b] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2f3c58]"
+            className="rounded-lg bg-[#4f46e5] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#4338ca]"
           >
             Use House {chain.final} (+ House 1)
           </button>

@@ -83,6 +83,21 @@ procedure panel, scenario panel, Prastar answers, "How was this worked out?" exp
 witness-house note. History and CSV store method, formula, topic, picked question, scenario, Inqilab, gender.
 Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
+### Visual design (2026-12-18, "more colourful, professional, user friendly")
+- Palette: indigo / violet primary (`indigo-600`, gradients to `violet-600` / `fuchsia-600`), saffron-to-rose brand
+  mark, emerald for Yes and rock-solid, rose for No, amber for average grades. Soft gradient page background; dark
+  mode keeps the same accents on `#0f0f1c`.
+- Shared classes in `globals.css` (`@layer components`): `card`, `card-accent` (guided and scenario panels),
+  `step-badge` / `step-header` / `section-title`, `field-label`, `btn-primary`, `btn-secondary`. Use them for new UI
+  instead of one-off colours. "Show / How was this worked out?" toggles are indigo pills.
+- Navbar: sticky gradient bar with brand mark and active-page pill. Home: hero, "How it works" steps, reference
+  cards. New Prediction: three numbered cards (cast, question, calculate) and a coloured outcome banner
+  (`data-testid="outcome-banner"`, text still "Final Outcome: ..."). Reference: pill tabs inside a card.
+- Prashna Kundali chart: glyphs coloured by element (Fire orange, Air sky, Water indigo, Earth emerald) with a legend;
+  divisions tinted (1-4 indigo, 5-8 violet, 9-12 amber, 13-16 emerald).
+- Multi-cast entries start from the previous cast, so a new cast only needs the changed cards.
+- Button and label texts were kept, so the browser and app checks are unchanged (52/52, 9/9).
+
 ### Amavasya / Purnima ban and Inqilab flow (New Prediction)
 `components/InqilabFlow.tsx`. A chart with four identical symbols in Place 1 or 15 is refused: "Do not give an
 answer today", naming the place, the figure and the moon phase. "I still want to proceed" -> "Do you want to use the

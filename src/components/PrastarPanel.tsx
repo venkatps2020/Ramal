@@ -24,7 +24,7 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+        className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
       >
         {open ? "Hide Prastar answers" : `Show Prastar answers (Prastar ${prastar.number} of 128)`}
       </button>
@@ -43,8 +43,8 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
           <div className="flex flex-wrap items-center gap-3 text-xs">
             {([["Figure 14", prastar.fig14], ["Figure 15", prastar.fig15], ["Figure 13", prastar.fig13]] as const).map(
               ([label, p]) => (
-                <span key={label} className="flex items-center gap-1.5 rounded border border-black/10 px-2 py-1 dark:border-white/10">
-                  <FigureGlyph pattern={toPattern(p)} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+                <span key={label} className="flex items-center gap-1.5 rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
+                  <FigureGlyph pattern={toPattern(p)} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
                   {label}
                 </span>
               )
@@ -54,9 +54,9 @@ export default function PrastarPanel({ chart, highlightTopic }: { chart: Prashna
             {SANGRAHA_QUESTIONS.map((q) => (
               <li
                 key={q.no}
-                className={`rounded border p-2 text-sm ${
+                className={`rounded-lg border p-2 text-sm ${
                   q.no === highlightTopic
-                    ? "border-[#3b4a6b]/50 bg-[#3b4a6b]/5 dark:border-[#93a6d8]/50 dark:bg-[#93a6d8]/10"
+                    ? "border-[#4f46e5]/50 bg-[#4f46e5]/5 dark:border-[#a5b4fc]/50 dark:bg-[#a5b4fc]/10"
                     : "border-black/10 dark:border-white/10"
                 }`}
               >

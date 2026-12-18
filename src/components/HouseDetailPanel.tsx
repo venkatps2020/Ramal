@@ -32,13 +32,13 @@ type Tone = "direct" | "interpretive" | "reference";
 
 const TONE_STYLES: Record<Tone, { badge: string; dot: string }> = {
   direct: { badge: "border-emerald-600/40 text-emerald-700 dark:text-emerald-400", dot: "bg-emerald-600 dark:bg-emerald-400" },
-  interpretive: { badge: "border-[#8a6a3c]/40 text-[#8a6a3c]", dot: "bg-[#8a6a3c]" },
+  interpretive: { badge: "border-[#d97706]/40 text-[#d97706]", dot: "bg-[#d97706]" },
   reference: { badge: "border-black/25 text-black/55 dark:border-white/25 dark:text-white/55", dot: "bg-black/40 dark:bg-white/40" },
 };
 
 function Badge({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
-    <span className={`rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${TONE_STYLES[tone].badge}`}>
+    <span className={`rounded-lg border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${TONE_STYLES[tone].badge}`}>
       {children}
     </span>
   );
