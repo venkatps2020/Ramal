@@ -151,30 +151,44 @@ await dl.saveAs(csvPath);
 const csv = fs.readFileSync(csvPath, "utf8");
 ok("CSV has method and formula", csv.includes("Method,") && csv.includes("Formula,H7 + H1"));
 
-// ---- Amavasya/Purnima ban + Inqilab
+// ---- Amavasya/Purnima ban + Inqilab flow
 await page.getByRole("button", { name: "16 cards" }).click();
 for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
-ok("ban shown (1,1,4,9: four identical in Place 1 or 15)", await has("Can't Predict Today"));
+ok("ban: refuses to answer", await has("Do not give an answer today."));
+ok("ban: names figure and moon phase (Final book)", (await has("holds Jamaat")) ? await has("Amavasya") : await has("holds Tariq") && await has("Purnima"));
+ok("ban: no answer shown", !(await has("Final Outcome")));
 await shot("05-ban");
-const inq = page.getByRole("button", { name: /Inqilab/i });
-ok("Inqilab offered", (await inq.count()) > 0);
-if (await inq.count()) {
-  await inq.first().click();
-  await page.waitForTimeout(300);
-  ok("Inqilab re-cast gives an answer", await has("Final Outcome") && await has("Re-cast with Inqilab: the Mother Figures"));
-  await shot("06-inqilab");
-}
-// Jamaat x4: Inqilab cannot clear it (every new figure is Jamaat again)
+await page.getByRole("button", { name: "I still want to proceed" }).click();
+ok("ask: Inqilab question", await has("Do you want to use the Inqilab method?"));
+await page.getByRole("button", { name: "No, postpone" }).click();
+ok("No: reading postponed", await has("Reading postponed"));
+// calculate again: the notice resets to the refusal
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+ok("recalculate resets the notice", await has("I still want to proceed"));
+await page.getByRole("button", { name: "I still want to proceed" }).click();
+await page.getByRole("button", { name: "Yes, use Inqilab" }).click();
+await page.waitForTimeout(300);
+const flow = await text();
+const iOrig = flow.indexOf("original 16 shakals"), iForm = flow.indexOf("new h1 = h13 + h1"), iNew = flow.indexOf("new 16 shakals after inqilab");
+ok("Inqilab: original chart, then formulas, then new chart", iOrig >= 0 && iForm > iOrig && iNew > iForm, `${iOrig} < ${iForm} < ${iNew}`);
+ok("Inqilab: all four formulas", ["new h2 = h14 + h4", "new h3 = h15 + h7", "new h4 = h16 + h10"].every((f) => flow.includes(f)));
+ok("Inqilab: answer from the new chart", flow.includes("final outcome") && flow.includes("read from the new 16 shakals"));
+await page.getByRole("button", { name: "Show the addition" }).first().click();
+ok("Inqilab: addition explained", await has("same, so Rekha") || await has("different, so Bindu"));
+await shot("06-inqilab");
+// ban repeats after Inqilab: 4,4,4,4
 for (let i = 0; i < 4; i++) await sels.nth(i).selectOption("4");
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
-await page.getByRole("button", { name: /Inqilab/i }).first().click();
+await page.getByRole("button", { name: "I still want to proceed" }).click();
+await page.getByRole("button", { name: "Yes, use Inqilab" }).click();
 await page.waitForTimeout(300);
-const afterInq = await text();
-ok("4,4,4,4 after Inqilab still blocked", afterInq.includes("can't predict today"));
-ok("4,4,4,4 after Inqilab says the reading is abandoned", afterInq.includes("abandon"));
+ok("4,4,4,4 after Inqilab still blocked", await has("Can't Predict Today"));
+ok("4,4,4,4 after Inqilab says the reading is abandoned", await has("abandon the reading"));
+await shot("06b-abandoned");
 
 // history
 await page.getByRole("button", { name: /Show recent predictions/ }).click();

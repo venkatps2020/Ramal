@@ -6,6 +6,7 @@ import { calculateQuestion } from "@/lib/engines/prediction";
 import { computeTiming } from "@/lib/engines/timing";
 import { computeQuickDuration } from "@/lib/engines/quick-duration";
 import { inqilabMotherFigureIds, inqilabSteps } from "@/lib/engines/inqilab";
+import { banReasons, banSentence } from "@/lib/engines/ban";
 import { FIGURES } from "@/lib/data/figures";
 import type { AgamNirgam, PredictionInput, PredictionResult, TraceStep } from "@/lib/types";
 
@@ -61,7 +62,14 @@ export function runPrediction(input: PredictionInput): PredictionResult {
 
   trace.push({
     label: "Validation guards",
-    detail: `Checked Place 15 (three/four-identical) and Place 1 (four-identical). Status: ${kundaliStatus}.`,
+    detail:
+      `Checked Place 15 (three/four-identical) and Place 1 (four-identical). Status: ${kundaliStatus}.` +
+      (kundaliStatus === "CANT_PREDICT_TODAY"
+        ? ` ${banReasons(chart).map(banSentence).join(" ")}` +
+          (inqilabApplied
+            ? " The ban repeats after Inqilab, so the reading is abandoned (notes 2.4)."
+            : " No answer is given today (Final Ramal book p. 98).")
+        : ""),
     output: { status: kundaliStatus },
   });
 

@@ -15,6 +15,7 @@ import { isAshubh, isShubh, natureOf, sthirFigureFor } from "@/lib/engines/judge
 import { patternToFigureId } from "@/lib/engines/casting";
 import { calculateQuestion } from "@/lib/engines/prediction";
 import { prastarForChart } from "@/lib/engines/prastar";
+import { banReasons, banSentence } from "@/lib/engines/ban";
 import type { NotesQuestion } from "@/lib/types/notes";
 import type { AgamNirgam, FigurePattern, PrashnaChart } from "@/lib/types";
 
@@ -318,22 +319,16 @@ function parityCheck(chart: PrashnaChart): ProcedureResult {
 }
 
 function timingFilter(chart: PrashnaChart): ProcedureResult {
-  const four = (p: FigurePattern) => p.every((s) => s === p[0]);
-  const p15 = chart[15];
-  const p1 = chart[1];
-  const ban = four(p15) || four(p1);
-  // The sources disagree on which is which: notes 2.4 calls all 4 Bindus (Tariq) Amavasya and all 4 Rekhas (Jamaat)
-  // Purnima; notes 11.x and the Final book p. 98 say Jamaat = Amavasya and Tariq = Purnima. Both are blocked either way.
-  const which = (p: FigurePattern) => (p[0] === "0" ? "all 4 Bindus (Tariq)" : "all 4 Rekhas (Jamaat)");
+  const reasons = banReasons(chart);
   return {
     title: "Amavasya / Purnima timing filter",
-    headline: ban
-      ? `Do not read today (Amavasya / Purnima): ${four(p15) ? `House 15 shows ${which(p15)}` : `House 1 shows ${which(p1)}`}. Postpone, or use Inqilab once.`
+    headline: reasons.length
+      ? `Do not read today: ${reasons.map(banSentence).join(" ")} Postpone, or use Inqilab once.`
       : "No ban: neither House 15 nor House 1 shows four identical symbols.",
     lines: [
-      `House 15: ${labelOf(p15)}; House 1: ${labelOf(p1)}.`,
+      `House 15: ${labelOf(chart[15])}; House 1: ${labelOf(chart[1])}.`,
+      "Jamaat (all four Rekhas) indicates Amavasya and Tariq (all four Bindus) indicates Purnima (Final Ramal book p. 98).",
       "If the ban repeats after Inqilab, abandon the reading (notes 2.4).",
-      "Which of the two is Amavasya and which Purnima differs between the sources (notes 2.4 vs notes 11.x and Final book p. 98); both block the reading.",
     ],
     coverage: "FULL",
   };

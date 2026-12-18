@@ -82,10 +82,19 @@ export interface PlaceExplanation {
   detail: string[];
 }
 
-export function explainChart(chart: PrashnaChart, motherIds: [number, number, number, number]): PlaceExplanation[] {
+const INQILAB_FROM: Record<number, string> = { 1: "H13 + H1", 2: "H14 + H4", 3: "H15 + H7", 4: "H16 + H10" };
+
+export function explainChart(chart: PrashnaChart, motherIds: [number, number, number, number], inqilab = false): PlaceExplanation[] {
   const out: PlaceExplanation[] = [];
   for (let p = 1; p <= 4; p++) {
-    out.push({ place: p, figure: figureText(chart[p]), how: `Mother Figure ${p} as cast (Card ${motherIds[p - 1]}).`, detail: [] });
+    out.push({
+      place: p,
+      figure: figureText(chart[p]),
+      how: inqilab
+        ? `New Mother Figure ${p} from Inqilab: ${INQILAB_FROM[p]} of the original chart (Shakal #${motherIds[p - 1]}).`
+        : `Mother Figure ${p} as cast (Card ${motherIds[p - 1]}).`,
+      detail: [],
+    });
   }
   for (let p = 5; p <= 8; p++) {
     const t = p - 5;

@@ -34,5 +34,5 @@ Agam/Nirgam test. Mirrored in oracle.py (auspiciousness taken from its own parse
 ## 3. Found on the way: Amavasya vs Purnima labels conflict
 - Notes 2.4: all 4 Bindus (Tariq) = Amavasya, all 4 Rekhas (Jamaat) = Purnima (the House 15 question 3 text follows this).
 - Notes 11.x (three mandatory checks) and Final book p. 98: Jamaat = Amavasya, Tariq = Purnima.
-Both block the reading, so only the label is affected. The app now names the figure ("all 4 Bindus (Tariq)") and says
-the reading is blocked for Amavasya/Purnima without asserting which is which. Owner to decide.
+Both block the reading, so only the label is affected. **Owner ruling 2026-12-18: follow the Final Ramal book** --
+Jamaat = Amavasya, Tariq = Purnima (`engines/ban.ts`, used by the ban notice, the trace and the House 15 timing filter).

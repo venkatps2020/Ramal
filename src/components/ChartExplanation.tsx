@@ -4,9 +4,9 @@ import { explainChart } from "@/lib/explain";
 import type { PrashnaChart } from "@/lib/types";
 
 /** Place-by-place derivation of the 16-place Prashna Kundali. */
-export default function ChartExplanation({ chart, motherIds }: { chart: PrashnaChart; motherIds: [number, number, number, number] }) {
+export default function ChartExplanation({ chart, motherIds, inqilab = false }: { chart: PrashnaChart; motherIds: [number, number, number, number]; inqilab?: boolean }) {
   const [open, setOpen] = useState(false);
-  const rows = explainChart(chart, motherIds);
+  const rows = explainChart(chart, motherIds, inqilab);
   return (
     <div className="mt-2">
       <button

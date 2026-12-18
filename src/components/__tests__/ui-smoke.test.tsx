@@ -10,6 +10,8 @@ import HouseCombobox from "@/components/HouseCombobox";
 import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
 import DiceEntry, { applyDie } from "@/components/DiceEntry";
 import HistorySummary from "@/components/HistorySummary";
+import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
+import { runPrediction } from "@/lib/engines/predict";
 import ScenarioPanel from "@/components/ScenarioPanel";
 import RelationshipDirectory from "@/components/RelationshipDirectory";
 import ReferencePage from "@/app/reference/page";
@@ -85,5 +87,23 @@ describe("new UI renders", () => {
     const base = { id: "1", createdAt: "2026-12-18T00:00:00.000Z", motherFigureIds: [1, 2, 3, 4] as [number, number, number, number], questionHouse: 7, questionType: "AGAM" as const, shortTiming: false, status: "YES" as const, sthanBali: false, timingSummary: null };
     const html = renderToStaticMarkup(<HistorySummary entries={[{ ...base, id: "a", formulaHouses: [7, 1], method: "AUTO" }, base]} onClear={() => {}} />);
     expect(html).toContain("recent predictions (2)");
+  });
+  it("Ban notice refuses and offers to proceed; Inqilab charts show original, formulas and new chart", () => {
+    const blocked = runPrediction({ draw: { figureIds: [1, 1, 4, 9] }, questionHouse: 7, questionType: "AGAM" });
+    const notice = renderToStaticMarkup(<BanNotice result={blocked} onInqilab={() => {}} />);
+    expect(notice).toContain("Do not give an answer today.");
+    expect(notice).toContain("I still want to proceed");
+    const recast = runPrediction({ draw: { figureIds: [1, 1, 4, 9] }, questionHouse: 7, questionType: "AGAM", inqilab: true });
+    const charts = renderToStaticMarkup(<InqilabCharts result={recast} />);
+    expect(charts).toContain("Original 16 Shakals");
+    expect(charts).toContain("New H1 = H13 + H1");
+    expect(charts).toContain("New H4 = H16 + H10");
+    expect(charts).toContain("New 16 Shakals after Inqilab");
+    expect(charts.indexOf("Original 16 Shakals")).toBeLessThan(charts.indexOf("New 16 Shakals after Inqilab"));
+    const abandoned = renderToStaticMarkup(
+      <InqilabCharts result={runPrediction({ draw: { figureIds: [4, 4, 4, 4] }, questionHouse: 7, questionType: "AGAM", inqilab: true })} />
+    );
+    expect(abandoned).toContain("abandon the reading");
+    expect(renderToStaticMarkup(<BanNotice result={recast} onInqilab={() => {}} />)).toBe("");
   });
 });

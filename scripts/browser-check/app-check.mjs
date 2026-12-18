@@ -30,6 +30,18 @@ const t = await lower();
 ok("result calculates", t.includes("final outcome"));
 ok("scenario formula applied", t.includes("house 10:") && t.includes("house 12:"));
 ok("prastar panel", t.includes("prastar answers"));
+// Amavasya/Purnima ban and Inqilab inside the app
+for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels.nth(i).selectOption(v);
+await win.getByRole("button", { name: "Calculate", exact: true }).click();
+await win.waitForTimeout(400);
+ok("ban refuses and names Purnima", (await lower()).includes("do not give an answer today") && (await lower()).includes("purnima"));
+await win.getByRole("button", { name: "I still want to proceed" }).click();
+await win.getByRole("button", { name: "Yes, use Inqilab" }).click();
+await win.waitForTimeout(400);
+const q = await lower();
+ok("Inqilab shows original, formulas, new chart, answer",
+  q.indexOf("original 16 shakals") >= 0 && q.indexOf("new h1 = h13 + h1") > q.indexOf("original 16 shakals") &&
+  q.indexOf("new 16 shakals after inqilab") > q.indexOf("new h4 = h16 + h10") && q.includes("final outcome"));
 await win.getByRole("link", { name: "Reference" }).first().click();
 await win.waitForTimeout(500);
 await win.getByRole("button", { name: "Relationships", exact: true }).click();

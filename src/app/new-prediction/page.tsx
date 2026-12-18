@@ -24,6 +24,7 @@ import type { QuestionSetup } from "@/lib/question-search";
 import HistorySummary from "@/components/HistorySummary";
 import Explain from "@/components/Explain";
 import ChartExplanation from "@/components/ChartExplanation";
+import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
 import { explainCastCard, explainQuickDuration, explainResult, explainTiming } from "@/lib/explain";
 import { buildPredictionCsv, downloadTextFile } from "@/lib/export";
 import type { AgamNirgam, FigurePattern, PredictionResult } from "@/lib/types";
@@ -110,6 +111,7 @@ export default function NewPredictionPage() {
   // snapshot, it can disagree with every other rule in the same report).
   const [calculatedInputs, setCalculatedInputs] = useState<CalculatedInputs | null>(null);
   const [traceOpen, setTraceOpen] = useState(false);
+  const [runId, setRunId] = useState(0);
   const [judgementOpen, setJudgementOpen] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const pendingPrintRestoreRef = useRef<(() => void) | null>(null);
@@ -236,6 +238,7 @@ export default function NewPredictionPage() {
       inqilab: opts.inqilab,
     });
     setResult(r);
+    setRunId((n) => n + 1);
     setCalculatedInputs({ figureIds: r.motherFigureIds, questionHouse, questionType, method, formulaHouses, topicNo, questionKey, scenarioIndex, questionLabel: pickedLabel, shortTiming, gender });
     setTraceOpen(false);
     setHistory(
@@ -531,21 +534,12 @@ export default function NewPredictionPage() {
             </button>
           </div>
 
-          {(!result.resultFigure || result.sthanBali || result.inqilabApplied) && (
+          {(!result.resultFigure || result.sthanBali) && (
             <div className="flex flex-wrap items-center gap-3">
               {!result.resultFigure && (
                 <span className={`rounded border px-3 py-1 font-mono text-sm uppercase ${STATUS_STYLE[result.status]}`}>
                   {STATUS_LABEL[result.status]}
                 </span>
-              )}
-              {result.status === "CANT_PREDICT_TODAY" && !result.inqilabApplied && (
-                <button
-                  type="button"
-                  onClick={() => calculate({ inqilab: true })}
-                  className="rounded border border-amber-600/40 px-3 py-1 text-xs uppercase tracking-wide text-amber-800 hover:bg-amber-500/10 dark:text-amber-300 print:hidden"
-                >
-                  Re-cast with Inqilab
-                </button>
               )}
               {result.sthanBali && (
                 <span className="rounded border border-[#8a6a3c]/40 bg-[#8a6a3c]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#8a6a3c]">
@@ -555,16 +549,24 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {result.chart && (
+          <BanNotice key={runId} result={result} onInqilab={() => calculate({ inqilab: true })} />
+          {result.inqilabApplied ? (
             <div>
-              <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
-                16-place Prashna Kundali
-              </h3>
-              <div className="mt-2">
-                <PrashnaKundaliChart chart={result.chart} />
-              </div>
-              <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
+              <InqilabCharts result={result} />
+              <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
             </div>
+          ) : (
+            result.chart && (
+              <div>
+                <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
+                  16-place Prashna Kundali
+                </h3>
+                <div className="mt-2">
+                  <PrashnaKundaliChart chart={result.chart} />
+                </div>
+                <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
+              </div>
+            )
           )}
 
           {result.resultFigure && (
@@ -595,8 +597,7 @@ export default function NewPredictionPage() {
               )}
               {result.inqilabApplied && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  Re-cast with Inqilab: the Mother Figures above were derived from the first chart (H1 = H13 + H1, H2 = H14 + H4,
-                  H3 = H15 + H7, H4 = H16 + H10).
+                  Read from the new 16 Shakals after Inqilab (new H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10).
                 </p>
               )}
               <div className="mt-1 flex items-center gap-3">
