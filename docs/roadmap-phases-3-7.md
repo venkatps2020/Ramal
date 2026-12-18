@@ -9,7 +9,12 @@ contents below are rebuilt from the notes' own structure (section numbers refer 
 it is built. Standing rules apply throughout: the notes override every other source, the Final Ramal book fills the
 notes' gaps, English only on screen, every answer shows its working and its source.
 
-## Phase 3: House pages
+## Phase 3: House pages -- DONE (2026-12-18)
+
+Built: `/houses` index with the 3.5 cheat sheet; `/houses/1`-`/houses/16` with tabs for the classical rules on a chart,
+the notes' house section, the 50 questions ("Ask this" opens New Prediction set up) and the scenarios and relatives.
+All 101 classical rules computed and read against the Final book. Details in CLAUDE.md.
+
 
 One page per house (1 to 16) gathering everything the notes say about it, reachable from the house picker, the
 result and the Reference.

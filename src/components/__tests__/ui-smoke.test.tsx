@@ -8,6 +8,8 @@ import PrastarPanel from "@/components/PrastarPanel";
 import WitnessHousePanel from "@/components/WitnessHousePanel";
 import HouseCombobox from "@/components/HouseCombobox";
 import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
+import HousePageView from "@/components/HousePageView";
+import HousesIndex from "@/app/houses/page";
 import DiceEntry, { applyDie } from "@/components/DiceEntry";
 import HistorySummary from "@/components/HistorySummary";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
@@ -72,6 +74,16 @@ describe("new UI renders", () => {
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="5.9" chart={chart} />)).toContain('data-testid="bracket-tool"');
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="5.17" chart={chart} />)).toContain('data-testid="dob-tool"');
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="11.16" chart={chart} />)).toContain("Lucky colour:");
+  });
+  it("House pages: index lists 16 houses; a house page shows its classical rules on a chart", () => {
+    const idx = renderToStaticMarkup(<HousesIndex />);
+    for (let h = 1; h <= 16; h++) expect(idx).toContain(`href="/houses/${h}"`);
+    const h5 = renderToStaticMarkup(<HousePageView house={5} />);
+    expect(h5).toContain("Classical rules (16)");
+    expect(h5).toContain('data-testid="rule-5.14"');
+    const h13 = renderToStaticMarkup(<HousePageView house={13} />);
+    expect(h13).toContain("About the house");
+    expect(h13).not.toContain("Classical rules");
   });
   it("Relationship directory lists all 124 rows and the Reference page has the tab", () => {
     const html = renderToStaticMarkup(<RelationshipDirectory />);

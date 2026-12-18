@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/new-prediction", label: "New Prediction" },
+  { href: "/houses", label: "Houses" },
   { href: "/reference", label: "Reference" },
 ];
 
@@ -49,7 +50,7 @@ export default function Navbar() {
             <span className="block text-[11px] uppercase tracking-[0.18em] text-white/70">Prashna Kundali</span>
           </span>
         </Link>
-        <div className="flex items-center gap-1 text-sm">
+        <div className="flex w-full flex-wrap items-center gap-1 text-sm sm:w-auto">
           {LINKS.map((l) => {
             const active = l.href === "/" ? pathname === "/" : pathname?.startsWith(l.href);
             return (
@@ -57,7 +58,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3.5 py-1.5 font-medium transition ${
+                className={`rounded-full px-2.5 py-1.5 font-medium transition sm:px-3.5 ${
                   active ? "bg-white text-indigo-700 shadow" : "text-white/85 hover:bg-white/15 hover:text-white"
                 }`}
               >
@@ -69,7 +70,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="ml-2 rounded-full border border-white/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/15"
+            className="ml-auto rounded-full border border-white/30 sm:ml-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/15"
           >
             {dark ? "Light" : "Dark"}
           </button>

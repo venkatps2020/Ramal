@@ -23,7 +23,7 @@ const STEPS = [
 
 const REFERENCE = [
   { title: "Sthir Kundali", text: "The 16 fixed figures with lord, sign, element and direction." },
-  { title: "Houses", text: "What each house governs and how it is read." },
+  { title: "Houses", text: "A page per house: meanings, techniques and classical rules on your chart.", href: "/houses" },
   { title: "Timings", text: "Timing tables for every figure and place." },
   { title: "Relationships", text: "124 relatives mapped to their houses." },
 ];
@@ -82,7 +82,7 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {REFERENCE.map((r) => (
-            <Link key={r.title} href="/reference" className="card block transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link key={r.title} href={"href" in r && r.href ? r.href : "/reference"} className="card block transition hover:-translate-y-0.5 hover:shadow-md">
               <h3 className="font-semibold text-indigo-700 dark:text-indigo-300">{r.title}</h3>
               <p className="mt-1 text-sm text-black/60 dark:text-white/60">{r.text}</p>
             </Link>

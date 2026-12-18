@@ -83,6 +83,24 @@ procedure panel, scenario panel, Prastar answers, "How was this worked out?" exp
 witness-house note. History and CSV store method, formula, topic, picked question, scenario, Inqilab, gender.
 Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
+### House pages (Phase 3, 2026-12-18)
+- Routes: `/houses` (16 cards + notes 3.5 cheat sheet) and `/houses/[id]` (static, 1-16; `components/HousePageView.tsx`).
+  Tabs: Classical rules (houses 1-12), About the house, Questions (50), Scenarios & relationships. Navbar has "Houses".
+- Content: `scripts/extract-house-pages.py` -> `data/house-pages.ts` (generated; do not hand-edit): each house section's
+  sub-sections (metadata, significations, rules and techniques, character profile, classical-rules intro) as
+  paragraph / callout-box / table blocks (`components/PageBlocks.tsx`); for 13-16 the 9.3 profile and the 9.1 table;
+  `CLASSICAL_RULE_TEXT` (the 101 Q&A rules verbatim) and `CHEAT_SHEET`. The script fails on any Devanagari.
+- Classical rules: `data/house-rules.ts` (hand-encoded from the notes; selectors by figure id or nature/grade class;
+  multi-part rules; `cast: 2` parts need a second chart; tables; custom rules) and `engines/house-rules.ts`
+  (`readRule`). Each rule carries its Final book page and the result of reading it (`check`), shown on the page.
+  Rules already elsewhere reuse that code: 5.2 = Judgement R16, 7.11 = R26, 5.14 / 9.8 / 9.9 / 11.3 = book-lookups.
+- Chart for the readings: `?cast=a,b,c,d` (Cards 1-4), else the last calculated cast (`localStorage
+  ramal.lastCast`, saved by New Prediction), else 2,8,4,9; "Change the cast" on the page. New Prediction accepts
+  `?q=house.no`, `?s=scenarioIndex` and `?cast=` and links to the house page from the result and the house picker.
+- Book check results and open points: `docs/source-checks.md` section 6, `docs/decisions-pending.md` items 11-15.
+- Tests: `engines/__tests__/house-rules.test.ts` (coverage of all 101, notes-name cross-check, worked readings),
+  english-only and ui-smoke cover the pages; browser check 60/60.
+
 ### Visual design (2026-12-18, "more colourful, professional, user friendly")
 - Palette: indigo / violet primary (`indigo-600`, gradients to `violet-600` / `fuchsia-600`), saffron-to-rose brand
   mark, emerald for Yes and rock-solid, rose for No, amber for average grades. Soft gradient page background; dark
@@ -161,8 +179,8 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 52/52 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
-Playwright's Electron driver, including the ban and Inqilab flow: 9/9 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 60/60 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+Playwright's Electron driver, including the ban and Inqilab flow and a house page: 10/10 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing
 `method` and `formulaHouses` to `calculateQuestion`, so the page silently ignored the Direct method and every

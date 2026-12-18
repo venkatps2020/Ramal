@@ -157,6 +157,37 @@ await page.waitForTimeout(300);
   await shot("04c-bracketing");
 }
 
+// ---- House pages (Phase 3)
+{
+  const back = page.url();
+  await page.goto(BASE + "/houses");
+  await page.waitForLoadState("networkidle");
+  ok("houses index lists 16 houses", (await page.locator('a[href^="/houses/"]').count()) >= 16);
+  ok("houses index shows the cheat sheet", await has("Quick-scan cheat sheet"));
+  await page.goto(BASE + "/houses/5?cast=2,8,4,9");
+  await page.waitForLoadState("networkidle");
+  ok("house 5 page shows 16 classical rules", (await page.locator('[data-testid^="rule-5."]').count()) === 16);
+  const deity = await page.getByTestId("rule-5.14").innerText();
+  ok("house 5 rule 14 reads the deity from House 5", /Worship|Lord|Goddess/.test(deity) && /House 5 holds Jamaat/.test(deity), deity.split("\n").slice(1, 3).join(" / "));
+  await page.getByTestId("rule-5.13").getByRole("button", { name: "Record the second chart" }).click();
+  ok("second chart recorded for a two-chart rule", /Second chart:/.test(await page.getByTestId("rule-5.13").innerText()));
+  await page.getByRole("button", { name: "About the house" }).click();
+  ok("house page about tab shows the notes' metadata", await has("Core Metadata"));
+  await page.getByRole("button", { name: /^Questions \(50\)$/ }).click();
+  await page.getByRole("link", { name: "Ask this" }).first().click();
+  await page.waitForURL(/new-prediction/);
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(500);
+  ok("Ask this opens New Prediction with the question set", (await has("Selected:")) && (await has("House 5 question 1")));
+  await shot("04d-house-page");
+  await page.goto(BASE + "/houses/14");
+  await page.waitForLoadState("networkidle");
+  ok("witness house page has profile and no classical rules", (await has("Character profile of Shakal #14")) && !(await has("Classical rules (")));
+  await page.goto(back);
+  await page.waitForLoadState("networkidle");
+  for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await page.getByLabel(`Card ${i + 1}`, { exact: true }).selectOption(v);
+}
+
 // witness house 14 via combobox
 const combo = page.getByRole("combobox", { name: /Search by keyword/ });
 await combo.click();

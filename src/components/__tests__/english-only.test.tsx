@@ -22,6 +22,12 @@ import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { PRASTARS } from "@/lib/data/prastar";
 import { FIGURES } from "@/lib/data/figures";
+import HousesIndex from "@/app/houses/page";
+import HousePageView from "@/components/HousePageView";
+import PageBlocks from "@/components/PageBlocks";
+import { CHEAT_SHEET, CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
+import { CLASSICAL_RULES } from "@/lib/data/house-rules";
+import { readRule } from "@/lib/engines/house-rules";
 
 // Owner ruling 2026-12-18: English only on screen. No Devanagari character may reach any rendered view.
 const DEV = /[\u0900-\u097F]/;
@@ -63,5 +69,21 @@ describe("no Hindi on screen", () => {
     for (const p of PRASTARS) for (const a of p.answers) expect(DEV.test(a), `Prastar ${p.number}: ${a}`).toBe(false);
     for (const q of NOTES_QUESTIONS) expect(DEV.test(q.topic + q.question + q.rule), `${q.house}.${q.no}`).toBe(false);
     for (const s of NOTES_SCENARIOS) expect(DEV.test(s.scenario + s.rule + s.witness + s.final)).toBe(false);
+  });
+  it("house pages: index, every house, every notes section and every classical rule reading", () => {
+    noHindi(renderToStaticMarkup(<HousesIndex />), "houses index");
+    noHindi(renderToStaticMarkup(<PageBlocks blocks={CHEAT_SHEET} />), "cheat sheet");
+    for (let h = 1; h <= 16; h++) {
+      noHindi(renderToStaticMarkup(<HousePageView house={h} />), `house page ${h}`);
+      for (const sec of HOUSE_PAGES[h].subsections) noHindi(renderToStaticMarkup(<PageBlocks blocks={sec.blocks} />), `house ${h} ${sec.title}`);
+    }
+    for (const [k, t] of Object.entries(CLASSICAL_RULE_TEXT)) expect(DEV.test(t.join(" ")), k).toBe(false);
+    for (const d of [[2, 8, 4, 9], [3, 6, 10, 12], [5, 5, 11, 14], [16, 15, 9, 8]] as [number, number, number, number][]) {
+      const { chart } = buildPrashnaKundali(d);
+      for (const r of CLASSICAL_RULES) {
+        const out = readRule(r, chart, { second: chart });
+        expect(DEV.test([...out.working, ...out.lines.map((l) => l.text), r.question, r.check, r.advice ?? ""].join(" ")), r.key).toBe(false);
+      }
+    }
   });
 });

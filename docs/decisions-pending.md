@@ -1,7 +1,7 @@
 # Decisions pending (owner)
 
 Open questions where the sources are silent, disagree, or need an owner ruling. Until decided, the app does what the
-"Current behaviour" column says. Last updated 2026-12-18.
+"Current behaviour" column says. Last updated 2026-12-18 (Phase 3).
 
 ## Needs a ruling
 
@@ -11,6 +11,10 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 2 | Judgement items 15 and 16, children | Item 16 checks "children promised" with the notes' rule (5.2.7 Q1: House 5 entering/fixed figure, or Lahyan). Item 15 ("Will there be a child?") still uses Ramal-jyotish: House 5 + (H1 + H7) entering/fixed. They can disagree on the same chart. Switch item 15 to the notes' rule? | Item 15 on Ramal-jyotish; item 16 on the notes. | `engines/judgement.ts` R15, R16 |
 | 3 | Workbook cell P31 Q31 | The workbook still has the old text ("...whatever item you trade in [will bring loss]."). Fix it in the workbook? | The extraction script applies the correction, so the app shows the corrected text. | `scripts/data/prastar-corrections.json`, sheet "Prastar 31", cell C36 |
 
+| 11 | Classical rule 7.2, second marriage (man) | Both the notes and Final book p. 334 test "(1) + (2)" alongside H1 + H7 and H1 + H12. It may be a misprint for (1) + (12). | Follows the text as printed: H1 + H2. | `data/house-rules.ts` 7.2 |
+| 12 | Classical rule 10.3, government approval | Final book p. 342 reads H1 + H3; the notes write "1st and 3rd [or 10th]". | Shows H1 + H3, then H1 + H10 as the alternative. | `data/house-rules.ts` 10.3 |
+| 13 | Classical rule 5.8, child's gender | Rule covers masculine, feminine and neuter figures; five figures have mixed genders (e.g. Neutral/Male). | Reports the mixed gender and the figure's leaning. | `engines/house-rules.ts` CHILD_GENDER |
+
 ## Source gaps (app reports them; confirm or supply a value)
 
 | # | Topic | Gap | Current behaviour |
@@ -19,6 +23,9 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 5 | Today's forecast (H9.9) | Neither the notes (5.3.6 Q8) nor Final book p. 341 has a day line for Farha (#5). The Jamaat line ("happiness from children") may belong to Farha. | Farha: "no reading in the sources"; the Jamaat line stays on Jamaat as printed. |
 | 6 | Deity (H9.4) | The notes skip Utpatul Kharij. The book's line in that position (p. 330) names Hanumanji but is labelled Utpatul Dakhil. | Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes). |
 | 7 | Deity (H9.4) | The question bank puts this under House 9 ("Planet Lord Lookup"), but both deity tables read House 5. | Reads House 5. |
+
+| 14 | Classical rules: figures not covered | Several rules name no reading for some figures (e.g. 1.1 Jamaat, Ijjatama, Tareekh; 1.3 a repeat in House 7; 7.1 Farha, Tareekh; 7.8 and 9.4 Naki; 10.1 job type for Jamaat, Utpatul Kharij, Naki). Both sources agree. | "The rule gives no reading" for that figure. |
+| 15 | Classical rules: book prints a partial name | The book prints "Nusratul" without Kharij/Dakhil in 2.8, 7.3 and 9.5, and drops the 7th house in 7.6. | Follows the notes' reading (Dakhil; 7th). |
 
 ## Derived rules to confirm (no rule in any source)
 

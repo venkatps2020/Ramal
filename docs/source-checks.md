@@ -63,3 +63,20 @@ them (`SOURCE_DIRECT`) and the Ramal-jyotish methods are dropped.
 
 Ramal-jyotish p. 15 (item 16) used a different method and different counts (Sun 4, Moon 5, Venus 6); p. 16 (item 26)
 is a tattva count that always totals 64. Both are superseded by the notes.
+
+## 6. Classical Prashna Samooh rules, notes vs Final book (Phase 3, 2026-12-18)
+All 101 rules (notes x.y.6 / x.y.7) were read on the Final book's page images, pp. 318-349. The figure lists agree for
+every rule except where the book prints a partial or missing name. Each rule's `check` field in
+`src/lib/data/house-rules.ts` gives the page and the finding; the app shows it under every rule.
+
+Differences found (the notes are followed in every case):
+- 1.4 lucky day: the book prints Venus's remainder as a second "3"; the notes give 5.
+- 2.8, 7.3, 9.5: the book prints "Nusratul" alone; the notes read Nusratul Dakhil.
+- 7.6 divorce: the book drops the second house ("1 and [ ] house"); the notes read the 7th.
+- 10.3 government approval: the book reads H1 + H3; the notes add "[or 10th]" (app shows both).
+- 11.4 help: the book says "other figures" give a friend; the notes say "other auspicious figures".
+- 9.4 gemstone: the book lists Utpatul Kharij twice (Pukhraj, then Gomed); the notes give both.
+- 7.2 second marriage (man): both print "(1) + (2)"; possibly (1) + (12) (pending, decisions-pending item 11).
+
+An automated test (`engines/__tests__/house-rules.test.ts`) checks that every figure named in each rule's notes text
+is in the encoded lists and that the lists name no other figure.

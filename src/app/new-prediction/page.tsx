@@ -21,7 +21,10 @@ import ScenarioPanel from "@/components/ScenarioPanel";
 import WitnessHousePanel from "@/components/WitnessHousePanel";
 import { isWitnessHouse } from "@/lib/witness-houses";
 import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
-import type { QuestionSetup } from "@/lib/question-search";
+import { scenarioSetupToQuestion, type QuestionSetup } from "@/lib/question-search";
+import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
+import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
+import Link from "next/link";
 import HistorySummary from "@/components/HistorySummary";
 import Explain from "@/components/Explain";
 import ChartExplanation from "@/components/ChartExplanation";
@@ -127,6 +130,23 @@ export default function NewPredictionPage() {
 
   useEffect(() => {
     setHistory(loadHistory());
+    // Links from the house pages: ?q=house.no (a notes question), ?s=index (a scenario), ?cast=a,b,c,d (Cards 1-4).
+    const params = new URLSearchParams(window.location.search);
+    const cast = (params.get("cast") ?? "").split(",").map(Number);
+    if (cast.length === 4 && cast.every((x) => Number.isInteger(x) && x >= 1 && x <= 16)) setFigureIds(cast as [number, number, number, number]);
+    const qk = params.get("q");
+    const q = qk ? NOTES_QUESTIONS.find((x) => `${x.house}.${x.no}` === qk) : undefined;
+    if (q)
+      applySetup({ label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${q.no}` });
+    const si = params.get("s");
+    if (si !== null && /^\d+$/.test(si)) {
+      try {
+        applySetup(scenarioSetupToQuestion(Number(si)));
+      } catch {
+        // unknown scenario index: ignore
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -247,6 +267,7 @@ export default function NewPredictionPage() {
     });
     setResult(r);
     setRunId((n) => n + 1);
+    window.localStorage.setItem(LAST_CAST_KEY, r.motherFigureIds.join(","));
     setCalculatedInputs({ figureIds: r.motherFigureIds, questionHouse, questionType, method, formulaHouses, topicNo, questionKey, scenarioIndex, questionLabel: pickedLabel, shortTiming, gender });
     setTraceOpen(false);
     setHistory(
@@ -417,7 +438,10 @@ export default function NewPredictionPage() {
               className="mt-1 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20"
             >
               {houseDetailOpen ? "Hide house detail" : "Show house detail"}
-            </button>
+            </button>{" "}
+            <Link href={`/houses/${questionHouse}`} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
+              Open the House {questionHouse} page
+            </Link>
             {houseDetailOpen &&
               (isWitnessHouse(questionHouse) ? (
                 <WitnessHousePanel houseId={questionHouse} />
@@ -551,6 +575,9 @@ export default function NewPredictionPage() {
           </div>
 
           <div className="flex flex-wrap gap-2 print:hidden">
+            <Link href={`/houses/${calculatedInputs!.questionHouse}?cast=${calculatedInputs!.figureIds.join(",")}`} className="btn-secondary">
+              House {calculatedInputs!.questionHouse} page with this chart
+            </Link>
             <button type="button" onClick={exportCsv} className="btn-secondary">
               Download CSV
             </button>
