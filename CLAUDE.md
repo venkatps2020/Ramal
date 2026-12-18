@@ -223,7 +223,10 @@ below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4
 
 ### Not finished
 - Owner decisions, source gaps and derived rules awaiting confirmation: `docs/decisions-pending.md` (keep it current
-  when a ruling arrives or a new gap is found).
+  when a ruling arrives or a new gap is found). After editing it, run `python3 scripts/extract-decisions.py` and
+  rebuild the desktop app (`npm run electron:install`) so Reference > Sources matches.
+  As of 2026-12-18: needs a ruling 1, 2, 3, 11, 12, 13, 16, 17, 18, 23; source gaps 4-7, 14, 15; derived rules to
+  confirm 8-10; not built: spreadsheet import.
 
 ### Prastar answers: full read done (2026-12-18)
 All 128 Prastars x 31 answers (3,968) read against the Hindi typeset edition (Prastars 7-128 by a parallel
