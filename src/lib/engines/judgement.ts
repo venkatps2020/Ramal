@@ -43,8 +43,9 @@ import type { Figure, FigureNature, FigurePattern, PrashnaChart } from "@/lib/ty
 // Classification primitives
 // ---------------------------------------------------------------------------
 
-const SHUBH_LEVELS = new Set(["Very Auspicious", "Auspicious", "Moderately Auspicious"]);
-const ASHUBH_LEVELS = new Set(["Inauspicious", "Very Inauspicious", "Moderately Inauspicious"]);
+// Wording follows Ramal_Shastra_Notes_Final.docx section 2.1 ("Extremely ..." / "Moderate").
+const SHUBH_LEVELS = new Set(["Extremely Auspicious", "Auspicious", "Moderately Auspicious"]);
+const ASHUBH_LEVELS = new Set(["Inauspicious", "Extremely Inauspicious", "Moderately Inauspicious"]);
 
 /** SOURCE_DERIVED bucketing of the workbook's 6-level Auspiciousness scale into shubh/ashubh/neutral. */
 export function sthirFigureFor(pattern: FigurePattern): Figure | null {

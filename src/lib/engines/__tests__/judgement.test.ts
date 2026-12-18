@@ -23,7 +23,7 @@ describe("classification primitives", () => {
       const shubh = isShubh(f.pattern);
       const ashubh = isAshubh(f.pattern);
       expect(shubh && ashubh).toBe(false); // never both
-      if (f.auspiciousness === "Medium") {
+      if (f.auspiciousness === "Moderate") {
         expect(shubh).toBe(false);
         expect(ashubh).toBe(false);
       }

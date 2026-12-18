@@ -1,0 +1,65 @@
+[
+ {
+  "prastar": 6,
+  "question": 15,
+  "old": "If they arrive by Sunday it is good; otherwise, a wait of 1 month and 30 days is unavoidable.",
+  "new": "If they arrive by Sunday it is good; otherwise, a wait of 1 month and 20 days is unavoidable.",
+  "evidence": "Hindi scan (Ramal Jyotis Sangraha.pdf p.18, right page, row 15): '1 माह 20 दिन'. English said 30 days."
+ },
+ {
+  "prastar": 92,
+  "question": 20,
+  "old": "That person is dark-complexioned; if not caught by Saturday, will be caught after 30 days.",
+  "new": "That person is dark-complexioned; if not caught by Saturday, will be caught after 36 days.",
+  "evidence": "Hindi scan (p.191, left page, row 20): '36 दिन पश्चात'. English said 30 days."
+ },
+ {
+  "prastar": 95,
+  "question": 15,
+  "old": "If found within a few days, good; otherwise will return after some months.",
+  "new": "If they do not come within 2 months and 6 days, they will return after 3 months.",
+  "evidence": "Hindi scan (p.196, right page, row 15): 'यदि 2 माह 6 दिन में न आया तो 3 माह पश्चात आयेगा'. English had dropped both numbers."
+ },
+ {
+  "prastar": 96,
+  "question": 18,
+  "old": "Happy at destination; if not arrived soon, will return within 2 months.",
+  "new": "Happy at the destination; if they do not come soon, they will return within 2 months and 4 days.",
+  "evidence": "Hindi scan (p.199, left page, row 18) shows '2 माह [digit hidden in the binding] दिन'; the typeset Hindi edition (Final book p.237) gives 4. English had dropped the days."
+ },
+ {
+  "prastar": 46,
+  "question": 21,
+  "old": "What was lent will not be returned, rather they will ask for more; if indebted, it will be repaid after 4 months.",
+  "new": "What was lent will not be returned, rather they will ask for more; if indebted, it will be repaid after 6 months.",
+  "evidence": "Typeset Hindi edition p.187 row 21 reads '6 माह' clearly (the scan's digit is hidden in the binding). English said 4 months."
+ },
+ {
+  "prastar": 80,
+  "question": 18,
+  "old": "Is happy at destination; if not arrived by Thursday, some news will arrive within 10 days.",
+  "new": "Is happy at destination; if not arrived by Thursday, some news will arrive within 71 days.",
+  "evidence": "Typeset Hindi edition p.221 row 18 reads '71 दिन के अन्दर' clearly (scan digit hidden in the binding). English said 10 days."
+ },
+ {
+  "prastar": 57,
+  "question": 26,
+  "old": "Incidents of violence and bloodshed will be excessive, 3 [?] livestock will be, meat will remain cheap.",
+  "new": "Incidents of violence and bloodshed will be excessive, livestock will be abundant, meat will remain cheap.",
+  "evidence": "Typeset Hindi edition p.198 row 26: no number; English had a stray '3 [?]'."
+ },
+ {
+  "prastar": 18,
+  "question": 25,
+  "old": "Cheerful and prays for you at all times, and there will be no one else.",
+  "new": "Cheerful and prays for you at all times, and there will be no benefit.",
+  "evidence": "Typeset Hindi edition p.159 row 25: 'प्रसन्नचित्त एवं हर समय तुम्हारे लिए प्रार्थना करती है, और कोई लाभ नहीं होगा'. English said 'there will be no one else'."
+ },
+ {
+  "prastar": 54,
+  "question": 10,
+  "old": "You are becoming restless; meeting them is difficult—if met by Wednesday night it is good, otherwise will be found after a very long time.",
+  "new": "You are becoming restless; meeting them is difficult - if met by Sunday it is good, otherwise will be found after a very long time.",
+  "evidence": "Typeset Hindi edition p.195 row 10: 'यदि रविवार तक मिला तो ठीक'. English said Wednesday night."
+ }
+]

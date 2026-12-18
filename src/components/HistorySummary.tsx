@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FIGURES } from "@/lib/data/figures";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
+import { describeEntry } from "@/lib/question-description";
 import type { HistoryEntry } from "@/lib/history";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -71,6 +72,9 @@ export default function HistorySummary({ entries, onClear }: { entries: HistoryE
                   {entry.sthanBali && " · Sthan Bali"}
                   {entry.timingSummary && ` · ${entry.timingSummary}`}
                 </p>
+                {describeEntry(entry).length > 0 && (
+                  <p className="mt-0.5 text-xs text-black/50 dark:text-white/50">{describeEntry(entry).join(" · ")}</p>
+                )}
               </li>
             );
           })}

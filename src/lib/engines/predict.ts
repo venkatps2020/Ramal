@@ -5,6 +5,7 @@ import { buildPrashnaKundali } from "@/lib/engines/kundali";
 import { calculateQuestion } from "@/lib/engines/prediction";
 import { computeTiming } from "@/lib/engines/timing";
 import { computeQuickDuration } from "@/lib/engines/quick-duration";
+import { inqilabMotherFigureIds, inqilabSteps } from "@/lib/engines/inqilab";
 import { FIGURES } from "@/lib/data/figures";
 import type { AgamNirgam, PredictionInput, PredictionResult, TraceStep } from "@/lib/types";
 
@@ -16,6 +17,10 @@ function figureLabel(id: number): string {
 export function runPrediction(input: PredictionInput): PredictionResult {
   const trace: TraceStep[] = [];
   const { draw, questionHouse, questionType } = input;
+  let motherFigureIds = draw.figureIds;
+  let inqilabApplied = false;
+  let originalChart: PredictionResult["originalChart"] = null;
+  let steps: PredictionResult["inqilabSteps"] = [];
 
   trace.push({
     label: "Four Mother Figures drawn",
@@ -23,7 +28,24 @@ export function runPrediction(input: PredictionInput): PredictionResult {
     inputs: { figureIds: draw.figureIds },
   });
 
-  const { chart, status: kundaliStatus } = buildPrashnaKundali(draw.figureIds);
+  let built = buildPrashnaKundali(motherFigureIds);
+  if (input.inqilab) {
+    // Notes section 2.4 rule 4: H1=H13+H1, H2=H14+H4, H3=H15+H7, H4=H16+H10, then expand the chart again.
+    originalChart = built.chart;
+    steps = inqilabSteps(built.chart);
+    motherFigureIds = inqilabMotherFigureIds(built.chart);
+    inqilabApplied = true;
+    trace.push({
+      label: "Inqilab re-cast",
+      detail:
+        "New Mother Figures: H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10 -> " +
+        motherFigureIds.map((id) => figureLabel(id)).join(", ") +
+        ". Places 5-16 are expanded again from these.",
+      inputs: { figureIds: motherFigureIds },
+    });
+    built = buildPrashnaKundali(motherFigureIds);
+  }
+  const { chart, status: kundaliStatus } = built;
 
   trace.push({
     label: "Places 1-8 constructed",
@@ -46,6 +68,11 @@ export function runPrediction(input: PredictionInput): PredictionResult {
   if (kundaliStatus !== "OK") {
     return {
       status: kundaliStatus,
+      formulaHouses: [],
+      motherFigureIds,
+      inqilabApplied,
+      originalChart,
+      inqilabSteps: steps,
       sthanBali: false,
       questionHouseFigure: null,
       house1Figure: null,
@@ -57,13 +84,20 @@ export function runPrediction(input: PredictionInput): PredictionResult {
     };
   }
 
-  if (questionHouse < 1 || questionHouse > 12) {
+  const housesToCheck = [questionHouse, ...(input.formulaHouses ?? [])];
+  const badHouse = housesToCheck.find((h) => !Number.isInteger(h) || h < 1 || h > 16);
+  if (badHouse !== undefined) {
     trace.push({
       label: "Question house validation failed",
-      detail: `House ${questionHouse} is outside the valid 1-12 range for a practitioner question.`,
+      detail: `House ${badHouse} is outside the valid 1-16 range.`,
     });
     return {
       status: "CALCULATION_ERROR",
+      formulaHouses: [],
+      motherFigureIds,
+      inqilabApplied,
+      originalChart,
+      inqilabSteps: steps,
       sthanBali: false,
       questionHouseFigure: null,
       house1Figure: null,
@@ -94,19 +128,35 @@ export function runPrediction(input: PredictionInput): PredictionResult {
     output: { sthanBali: judgement.sthanBali },
   });
 
-  trace.push({
-    label: "Agam/Nirgam judgement",
-    detail: judgement.sthanBali
-      ? "Skipped -- already decided by Sthan Bali."
-      : `Question type ${questionType}; result figure is Type ${judgement.resultType ?? "unknown"} ` +
-        `(first symbol "${judgement.resultFigure[0]}"). ` +
-        (questionType === judgement.resultType
-          ? `${questionType === "AGAM" ? "Agam" : "Nirgam"} question, ${judgement.resultType.toLowerCase()}-type result -> YES.`
-          : `${questionType === "AGAM" ? "Agam" : "Nirgam"} question, ${judgement.resultType?.toLowerCase() ?? "opposite"}-type ` +
-            `result -> NO.`),
-    output: { status: judgement.status, resultType: judgement.resultType },
-  });
-
+  if (judgement.judgedBy === "WITNESS") {
+    trace.push({
+      label: "Witness judgement",
+      detail:
+        `House ${questionHouse} is a witness (Sakshi) house read directly. Witness houses confirm the houses they support ` +
+        `and are judged by auspiciousness, not by Agam/Nirgam (notes 9.1). ` +
+        (judgement.sthanBali
+          ? "Its own Sthir figure sits there (Sthan Bali), so it is strong: YES."
+          : judgement.witnessQuality === "SHUBH"
+            ? "The figure is auspicious, so the result is rock-solid: YES."
+            : judgement.witnessQuality === "ASHUBH"
+              ? "The figure is inauspicious, so the result is shaky: NO."
+              : "The figure is moderate, so the result is average and not confirmed: NO."),
+      output: { status: judgement.status, witnessQuality: judgement.witnessQuality },
+    });
+  } else {
+    trace.push({
+      label: "Agam/Nirgam judgement",
+      detail: judgement.sthanBali
+        ? "Skipped -- already decided by Sthan Bali."
+        : `Question type ${questionType}; result figure is Type ${judgement.resultType ?? "unknown"} ` +
+          `(first symbol "${judgement.resultFigure[0]}"). ` +
+          (questionType === judgement.resultType
+            ? `${questionType === "AGAM" ? "Agam" : "Nirgam"} question, ${judgement.resultType.toLowerCase()}-type result -> YES.`
+            : `${questionType === "AGAM" ? "Agam" : "Nirgam"} question, ${judgement.resultType?.toLowerCase() ?? "opposite"}-type ` +
+              `result -> NO.`),
+      output: { status: judgement.status, resultType: judgement.resultType },
+    });
+  }
   const timing = computeTiming(judgement.resultFigure, chart);
   const timingPerPlaceInline = timing.matches
     .map((m) => `place ${m.place}: ${m.years}y ${m.months}m ${m.days}d`)
@@ -151,7 +201,14 @@ export function runPrediction(input: PredictionInput): PredictionResult {
 
   return {
     status: judgement.status,
+    formulaHouses: judgement.formulaHouses,
+    motherFigureIds,
+    inqilabApplied,
+    originalChart,
+    inqilabSteps: steps,
     sthanBali: judgement.sthanBali,
+    judgedBy: judgement.judgedBy,
+    witnessQuality: judgement.witnessQuality,
     questionHouseFigure: judgement.questionHouseFigure,
     house1Figure: judgement.house1Figure,
     resultFigure: judgement.resultFigure,

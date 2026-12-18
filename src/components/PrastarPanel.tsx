@@ -1,0 +1,74 @@
+"use client";
+import { useState } from "react";
+import FigureGlyph from "@/components/FigureGlyph";
+import Explain from "@/components/Explain";
+import { explainPrastar } from "@/lib/explain";
+import { prastarForChart } from "@/lib/engines/prastar";
+import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
+import { WITHHELD_NOTICE, WITHHELD_SANGRAHA_TOPICS } from "@/lib/data/sangraha-topic-map";
+import type { FigurePattern, PrashnaChart } from "@/lib/types";
+
+const toPattern = (s: string) => s.split("") as FigurePattern;
+
+/** The classic 31-question answers for the Prastar this chart falls on (Ramal Jyotish Sangraha). */
+export default function PrastarPanel({ chart, highlightTopic }: { chart: PrashnaChart; highlightTopic: number | null }) {
+  const prastar = prastarForChart(chart);
+  const [open, setOpen] = useState(false);
+  if (!prastar) {
+    return <p className="text-sm text-black/60 dark:text-white/60">No Prastar matches this chart.</p>;
+  }
+  const withheld = (no: number) => (WITHHELD_SANGRAHA_TOPICS as readonly number[]).includes(no);
+  const highlighted = highlightTopic ? SANGRAHA_QUESTIONS.find((q) => q.no === highlightTopic) : null;
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+      >
+        {open ? "Hide Prastar answers" : `Show Prastar answers (Prastar ${prastar.number} of 128)`}
+      </button>
+      <p className="mt-1 text-xs text-black/45 dark:text-white/45 print:hidden">
+        The classic answers to 31 questions for the chart these figures fall on (Places 14, 15 and 13).
+      </p>
+      <Explain lines={explainPrastar(chart, prastar.number)} label="How was the Prastar found?" />
+      {highlighted && !open && (
+        <p className="mt-2 text-sm">
+          <span className="font-medium">{highlighted.topic}:</span>{" "}
+          {withheld(highlighted.no) ? WITHHELD_NOTICE : prastar.answers[highlighted.no - 1]}
+        </p>
+      )}
+      {open && (
+        <div className="mt-3 space-y-3">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            {([["Figure 14", prastar.fig14], ["Figure 15", prastar.fig15], ["Figure 13", prastar.fig13]] as const).map(
+              ([label, p]) => (
+                <span key={label} className="flex items-center gap-1.5 rounded border border-black/10 px-2 py-1 dark:border-white/10">
+                  <FigureGlyph pattern={toPattern(p)} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+                  {label}
+                </span>
+              )
+            )}
+          </div>
+          <ol className="space-y-2">
+            {SANGRAHA_QUESTIONS.map((q) => (
+              <li
+                key={q.no}
+                className={`rounded border p-2 text-sm ${
+                  q.no === highlightTopic
+                    ? "border-[#3b4a6b]/50 bg-[#3b4a6b]/5 dark:border-[#93a6d8]/50 dark:bg-[#93a6d8]/10"
+                    : "border-black/10 dark:border-white/10"
+                }`}
+              >
+                <div className="text-xs font-medium text-black/60 dark:text-white/60">
+                  {q.no}. {q.topic} -- {q.fullQuestion}
+                </div>
+                <div className="mt-0.5">{withheld(q.no) ? WITHHELD_NOTICE : prastar.answers[q.no - 1]}</div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  );
+}

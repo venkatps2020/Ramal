@@ -6,8 +6,9 @@ import FigureExplorer from "@/components/FigureExplorer";
 import HouseExplorer from "@/components/HouseExplorer";
 import TimingsChart from "@/components/TimingsChart";
 import GlossaryTable from "@/components/GlossaryTable";
+import RelationshipDirectory from "@/components/RelationshipDirectory";
 
-const TABS = ["Stihir Kundali", "Figures", "Houses", "Timings", "Glossary"] as const;
+const TABS = ["Stihir Kundali", "Figures", "Houses", "Timings", "Relationships", "Glossary"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function ReferencePage() {
@@ -19,7 +20,7 @@ export default function ReferencePage() {
         <h1 className="font-display text-2xl font-semibold tracking-tight">Reference</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
           Static reference material: the 16 canonical figures, the 12 houses, the Timings
-          lookup tables, and the glossary.
+          lookup tables, the 124-relationship directory, and the glossary.
         </p>
       </div>
 
@@ -44,6 +45,7 @@ export default function ReferencePage() {
       {tab === "Figures" && <FigureExplorer />}
       {tab === "Houses" && <HouseExplorer />}
       {tab === "Timings" && <TimingsChart />}
+      {tab === "Relationships" && <RelationshipDirectory />}
       {tab === "Glossary" && <GlossaryTable />}
     </div>
   );

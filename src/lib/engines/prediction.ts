@@ -30,7 +30,18 @@ export interface JudgementResult {
   questionHouseFigure: FigurePattern;
   house1Figure: FigurePattern;
   resultFigure: FigurePattern;
+  /** Houses whose figures were added (tier by tier) to form resultFigure; a single house means a Direct read. */
+  formulaHouses: number[];
   sthanBali: boolean;
+  /**
+   * How the Yes/No was decided. AGAM_NIRGAM: the standard test on the result's first symbol. WITNESS: a direct read of
+   * a Sakshi house (13-16), judged by the figure's auspiciousness -- notes 9.1 ("If auspicious, positive result is
+   * rock-solid; if inauspicious, shaky/average"), Final book pp. 71-80 and Ramal-jyotish p. 1 describe the witness
+   * houses only as confirming their trikona houses, never as Agam/Nirgam questions.
+   */
+  judgedBy: "AGAM_NIRGAM" | "WITNESS";
+  /** For WITNESS judgements: Shubh, Ashubh or Moderate (the figure's auspiciousness class). */
+  witnessQuality: "SHUBH" | "ASHUBH" | "MODERATE" | null;
   /** The Agam/Nirgam Type of the Stihir Kundali figure the result matches, when found. */
   resultType: AgamNirgam | null;
   status: Extract<AnswerStatus, "YES" | "NO">;
@@ -41,38 +52,88 @@ export function resultNature(resultFigure: FigurePattern): AgamNirgam | null {
   return FIGURES.find((f) => patternsEqual(f.pattern, resultFigure))?.type ?? null;
 }
 
-/** House 5 is exempt from the House-1 addition (Prediction!D42 IF branch, spec §14 priority 3). */
+export type QuestionMethodChoice = "AUTO" | "ADD_H1" | "DIRECT";
+
+// Auspiciousness classes, wording from notes section 2.1 (same sets as judgement.ts).
+const SHUBH = new Set(["Extremely Auspicious", "Auspicious", "Moderately Auspicious"]);
+const ASHUBH = new Set(["Inauspicious", "Extremely Inauspicious", "Moderately Inauspicious"]);
+export function auspiciousnessClass(p: FigurePattern): "SHUBH" | "ASHUBH" | "MODERATE" {
+  const a = FIGURES.find((f) => patternsEqual(f.pattern, p))?.auspiciousness ?? "";
+  return SHUBH.has(a) ? "SHUBH" : ASHUBH.has(a) ? "ASHUBH" : "MODERATE";
+}
+
+/** True when the question is a direct read of a witness house (13-16 on its own, no House 1 added). */
+export function isWitnessRead(questionHouse: number, formulaHouses: number[]): boolean {
+  return questionHouse >= 13 && formulaHouses.length === 1 && formulaHouses[0] === questionHouse;
+}
+
+/**
+ * Houses combined for a question on `questionHouse`.
+ * Notes section 2.4 rule 5 / 9.1: Normal Ramal = Target House + House 1; House 5 is read directly (NEVER +1);
+ * the Sakshi (witness) houses 13-16 are read directly; Houses 3, 4, 6, 7, 8, 12 etc. have optional Direct
+ * techniques, selectable with `method`. A scenario `formulaHouses` list overrides everything.
+ */
+export function formulaFor(
+  questionHouse: number,
+  method: QuestionMethodChoice = "AUTO",
+  formulaHouses?: number[]
+): number[] {
+  if (formulaHouses && formulaHouses.length > 0) return [...formulaHouses];
+  if (questionHouse === 5) return [5];
+  if (method === "DIRECT") return [questionHouse];
+  if (method === "ADD_H1") return questionHouse === 1 ? [1, 1] : [questionHouse, 1];
+  return questionHouse >= 13 ? [questionHouse] : [questionHouse, 1];
+}
+
 export function calculateQuestion(
   questionHouse: number,
   questionType: AgamNirgam,
-  chart: PrashnaChart
+  chart: PrashnaChart,
+  options: { method?: QuestionMethodChoice; formulaHouses?: number[] } = {}
 ): JudgementResult {
+  const formulaHouses = formulaFor(questionHouse, options.method, options.formulaHouses);
+  for (const h of [questionHouse, ...formulaHouses]) {
+    if (!chart[h]) throw new Error(`House out of range: ${h}`);
+  }
   const questionHouseFigure = chart[questionHouse];
   const house1Figure = chart[1];
-
-  const resultFigure: FigurePattern =
-    questionHouse === 5 ? questionHouseFigure : addFigure(questionHouseFigure, house1Figure);
-
+  const resultFigure = formulaHouses.map((h) => chart[h]).reduce((acc, f) => addFigure(acc, f));
   const sthirFigure = FIGURES.find((f) => f.id === questionHouse);
   if (!sthirFigure) {
     throw new Error(`Question house out of range: ${questionHouse}`);
   }
+  // Sthan Bali compares with the Sthir figure of the QUERIED house (questionHouse), also for multi-house formulas --
+  // notes 2.2.2 and 2.4 rule 7 ("native Sthir Shakal of the queried house"), Ramal-jyotish p. 6 ("the house the
+  // question relates to") and Final book p. 323 (H1 + H3 for siblings is Sthan Bali when it gives #3).
   const sthanBali = patternsEqual(resultFigure, sthirFigure.pattern);
-
+  const witness = isWitnessRead(questionHouse, formulaHouses);
+  const witnessQuality = witness ? auspiciousnessClass(resultFigure) : null;
   let status: "YES" | "NO";
-  if (sthanBali) {
+  if (witness) {
+    // Own figure in its own house is strong (notes 2.1); otherwise auspicious = confirmed, inauspicious or moderate =
+    // not confirmed (notes 9.1: shaky / average).
+    status = sthanBali || witnessQuality === "SHUBH" ? "YES" : "NO";
+  } else if (sthanBali) {
     status = "YES";
   } else if (questionType === "AGAM" && resultFigure[0] === "-") {
     status = "YES";
   } else if (questionType === "NIRGAM" && resultFigure[0] === "0") {
     status = "YES";
-    // Else branches, made explicit per Prediction!row55-56 rather than left
-    // as an implicit fallthrough:
+    // Else branches, made explicit per Prediction!row55-56 rather than left as an implicit fallthrough:
     //   Agam question + Nirgam-type result (row55) -> No
     //   Nirgam question + Agam-type result (row56)  -> No
   } else {
     status = "NO";
   }
-
-  return { questionHouseFigure, house1Figure, resultFigure, sthanBali, resultType: resultNature(resultFigure), status };
+  return {
+    questionHouseFigure,
+    house1Figure,
+    resultFigure,
+    formulaHouses,
+    sthanBali,
+    judgedBy: witness ? "WITNESS" : "AGAM_NIRGAM",
+    witnessQuality,
+    resultType: resultNature(resultFigure),
+    status,
+  };
 }

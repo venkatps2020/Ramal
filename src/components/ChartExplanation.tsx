@@ -1,0 +1,49 @@
+"use client";
+import { useState } from "react";
+import { explainChart } from "@/lib/explain";
+import type { PrashnaChart } from "@/lib/types";
+
+/** Place-by-place derivation of the 16-place Prashna Kundali. */
+export default function ChartExplanation({ chart, motherIds }: { chart: PrashnaChart; motherIds: [number, number, number, number] }) {
+  const [open, setOpen] = useState(false);
+  const rows = explainChart(chart, motherIds);
+  return (
+    <div className="mt-2">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="text-[11px] font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8] print:hidden"
+      >
+        {open ? "Hide how the 16 places were built" : "How were the 16 places built?"}
+      </button>
+      <div className={`mt-2 overflow-x-auto ${open ? "" : "hidden print:block"}`}>
+        <table className="w-full text-left text-xs">
+          <thead className="bg-black/5 uppercase tracking-wide dark:bg-white/5">
+            <tr>
+              <th className="px-2 py-1">Place</th>
+              <th className="px-2 py-1">Figure</th>
+              <th className="px-2 py-1">How it was built</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.place} className="border-t border-black/10 align-top dark:border-white/10">
+                <td className="px-2 py-1 font-mono">{r.place}</td>
+                <td className="px-2 py-1">{r.figure}</td>
+                <td className="px-2 py-1">
+                  <div>{r.how}</div>
+                  {r.detail.map((d, i) => (
+                    <div key={i} className="font-mono text-black/55 dark:text-white/55">
+                      {d}
+                    </div>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

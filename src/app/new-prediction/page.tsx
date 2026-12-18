@@ -11,7 +11,20 @@ import HouseDetailPanel from "@/components/HouseDetailPanel";
 import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import JudgementResults from "@/components/JudgementResults";
 import QuestionSearch from "@/components/QuestionSearch";
+import QuestionFinder from "@/components/QuestionFinder";
+import ChainCalculator from "@/components/ChainCalculator";
+import CastInputs from "@/components/CastInputs";
+import DiceEntry from "@/components/DiceEntry";
+import PrastarPanel from "@/components/PrastarPanel";
+import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
+import ScenarioPanel from "@/components/ScenarioPanel";
+import WitnessHousePanel from "@/components/WitnessHousePanel";
+import { isWitnessHouse } from "@/lib/witness-houses";
+import type { QuestionSetup } from "@/lib/question-search";
 import HistorySummary from "@/components/HistorySummary";
+import Explain from "@/components/Explain";
+import ChartExplanation from "@/components/ChartExplanation";
+import { explainCastCard, explainQuickDuration, explainResult, explainTiming } from "@/lib/explain";
 import { buildPredictionCsv, downloadTextFile } from "@/lib/export";
 import type { AgamNirgam, FigurePattern, PredictionResult } from "@/lib/types";
 
@@ -42,10 +55,25 @@ function randomFigureId(): number {
   return Math.floor(Math.random() * 16) + 1;
 }
 
+type MethodChoice = "AUTO" | "ADD_H1" | "DIRECT";
+type CastMethod = "CARDS" | "DICE" | "NUMBERS" | "DIGITS" | "CIRCLES";
+const CAST_METHODS: Array<[CastMethod, string]> = [
+  ["CARDS", "16 cards"],
+  ["DICE", "Dice marks"],
+  ["NUMBERS", "4 numbers"],
+  ["DIGITS", "16 numbers (odd/even)"],
+  ["CIRCLES", "Circle zero counts"],
+];
 interface CalculatedInputs {
   figureIds: [number, number, number, number];
   questionHouse: number;
   questionType: AgamNirgam;
+  method: MethodChoice;
+  formulaHouses: number[] | null;
+  topicNo: number | null;
+  questionKey: string | null;
+  scenarioIndex: number | null;
+  questionLabel: string | null;
   shortTiming: boolean;
   gender: "FEMALE" | "MALE";
 }
@@ -60,6 +88,13 @@ export default function NewPredictionPage() {
   const [figureIds, setFigureIds] = useState<[number, number, number, number]>([1, 2, 3, 4]);
   const [questionHouse, setQuestionHouse] = useState(1);
   const [questionType, setQuestionType] = useState<AgamNirgam>("AGAM");
+  const [castMethod, setCastMethod] = useState<CastMethod>("CARDS");
+  const [method, setMethod] = useState<MethodChoice>("AUTO");
+  const [formulaHouses, setFormulaHouses] = useState<number[] | null>(null);
+  const [topicNo, setTopicNo] = useState<number | null>(null);
+  const [questionKey, setQuestionKey] = useState<string | null>(null);
+  const [scenarioIndex, setScenarioIndex] = useState<number | null>(null);
+  const [pickedLabel, setPickedLabel] = useState<string | null>(null);
   const [shortTiming, setShortTiming] = useState(false);
   const [gender, setGender] = useState<"FEMALE" | "MALE">("FEMALE");
   const [houseDetailOpen, setHouseDetailOpen] = useState(false);
@@ -100,6 +135,25 @@ export default function NewPredictionPage() {
     });
   }
 
+  function applySetup(setup: QuestionSetup) {
+    setQuestionHouse(setup.house);
+    setQuestionType(setup.type);
+    setMethod(setup.method === "DIRECT" ? "DIRECT" : "AUTO");
+    setFormulaHouses(setup.formulaHouses);
+    setTopicNo(setup.topicNo);
+    setQuestionKey(setup.questionKey);
+    setScenarioIndex(setup.scenarioIndex);
+    setPickedLabel(`${setup.label} (${setup.source})`);
+  }
+  /** Plain house choice (combobox, keyword suggestion): resets any picked question's method/formula. */
+  function chooseHouse(h: number) {
+    setQuestionHouse(h);
+    setMethod("AUTO");
+    setFormulaHouses(null);
+    setQuestionKey(null);
+    setScenarioIndex(null);
+    setPickedLabel(null);
+  }
   function drawRandom() {
     setFigureIds([randomFigureId(), randomFigureId(), randomFigureId(), randomFigureId()]);
   }
@@ -119,6 +173,11 @@ export default function NewPredictionPage() {
       shortTiming: calculatedInputs.shortTiming,
       gender: calculatedInputs.gender,
       result,
+      method: calculatedInputs.method,
+      topicNo: calculatedInputs.topicNo,
+      questionLabel: calculatedInputs.questionLabel,
+      questionKey: calculatedInputs.questionKey,
+      scenarioIndex: calculatedInputs.scenarioIndex,
     });
     downloadTextFile(`ramal-prediction-${Date.now()}.csv`, "text/csv;charset=utf-8", csv);
   }
@@ -166,16 +225,24 @@ export default function NewPredictionPage() {
     requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
   }
 
-  function calculate() {
-    const r = runPrediction({ draw: { figureIds }, questionHouse, questionType, shortTiming });
+  function calculate(opts: { inqilab?: boolean } = {}) {
+    const r = runPrediction({
+      draw: { figureIds },
+      questionHouse,
+      questionType,
+      shortTiming,
+      method,
+      formulaHouses: formulaHouses ?? undefined,
+      inqilab: opts.inqilab,
+    });
     setResult(r);
-    setCalculatedInputs({ figureIds, questionHouse, questionType, shortTiming, gender });
+    setCalculatedInputs({ figureIds: r.motherFigureIds, questionHouse, questionType, method, formulaHouses, topicNo, questionKey, scenarioIndex, questionLabel: pickedLabel, shortTiming, gender });
     setTraceOpen(false);
     setHistory(
       saveHistoryEntry({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         createdAt: new Date().toISOString(),
-        motherFigureIds: figureIds,
+        motherFigureIds: r.motherFigureIds,
         questionHouse,
         questionType,
         shortTiming,
@@ -184,6 +251,14 @@ export default function NewPredictionPage() {
         timingSummary: r.timing && !r.timing.unavailable
           ? `${r.timing.totalYears}y ${r.timing.totalMonths}m ${r.timing.totalDays}d`
           : null,
+        method,
+        formulaHouses: r.formulaHouses,
+        topicNo,
+        questionLabel: pickedLabel,
+        questionKey,
+        scenarioIndex,
+        inqilabApplied: r.inqilabApplied,
+        gender,
       })
     );
   }
@@ -208,42 +283,105 @@ export default function NewPredictionPage() {
             Draw random
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {figureIds.map((id, i) => (
-            <div key={i} className="rounded border border-black/10 p-3 dark:border-white/10">
-              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
-                Card {i + 1}
-              </label>
-              <select
-                value={id}
-                onChange={(e) => setFigureAt(i, Number(e.target.value))}
-                className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
+        <div>
+          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">1. Casting method</label>
+          <div className="mt-1 flex flex-wrap gap-2">
+            {CAST_METHODS.map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setCastMethod(m)}
+                aria-pressed={castMethod === m}
+                className={`rounded border px-3 py-1.5 text-sm ${
+                  castMethod === m
+                    ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
+                    : "border-black/15 dark:border-white/15"
+                }`}
               >
-                {FIGURES.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.id} -- {f.sourceName}
-                  </option>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">2. Enter the cast</label>
+          <div className="mt-1">
+            {castMethod === "CARDS" && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {figureIds.map((id, i) => (
+                  <div key={i} className="rounded border border-black/10 p-3 dark:border-white/10">
+                    <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1}</label>
+                    <select
+                      value={id}
+                      onChange={(e) => setFigureAt(i, Number(e.target.value))}
+                      className="mt-1 w-full rounded border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
+                    >
+                      {FIGURES.map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.id} -- {f.sourceName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 ))}
-              </select>
-              <div className="mt-2 flex justify-center text-[#3b4a6b] dark:text-[#93a6d8]">
-                <FigureGlyph pattern={figureById(id).pattern} />
               </div>
-            </div>
-          ))}
+            )}
+            {castMethod === "DICE" && <DiceEntry ids={figureIds} onChange={setFigureIds} />}
+            {(castMethod === "NUMBERS" || castMethod === "DIGITS" || castMethod === "CIRCLES") && (
+              <CastInputs mode={castMethod} onUse={(ids) => setFigureIds(ids)} />
+            )}
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">3. Shakals cast</label>
+          <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {figureIds.map((id, i) => (
+              <div key={i} className="rounded border border-black/10 p-3 text-center dark:border-white/10">
+                <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1}</div>
+                <div className="mt-1 flex justify-center text-[#3b4a6b] dark:text-[#93a6d8]">
+                  <FigureGlyph pattern={figureById(id).pattern} />
+                </div>
+                <div className="mt-1 text-sm font-medium">
+                  #{id} {figureById(id).sourceName}
+                </div>
+                <p className="mt-1 text-left text-[11px] leading-snug text-black/50 dark:text-white/50">
+                  {explainCastCard(castMethod, id)}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
         <p className="text-xs text-black/45 dark:text-white/45">
-          Repetition is allowed -- the same figure may be drawn more than once.
+          Repetition is allowed -- the same figure may be drawn more than once. "Draw random" replaces the four figures at once.
         </p>
       </section>
 
       <section className="space-y-3 print:hidden">
         <h2 className="font-display text-lg font-semibold">Question</h2>
-        <QuestionSearch onSelect={setQuestionHouse} />
+        <QuestionFinder onPick={applySetup} />
+        <ChainCalculator
+          onUse={(h, desc) => {
+            setQuestionHouse(h);
+            setMethod("ADD_H1");
+            setFormulaHouses(null);
+            setTopicNo(null);
+            setQuestionKey(null);
+            setScenarioIndex(null);
+            setPickedLabel(desc);
+          }}
+        />
+        <QuestionSearch onSelect={chooseHouse} />
+        {pickedLabel && (
+          <p className="rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 px-3 py-2 text-sm dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
+            Selected: {pickedLabel}
+            {formulaHouses ? ` -- formula ${formulaHouses.map((h) => `H${h}`).join(" + ")}` : ""}
+          </p>
+        )}
         <div className="flex flex-wrap gap-4">
           <div>
             <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">House</label>
             <div className="mt-1">
-              <HouseCombobox value={questionHouse} onChange={setQuestionHouse} />
+              <HouseCombobox value={questionHouse} onChange={chooseHouse} />
             </div>
             <button
               type="button"
@@ -252,8 +390,48 @@ export default function NewPredictionPage() {
             >
               {houseDetailOpen ? "Hide house detail" : "Show house detail"}
             </button>
-            {houseDetailOpen && <HouseDetailPanel houseId={questionHouse} />}
+            {houseDetailOpen &&
+              (isWitnessHouse(questionHouse) ? (
+                <WitnessHousePanel houseId={questionHouse} />
+              ) : (
+                <HouseDetailPanel houseId={questionHouse} />
+              ))}
           </div>
+          {!formulaHouses && questionHouse !== 5 && (
+            <div>
+              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Method</label>
+              <div className="mt-1 flex gap-2">
+                {(
+                  (isWitnessHouse(questionHouse)
+                    ? [
+                        ["AUTO", "Standard (Direct)"],
+                        ["ADD_H1", "+ House 1"],
+                      ]
+                    : [
+                        ["AUTO", "Standard (+ House 1)"],
+                        ["DIRECT", "Direct (no +1)"],
+                      ]) as Array<[MethodChoice, string]>
+                )
+                  .map(([m, label]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMethod(m)}
+                      className={`rounded border px-3 py-1.5 text-sm ${
+                        method === m
+                          ? "border-[#3b4a6b] bg-[#3b4a6b]/10 text-[#3b4a6b] dark:border-[#93a6d8] dark:text-[#93a6d8]"
+                          : "border-black/15 dark:border-white/15"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+              </div>
+              <p className="mt-1 max-w-xs text-[11px] text-black/40 dark:text-white/40">
+                Houses 3, 4, 6, 7, 8 and 12 have optional Direct techniques in the notes.
+              </p>
+            </div>
+          )}
           <div>
             <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Type</label>
             <div className="mt-1 flex gap-2">
@@ -315,7 +493,7 @@ export default function NewPredictionPage() {
 
       <button
         type="button"
-        onClick={calculate}
+        onClick={() => calculate()}
         className="rounded bg-[#3b4a6b] px-5 py-2 text-sm font-medium text-white hover:bg-[#2f3c58] print:hidden"
       >
         Calculate
@@ -328,7 +506,8 @@ export default function NewPredictionPage() {
             <p className="text-xs text-black/60">
               Generated {new Date().toLocaleString()} -- Mother Figures{" "}
               {calculatedInputs!.figureIds.map((id) => `${id} ${figureById(id).sourceName}`).join(", ")} -- House{" "}
-              {calculatedInputs!.questionHouse} --{" "}
+              {calculatedInputs!.questionHouse}
+              {result.formulaHouses.length > 0 ? ` (${result.formulaHouses.map((h) => `H${h}`).join(" + ")})` : ""} --{" "}
               {calculatedInputs!.questionType === "AGAM" ? "Agam" : "Nirgam"} -- Short Timing:{" "}
               {calculatedInputs!.shortTiming ? "Yes" : "No"} -- Gender:{" "}
               {calculatedInputs!.gender === "FEMALE" ? "Female" : "Male"}
@@ -352,12 +531,21 @@ export default function NewPredictionPage() {
             </button>
           </div>
 
-          {(!result.resultFigure || result.sthanBali) && (
+          {(!result.resultFigure || result.sthanBali || result.inqilabApplied) && (
             <div className="flex flex-wrap items-center gap-3">
               {!result.resultFigure && (
                 <span className={`rounded border px-3 py-1 font-mono text-sm uppercase ${STATUS_STYLE[result.status]}`}>
                   {STATUS_LABEL[result.status]}
                 </span>
+              )}
+              {result.status === "CANT_PREDICT_TODAY" && !result.inqilabApplied && (
+                <button
+                  type="button"
+                  onClick={() => calculate({ inqilab: true })}
+                  className="rounded border border-amber-600/40 px-3 py-1 text-xs uppercase tracking-wide text-amber-800 hover:bg-amber-500/10 dark:text-amber-300 print:hidden"
+                >
+                  Re-cast with Inqilab
+                </button>
               )}
               {result.sthanBali && (
                 <span className="rounded border border-[#8a6a3c]/40 bg-[#8a6a3c]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#8a6a3c]">
@@ -375,6 +563,7 @@ export default function NewPredictionPage() {
               <div className="mt-2">
                 <PrashnaKundaliChart chart={result.chart} />
               </div>
+              <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
             </div>
           )}
 
@@ -382,28 +571,32 @@ export default function NewPredictionPage() {
             <div>
               <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Result figure</h3>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-                <span className="flex items-center gap-1.5 rounded border border-black/10 px-2 py-1 dark:border-white/10">
-                  <FigureGlyph pattern={result.questionHouseFigure!} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
-                  House {calculatedInputs!.questionHouse}: {shakalName(result.questionHouseFigure)}
-                </span>
-                {calculatedInputs!.questionHouse !== 5 && (
-                  <>
-                    <span className="text-black/40 dark:text-white/40">+</span>
+                {result.formulaHouses.map((h, i) => (
+                  <span key={`${h}-${i}`} className="flex items-center gap-1.5">
+                    {i > 0 && <span className="text-black/40 dark:text-white/40">+</span>}
                     <span className="flex items-center gap-1.5 rounded border border-black/10 px-2 py-1 dark:border-white/10">
-                      <FigureGlyph pattern={result.house1Figure!} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
-                      House 1: {shakalName(result.house1Figure)}
+                      <FigureGlyph pattern={result.chart![h]} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
+                      House {h}: {shakalName(result.chart![h])}
                     </span>
-                  </>
-                )}
+                  </span>
+                ))}
                 <span className="text-black/40 dark:text-white/40">=</span>
                 <span className="flex items-center gap-1.5 rounded border border-[#3b4a6b]/30 bg-[#3b4a6b]/5 px-2 py-1 dark:border-[#93a6d8]/30 dark:bg-[#93a6d8]/10">
                   <FigureGlyph pattern={result.resultFigure} className="text-[#3b4a6b] dark:text-[#93a6d8]" />
                   Result: {shakalName(result.resultFigure)}
                 </span>
               </div>
-              {calculatedInputs!.questionHouse === 5 && (
+              {result.formulaHouses.length === 1 && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  House 5 is exempt from adding House 1 -- the house&apos;s own figure is the result.
+                  {result.formulaHouses[0] === 5
+                    ? "House 5 is never added to House 1 -- the house's own figure is the result."
+                    : "Read directly -- no House 1 added; the house's own figure is the result."}
+                </p>
+              )}
+              {result.inqilabApplied && (
+                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
+                  Re-cast with Inqilab: the Mother Figures above were derived from the first chart (H1 = H13 + H1, H2 = H14 + H4,
+                  H3 = H15 + H7, H4 = H16 + H10).
                 </p>
               )}
               <div className="mt-1 flex items-center gap-3">
@@ -416,6 +609,16 @@ export default function NewPredictionPage() {
               >
                 Final Outcome: {STATUS_LABEL[result.status]}
               </p>
+              <Explain
+                lines={explainResult(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType)}
+                label="Why this answer?"
+              />
+              {result.judgedBy === "WITNESS" && (
+                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
+                  Witness house read directly: judged by the figure&apos;s auspiciousness (auspicious = confirmed),
+                  not by the Agam/Nirgam type (notes 9.1).
+                </p>
+              )}
               {result.status === "NO" && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
                   Timing is not shown when the answer is No.
@@ -457,6 +660,15 @@ export default function NewPredictionPage() {
                   </p>
                 </>
               )}
+              <Explain
+                lines={[
+                  ...explainTiming(result.timing, result.resultFigure!),
+                  ...(result.timing.noPlaceMatch && result.quickDuration
+                    ? explainQuickDuration(result.quickDuration, result.resultFigure!)
+                    : []),
+                ]}
+                label="How was the timing worked out?"
+              />
             </div>
           )}
 
@@ -472,9 +684,22 @@ export default function NewPredictionPage() {
                   {result.quickDuration.count} {result.quickDuration.unitLabel}
                 </p>
               )}
+              <Explain
+                lines={explainQuickDuration(result.quickDuration, result.resultFigure!)}
+                label="How was the duration worked out?"
+              />
             </div>
           )}
 
+          {result.chart && calculatedInputs!.scenarioIndex !== null && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <ScenarioPanel index={calculatedInputs!.scenarioIndex} chart={result.chart} type={calculatedInputs!.questionType} />
+          )}
+          {result.chart && calculatedInputs!.questionKey && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <GuidedProcedurePanel questionKey={calculatedInputs!.questionKey} chart={result.chart} />
+          )}
+          {result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <PrastarPanel chart={result.chart} highlightTopic={calculatedInputs!.topicNo} />
+          )}
           <div>
             <button
               type="button"

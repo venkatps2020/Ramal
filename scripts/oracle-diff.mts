@@ -20,6 +20,9 @@ interface OracleQuickDuration {
 interface OracleCase {
   draw: [number, number, number, number];
   house: number;
+  method: "AUTO" | "DIRECT" | "ADD_H1";
+  formula: number[] | null;
+  formulaHouses: number[];
   type: AgamNirgam;
   guardStatus: string;
   sthanBali: boolean;
@@ -61,7 +64,10 @@ rl.on("line", (line) => {
   const oracle: OracleCase = JSON.parse(line);
 
   const { chart, status: guardStatus } = buildPrashnaKundali(oracle.draw);
-  const judgement = calculateQuestion(oracle.house, oracle.type, chart);
+  const judgement = calculateQuestion(oracle.house, oracle.type, chart, {
+    method: oracle.method,
+    formulaHouses: oracle.formula ?? undefined,
+  });
   const timing = computeTiming(judgement.resultFigure, chart);
   const qdNormal = computeQuickDuration(judgement.resultFigure, false);
   const qdShort = computeQuickDuration(judgement.resultFigure, true);
@@ -70,6 +76,7 @@ rl.on("line", (line) => {
     guardStatus,
     sthanBali: judgement.sthanBali,
     resultFigure: patternToString(judgement.resultFigure),
+    formulaHouses: judgement.formulaHouses,
     status: judgement.status,
     timingNumber: timing.timingNumber,
     timingMatches: timing.matches.map((m) => m.place),
@@ -85,6 +92,7 @@ rl.on("line", (line) => {
   const diffs: string[] = [];
   if (actual.guardStatus !== oracle.guardStatus) diffs.push(`guardStatus: ${actual.guardStatus} != ${oracle.guardStatus}`);
   if (actual.sthanBali !== oracle.sthanBali) diffs.push(`sthanBali: ${actual.sthanBali} != ${oracle.sthanBali}`);
+  if (JSON.stringify(actual.formulaHouses) !== JSON.stringify(oracle.formulaHouses)) diffs.push(`formulaHouses: ${JSON.stringify(actual.formulaHouses)} != ${JSON.stringify(oracle.formulaHouses)}`);
   if (actual.resultFigure !== oracle.resultFigure) diffs.push(`resultFigure: ${actual.resultFigure} != ${oracle.resultFigure}`);
   if (actual.status !== oracle.status) diffs.push(`status: ${actual.status} != ${oracle.status}`);
   if (actual.timingNumber !== oracle.timingNumber) diffs.push(`timingNumber: ${actual.timingNumber} != ${oracle.timingNumber}`);
@@ -105,7 +113,7 @@ rl.on("line", (line) => {
       fieldMismatchCounts[field] = (fieldMismatchCounts[field] ?? 0) + 1;
     }
     if (mismatchSamples.length < 20) {
-      mismatchSamples.push(`draw=${JSON.stringify(oracle.draw)} house=${oracle.house} type=${oracle.type} :: ${diffs.join(" | ")}`);
+      mismatchSamples.push(`draw=${JSON.stringify(oracle.draw)} house=${oracle.house} method=${oracle.method} formula=${JSON.stringify(oracle.formula)} type=${oracle.type} :: ${diffs.join(" | ")}`);
     }
   }
 

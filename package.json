@@ -10,13 +10,15 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "extract-data": "tsx scripts/extract-workbook.ts",
     "validate:oracle": "python3 scripts/oracle.py exhaustive | npx tsx scripts/oracle-diff.mts",
     "electron:dev": "ELECTRON_BUILD=true next build && electron .",
     "electron:build": "ELECTRON_BUILD=true next build && electron-builder --mac",
     "electron:build:win": "ELECTRON_BUILD=true next build && electron-builder --win",
     "electron:build:linux": "ELECTRON_BUILD=true next build && electron-builder --linux",
-    "electron:install": "bash scripts/install-electron-app.sh"
+    "electron:install": "bash scripts/install-electron-app.sh",
+    "extract-notes": "python3 scripts/extract-notes.py",
+    "extract-sangraha": "python3 scripts/extract-sangraha.py",
+    "extract-data": "tsx scripts/extract-workbook.ts"
   },
   "build": {
     "appId": "com.ramal.app",

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildPredictionCsv } from "@/lib/export";
+import { describeEntry, methodLabel } from "@/lib/question-description";
 import { runPrediction } from "@/lib/engines/predict";
 import { JUDGEMENT_RULES } from "@/lib/engines/judgement";
 
@@ -47,5 +48,41 @@ describe("buildPredictionCsv", () => {
   it("is deterministic for the same input", () => {
     const input = sampleInput();
     expect(buildPredictionCsv(input)).toBe(buildPredictionCsv(input));
+  });
+
+  it("records method, formula, picked question, topic and scenario when given", () => {
+    const base = sampleInput();
+    const csv = buildPredictionCsv({
+      ...base,
+      method: "AUTO",
+      topicNo: 3,
+      questionLabel: "Wealth (Dhan) (Sangraha question 3)",
+      questionKey: "2.2",
+      scenarioIndex: 0,
+    });
+    expect(csv).toContain("Method,Standard (Target House + House 1)");
+    expect(csv).toContain("Formula,H7 + H1");
+    expect(csv).toContain("Sangraha topic,3. Wealth (Dhan)");
+    expect(csv).toContain("Question picked,Wealth (Dhan) (Sangraha question 3)");
+    expect(csv).toContain("Notes question,House 2 question 2");
+    expect(csv).toContain("Scenario,");
+  });
+
+  it("labels Direct, witness-house and multi-house methods in plain words", () => {
+    expect(methodLabel("DIRECT", 4, [4])).toBe("Direct (no +1)");
+    expect(methodLabel("AUTO", 5, [5])).toMatch(/House 5 is never added/);
+    expect(methodLabel("AUTO", 13, [13])).toMatch(/witness house/);
+    expect(methodLabel("AUTO", 12, [7, 12, 1])).toMatch(/Scenario formula/);
+    expect(methodLabel("ADD_H1", 7, [7, 1])).toBe("Standard (Target House + House 1)");
+  });
+
+  it("describes a history entry with formula, method, topic and picked question; old entries give nothing", () => {
+    const old = { id: "1", createdAt: "x", motherFigureIds: [1, 2, 3, 4] as [number, number, number, number], questionHouse: 7, questionType: "AGAM" as const, shortTiming: false, status: "YES" as const, sthanBali: false, timingSummary: null };
+    expect(describeEntry(old)).toEqual([]);
+    const parts = describeEntry({ ...old, formulaHouses: [7, 12, 1], method: "AUTO", topicNo: 16, questionLabel: "Marriage (Sangraha question 16)", inqilabApplied: true });
+    expect(parts[0]).toBe("Formula H7 + H12 + H1 (Scenario formula (houses added tier by tier))");
+    expect(parts).toContain("Topic 16. Marriage");
+    expect(parts).toContain("Marriage (Sangraha question 16)");
+    expect(parts).toContain("Inqilab re-cast");
   });
 });

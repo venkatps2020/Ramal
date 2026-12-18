@@ -39,6 +39,11 @@ for col in range(2, 18):
     }
 PATTERN_TO_ID = {v["pattern"]: k for k, v in FIGURES.items()}
 
+import json
+_CANON_PATH = os.path.join(os.path.dirname(__file__), "data", "notes-canonical.json")
+NOTES_CANON = json.load(open(_CANON_PATH)) if os.path.exists(_CANON_PATH) else None
+assert NOTES_CANON is not None, "run scripts/extract-notes.py first"
+NOTES_AUSP = {int(k): v["auspiciousness"] for k, v in NOTES_CANON["figures"].items()}
 # ---- Load Timings sheet (16 blocks x 16 place entries) ----
 ws = wb["Timings"]
 TIMING_BLOCKS = {}  # timingNumber -> {place: (days,months,years)}
@@ -56,6 +61,11 @@ while r <= ws.max_row:
     block = {}
     for i in range(16):
         block[int(places[i])] = (int(days[i]), int(months[i]), int(years[i]))
+    # Notes manual (highest authority) Harfa tables, as audited by extract-notes.py -- an independent parse of
+    # the docx, not read back from the TS data modules.
+    if NOTES_CANON is not None:
+        notes_block = NOTES_CANON["harfa"][str(int(original_house))]
+        block = {int(pl): tuple(v) for pl, v in notes_block.items()}
     TIMING_BLOCKS[timing_number] = block
     r += 4
 
@@ -101,19 +111,34 @@ def guard_status(chart):
     return "OK"
 
 
-def calculate_question(house, qtype, chart):
-    """Prediction!B42:G45 -- exact literal formula, including the House-5 IF branch."""
-    q_fig = chart[house]
-    h1_fig = chart[1]  # C42:C45 is hardcoded to column Q (Place 1) regardless of house
+def formula_for(house, method, formula):
+    """Notes sec. 2.4 rule 5 / 9.1: Target + H1 by default; House 5 and witness houses 13-16 read directly;
+    method DIRECT forces a direct read; a scenario formula (sec. 3.4) overrides everything."""
+    if formula:
+        return list(formula)
     if house == 5:
-        result = q_fig
-    else:
-        result = add_figure(q_fig, h1_fig)
-
+        return [5]
+    if method == "DIRECT":
+        return [house]
+    if method == "ADD_H1":
+        return [house, 1]
+    return [house] if house >= 13 else [house, 1]
+def calculate_question(house, qtype, chart, method="AUTO", formula=None):
+    """Prediction!B42:G45 generalised to 16 houses, Direct reads and multi-house formulas."""
+    houses = formula_for(house, method, formula)
+    q_fig = chart[house]
+    h1_fig = chart[1]
+    result = chart[houses[0]]
+    for h in houses[1:]:
+        result = add_figure(result, chart[h])
     sthir_pattern = FIGURES[house]["pattern"]
     sthan_bali = result == sthir_pattern
-
-    if sthan_bali:
+    witness = house >= 13 and houses == [house]
+    if witness:
+        # Witness houses (notes 9.1) are judged by auspiciousness; wording from the notes' own figure table.
+        ausp = NOTES_AUSP[PATTERN_TO_ID[result]]
+        status = "YES" if sthan_bali or ausp in ("Extremely Auspicious", "Auspicious", "Moderately Auspicious") else "NO"
+    elif sthan_bali:
         status = "YES"
     elif qtype == "AGAM" and result[0] == "-":
         status = "YES"
@@ -121,10 +146,7 @@ def calculate_question(house, qtype, chart):
         status = "YES"
     else:
         status = "NO"
-
-    return {"questionHouseFigure": q_fig, "house1Figure": h1_fig, "resultFigure": result, "sthanBali": sthan_bali, "status": status}
-
-
+    return {"questionHouseFigure": q_fig, "house1Figure": h1_fig, "resultFigure": result, "sthanBali": sthan_bali, "status": status, "formulaHouses": houses}
 def compute_timing(result_pattern, chart):
     """Prediction!C59:G76 -- Sthir match -> Timings Number -> scan CURRENT chart for
     every place whose pattern equals the result -> aggregate -> normalize."""
@@ -216,29 +238,37 @@ def full_case(mother_ids, house, qtype):
     }
 
 
+# Every (house, method, formula) combination the app can produce: AUTO for all 16 houses, DIRECT where it differs
+# from AUTO (houses 5 and 13-16 are already direct under AUTO), and four multi-house scenario formulas (sec. 3.4).
+CASES = [(h, "AUTO", None) for h in range(1, 17)]
+CASES += [(h, "DIRECT", None) for h in range(1, 13) if h != 5]
+CASES += [(12, "AUTO", [7, 12, 1]), (12, "AUTO", [12, 4, 10, 1]), (5, "AUTO", [5, 8, 15]), (13, "AUTO", [1, 5, 9, 13])]
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "exhaustive"
     out = sys.stdout
     if mode == "exhaustive":
-        # Full 16^4 draws x 12 houses x 2 types = 1,572,864 cases.
+        # Full 16^4 draws x CASES (houses, methods, formulas) x 2 types.
         for a in range(1, 17):
             for b in range(1, 17):
                 for c in range(1, 17):
                     for d in range(1, 17):
                         chart = build_chart((a, b, c, d))
                         status = guard_status(chart)
-                        for house in range(1, 13):
+                        for house, method, formula in CASES:
                             for qtype in ("AGAM", "NIRGAM"):
-                                judgement = calculate_question(house, qtype, chart)
+                                judgement = calculate_question(house, qtype, chart, method, formula)
                                 timing = compute_timing(judgement["resultFigure"], chart)
                                 qd_normal = compute_quick_duration(judgement["resultFigure"], False)
                                 qd_short = compute_quick_duration(judgement["resultFigure"], True)
                                 rec = {
                                     "draw": [a, b, c, d],
                                     "house": house,
+                                    "method": method,
+                                    "formula": formula,
                                     "type": qtype,
                                     "guardStatus": status,
                                     "sthanBali": judgement["sthanBali"],
+                                    "formulaHouses": judgement["formulaHouses"],
                                     "resultFigure": "".join(judgement["resultFigure"]),
                                     "status": judgement["status"],
                                     "timingNumber": timing["timingNumber"],

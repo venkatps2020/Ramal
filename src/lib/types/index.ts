@@ -93,6 +93,20 @@ export interface PredictionInput {
   questionHouse: number;
   questionType: AgamNirgam;
   /**
+   * How the result figure is formed. "AUTO" (default) follows the notes' standard rule: Target House + House 1,
+   * except Houses 5 and 13-16 which are read directly (never +1). "ADD_H1" / "DIRECT" force one of the two for
+   * houses that have both a standard and a Direct technique in the notes (e.g. Houses 3, 4, 6, 7, 8, 12).
+   * House 5 is always Direct.
+   */
+  method?: "AUTO" | "ADD_H1" | "DIRECT";
+  /**
+   * Multi-house scenario formula (notes section 3.4, e.g. "H7 + H12 + H1"): the houses are added tier by tier in
+   * order. Overrides `method`. `questionHouse` stays the primary house used for Sthan Bali.
+   */
+  formulaHouses?: number[];
+  /** Re-cast with the Inqilab formulas (notes section 2.4) before judging -- the legal path when Place 1/15 is four-identical. */
+  inqilab?: boolean;
+  /**
    * Prediction!B8 equivalent. Note: this input has NO formula wiring
    * anywhere in the workbook (verified exhaustively -- zero cell references
    * it). When true, timing uses the PDF-sourced short-scale calculation
@@ -150,8 +164,30 @@ export interface QuickDurationResult {
   unitLabel: QuickDurationUnit;
 }
 
+export interface InqilabStep {
+  newHouse: number;
+  a: number;
+  b: number;
+  aFigure: FigurePattern;
+  bFigure: FigurePattern;
+  result: FigurePattern;
+  resultId: number;
+}
+
 export interface PredictionResult {
   status: AnswerStatus;
+  /** Houses combined to form the result figure (e.g. [7, 1] or [13]). Empty when no judgement ran. */
+  formulaHouses: number[];
+  /** Mother Figures actually used -- differs from the drawn ones when Inqilab re-casting was applied. */
+  motherFigureIds: [number, number, number, number];
+  inqilabApplied: boolean;
+  /** The first (blocked) chart, kept when Inqilab re-cast it; `chart` is then the re-cast chart. */
+  originalChart?: PrashnaChart | null;
+  /** How each new Mother Figure was formed: newHouse = H{a} + H{b} of the original chart. */
+  inqilabSteps?: InqilabStep[];
+  /** How the Yes/No was decided (absent when no judgement ran). See JudgementResult in engines/prediction.ts. */
+  judgedBy?: "AGAM_NIRGAM" | "WITNESS";
+  witnessQuality?: "SHUBH" | "ASHUBH" | "MODERATE" | null;
   sthanBali: boolean;
   questionHouseFigure: FigurePattern | null;
   house1Figure: FigurePattern | null;

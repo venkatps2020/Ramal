@@ -1,0 +1,89 @@
+import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import NewPredictionPage from "@/app/new-prediction/page";
+import QuestionFinder from "@/components/QuestionFinder";
+import ChainCalculator from "@/components/ChainCalculator";
+import CastInputs from "@/components/CastInputs";
+import PrastarPanel from "@/components/PrastarPanel";
+import WitnessHousePanel from "@/components/WitnessHousePanel";
+import HouseCombobox from "@/components/HouseCombobox";
+import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
+import DiceEntry, { applyDie } from "@/components/DiceEntry";
+import HistorySummary from "@/components/HistorySummary";
+import ScenarioPanel from "@/components/ScenarioPanel";
+import RelationshipDirectory from "@/components/RelationshipDirectory";
+import ReferencePage from "@/app/reference/page";
+import { buildPrashnaKundali } from "@/lib/engines/kundali";
+import { WITHHELD_NOTICE } from "@/lib/data/sangraha-topic-map";
+
+// Server-render smoke tests: catch import/runtime errors in the new Phase 1-2 UI without a browser.
+describe("new UI renders", () => {
+  it("New Prediction page", () => {
+    const html = renderToStaticMarkup(<NewPredictionPage />);
+    expect(html).toContain("Question topic (31 classic questions)");
+    expect(html).toContain("Relationship chaining");
+    expect(html).toContain("1. Casting method");
+  });
+  it("QuestionFinder lists all 31 topics", () => {
+    const html = renderToStaticMarkup(<QuestionFinder onPick={() => {}} />);
+    expect(html).toContain("31. Trade / Commerce (Vyapar)");
+  });
+  it("ChainCalculator and CastInputs", () => {
+    expect(renderToStaticMarkup(<ChainCalculator onUse={() => {}} />)).toContain("Relationship chaining");
+    expect(renderToStaticMarkup(<CastInputs mode="NUMBERS" onUse={() => {}} />)).toContain("Four numbers");
+  });
+  it("Explanation blocks render on the page parts that calculate something", () => {
+    const { chart } = buildPrashnaKundali([2, 13, 14, 5]);
+    expect(renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={3} />)).toContain("How was the Prastar found?");
+    expect(renderToStaticMarkup(<CastInputs mode="NUMBERS" onUse={() => {}} />)).toContain("Four numbers");
+    expect(renderToStaticMarkup(<NewPredictionPage />)).toContain("Card 1 chosen");
+  });
+  it("PrastarPanel shows the withheld notice for topic 13 and the answer for topic 3", () => {
+    const { chart } = buildPrashnaKundali([2, 13, 14, 5]);
+    expect(renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={13} />)).toContain(WITHHELD_NOTICE.slice(0, 40));
+    const html = renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={3} />);
+    expect(html).toContain("Prastar 93 of 128");
+    expect(html).toContain("Wealth (Dhan)");
+  });
+  it("Witness house panel and combobox for House 14", () => {
+    expect(renderToStaticMarkup(<WitnessHousePanel houseId={14} />)).toContain("Ramal Darpan");
+    expect(renderToStaticMarkup(<HouseCombobox value={14} onChange={() => {}} />)).toContain("House 14");
+  });
+  it("Guided procedure panel shows the 5-step check and a technique table row", () => {
+    const { chart } = buildPrashnaKundali([2, 8, 4, 9]);
+    const five = renderToStaticMarkup(<GuidedProcedurePanel questionKey="9.2" chart={chart} />);
+    expect(five).toContain("5-step H9 &amp; H2 investment check");
+    const tech = renderToStaticMarkup(<GuidedProcedurePanel questionKey="7.6" chart={chart} />);
+    expect(tech).toContain("Partner&#x27;s direction");
+    expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="1.1" chart={chart} />)).toBe("");
+  });
+  it("Relationship directory lists all 124 rows and the Reference page has the tab", () => {
+    const html = renderToStaticMarkup(<RelationshipDirectory />);
+    expect(html).toContain("124 of 124 shown");
+    expect(html).toContain("Father");
+    expect(renderToStaticMarkup(<ReferencePage />)).toContain("Relationships");
+  });
+  it("Dice entry shows each throw's Shakal number and name, and toggling a die changes the figure", () => {
+    const html = renderToStaticMarkup(<DiceEntry ids={[1, 2, 3, 4]} onChange={() => {}} />);
+    expect(html).toContain("Shakal #1 Lahyan");
+    expect(html).toContain("Shakal #4 Jamaat");
+    expect(html).toContain("Shakal 1 (House 1)");
+    // Right to left: House 4 is drawn first (leftmost), House 1 last (rightmost).
+    expect(html.indexOf("Shakal 4 (House 4)")).toBeLessThan(html.lastIndexOf("Shakal 1 (House 1)"));
+    // Lahyan 0--- ; make the Air die a Bindu -> 00-- = Nusrat-ul-Kharij (#10)
+    expect(applyDie([1, 2, 3, 4], 0, 1, "0")).toEqual([10, 2, 3, 4]);
+    // Jamaat ---- ; make the Earth die a Bindu -> ---0 = Ankeesh (#7)
+    expect(applyDie([1, 2, 3, 4], 3, 3, "0")).toEqual([1, 2, 3, 7]);
+  });
+  it("Scenario panel shows rule, witness houses and sections", () => {
+    const { chart } = buildPrashnaKundali([2, 8, 4, 9]);
+    const html = renderToStaticMarkup(<ScenarioPanel index={0} chart={chart} type="AGAM" />);
+    expect(html).toContain("Witness houses");
+    expect(html).toContain("Direct read of House 1");
+  });
+  it("History list renders old and new entries", () => {
+    const base = { id: "1", createdAt: "2026-12-18T00:00:00.000Z", motherFigureIds: [1, 2, 3, 4] as [number, number, number, number], questionHouse: 7, questionType: "AGAM" as const, shortTiming: false, status: "YES" as const, sthanBali: false, timingSummary: null };
+    const html = renderToStaticMarkup(<HistorySummary entries={[{ ...base, id: "a", formulaHouses: [7, 1], method: "AUTO" }, base]} onClear={() => {}} />);
+    expect(html).toContain("recent predictions (2)");
+  });
+});

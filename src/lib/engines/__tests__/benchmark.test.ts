@@ -141,12 +141,27 @@ describe("runPrediction -- guard short-circuits", () => {
     expect(result.quickDuration).toBeNull();
   });
 
-  it("returns CALCULATION_ERROR for a question house outside 1-12", () => {
-    const result = runPrediction({
-      draw: { figureIds: [2, 8, 4, 9] },
-      questionHouse: 14,
-      questionType: "AGAM",
-    });
-    expect(result.status).toBe("CALCULATION_ERROR");
+  it("returns CALCULATION_ERROR for a question house outside 1-16", () => {
+    for (const questionHouse of [0, 17, 2.5]) {
+      const result = runPrediction({
+        draw: { figureIds: [2, 8, 4, 9] },
+        questionHouse,
+        questionType: "AGAM",
+      });
+      expect(result.status).toBe("CALCULATION_ERROR");
+    }
+  });
+
+  it("accepts the Sakshi houses 13-16 and reads them directly (notes section 9.1)", () => {
+    for (const questionHouse of [13, 14, 15, 16]) {
+      const result = runPrediction({
+        draw: { figureIds: [2, 8, 4, 9] },
+        questionHouse,
+        questionType: "AGAM",
+      });
+      expect(["YES", "NO"]).toContain(result.status);
+      expect(result.formulaHouses).toEqual([questionHouse]);
+      expect(result.resultFigure).toEqual(result.chart![questionHouse]);
+    }
   });
 });

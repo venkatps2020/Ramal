@@ -3,6 +3,9 @@
 // shown on the New Prediction page, flattened into one downloadable file.
 import { CATEGORY_LABEL, groupedJudgementRows, sthirFigureFor, type JudgementContext } from "@/lib/engines/judgement";
 import { FIGURES } from "@/lib/data/figures";
+import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
+import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
+import { methodLabel } from "@/lib/question-description";
 import type { AgamNirgam, FigurePattern, PredictionResult } from "@/lib/types";
 
 export interface PredictionExportInput {
@@ -13,6 +16,12 @@ export interface PredictionExportInput {
   shortTiming: boolean;
   gender: "MALE" | "FEMALE";
   result: PredictionResult;
+  /** Optional context about how the question was set up (all shown in the CSV when present). */
+  method?: "AUTO" | "ADD_H1" | "DIRECT";
+  topicNo?: number | null;
+  questionLabel?: string | null;
+  questionKey?: string | null;
+  scenarioIndex?: number | null;
 }
 
 function figureLabel(pattern: FigurePattern | null): string {
@@ -46,6 +55,21 @@ export function buildPredictionCsv(input: PredictionExportInput): string {
     lines.push(csvRow([`Mother Figure ${i + 1}`, fig ? `${fig.id} ${fig.sourceName} (${fig.pattern.join(" ")})` : String(id)]));
   });
   lines.push(csvRow(["House", input.questionHouse]));
+  if (input.questionLabel) lines.push(csvRow(["Question picked", input.questionLabel]));
+  if (input.questionKey) lines.push(csvRow(["Notes question", `House ${input.questionKey.replace(".", " question ")}`]));
+  if (input.scenarioIndex != null && NOTES_SCENARIOS[input.scenarioIndex]) {
+    const sc = NOTES_SCENARIOS[input.scenarioIndex];
+    lines.push(csvRow(["Scenario", `${sc.scenario} (rule: ${sc.rule}; witness: ${sc.witness})`]));
+  }
+  if (input.topicNo != null) {
+    const t = SANGRAHA_QUESTIONS.find((q) => q.no === input.topicNo);
+    if (t) lines.push(csvRow(["Sangraha topic", `${t.no}. ${t.topic}`]));
+  }
+  if (input.method) lines.push(csvRow(["Method", methodLabel(input.method, input.questionHouse, result.formulaHouses)]));
+  if (result.formulaHouses.length > 0) {
+    lines.push(csvRow(["Formula", result.formulaHouses.map((h) => `H${h}`).join(" + ")]));
+  }
+  if (result.inqilabApplied) lines.push(csvRow(["Inqilab re-cast", "Yes"]));
   lines.push(csvRow(["Question Type", input.questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"]));
   lines.push(csvRow(["Short Timing", input.shortTiming ? "Yes" : "No"]));
   lines.push(csvRow(["Gender", input.gender === "FEMALE" ? "Female" : "Male"]));
@@ -54,7 +78,7 @@ export function buildPredictionCsv(input: PredictionExportInput): string {
   if (result.questionHouseFigure) {
     lines.push(csvRow([`House ${input.questionHouse} Figure`, figureLabel(result.questionHouseFigure)]));
   }
-  if (input.questionHouse !== 5 && result.house1Figure) {
+  if (result.formulaHouses.includes(1) && result.house1Figure) {
     lines.push(csvRow(["House 1 Figure", figureLabel(result.house1Figure)]));
   }
   if (result.resultFigure) {

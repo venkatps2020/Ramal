@@ -3,6 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { searchHouses } from "@/lib/house-search";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
+import { NOTES_WITNESS_HOUSES } from "@/lib/data/notes-witness-houses";
+import { WITNESS_HOUSE_IDS, witnessTheme } from "@/lib/witness-houses";
+
+interface Row {
+  house: { id: number; primaryTheme: string };
+  matchedField?: string | null;
+  snippet?: string | null;
+}
 
 export default function HouseCombobox({ value, onChange }: { value: number; onChange: (id: number) => void }) {
   const [query, setQuery] = useState("");
@@ -11,8 +19,17 @@ export default function HouseCombobox({ value, onChange }: { value: number; onCh
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const selected = HOUSE_INTERPRETATIONS.find((h) => h.id === value) ?? HOUSE_INTERPRETATIONS[0];
-  const results = useMemo(() => searchHouses(query), [query]);
+  const selected: { id: number; primaryTheme: string } =
+    HOUSE_INTERPRETATIONS.find((h) => h.id === value) ??
+    (WITNESS_HOUSE_IDS.includes(value as 13) ? { id: value, primaryTheme: witnessTheme(value) } : HOUSE_INTERPRETATIONS[0]);
+  const results = useMemo<Row[]>(() => {
+    const base: Row[] = searchHouses(query);
+    const q = query.trim().toLowerCase();
+    const witness: Row[] = NOTES_WITNESS_HOUSES.filter(
+      (w) => !q || `${w.heading} ${w.usage} house ${w.house} witness sakshi`.toLowerCase().includes(q)
+    ).map((w) => ({ house: { id: w.house, primaryTheme: witnessTheme(w.house) }, matchedField: "Witness" }));
+    return [...base, ...witness];
+  }, [query]);
 
   useEffect(() => {
     function onOutside(e: MouseEvent) {

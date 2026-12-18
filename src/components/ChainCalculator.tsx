@@ -1,0 +1,87 @@
+"use client";
+import { useState } from "react";
+import { resolveChain } from "@/lib/engines/chaining";
+import { BASE_RELATIVES } from "@/lib/relative-houses";
+
+/** Relationship chaining (notes section 9.2): Start + N - 1 per step, wrapping at 16; House 1 is added at the end. */
+export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number, description: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [start, setStart] = useState(10);
+  const [steps, setSteps] = useState<number[]>([]);
+  const [pick, setPick] = useState(BASE_RELATIVES[0]?.house ?? 4);
+  const chain = resolveChain(start, steps);
+  const labelFor = (house: number) => BASE_RELATIVES.find((r) => r.house === house)?.relation ?? `+${house}`;
+  const description = `${start}${steps.map((n, i) => ` -> ${chain.path[i + 1]} (${labelFor(n)} +${n})`).join("")}`;
+  return (
+    <div className="rounded border border-black/10 p-3 dark:border-white/10">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="text-xs font-medium uppercase tracking-wide text-[#3b4a6b] dark:text-[#93a6d8]"
+      >
+        {open ? "Hide relationship chaining" : "Relationship chaining (e.g. father's brother's marriage)"}
+      </button>
+      {open && (
+        <div className="mt-3 space-y-3 text-sm">
+          <p className="text-xs text-black/50 dark:text-white/50">
+            Start at the topic&apos;s house, then add each relative. Moving N houses ahead is Start + N - 1 (the starting
+            house is counted), wrapping around 16; House 1 is added at the end.
+          </p>
+          <div className="flex flex-wrap items-end gap-3">
+            <div>
+              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Start house</label>
+              <select
+                value={start}
+                onChange={(e) => setStart(Number(e.target.value))}
+                className="mt-1 rounded border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
+              >
+                {Array.from({ length: 16 }, (_, i) => i + 1).map((h) => (
+                  <option key={h} value={h}>
+                    House {h}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Add relative</label>
+              <select
+                value={pick}
+                onChange={(e) => setPick(Number(e.target.value))}
+                className="mt-1 max-w-[16rem] rounded border border-black/15 bg-transparent px-2 py-1 dark:border-white/15"
+              >
+                {BASE_RELATIVES.map((r) => (
+                  <option key={r.relation} value={r.house}>
+                    {r.relation} (+{r.house})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="button"
+              onClick={() => steps.length < 8 && setSteps([...steps, pick])}
+              className="rounded border border-black/15 px-3 py-1 text-xs uppercase tracking-wide dark:border-white/15"
+            >
+              Add step
+            </button>
+            <button
+              type="button"
+              onClick={() => setSteps(steps.slice(0, -1))}
+              disabled={steps.length === 0}
+              className="rounded border border-black/15 px-3 py-1 text-xs uppercase tracking-wide disabled:opacity-40 dark:border-white/15"
+            >
+              Undo
+            </button>
+          </div>
+          <p className="font-mono text-xs">{description}</p>
+          <button
+            type="button"
+            onClick={() => onUse(chain.final, `Chain ${description}, then + House 1`)}
+            className="rounded bg-[#3b4a6b] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2f3c58]"
+          >
+            Use House {chain.final} (+ House 1)
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
