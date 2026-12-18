@@ -127,6 +127,9 @@ background workflow, 8 batches); every discrepancy confirmed on the page image. 
 meanings, wrong subject, invented or missing clauses). The two largest (P74 Q28 replaced; P88 Q20, where the book
 itself misprints rows 17-20) were re-checked on the page images by hand. Details: `docs/prastar-full-read/progress.md`
 and `docs/prastar-translation-check.md`.
+Workbook (2026-12-18): the owner applied the corrections in the source workbook. 20 of 24 cells now match the
+correction exactly; P46 Q28, P52 Q9 and P59 Q28 use the owner's own wording, which the corrections file now adopts;
+P31 Q31 still has the old text in the workbook and is corrected by the script. `extract-sangraha.py` runs clean.
 
 ### Inqilab in the oracle
 `oracle.py inqilab` applies the re-cast rule written from the notes' text (H1 = H13 + H1, H2 = H14 + H4,
@@ -508,7 +511,7 @@ not the workbook -- unlike everything else in this app. Every rule was
 re-transcribed from the source pages a second time (not just the first
 orientation pass) before being encoded, and each carries a `sourceStatus`
 (`SOURCE_DIRECT` / `SOURCE_DERIVED` / `NEEDS_CONFIRMATION` -- the last used
-for the first time 2026-08-26, by items 16 and 26, see below) per the
+by items 16 and 26 from 2026-08-26 until 2026-12-18, see below) per the
 master spec's own Appendix C provenance model.
 
 **All 42 shipped rules are computed live** against a chart built from four
@@ -565,49 +568,24 @@ bespoke algorithms:
   already-verified construction, is a strictly stronger check than the
   prose-only citation it replaces.
 
-**Items 16 and 26 were restored 2026-08-26**, both tagged
-`sourceStatus: "NEEDS_CONFIRMATION"` -- the first rules in this file to
-actually use that tier (it existed in the `SourceStatus` type from the
-start but nothing used it until these two). They were originally removed
-entirely by owner decision (2026-08-24): neither has an Excel counterpart
-to verify against, and per the owner's standing rule that verified Excel
-data is the final authority, unverifiable PDF-only content doesn't ship
-half-implemented. (Item 3 was in this category too until it was restored
-2026-08-25 -- see above.) What changed for each:
+**Items 16 and 26: rebuilt from the notes and the Final book (2026-12-18), now `SOURCE_DIRECT`.** Both had shipped
+2026-08-26 as `NEEDS_CONFIRMATION` on Ramal-jyotish methods plus owner-supplied values from another source. The notes
+(which override everything) and the Final Ramal book give each rule in the same words, so both now follow them; the
+Ramal-jyotish methods are no longer used. No rule uses `NEEDS_CONFIRMATION` now.
 
-- **Item 16** (`R16`, number of children, `Ramal-jyotish.pdf` p.15) maps a
-  planetary lord -- via the same `traceConcernOrigin` method item 1 uses --
-  to a child count. This file previously said only 5 of 9 lords are listed
-  (Sun=4, Moon=2, Jupiter=3, Venus=6, Saturn=1) -- **that was itself a
-  transcription error**, re-verified 2026-08-26 directly against the scan
-  at high zoom (right up against the paragraph's own box border, so
-  nothing was truncated). The source actually lists **six** lords: Sun=4,
-  Moon=**5**, **Mercury=2** (previously missing entirely -- its value had
-  been misattributed to Moon), Jupiter=3, Venus=6, Saturn=1 -- all six now
-  in `CHILDREN_COUNT_BY_LORD_BOOK` (`judgement-reference.ts`). The owner
-  separately supplied Mars=4 from a different, independent Ramal source
-  (not this book) -- kept in its own `CHILDREN_COUNT_BY_LORD_ALT` table,
-  never merged into the book table, and `R16`'s own `compute()` flags it
-  explicitly in the per-draw `detail` string ("value from an alternate
-  source, not Ramal-jyotish.pdf itself") whenever that specific lord comes
-  up, not just in the rule-level `sourceNote`. Rahu and Ketu are still
-  genuinely unknown -- checked and ruled out "they never occur here" as an
-  explanation (all 9 lords, including Rahu/Ketu, are structurally possible
-  outcomes) -- `R16` returns `"Not yet known"` for those two rather than
-  guessing, tested explicitly in `judgement.test.ts`.
-- **Item 26** (`R26`, thief inside/outside, `Ramal-jyotish.pdf` p.16) --
-  the book's own phrasing ("count hidden tattvas... add [मेल करें,
-  re-confirmed 2026-08-26 -- not a misread of "subtract"] the revealed
-  tattva count... divide by 3") sums to a mathematical constant (16 places
-  x 4 symbols = 64, always) regardless of the chart, so it can't be the
-  rule as transcribed -- confirmed computationally in `judgement.test.ts`.
-  The owner supplied an alternate formula from a different, independent
-  source instead: `(hidden-tattva count x 2) + revealed-tattva count`,
-  divide by 3 -- verified computationally to actually vary by chart (0/1/2
-  remainders across sample draws, not always 1), so `R26` implements that
-  formula instead of the book's. Not confirmed against the primary
-  Ramal-jyotish.pdf lineage this app otherwise follows, hence
-  `NEEDS_CONFIRMATION` rather than `SOURCE_DIRECT`.
+- **Item 16** (`R16`, number of children): notes 5.2.7 Q2 = Final book p. 327. (H1 + H7) + H5, then the planet of
+  the result: Sun 2, Venus 3, Mercury 2, Moon 3 (the book prints "31", a misprint of "3।"), Saturn 1, Jupiter 3,
+  Mars 2 (`CHILDREN_COUNT_BY_LORD`). Applied only when children are promised (notes 5.2.7 Q1: House 5 holds an
+  entering or fixed figure, or Lahyan); otherwise "No children indicated". Neither source lists Rahu (Utpatul
+  Kharij) or Ketu (Kabjatul Kharij): "No count in the sources". (Old method: Ramal-jyotish p. 15 trace to origin,
+  Sun 4, Moon 5, Mercury 2, Jupiter 3, Venus 6, Saturn 1, Mars 4 from another source.)
+- **Item 26** (`R26`, thief insider or outsider): notes House 7 Q11 = Final book p. 336. (H8 + H12) + (H15 + H14),
+  then the house of the chart that holds the result: 1 household, 2 regular visitor, 3 relative, 4 father's side,
+  5 artist's house, 6 servant, 7 snake-charmer / rest-house dweller, 8 temple or priest's house, 11 friend's or
+  relative's house, 12 convicted criminal's house, 13-16 foreigner / outsider (`thiefByHouse`). Not in the chart:
+  its own Sthir house. Neither source covers Houses 9 and 10; the app reads the next house holding the figure, or
+  says "No reading in the sources". (Old method: Ramal-jyotish p. 16 tattva count, degenerate, and an owner-supplied
+  alternative.)
 
 **Caught and fixed during review**: items 33 and 39 were first implemented
 testing Dakhil/Sabit like most of the other rules, but the source actually

@@ -11,7 +11,8 @@ import {
   isAshubh,
 } from "@/lib/engines/judgement";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";
-import { ABJAD_ORDER, TROUBLESOME_YEARS_TABLE } from "@/lib/data/judgement-reference";
+import { ABJAD_ORDER, TROUBLESOME_YEARS_TABLE, thiefByHouse } from "@/lib/data/judgement-reference";
+import { addFigure, patternsEqual } from "@/lib/engines/figure";
 import { FIGURES } from "@/lib/data/figures";
 import type { PrashnaChart } from "@/lib/types";
 
@@ -104,80 +105,52 @@ describe("R27 thief appearance (abjad lookup)", () => {
   });
 });
 
-describe("R16 number of children", () => {
-  // Draws found by brute-force search over all 16^4 combinations, one per
-  // lord, so traceConcernOrigin's origin figure lands on each lord exactly.
-  const DRAW_BY_LORD: Record<string, [number, number, number, number]> = {
-    Sun: [1, 1, 2, 2],
-    Moon: [1, 1, 1, 1],
-    Mercury: [1, 1, 6, 15],
-    Jupiter: [1, 1, 5, 7],
-    Venus: [1, 1, 2, 5],
-    Saturn: [1, 2, 2, 1],
-    Mars: [1, 1, 2, 13],
-    Rahu: [1, 1, 1, 2],
-    Ketu: [1, 1, 2, 3],
-  };
-  const BOOK_COUNTS: Record<string, number> = { Sun: 4, Moon: 5, Mercury: 2, Jupiter: 3, Venus: 6, Saturn: 1 };
-
-  it("returns the book's count for each of the 6 directly-sourced lords", () => {
-    const rule = JUDGEMENT_RULES.find((r) => r.id === "R16")!;
-    for (const [lord, count] of Object.entries(BOOK_COUNTS)) {
-      const { chart } = buildPrashnaKundali(DRAW_BY_LORD[lord]);
-      const outcome = rule.compute!(chart, {});
-      expect(outcome.answer).toBe(`${count}`);
-      expect(outcome.detail).not.toContain("alternate source");
-    }
-  });
-
-  it("returns Mars's count from the alternate source, flagged as such in the detail", () => {
-    const rule = JUDGEMENT_RULES.find((r) => r.id === "R16")!;
-    const { chart } = buildPrashnaKundali(DRAW_BY_LORD.Mars);
-    const outcome = rule.compute!(chart, {});
-    expect(outcome.answer).toBe("4");
-    expect(outcome.detail).toContain("alternate source");
-  });
-
-  it('returns "Not yet known" for Rahu and Ketu, not a guessed number', () => {
-    const rule = JUDGEMENT_RULES.find((r) => r.id === "R16")!;
-    for (const lord of ["Rahu", "Ketu"]) {
-      const { chart } = buildPrashnaKundali(DRAW_BY_LORD[lord]);
-      const outcome = rule.compute!(chart, {});
-      expect(outcome.answer).toBe("Not yet known");
-    }
+describe("R16 number of children (notes 5.2.7 Q2 = Final book p. 327)", () => {
+  const rule = () => JUDGEMENT_RULES.find((r) => r.id === "R16")!;
+  const counts: Record<string, string> = { Sun: "2", Venus: "3", Mercury: "2", Moon: "3", Saturn: "1", Jupiter: "3", Mars: "2" };
+  const seen = new Set<string>();
+  it("reads (H1 + H7) + H5 and the planet's count, only when House 5 promises children", () => {
+    for (let a = 1; a <= 16; a++)
+      for (let b = 1; b <= 16; b++)
+        for (const [c, d] of [[1, 2], [5, 9], [11, 14], [3, 12], [8, 16], [4, 6]]) {
+          const { chart } = buildPrashnaKundali([a, b, c, d]);
+          const h5 = FIGURES.find((f) => patternsEqual(f.pattern, chart[5]))!;
+          const res = FIGURES.find((f) => patternsEqual(f.pattern, addFigure(addFigure(chart[1], chart[7]), chart[5])))!;
+          const promised = h5.nature === "DAKHIL" || h5.nature === "SABIT" || h5.id === 1;
+          const out = rule().compute!(chart, {});
+          const want = !promised ? "No children indicated" : counts[res.lord] ?? "No count in the sources";
+          expect(out.answer).toBe(want);
+          seen.add(want);
+        }
+    expect(seen.has("No count in the sources")).toBe(true);
+    expect(seen.has("No children indicated")).toBe(true);
   });
 });
-
-describe("R26 thief inside/outside (alternate formula)", () => {
-  it("the book's own formula (hidden+revealed) is always 64, confirming it's degenerate", () => {
-    for (const draw of [SAMPLE_DRAW, [1, 1, 1, 1], [7, 7, 7, 7], [3, 6, 11, 15]] as [number, number, number, number][]) {
-      const { chart } = buildPrashnaKundali(draw);
-      let hidden = 0;
-      let revealed = 0;
-      for (let p = 1; p <= 16; p++) {
-        for (const sym of chart[p]) sym === "-" ? hidden++ : revealed++;
-      }
-      expect(hidden + revealed).toBe(64);
-    }
-  });
-
-  it("the alternate formula ((hidden*2)+revealed mod 3) actually varies by chart", () => {
-    const rule = JUDGEMENT_RULES.find((r) => r.id === "R26")!;
+describe("R26 thief insider or outsider (notes House 7 Q11 = Final book p. 336)", () => {
+  const rule = () => JUDGEMENT_RULES.find((r) => r.id === "R26")!;
+  it("finds the house holding (H8 + H12) + (H15 + H14)", () => {
     const answers = new Set<string>();
-    for (const draw of [
-      [1, 1, 1, 1],
-      [7, 7, 7, 7],
-      [2, 8, 4, 9],
-      [3, 6, 11, 15],
-      [5, 10, 12, 14],
-    ] as [number, number, number, number][]) {
-      const { chart } = buildPrashnaKundali(draw);
-      answers.add(rule.compute!(chart, {}).answer);
-    }
-    expect(answers.size).toBeGreaterThan(1);
+    for (let a = 1; a <= 16; a++)
+      for (let b = 1; b <= 16; b += 3) {
+        const { chart } = buildPrashnaKundali([a, b, 7, 10]);
+        const result = addFigure(addFigure(chart[8], chart[12]), addFigure(chart[15], chart[14]));
+        const out = rule().compute!(chart, {});
+        const holding = Array.from({ length: 16 }, (_, i) => i + 1).filter((h) => patternsEqual(chart[h], result));
+        const read = holding.find((h) => thiefByHouse(h) !== null);
+        if (holding.length === 0) expect(out.answer).toBe(thiefByHouse(FIGURES.find((f) => patternsEqual(f.pattern, result))!.id));
+        else if (read === undefined) expect(out.answer).toBe("No reading in the sources");
+        else expect(out.answer).toBe(thiefByHouse(read));
+        answers.add(out.answer);
+      }
+    expect(answers.size).toBeGreaterThan(3);
+  });
+  it("Houses 9 and 10 have no reading; 13-16 mean an outsider", () => {
+    expect(thiefByHouse(9)).toBeNull();
+    expect(thiefByHouse(10)).toBeNull();
+    expect(thiefByHouse(1)).toMatch(/household/);
+    expect(thiefByHouse(15)).toMatch(/outsider/);
   });
 });
-
 describe("R42 forecastUpcomingYear", () => {
   it("stabilizes immediately (iteration 1, Excellent) for a fully-repeated Jamaat draw", () => {
     // Hand-verified: Jamaat (figure 4) is the all-"-" pattern. Drawing it four
@@ -251,11 +224,11 @@ describe("JUDGEMENT_RULES registry", () => {
     expect(new Set(JUDGEMENT_RULES.map((r) => r.id)).size).toBe(42);
   });
 
-  it("R16 and R26 are present and tagged NEEDS_CONFIRMATION, not SOURCE_DIRECT", () => {
+  it("R16 and R26 are present and tagged SOURCE_DIRECT (notes + Final book, 2026-12-18)", () => {
     for (const id of ["R16", "R26"]) {
       const rule = JUDGEMENT_RULES.find((r) => r.id === id);
       expect(rule).toBeDefined();
-      expect(rule!.sourceStatus).toBe("NEEDS_CONFIRMATION");
+      expect(rule!.sourceStatus).toBe("SOURCE_DIRECT");
     }
   });
 

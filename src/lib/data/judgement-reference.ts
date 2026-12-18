@@ -49,32 +49,36 @@ export const TROUBLESOME_YEARS_TABLE: Record<number, number[]> = {
 };
 
 /**
- * Item 16 (संतान संख्या / number of children), keyed by planetary lord name
- * (matches Figure.lord). Two provenance tiers, kept separate:
- * - CHILDREN_COUNT_BY_LORD_BOOK: six values direct from Ramal-jyotish.pdf
- *   p.15 (owner re-verified 2026-08-26 at high zoom -- an earlier
- *   transcription had Mercury missing entirely and Moon's value wrong,
- *   see CLAUDE.md).
- * - CHILDREN_COUNT_BY_LORD_ALT: owner-supplied from a different,
- *   independent Ramal source (2026-08-26), not confirmed against this
- *   book -- currently just Mars.
- * Rahu and Ketu are absent from both; both are structurally reachable
- * outcomes of traceConcernOrigin (checked), so item 16 stays
- * NEEDS_CONFIRMATION until they're found.
+ * Item 16 (number of children), keyed by planetary lord (matches Figure.lord). Notes 5.2.7 Q2 = Final Ramal book
+ * p. 327 (the book's "31" for the Moon is a misprint of "3।"). Neither source lists Rahu or Ketu.
  */
-export const CHILDREN_COUNT_BY_LORD_BOOK: Record<string, number> = {
-  Sun: 4,
-  Moon: 5,
+export const CHILDREN_COUNT_BY_LORD: Record<string, number> = {
+  Sun: 2,
+  Venus: 3,
   Mercury: 2,
-  Jupiter: 3,
-  Venus: 6,
+  Moon: 3,
   Saturn: 1,
+  Jupiter: 3,
+  Mars: 2,
 };
-
-export const CHILDREN_COUNT_BY_LORD_ALT: Record<string, number> = {
-  Mars: 4,
+/** Item 26 (thief insider or outsider), by the house that holds the result. Notes House 7 Q11 = Final book p. 336. */
+const THIEF_BY_HOUSE: Record<number, string> = {
+  1: "The thief belongs to the household and is inside the house.",
+  2: "The thief is someone who regularly visits the house.",
+  3: "The thief is one of your relatives.",
+  4: "The thief is the father or someone from the paternal side.",
+  5: "The thief is someone living in an artist's house.",
+  6: "The thief is a servant, maid or worker.",
+  7: "The thief is a snake-charmer or lower-caste person staying at a rest house (Dharmashala).",
+  8: "The thief is someone living in a temple or a priest's house.",
+  11: "The thief is in the house of a friend or relative.",
+  12: "The thief is in the house of a convicted criminal.",
 };
-
+/** Houses 13-16: a foreigner / outsider from afar. Houses 9 and 10: no reading in either source (null). */
+export function thiefByHouse(h: number): string | null {
+  if (h >= 13 && h <= 16) return "The thief is a foreigner or an outsider from afar.";
+  return THIEF_BY_HOUSE[h] ?? null;
+}
 /** Item 2 (आयु मर्यादा / life expectancy), keyed by [nature, isShubh]. */
 export const AGE_EXPECTANCY_TABLE: Record<string, { age: string; health: string }> = {
   "DAKHIL:shubh": { age: "80+ years", health: "good" },

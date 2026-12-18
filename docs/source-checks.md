@@ -51,3 +51,15 @@ the Final Ramal book only where the notes are silent. Data: `src/lib/data/book-l
 | Comparison (H2.3, H2.45, H10.3) | question formula | none | none | No rule in the notes, the Final book or the OCR of Ramal-jyotish. DERIVED: one cast per option (books cast a second chart for a second question: notes 5.2.7 Q13, Final book p. 330); Yes beats No, then Sthir auspiciousness, then the notes' superiority Rank (1 = highest). |
 | Bracketing (H5.9, 5.21, 5.22) | House 5 direct | 5.2.3 item 2 | -- | Line = Yes. The notes' narrowing (241, 245, 248) is implemented as halving between the highest Yes and the lowest No. |
 | DOB (H5.17) | House 5 direct | 5.2.3 item 3 | -- | The notes' tie-break example ("Card 9 outranks 8 & 15") does not fit the Rank column alone (ranks 7, 6, 8); it fits auspiciousness first (Bayaz extremely auspicious, Ijjatma moderate, Humra moderately inauspicious), so ties use auspiciousness, then rank. |
+
+## 5. Judgement Library items 16 and 26 (2026-12-18)
+Both were `NEEDS_CONFIRMATION`. The notes and the Final book state each rule in the same words, so both now follow
+them (`SOURCE_DIRECT`) and the Ramal-jyotish methods are dropped.
+
+| Item | Notes | Final book | Rule | Gaps |
+|---|---|---|---|---|
+| 16 Number of children | 5.2.7 Q2 | p. 327 | (H1 + H7) + H5; Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2; only if House 5 promises children (Q1) | No count for Rahu (Utpatul Kharij) or Ketu (Kabjatul Kharij). Book prints Moon as "31" (misprint of "3।"). |
+| 26 Thief insider or outsider | House 7 Q11 | p. 336 | (H8 + H12) + (H15 + H14); read the house that holds the result; if none, its Sthir house | Neither lists Houses 9 and 10; the app reads the next house holding the figure, else "No reading in the sources". |
+
+Ramal-jyotish p. 15 (item 16) used a different method and different counts (Sun 4, Moon 5, Venus 6); p. 16 (item 26)
+is a tattva count that always totals 64. Both are superseded by the notes.
