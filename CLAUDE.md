@@ -87,8 +87,15 @@ below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4
 (notes 2.4). The notice resets on every Calculate.
 
 ### Not finished
-- Prastar answer wording: full read against the Hindi in progress -- Prastars 1-6 read, no discrepancies; 7-128 not
-  yet read. Progress table and the side-by-side source file: `docs/prastar-full-read/`.
+- Nothing outstanding from the owner's requests as of 2026-12-18.
+
+### Prastar answers: full read done (2026-12-18)
+All 128 Prastars x 31 answers (3,968) read against the Hindi typeset edition (Prastars 7-128 by a parallel
+background workflow, 8 batches); every discrepancy confirmed on the page image. 24 corrections in total in
+`scripts/data/prastar-corrections.json` (9 from earlier passes + 15 from the full read: dropped negations, reversed
+meanings, wrong subject, invented or missing clauses). The two largest (P74 Q28 replaced; P88 Q20, where the book
+itself misprints rows 17-20) were re-checked on the page images by hand. Details: `docs/prastar-full-read/progress.md`
+and `docs/prastar-translation-check.md`.
 
 ### Inqilab in the oracle
 `oracle.py inqilab` applies the re-cast rule written from the notes' text (H1 = H13 + H1, H2 = H14 + H4,
@@ -104,7 +111,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 45/45 pass, 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 46/46 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow: 9/9 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing
@@ -189,7 +196,7 @@ src/
       judgement.ts              -- The 42-rule practical judgement library (PDF-sourced)
       casting.ts, inqilab.ts, chaining.ts, prastar.ts, procedures.ts, scenario.ts
                                 -- see "Engine behaviour added" above
-      __tests__/                -- engine tests; 221 Vitest tests in total across src/
+      __tests__/                -- engine tests; 224 Vitest tests in total across src/
     data/
       house-ppt-notes.ts        -- PPT slides 24-35 (Houses 1-12), phrase-split verbatim.
                                     Kept as retained source data (data-integrity.test.ts
@@ -1277,7 +1284,7 @@ genuinely working, not just serving a static HTML shell).
 npm run dev      # Dev server at http://localhost:3001
 npm run build    # Production build
 npm run start    # Serve production build (also port 3001)
-npm test         # Run all 221 Vitest tests
+npm test         # Run all 224 Vitest tests
 npm run check:browser    # Playwright check of the web build on :3001
 npm run check:app        # Playwright check of the installed Ramal.app
 npm run test:watch

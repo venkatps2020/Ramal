@@ -4,3 +4,6 @@ out
 dist-electron
 *.tsbuildinfo
 .DS_Store
+
+# workflow run artifacts
+.agents/
