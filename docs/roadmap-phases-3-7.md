@@ -111,7 +111,13 @@ Guidance for the person giving the reading, and remedies to suggest after it.
 - Mantra and stotram texts: English transliteration only, per the English-only rule; confirm with the owner how
   these should appear.
 
-## Phase 7: Reference tabs
+## Phase 7: Reference tabs -- DONE (2026-12-18)
+
+Built: Reference regrouped (Figures / Houses / Timing & answers / More) with new tabs Classification, Charts & tables
+(house elements, Avdah with friend / enemy, Sopan ladder, Mukabil Drishti, Vijadah), Figure in house (16 x 16), Scenarios,
+Prastar index (search + 128 charts), Vowel chart, Remedies and Sources (documents + decisions). `?tab=` opens a tab.
+All seven phases of this roadmap are now done.
+
 
 Extend the Reference page (today: Sthir Kundali, Figures, Houses, Timings, Relationships, Glossary).
 

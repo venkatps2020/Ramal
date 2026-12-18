@@ -83,6 +83,15 @@ procedure panel, scenario panel, Prastar answers, "How was this worked out?" exp
 witness-house note. History and CSV store method, formula, topic, picked question, scenario, Inqilab, gender.
 Reference: new "Relationships" tab (124 rows, search + target-house filter).
 
+### Reference tabs (Phase 7, 2026-12-18)
+- `app/reference/page.tsx`: 14 tabs in four groups (Figures: Stihir Kundali, Figures, Classification, Charts & tables;
+  Houses: Houses, Figure in house, Relationships, Scenarios; Timing & answers: Timings, Prastar index, Vowel chart;
+  More: Remedies, Glossary, Sources). `?tab=<slug>` opens one (e.g. `?tab=charts-tables`); choosing a tab updates it.
+- New views in `components/reference/ReferenceTabs.tsx`, all over data already in the app (notes matrix, scenarios,
+  strength tables, Vijadah, Sopan ladder added to `quick-methods.ts` by `extract-quick-methods.py`, Prastars, vowel
+  chart, guide). Sources tab: documents and their use + every table of `docs/decisions-pending.md`, regenerated into
+  `data/decisions.ts` by `scripts/extract-decisions.py` (re-run after editing the decisions doc).
+
 ### Practitioner guide and remedies (Phase 6, 2026-12-18)
 - `/guide` (`app/guide/page.tsx`, navbar "Guide"; `?tab=guide|remedies|rituals&planet=Mars`): notes chapter 1 (1.1-1.5,
   collapsible), 4.0 principles + 4.1 per-planet significations / "how this planet helps" / remedies by category, and
@@ -233,7 +242,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 77/77 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 81/81 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow and a house page: 10/10 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing

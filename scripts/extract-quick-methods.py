@@ -6,7 +6,7 @@ From Ramal_Shastra_Notes_Final.docx:
   - 11.10 Method B, Chakravali: ruling planet per figure (this section's own table) and the text per planet; the
           weekday / 5th-night table.
   - 11.11 Method C, Ramala numerology: the two-digit grid answers (11-55), and the 18 topic tables (remainders 1-9).
-  - 2.10  Vijadah row time chart (16 faces x 16 places).
+  - 2.10  Vijadah row time chart (16 faces x 16 places); 2.8 Sopan Chakra ladder (reference only).
 From "Answers to the Vowel Letters - Trifala Ramal.xlsx" (Ramal Shodashi question chart, Trifala Ramal):
   - the 16 questions, the 16 x 16 vowel chart, and the answers for each vowel by figure (English lines only).
 The four yantras are typed from the notes' Figure 11.9 image (word/media/image72.png).
@@ -127,6 +127,15 @@ faces = [h.split("\n")[-1].strip() for h in vt["rows"][0][1:]]
 vijadah = [[int(x) for x in r[1:]] for r in vt["rows"][1:]]
 assert len(faces) == 16 and len(vijadah) == 16 and all(len(r) == 16 for r in vijadah)
 
+# ---------------------------------------------------------------- 2.8 Sopan Chakra (ladder), first cycle
+sp = idx("2.8 Sopan Chakra")
+st = next(B[k] for k in range(sp, sp + 4) if B[k]["kind"] == "table")
+sopan = []
+for r in st["rows"][1:5]:
+    sopan.append({"element": r[0].split(" (")[0], "steps": [c.replace(" ", "").replace("—", "-") for c in r[1:]]})
+assert [x["element"] for x in sopan] == ["Fire", "Air", "Water", "Earth"] and all(len(x["steps"]) == 8 for x in sopan)
+assert [r[1:] for r in st["rows"][5:9]] == [r[1:] for r in st["rows"][1:5]], "cycle 2 should repeat cycle 1"
+
 # ---------------------------------------------------------------- Ramal Shodashi (vowel workbook)
 wb = openpyxl.load_workbook(os.path.join(ROOT, "Answers to the Vowel Letters - Trifala Ramal.xlsx"), read_only=True)
 rows = list(wb.worksheets[0].iter_rows(values_only=True))
@@ -182,6 +191,7 @@ data = {
     "gridAnswers": grid_ans,
     "topics": topics,
     "yantras": YANTRAS,
+    "sopan": sopan,
     "vijadahFaces": faces,
     "vijadah": vijadah,
     "shodashi": {"questions": questions, "vowels": VOWELS, "sequence": [seq_id[p] for p in range(1, 17)], "answers": answers},

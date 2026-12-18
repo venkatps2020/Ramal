@@ -10,6 +10,7 @@ import HouseCombobox from "@/components/HouseCombobox";
 import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
 import HousePageView from "@/components/HousePageView";
 import HousesIndex from "@/app/houses/page";
+import { ChartTables, ClassificationTables, FigureHouseMatrix, PrastarIndex, RemedyIndex, ScenarioTable, SourcesTab, VowelChart } from "@/components/reference/ReferenceTabs";
 import DiceEntry, { applyDie } from "@/components/DiceEntry";
 import HistorySummary from "@/components/HistorySummary";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
@@ -88,6 +89,21 @@ describe("new UI renders", () => {
     const h13 = renderToStaticMarkup(<HousePageView house={13} />);
     expect(h13).toContain("About the house");
     expect(h13).not.toContain("Classical rules");
+  });
+  it("Phase 7 Reference tabs render their data", () => {
+    expect(renderToStaticMarkup(<FigureHouseMatrix />)).toContain("256 of 256 shown");
+    expect(renderToStaticMarkup(<ScenarioTable />)).toContain("102 of 102 shown");
+    expect(renderToStaticMarkup(<ClassificationTables />)).toContain("Changeable (Munqalib / Dwiswabhav)");
+    const charts = renderToStaticMarkup(<ChartTables />);
+    for (const t of ["Avdah / Tamtam", "Sopan Chakra", "Vijadah", "Mukabil Drishti", "Element of each house"]) expect(charts).toContain(t);
+    expect(renderToStaticMarkup(<PrastarIndex />)).toContain(">128<");
+    expect(renderToStaticMarkup(<VowelChart />)).toContain("Will the stolen/missing property be recovered?");
+    expect(renderToStaticMarkup(<RemedyIndex />)).toContain("Mercury (Budh)");
+    const src = renderToStaticMarkup(<SourcesTab />);
+    expect(src).toContain("Ramal_Shastra_Notes_Final.docx");
+    expect(src).toContain("Decided (owner rulings)");
+    const ref = renderToStaticMarkup(<ReferencePage />);
+    for (const t of ["Classification", "Charts &amp; tables", "Figure in house", "Scenarios", "Prastar index", "Vowel chart", "Remedies", "Sources"]) expect(ref).toContain(t);
   });
   it("Relationship directory lists all 124 rows and the Reference page has the tab", () => {
     const html = renderToStaticMarkup(<RelationshipDirectory />);

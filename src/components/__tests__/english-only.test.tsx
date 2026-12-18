@@ -28,6 +28,7 @@ import PageBlocks from "@/components/PageBlocks";
 import StrengthPanel from "@/components/StrengthPanel";
 import QuickMethodsPage from "@/app/quick-methods/page";
 import GuidePage from "@/app/guide/page";
+import * as RT from "@/components/reference/ReferenceTabs";
 import RemedyHints from "@/components/RemedyHints";
 import BeforeCasting from "@/components/BeforeCasting";
 import { QUICK } from "@/lib/data/quick-methods";
@@ -80,6 +81,7 @@ describe("no Hindi on screen", () => {
     noHindi(renderToStaticMarkup(<HousesIndex />), "houses index");
     noHindi(renderToStaticMarkup(<QuickMethodsPage />), "quick methods");
     noHindi(renderToStaticMarkup(<GuidePage />), "guide");
+    for (const [name, C] of Object.entries(RT)) noHindi(renderToStaticMarkup(<C />), `reference ${name}`);
     noHindi(renderToStaticMarkup(<BeforeCasting />), "before casting");
     expect(DEV.test(JSON.stringify(QUICK))).toBe(false);
     noHindi(renderToStaticMarkup(<PageBlocks blocks={CHEAT_SHEET} />), "cheat sheet");

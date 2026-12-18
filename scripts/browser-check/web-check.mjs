@@ -354,6 +354,24 @@ for (const tab of ["Stihir Kundali", "Figures", "Houses", "Timings", "Relationsh
   await page.getByRole("button", { name: tab, exact: true }).click();
   await page.waitForTimeout(100);
 }
+for (const tab of ["Classification", "Charts & tables", "Figure in house", "Scenarios", "Prastar index", "Vowel chart", "Remedies", "Sources"]) {
+  await page.getByRole("button", { name: tab, exact: true }).click();
+  await page.waitForTimeout(100);
+  await text();
+}
+await page.getByRole("button", { name: "Figure in house", exact: true }).click();
+await page.getByLabel("Figure", { exact: true }).selectOption("9");
+await page.getByLabel("House", { exact: true }).selectOption("7");
+ok("figure-in-house matrix narrows to one entry", await has("1 of 256 shown"));
+await page.getByRole("button", { name: "Prastar index", exact: true }).click();
+await page.getByRole("button", { name: "93", exact: true }).click();
+ok("Prastar index opens a Prastar with 31 answers", (await page.getByTestId("prastar-detail").locator("li").count()) === 31);
+await page.getByLabel("Search the answers").fill("marriage");
+ok("Prastar index search finds answers", /\d+ answers found/.test(await page.getByTestId("ref-prastar").innerText()));
+await page.goto(BASE + "/reference?tab=sources");
+await page.waitForLoadState("networkidle");
+ok("Reference opens a tab from the address", (await has("Documents and how they are used")) && (await has("Decided (owner rulings)")));
+await shot("06b-reference-sources");
 await page.getByRole("button", { name: "Relationships", exact: true }).click();
 ok("relationships 124", (await has("124 of 124 shown")));
 await page.getByPlaceholder(/father, sister/).fill("father");

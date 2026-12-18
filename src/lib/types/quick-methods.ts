@@ -22,6 +22,8 @@ export interface QuickMethodsData {
   topics: Array<{ no: number; topic: string; answers: string[] }>;
   /** Four 3x3 yantras (notes Figure 11.9). */
   yantras: number[][][];
+  /** Notes 2.8 Sopan Chakra: steps 1-8 per base element (patterns top to bottom, "0" = dot). Reference only. */
+  sopan: Array<{ element: string; steps: string[] }>;
   /** Column patterns (top to bottom, "0" = dot) of the Vijadah chart (notes 2.10). */
   vijadahFaces: string[];
   /** vijadah[place - 1][face column] */
