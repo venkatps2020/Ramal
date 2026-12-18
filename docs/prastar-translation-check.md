@@ -66,3 +66,30 @@ see. A full read of all 3,968 answers against the Hindi has not been done.
 - The wording of answers that contain no numbers (only numbers were compared automatically).
 - Figures (the three glyphs at the top of each Prastar) were not compared with the scan; the workbook's own Master
   index and the engine's Place 13 + Place 14 = Place 15 rule agree with them.
+
+## Full read (Prastars 7-128)
+Every answer of Prastars 7-128 was read against the Hindi typeset edition (Final book page = 141 + Prastar number),
+in 8 batches: 6 batches of 15 Prastars (465 answers each) and 2 batches of 16 Prastars (496 answers each), 3,782
+answers in total. Prastars 1-6 were covered in the earlier passes. The full read found 15 further wrong answers, all
+corrected in `scripts/data/prastar-corrections.json` and applied to `src/lib/data/prastar.ts`. Per-batch results are in
+`prastar-full-read/progress.md`.
+
+| Prastar / Q | English was | Hindi says | Page |
+|---|---|---|---|
+| 19 / 6 | ...yet you should keep hope of benefit | ...yet you should not keep hope of benefit | 160 |
+| 31 / 31 | "...whatever item you trade in [will bring loss]" | The sentence ends after "whatever item you trade in"; the loss clause is not in the Hindi | 172 |
+| 46 / 28 | maintain harmony/reconciliation | do not maintain friendly relations | 187 |
+| 52 / 9 | You will attain honor and prestige | Sons will attain honor and respect | 193 |
+| 53 / 17 | The person whom you desire will accept the terms | That person will not accept the terms | 194 |
+| 55 / 10 | meeting hope until age 77 [or 77 days] | hope of meeting within 77 years | 196 |
+| 59 / 28 | You will be defeated and humiliated | Enemies will be defeated and humiliated | 200 |
+| 64 / 16 | if spoiled, this marriage will not be beneficial | if it is not spoiled, this marriage will not be beneficial | 205 |
+| 69 / 8 | Will pass happily, day-by-day improvement | Will pass happily (no day-by-day improvement clause) | 210 |
+| 69 / 12 | Heat disorder | Blood disorder | 210 |
+| 69 / 16 | If not within 2 months and 6 days, it will happen soon after 4 months and 15 days | Marriage will happen soon; if not within 2 months and 6 days, then after 4 months and 15 days | 210 |
+| 74 / 28 | Mighty and powerful, yet outcome will be fine; they will quarrel among themselves | Cheerful; they will gain victory over you. Is this enemy from the community of musicians, or from someone else? | 215 |
+| 77 / 28 | relatives will bear enmity | they themselves will bear enmity | 218 |
+| 88 / 20 | tall, dark, long beard, mark under the arm | tall, mark on the back, big beard, hope of catching after 4 months | 229 |
+| 121 / 5 | Profitable, though waiting two months and 6 days is necessary | Waiting about two months and 6 days is necessary (no word for profitable) | 262 |
+
+Prastars 97-112 had no discrepancies.

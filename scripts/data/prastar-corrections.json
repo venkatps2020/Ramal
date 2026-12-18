@@ -61,5 +61,110 @@
   "old": "You are becoming restless; meeting them is difficult—if met by Wednesday night it is good, otherwise will be found after a very long time.",
   "new": "You are becoming restless; meeting them is difficult - if met by Sunday it is good, otherwise will be found after a very long time.",
   "evidence": "Typeset Hindi edition p.195 row 10: 'यदि रविवार तक मिला तो ठीक'. English said Wednesday night."
+ },
+ {
+  "prastar": 19,
+  "question": 6,
+  "old": "Is worried about travel, yet you should keep hope of benefit.",
+  "new": "Is worried about travel, yet you should not keep hope of benefit.",
+  "evidence": "Typeset page 160, row 6: 'यात्रा के लिये चिन्तित है किन्तु तुम लाभ की आशा न रखो'. English dropped the negation."
+ },
+ {
+  "prastar": 31,
+  "question": 31,
+  "old": "Except for a red-colored item, whatever item you trade in [will bring loss].",
+  "new": "Except for a red-colored item, and whatever item you trade in.",
+  "evidence": "Typeset page 172 row 31 and scan p.62 (left page) both end mid-sentence: 'लाल रंग की वस्तु के अतिरिक्त और जिस वस्तु का व्यापार'. The bracketed 'will bring loss' is an invented clause not in the Hindi; the source answer is itself truncated."
+ },
+ {
+  "prastar": 46,
+  "question": 28,
+  "old": "Is powerful and courageous; you will suffer distress—maintain harmony/reconciliation.",
+  "new": "Is powerful and courageous; you will suffer distress—do not maintain friendly relations with them.",
+  "evidence": "Page 187: Hindi reads 'शक्तिशाली एवं साहसी है, तुमको कष्ट होगा, मेल-जोल न रखो' (do not keep up association); the English reversed it."
+ },
+ {
+  "prastar": 52,
+  "question": 9,
+  "old": "You will attain honor and prestige, you will gain fame, and there will be profit.",
+  "new": "Sons will attain honor and respect, you will gain fame, and there will be profit.",
+  "evidence": "page 193: पुत्रगण मान-सम्मान पायेंगे, तुम ख्याति प्राप्त करोगे, और लाभ होगा (honor goes to the sons, fame to the querent)"
+ },
+ {
+  "prastar": 53,
+  "question": 17,
+  "old": "The person whom you desire will accept the terms.",
+  "new": "The person you wish to partner with will not accept the terms.",
+  "evidence": "page 194: जिस व्यक्ति से तुम्हारी इच्छा है वह शर्तें स्वीकार नहीं करेगा (will not accept)"
+ },
+ {
+  "prastar": 55,
+  "question": 10,
+  "old": "Certainly remembers you, yet meeting is difficult; hope of meeting until age 77 [or 77 days].",
+  "new": "Certainly remembers you, yet meeting is difficult; there is hope of meeting within 77 years.",
+  "evidence": "page 196: तुम्हें याद अवश्य करता है परन्तु मिलना कठिन है 77 वर्ष तक मिलन की आशा (unit is वर्ष; the bracketed 'or 77 days' is not on the page)"
+ },
+ {
+  "prastar": 59,
+  "question": 28,
+  "old": "You will be defeated and humiliated—not only this, rather you will be ruined.",
+  "new": "Enemies will be defeated and humiliated; not only this, they will be ruined.",
+  "evidence": "page 200: शत्रु परास्त होंगे और अपमानित होंगे इतना ही नहीं बल्कि नष्ट हो जायेंगे (subject is the enemies, not the querent)"
+ },
+ {
+  "prastar": 64,
+  "question": 16,
+  "old": "After 91 days some prospect will form and get spoiled; if spoiled, this marriage will not be beneficial.",
+  "new": "After 91 days some prospect will form and get spoiled; if it is not spoiled, this marriage will not be beneficial.",
+  "evidence": "page 205: 91 दिन के पश्चात कोई सूरत होकर बिगड़ जायेगी यदि न बिगड़ी तो यह विवाह लाभदायक न होगा"
+ },
+ {
+  "prastar": 69,
+  "question": 8,
+  "old": "Will pass happily, day-by-day improvement; fear of death at age 8 or 45, otherwise lifespan of 80 years.",
+  "new": "Will pass happily; fear of death at age 8 or 45, otherwise lifespan of 80 years.",
+  "evidence": "page 210: Hindi has no day-by-day improvement clause (prasannatapurvak vyatit hogi, 8 ya 45 varsh mein mrityu ka bhay anyatha 80 varsh)"
+ },
+ {
+  "prastar": 69,
+  "question": 12,
+  "old": "Heat disorder; illness increases on Wednesday and recovery happens after delay.",
+  "new": "Blood disorder; illness increases on Wednesday and recovery happens after delay.",
+  "evidence": "page 210: Hindi 'rakt vikar hai' = blood disorder"
+ },
+ {
+  "prastar": 69,
+  "question": 16,
+  "old": "If not within 2 months and 6 days, it will happen soon after 4 months and 15 days.",
+  "new": "Marriage will happen soon. If it does not happen within 2 months and 6 days, then after 4 months and 15 days.",
+  "evidence": "page 210: Hindi 'shighra hoga. yadi 2 mah 6 din tak na hua to 4 mah 15 din pashchat'"
+ },
+ {
+  "prastar": 74,
+  "question": 28,
+  "old": "Mighty and powerful, yet outcome will be fine; they will quarrel among themselves.",
+  "new": "Cheerful; they will gain victory over you. Is this enemy from the community of musicians, or from someone else?",
+  "evidence": "page 215: Hindi 'prasanna honge, tum par vijay prapt karenge. Kya yah shatru sangeetagyon ki jati se hain ya anya kisi se?'"
+ },
+ {
+  "prastar": 77,
+  "question": 28,
+  "old": "Are mighty and powerful, yet the outcome will be fine; relatives will bear enmity.",
+  "new": "Are mighty and powerful, yet the outcome will be fine; they themselves will bear enmity.",
+  "evidence": "page 218: Hindi 'bali evam shaktishali hai parantu parinam kushal hoga, svayam shatruta karenge'"
+ },
+ {
+  "prastar": 88,
+  "question": 20,
+  "old": "That person is tall, dark-complexioned, long beard, mark under the arm, and hope of catching after 4 months.",
+  "new": "That person is tall, dark-complexioned, with a long beard and a mark under the arm, and also a mark on the back; hope of catching after 4 months.",
+  "evidence": "Page 229: row 19 reads tall, dark, long beard, mark in the armpit, 4 months; row 20 (चोर) reads 'लम्बा, पीठ पर निशान, बड़ी दाढ़ी। 4 माह के बाद मिलने की आशा'. The 'mark on the back' clause is missing from the English."
+ },
+ {
+  "prastar": 121,
+  "question": 5,
+  "old": "Profitable, though waiting for two months and 6 days is necessary.",
+  "new": "Waiting for about two months and 6 days is necessary.",
+  "evidence": "Page 262, Q5 Sthan Pari.: Hindi reads 'लगभग दो माह 6 दिन तक प्रतीक्षा करना आवश्यक है' with no word for 'profitable'."
  }
 ]
