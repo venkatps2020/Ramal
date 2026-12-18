@@ -1,4 +1,5 @@
 import { runScenario, scenarioAt } from "@/lib/engines/scenario";
+import ProcedureSessionTool from "@/components/ProcedureSessionTool";
 import type { AgamNirgam, PrashnaChart } from "@/lib/types";
 
 const QUALITY_STYLE = {
@@ -54,6 +55,7 @@ export default function ScenarioPanel({ index, chart, type }: { index: number; c
             ))}
           </ul>
           {sec.coverageNote && <p className="mt-1 text-xs italic text-black/50 dark:text-white/50">{sec.coverageNote}</p>}
+          {sec.session && <ProcedureSessionTool session={sec.session} chart={chart} />}
         </div>
       ))}
     </div>

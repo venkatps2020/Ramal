@@ -64,6 +64,15 @@ describe("new UI renders", () => {
     expect(tech).toContain("Partner&#x27;s direction");
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="1.1" chart={chart} />)).toBe("");
   });
+  it("Multi-cast session tools appear for comparison, bracketing and DOB questions", () => {
+    const { chart } = buildPrashnaKundali([2, 8, 4, 9]);
+    const cmp = renderToStaticMarkup(<GuidedProcedurePanel questionKey="10.3" chart={chart} />);
+    expect(cmp).toContain('data-testid="comparison-tool"');
+    expect(cmp).toContain("Derived from the sources");
+    expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="5.9" chart={chart} />)).toContain('data-testid="bracket-tool"');
+    expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="5.17" chart={chart} />)).toContain('data-testid="dob-tool"');
+    expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="11.16" chart={chart} />)).toContain("Lucky colour:");
+  });
   it("Relationship directory lists all 124 rows and the Reference page has the tab", () => {
     const html = renderToStaticMarkup(<RelationshipDirectory />);
     expect(html).toContain("124 of 124 shown");

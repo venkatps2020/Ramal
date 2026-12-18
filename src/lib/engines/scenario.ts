@@ -16,6 +16,9 @@ import { addFigure } from "@/lib/engines/figure";
 import {
   ausp,
   bracketStep,
+  compareProcedure,
+  dayAndYearForecast,
+  deityLookup,
   consultantEarnings,
   fiveStepInvestmentCheck,
   governmentGains,
@@ -264,7 +267,10 @@ function specialSections(s: NotesScenario, chart: PrashnaChart): ProcedureResult
   if (/^Card #3/.test(rule)) out.push(dream(chart));
   if (/1st Card/.test(rule)) out.push(romantic(chart));
   if (/^Extract H14/.test(rule)) out.push(index31({ house: 14 }, chart));
-  if (/Binary Split/.test(rule)) out.push(bracketStep(chart));
+  if (/Binary Split/.test(rule)) out.push(bracketStep(chart, true));
+  if (/auspicious day\/New Year/i.test(name)) out.push(dayAndYearForecast(chart));
+  if (/^Ishta Devta/i.test(name)) out.push(deityLookup(chart));
+  if (/offer comparison/i.test(name)) out.push(compareProcedure(s.house, [10, 1], chart));
   if (/Child custody/i.test(name)) out.push(techniqueResult("H5_CUSTODY", "Child custody (Direct H5)", 5, chart));
   if (/Conception, pregnancy/i.test(name)) out.push(techniqueResult("H5_PREGNANCY", "Pregnancy (Direct H5)", 5, chart));
   if (/Normal delivery/i.test(name)) out.push(techniqueResult("H6_DELIVERY", "Delivery type (Direct H6)", 6, chart));

@@ -65,7 +65,8 @@ the notes' values are used.
   `chaining.ts` (Start + N - 1), `prastar.ts` (Places 13/14/15 -> Prastar 1-128).
 - `procedures.ts`: the 108 guided notes questions (technique tables, 5-step check, house counts, witness anatomy,
   chaining, trikona audits, parity / timing filter, 31-Q index, Line/Dot dual framing, relocation, classical
-  placement). Each result is FULL or PARTIAL (the notes leave a step undefined).
+  placement). Each result is FULL, PARTIAL (the notes leave a step undefined) or DERIVED (no rule in any source;
+  built from rules they do give, and says so). See "Multi-cast procedures and lookup tables" below.
 - `scenario.ts`: all 102 section 3.4 scenarios -- formula, Agam/Nirgam framing (owner rule 2026-12-18: incoming =
   Agam, outgoing = Nirgam; explicit table with notes question-bank basis in `data/scenario-framing.ts`, 12 Nirgam;
   two-direction scenarios such as jobs abroad also show the opposite reading), witness confirmations, every alternative reading the rule names, and the special
@@ -89,6 +90,32 @@ Inqilab method?" -> "No, postpone" or "Yes, use Inqilab". After Inqilab the page
 cards "New H1 = H13 + H1" ... "New H4 = H16 + H10" (each with its tier-by-tier addition), then the new 16 Shakals
 below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4,4,4) the reading is abandoned
 (notes 2.4). The notice resets on every Calculate.
+
+### Multi-cast procedures and lookup tables (2026-12-18, "build these completely based on book")
+- Lookup tables in `data/book-lookups.ts`, each entry tagged with its source. The notes hold them all in the
+  "Classical Prashna Samooh Rules" Q&A of each house section; the Final book fills only the gaps.
+  - Lucky colour (H11.16): figure in **House 11**, notes 7.3.6 Q3. The notes' list stops at Utpatul Dakhil; Ijjatma
+    (green) and Tarikh (white) come from Final book p. 347 (whose 4th entry misprints Jamaat as Bayaz).
+  - Deity (H9.4): figure in **House 5**, notes 5.2.7 Q14 = Final book pp. 330-331 (both read House 5, not House 9),
+    with the "family tradition first" caveat. The notes skip Utpatul Kharij; the book's line in that position names
+    Hanumanji (printed with the label Utpatul Dakhil). Utpatul Dakhil = Devi (or Hanuman) as the notes give it.
+  - Today / New Year (H9.9): **H9 + H1**, notes 5.3.6 Q8 and Q9 = Final book p. 341. Neither source has a day line for
+    Farha (#5): shown as a source gap. (Ramal-jyotish p. 17's H1 + H11 day rule is not used.)
+  The old planet-lord colour/deity maps were removed.
+- `engines/multi-cast.ts` + `components/ProcedureSessionTool.tsx` / `NextCastEntry.tsx`: procedures needing a fresh
+  cast per option or step carry `ProcedureResult.session`; the guided-procedure and scenario panels then show a
+  session that takes the page's chart as cast 1 and records further casts (any casting method). Banned or
+  calculation-error casts are shown and not counted.
+  - Comparison (H2.3, H2.45, H10.3, scenario "offer comparison"): DERIVED. One cast per option (2-4), same formula;
+    Yes beats No, then Sthir auspiciousness, then the notes' superiority Rank column (1 = highest).
+  - Bracketing (H5.9, H5.21, H5.22, scenario "seats/runs in H5"): notes 5.2.3 item 2, Direct H5, Line = Yes. No ->
+    test lower by the first jump; Yes -> higher; then halve between highest Yes and lowest No until within the
+    smallest difference. Conflicting answers are flagged.
+  - DOB (H5.17, scenario "DOB binary deduction"): notes 5.2.3 item 3. Years tentative, -1, +1, -2, +2 (one cast each);
+    ties among Yes years go to the superior House 5 figure (auspiciousness, then rank; reproduces the notes' example
+    Bayaz #9 over Humra #8 and Ijjatma #15). Then months 6 / 3 / single, dates 15 / 8 / ... / single (month length
+    from the found year).
+  - Tests: `engines/__tests__/multi-cast.test.ts`; browser check covers the comparison and bracketing tools (52/52).
 
 ### Not finished
 - Nothing outstanding from the owner's requests as of 2026-12-18.
@@ -115,7 +142,7 @@ Card 1 (House 1) at the right, as the notes lay out H1 to H4. Card selects carry
 ### Browser and desktop-app checks (2026-12-18)
 `npm run check:browser` drives the production build on :3001 with Playwright Chromium (start `npx next start -p 3001`
 first): all casting methods, question finder, scenario, guided procedure, witness house, chaining, explanations,
-CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 47/47 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
+CSV, ban + Inqilab, history, Reference tabs, mobile width. Last run: 52/52 pass (including a scan for Devanagari on every screen visited), 0 console errors. `npm run check:app` launches the installed `/Applications/Ramal.app` through
 Playwright's Electron driver, including the ban and Inqilab flow: 9/9 pass. Screenshots go to `/tmp/ramal-e2e/shots/`.
 
 **Regression found and fixed by the browser check:** `runPrediction` (what the page calls) had stopped passing

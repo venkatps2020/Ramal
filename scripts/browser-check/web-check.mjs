@@ -126,6 +126,37 @@ await page.waitForTimeout(300);
 ok("guided procedure panel", (await has("Guided procedure: 5-step H9 & H2 investment check")));
 await shot("04-guided");
 
+// multi-cast: comparison of two job offers (H10.3), one cast per option
+await page.getByPlaceholder(/job abroad/).fill("two job offers");
+await page.getByRole("button", { name: /Choosing Between Two Job Offers/ }).first().click();
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+{
+  const tool = page.getByTestId("comparison-tool");
+  ok("comparison tool shown", await tool.isVisible());
+  for (const [i, v] of [[1, "9"], [2, "4"], [3, "8"], [4, "2"]]) await tool.getByLabel(`Next cast card ${i}`).selectOption(v);
+  await tool.getByRole("button", { name: "Record Option B" }).click();
+  const head = await page.getByTestId("comparison-headline").innerText();
+  ok("comparison ranks two casts", /better option|level/.test(head), head);
+  await shot("04b-comparison");
+}
+// multi-cast: seat bracketing (H5.9)
+await page.getByPlaceholder(/job abroad/).fill("seat benchmark");
+await page.getByRole("button", { name: /Election Seat Count/ }).first().click();
+await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await page.waitForTimeout(300);
+{
+  const tool = page.getByTestId("bracket-tool");
+  ok("bracketing tool shown", await tool.isVisible());
+  await tool.getByLabel("First value").fill("250");
+  const h1 = await page.getByTestId("bracket-headline").innerText();
+  ok("bracketing suggests the next value", /(240|260)/.test(h1), h1);
+  await tool.getByRole("button", { name: /Record the cast for/ }).click();
+  const n = await tool.locator("ol li").count();
+  ok("bracketing records a second cast", n === 2, `${n} steps`);
+  await shot("04c-bracketing");
+}
+
 // witness house 14 via combobox
 const combo = page.getByRole("combobox", { name: /Search by keyword/ });
 await combo.click();

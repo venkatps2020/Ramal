@@ -1,7 +1,13 @@
 import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { runProcedure } from "@/lib/engines/procedures";
+import ProcedureSessionTool from "@/components/ProcedureSessionTool";
 import type { PrashnaChart } from "@/lib/types";
 
+export const COVERAGE_LABEL = {
+  FULL: "Complete rule from the sources",
+  PARTIAL: "Partly defined in the sources",
+  DERIVED: "Derived from the sources' general rules",
+} as const;
 /** Result of the notes' guided procedure for the picked question (5-step check, technique tables, house counts, ...). */
 export default function GuidedProcedurePanel({ questionKey, chart }: { questionKey: string; chart: PrashnaChart }) {
   const [house, no] = questionKey.split(".").map(Number);
@@ -18,9 +24,10 @@ export default function GuidedProcedurePanel({ questionKey, chart }: { questionK
         ))}
       </ul>
       <p className="mt-2 text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
-        {r.coverage === "FULL" ? "Complete rule from the notes" : "Partly defined in the notes"}
+        {COVERAGE_LABEL[r.coverage]}
       </p>
       {r.coverageNote && <p className="mt-1 text-xs italic text-black/50 dark:text-white/50">{r.coverageNote}</p>}
+      {r.session && <ProcedureSessionTool session={r.session} chart={chart} />}
     </div>
   );
 }

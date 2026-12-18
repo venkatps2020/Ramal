@@ -37,3 +37,17 @@ Agam/Nirgam test. Mirrored in oracle.py (auspiciousness taken from its own parse
 - Notes 11.x (three mandatory checks) and Final book p. 98: Jamaat = Amavasya, Tariq = Purnima.
 Both block the reading, so only the label is affected. **Owner ruling 2026-12-18: follow the Final Ramal book** --
 Jamaat = Amavasya, Tariq = Purnima (`engines/ban.ts`, used by the ban notice, the trace and the House 15 timing filter).
+## 4. Colour, deity, today / New Year, comparison, bracketing (2026-12-18)
+Owner request: build the partly-defined procedures completely from the books. The notes turned out to contain the
+tables themselves (the "Classical Prashna Samooh Rules" Q&A in each house section), so the notes are used first and
+the Final Ramal book only where the notes are silent. Data: `src/lib/data/book-lookups.ts`.
+
+| Procedure | House read | Notes | Final book | Gaps and decisions |
+|---|---|---|---|---|
+| Lucky colour (H11.16) | House 11 | 7.3.6 Q3, figures 1-14 | p. 347, all 16 | Ijjatma = green, Tarikh = white from the book. Book's 4th entry is printed "Bayaz"; by position it is Jamaat (notes: green). |
+| Deity (H9.4) | House 5 | 5.2.7 Q14, 15 figures | pp. 330-331 | Both sources read House 5, not House 9. Notes skip Utpatul Kharij; the book's line in that position (between Nusratul Dakhil and Naki) names Hanumanji but is labelled Utpatul Dakhil, and Utpatul Dakhil appears again on p. 331 as Devi. App: Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes). Family tradition first (both sources). |
+| Today (H9.9) | H9 + H1 | 5.3.6 Q8 | p. 341 | Same 15 lines in both. Both lists go Kabjatul Kharij, Jamaat, Ukla: no line for Farha. The app shows it as a source gap. The Jamaat line ("happiness from children") is kept on Jamaat as printed in both. Ramal-jyotish p. 17 (H1 + H11, auspicious = gain) not used. |
+| New Year (H9.9) | H1 + H9 | 5.3.6 Q9 | p. 341 | Identical: 8 figures very good, Jamaat / Ijjatma average, others not as wished. |
+| Comparison (H2.3, H2.45, H10.3) | question formula | none | none | No rule in the notes, the Final book or the OCR of Ramal-jyotish. DERIVED: one cast per option (books cast a second chart for a second question: notes 5.2.7 Q13, Final book p. 330); Yes beats No, then Sthir auspiciousness, then the notes' superiority Rank (1 = highest). |
+| Bracketing (H5.9, 5.21, 5.22) | House 5 direct | 5.2.3 item 2 | -- | Line = Yes. The notes' narrowing (241, 245, 248) is implemented as halving between the highest Yes and the lowest No. |
+| DOB (H5.17) | House 5 direct | 5.2.3 item 3 | -- | The notes' tie-break example ("Card 9 outranks 8 & 15") does not fit the Rank column alone (ranks 7, 6, 8); it fits auspiciousness first (Bayaz extremely auspicious, Ijjatma moderate, Humra moderately inauspicious), so ties use auspiciousness, then rank. |

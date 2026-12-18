@@ -24,8 +24,8 @@ describe("guided procedures", () => {
       const r = runProcedure(g, chart);
       expect(r, `${g.house}.${g.no}`).not.toBeNull();
       expect(r!.headline.length).toBeGreaterThan(2);
-      expect(["FULL", "PARTIAL"]).toContain(r!.coverage);
-      if (r!.coverage === "PARTIAL") expect(r!.coverageNote, `${g.house}.${g.no}`).toBeTruthy();
+      expect(["FULL", "PARTIAL", "DERIVED"]).toContain(r!.coverage);
+      if (r!.coverage !== "FULL") expect(r!.coverageNote, `${g.house}.${g.no}`).toBeTruthy();
     }
   });
 

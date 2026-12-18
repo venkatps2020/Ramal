@@ -5,8 +5,11 @@
 // Every procedure is computed from the 16-place Prashna Kundali. `coverage` says how much of the procedure the notes
 // actually define:
 //   FULL    -- the notes give the complete rule; the output is its result.
-//   PARTIAL -- the notes define the formula and the figure categories but not every step (e.g. a comparison needs two
-//              casts, a bracket needs repeated questions); the output computes what is defined and says what is not.
+//   PARTIAL -- the notes define the formula and the figure categories but not every step; the output computes what is
+//              defined and says what is not.
+//   DERIVED -- the sources name the procedure but give no rule; the rule is built from rules they do give and says so.
+// Procedures that need more than one cast (comparisons, bracketing, DOB elimination) carry a `session`; the UI then
+// records the further casts (see engines/multi-cast.ts).
 import { FIGURES } from "@/lib/data/figures";
 import { NOTES_MATRIX } from "@/lib/data/notes-matrix";
 import { techniqueByKey, techniqueRows } from "@/lib/data/technique-tables";
@@ -16,6 +19,7 @@ import { patternToFigureId } from "@/lib/engines/casting";
 import { calculateQuestion } from "@/lib/engines/prediction";
 import { prastarForChart } from "@/lib/engines/prastar";
 import { banReasons, banSentence } from "@/lib/engines/ban";
+import { DAILY as DAILY_TODAY, DAILY_FARHA_GAP, DEITY, LUCKY_COLOUR, YEAR_SOURCE, yearReading } from "@/lib/data/book-lookups";
 import type { NotesQuestion } from "@/lib/types/notes";
 import type { AgamNirgam, FigurePattern, PrashnaChart } from "@/lib/types";
 
@@ -26,10 +30,14 @@ export interface ProcedureResult {
   headline: string;
   /** Supporting lines: the figures read, the table row applied, caveats. */
   lines: string[];
-  coverage: "FULL" | "PARTIAL";
-  /** What the notes leave undefined (PARTIAL only). */
+  /** FULL: the sources give the rule. PARTIAL: some steps are undefined. DERIVED: built from the sources' general rules. */
+  coverage: "FULL" | "PARTIAL" | "DERIVED";
+  /** What the sources leave undefined, or how a DERIVED rule was built. */
   coverageNote?: string;
+  /** Present when the procedure needs further casts (one per option or per step); the UI shows a session tool. */
+  session?: ProcedureSession;
 }
+export type ProcedureSession = { kind: "COMPARE"; house: number; formula: number[] } | { kind: "BRACKET" } | { kind: "DOB" };
 
 export function isGuided(q: NotesQuestion): boolean {
   return q.note !== null;
@@ -373,17 +381,28 @@ export function newbornWealth(chart: PrashnaChart): ProcedureResult {
 }
 
 // ---------------------------------------------------------------------------- bracketing (Direct H5)
-export function bracketStep(chart: PrashnaChart): ProcedureResult {
+/** One step of the notes' bracketing (5.2.3 items 2 and 3): House 5 read directly, Line on top = Yes. */
+export function bracketStep(chart: PrashnaChart, dob = false): ProcedureResult {
   const p = chart[5];
   const line = p[0] === "-";
   return {
-    title: "Binary bracketing step (Direct H5)",
-    headline: line
-      ? "Line: Yes, the stated value / date is reached or matches; narrow the bracket upward and ask the next value."
-      : "Dot: No, the stated value / date is not reached; test a lower value (or the other half) next.",
-    lines: [`House 5 holds ${labelOf(p)} (${lineOrDot(p)}), read directly.`, "Notes 5.2: ask the next value and cast again; the bracket narrows until Yes turns to No."],
-    coverage: "PARTIAL",
-    coverageNote: "One cast answers one step. The full bracket needs a new cast for each threshold, as the notes describe.",
+    title: dob ? "Unknown date of birth: binary elimination (Direct H5)" : "Binary bracketing (Direct H5)",
+    headline: dob
+      ? line
+        ? "Line: Yes, the year / month / date asked about matches."
+        : "Dot: No, the year / month / date asked about does not match; the other half remains."
+      : line
+        ? "Line: Yes, the value asked about is reached; test a higher value next."
+        : "Dot: No, the value asked about is not reached; test a lower value next.",
+    lines: [
+      `House 5 holds ${labelOf(p)} (${lineOrDot(p)}), read directly (House 5 is never +1).`,
+      dob
+        ? "Notes 5.2.3 item 3: test the tentative year +/- 2 one year per cast (ties go to the superior figure), then halve the month (January to June / July to December, then quarters, then single months) and the date (1 to 15 / 16 to 31, then 16 to 23 / 24 to 31, down to the exact date)."
+        : "Notes 5.2.3 item 2: ask 'Will NDA get 250?'. Dot (No): test 240. Line (Yes): narrow the bracket (241, 245, 248) until Yes turns to No. The same bracketing applies to Sensex, gold and silver targets and to cricket runs and wickets.",
+      "Each further value is a new question with its own cast; record them in the session below.",
+    ],
+    coverage: "FULL",
+    session: dob ? { kind: "DOB" } : { kind: "BRACKET" },
   };
 }
 
@@ -407,96 +426,75 @@ export function relocation(chart: PrashnaChart): ProcedureResult {
 }
 
 function comparative(q: NotesQuestion, chart: PrashnaChart): ProcedureResult {
-  const formula = formulaFromText(q.rule) ?? defaultFormula(q.house);
-  const result = sum(chart, formula);
-  const r = quality(result);
+  return compareProcedure(q.house, formulaFromText(q.rule) ?? defaultFormula(q.house), chart);
+}
+/** Choosing between options on `house` read with `formula` (e.g. H10 + H1): this cast scores the first option. */
+export function compareProcedure(house: number, formula: number[], chart: PrashnaChart): ProcedureResult {
+  const r = calculateQuestion(house, "AGAM", chart, { formulaHouses: formula });
   return {
     title: `Comparison of two options (${sumText(formula)})`,
-    headline: `Option cast now: ${labelOf(result)}, ${ausp(result)} (${r === "Shubh" ? "favourable" : r === "Ashubh" ? "unfavourable" : "moderate"}).`,
+    headline: `This cast (first option): ${sumText(formula)} = ${labelOf(r.resultFigure)} -- ${r.status === "YES" ? "Yes" : "No"}${r.sthanBali ? " (Sthan Bali)" : ""}, ${ausp(r.resultFigure)}.`,
     lines: [
-      `${sumText(formula)} = ${labelOf(result)}; first symbol ${lineOrDot(result)}.`,
-      "Cast once per option and prefer the option whose figure is more auspicious.",
+      "Cast once for each option, each time asking the question about that option only, and read the same formula.",
+      "Ranking: an option that gives Yes beats one that gives No; between equal answers the more auspicious result figure wins (Sthir Kundali auspiciousness); if still level, the higher classical superiority rank wins.",
     ],
-    coverage: "PARTIAL",
-    coverageNote: "The notes name the comparison but give no procedure for it; one cast scores one option.",
+    coverage: "DERIVED",
+    coverageNote:
+      "The notes and the books name this comparison but give no rule for it. The ranking is built from rules they do give: the Yes/No test, the Sthir auspiciousness scale, and the superiority order the notes use to break ties between DOB years (5.2.3). The books cast a second chart for a second question (notes 5.2.7 Q13, Final book p. 330).",
+    session: { kind: "COMPARE", house, formula },
   };
 }
 
-// ---------------------------------------------------------------------------- planet lookups (notes Ch 4 remedies)
-const PLANET_COLOUR: Record<string, string> = {
-  Sun: "dark red or orange",
-  Moon: "white",
-  Mars: "bright red",
-  Mercury: "green",
-  Jupiter: "yellow",
-  Venus: "white or bright / designer colours",
-  Saturn: "black",
-  Rahu: "black or blue",
-};
-const PLANET_DEITY: Record<string, string> = {
-  Mars: "Lord Hanuman and Lord Kartikeya",
-  Mercury: "Lord Ganesha (Wednesday); also Lord Vishnu",
-  Ketu: "Lord Ganesha",
-};
+// ---------------------------------------------------------------------------- figure lookups (notes Prashna Samooh rules)
 export function lordOf(p: FigurePattern): string {
   return FIGURES.find((f) => f.id === idOf(p))!.lord;
 }
 export function colourLookup(chart: PrashnaChart): ProcedureResult {
   const p = chart[11];
-  const lord = lordOf(p);
-  const colour = PLANET_COLOUR[lord];
+  const e = LUCKY_COLOUR[idOf(p)];
   return {
     title: "Lucky colour from House 11",
-    headline: colour ? `Wear or use ${colour} (colour of ${lord}).` : `The notes list no colour for ${lord}.`,
-    lines: [`House 11 holds ${labelOf(p)}; planet lord ${lord}.`, "Colour taken from the planet's clothing remedy in notes section 4.1."],
-    coverage: "PARTIAL",
-    coverageNote: "The notes do not give a colour table; the colour is the planet's clothing remedy from the remedies chapter.",
+    headline: `Lucky colour: ${e.text}.`,
+    lines: [
+      `House 11 holds ${labelOf(p)}.`,
+      `Source: ${e.source}.`,
+      "Notes 7.3.6 Q3: look at the figure in the 11th house of the chart.",
+    ],
+    coverage: "FULL",
   };
 }
 export function deityLookup(chart: PrashnaChart): ProcedureResult {
-  const p = chart[9];
-  const lord = lordOf(p);
-  const deity = PLANET_DEITY[lord];
+  const p = chart[5];
+  const e = DEITY[idOf(p)];
   return {
-    title: "Ishta Devta from House 9",
-    headline: deity ? `Worship ${deity} (remedy of ${lord}).` : `The notes' remedies for ${lord} name no deity to worship.`,
-    lines: [`House 9 holds ${labelOf(p)}; planet lord ${lord}.`],
-    coverage: "PARTIAL",
-    coverageNote: "The notes do not give an Ishta Devta table; only some planets' remedies name a deity.",
+    title: "Deity to worship (Ishta Devta) from House 5",
+    headline: `Worship ${e.text}.`,
+    lines: [
+      `House 5 holds ${labelOf(p)}.`,
+      "First continue the worship traditional in your family; this reading applies when someone still asks (notes 5.2.7 Q14, Final book p. 330).",
+      `Source: ${e.source}.`,
+      "The deity table in the notes and in the Final book reads House 5, not House 9.",
+    ],
+    coverage: "FULL",
   };
 }
 
-// ---------------------------------------------------------------------------- Final book p.341: day and year rules
-const DAILY: Record<number, string> = {
-  1: "Investing money is profitable today.",
-  2: "A good day with financial gain.",
-  3: "A bad day: quarrels and ill feeling with relatives.",
-  4: "Happiness from children; chances of amusement.",
-  6: "Some friction, but an excellent day for business.",
-  7: "A struggle to face, but marital happiness.",
-  8: "A distressing day.",
-  9: "A fortunate day; take part in religious work.",
-  10: "Profitable for job and business.",
-  11: "Beneficial in every way; benefit from friends.",
-  12: "A day of speaking and spending; leaning toward spirituality.",
-  13: "A troublesome day.",
-  14: "Financially and mentally auspicious.",
-  15: "Nothing changes; neither gain nor loss.",
-  16: "A day full of mental happiness.",
-};
-const YEAR_GOOD = [1, 2, 5, 9, 10, 11, 14, 16];
-const YEAR_MIDDLE = [4, 15];
-function trajectory(q: NotesQuestion, chart: PrashnaChart): ProcedureResult {
-  const result = addFigure(chart[1], chart[9]);
+// ---------------------------------------------------------------------------- day and New Year (notes 5.3.6 Q8, Q9)
+export function dayAndYearForecast(chart: PrashnaChart): ProcedureResult {
+  const result = addFigure(chart[9], chart[1]);
   const id = idOf(result);
-  const year = YEAR_GOOD.includes(id) ? "The year will pass well." : YEAR_MIDDLE.includes(id) ? "The year will pass moderately." : "The year will not go as you wish.";
-  const day = DAILY[id] ?? "The source gives no line for this figure.";
+  const year = yearReading(id);
+  const day = DAILY_TODAY[id];
   return {
-    title: "Daily and New Year forecast (H1 + H9)",
-    headline: `Today: ${day} New Year: ${year}`,
-    lines: [`H1 + H9 = ${labelOf(result)} (${ausp(result)}).`, "Rule source: Final Ramal book p. 341 (the notes only name the check)."],
-    coverage: "PARTIAL",
-    coverageNote: "The notes name the trajectory check; the day and year readings come from the Final book, which has no line for Farha (#5) in the daily list.",
+    title: "Daily and New Year forecast (H9 + H1)",
+    headline: `Today (cast in the morning): ${day ? day.text : "no reading in the sources for this figure."} New Year (cast on 1 January): ${year.text}`,
+    lines: [
+      `H9 + H1 = ${labelOf(result)} (${ausp(result)}).`,
+      `Today: ${day ? day.source : DAILY_FARHA_GAP}.`,
+      `New Year: ${YEAR_SOURCE}. Very good: Lahyan, Kabjatul Dakhil, Farha, Bayaz, Nusratul Kharij, Nusratul Dakhil, Utpatul Dakhil, Tarikh. Average: Jamaat, Ijjatma. Any other figure: not as you wish.`,
+    ],
+    coverage: "FULL",
+    coverageNote: day ? undefined : DAILY_FARHA_GAP,
   };
 }
 
@@ -582,10 +580,10 @@ export function runProcedure(q: NotesQuestion, chart: PrashnaChart): ProcedureRe
   if (/Timing Filter/.test(rule)) return timingFilter(chart);
   if (/31-Q Index/.test(rule)) return index31(q, chart);
   if (/Horary Wealth/.test(rule)) return newbornWealth(chart);
-  if (/Binary (Bracket|Elimination)/.test(rule)) return bracketStep(chart);
+  if (/Binary (Bracket|Elimination)/.test(rule)) return bracketStep(chart, /Elimination/.test(rule));
   if (/Planet Lord Color/.test(rule)) return colourLookup(chart);
   if (/Planet Lord Lookup/.test(rule)) return deityLookup(chart);
-  if (/Trajectory/.test(rule)) return trajectory(q, chart);
+  if (/Trajectory/.test(rule)) return dayAndYearForecast(chart);
   if (/Classical p\. 2/.test(rule)) return classicalMedical(q);
   if (/Classical Placement/.test(rule)) return classicalPlacement(q, chart);
   if (/Comparative/.test(rule) || key === "2.3") return comparative(q, chart);
