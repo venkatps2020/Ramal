@@ -71,3 +71,17 @@ describe("Sthan Bali uses the queried house, also in multi-house formulas (notes
     expect(r7.sthanBali).toBe(false);
   });
 });
+
+describe("witness grade follows the notes' wording (section 9.1)", () => {
+  it("auspicious = rock-solid, inauspicious = shaky/average, moderate = average, own figure = rock-solid", () => {
+    expect(calculateQuestion(13, "AGAM", chartWith({ 13: 1 })).witnessGrade).toBe("ROCK_SOLID");
+    expect(calculateQuestion(13, "AGAM", chartWith({ 13: 3 })).witnessGrade).toBe("SHAKY_AVERAGE");
+    expect(calculateQuestion(14, "AGAM", chartWith({ 14: 4 })).witnessGrade).toBe("AVERAGE");
+    expect(calculateQuestion(15, "NIRGAM", chartWith({ 15: 15 })).witnessGrade).toBe("ROCK_SOLID"); // Ijtima, own house
+    expect(calculateQuestion(13, "AGAM", chartWith({ 13: 13 })).witnessGrade).toBe("ROCK_SOLID"); // Naki, own house
+  });
+  it("only witness reads carry a grade", () => {
+    expect(calculateQuestion(7, "AGAM", chartWith({})).witnessGrade).toBeNull();
+    expect(calculateQuestion(13, "AGAM", chartWith({ 13: 1 }), { method: "ADD_H1" }).witnessGrade).toBeNull();
+  });
+});

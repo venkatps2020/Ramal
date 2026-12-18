@@ -188,6 +188,8 @@ export interface PredictionResult {
   /** How the Yes/No was decided (absent when no judgement ran). See JudgementResult in engines/prediction.ts. */
   judgedBy?: "AGAM_NIRGAM" | "WITNESS";
   witnessQuality?: "SHUBH" | "ASHUBH" | "MODERATE" | null;
+  /** Notes 9.1 grade for a direct witness-house read, shown instead of Yes/No. */
+  witnessGrade?: "ROCK_SOLID" | "SHAKY_AVERAGE" | "AVERAGE" | null;
   sthanBali: boolean;
   questionHouseFigure: FigurePattern | null;
   house1Figure: FigurePattern | null;

@@ -42,6 +42,13 @@ export interface JudgementResult {
   judgedBy: "AGAM_NIRGAM" | "WITNESS";
   /** For WITNESS judgements: Shubh, Ashubh or Moderate (the figure's auspiciousness class). */
   witnessQuality: "SHUBH" | "ASHUBH" | "MODERATE" | null;
+  /**
+   * For WITNESS judgements, the notes' own grade (section 9.1), shown instead of Yes/No: a witness house does not answer
+   * the question, it grades the result of the houses it supports. ROCK_SOLID = auspicious figure (or the house's own
+   * Sthir figure, Sthan Bali); SHAKY_AVERAGE = inauspicious figure; AVERAGE = moderate figure (neither auspicious
+   * nor inauspicious, so not rock-solid). `status` stays YES only for ROCK_SOLID.
+   */
+  witnessGrade: WitnessGrade | null;
   /** The Agam/Nirgam Type of the Stihir Kundali figure the result matches, when found. */
   resultType: AgamNirgam | null;
   status: Extract<AnswerStatus, "YES" | "NO">;
@@ -53,6 +60,13 @@ export function resultNature(resultFigure: FigurePattern): AgamNirgam | null {
 }
 
 export type QuestionMethodChoice = "AUTO" | "ADD_H1" | "DIRECT";
+
+export type WitnessGrade = "ROCK_SOLID" | "SHAKY_AVERAGE" | "AVERAGE";
+export const WITNESS_GRADE_LABEL: Record<WitnessGrade, string> = {
+  ROCK_SOLID: "Rock-solid (confirmed)",
+  SHAKY_AVERAGE: "Shaky / average",
+  AVERAGE: "Average",
+};
 
 // Auspiciousness classes, wording from notes section 2.1 (same sets as judgement.ts).
 const SHUBH = new Set(["Extremely Auspicious", "Auspicious", "Moderately Auspicious"]);
@@ -133,6 +147,13 @@ export function calculateQuestion(
     sthanBali,
     judgedBy: witness ? "WITNESS" : "AGAM_NIRGAM",
     witnessQuality,
+    witnessGrade: witness
+      ? sthanBali || witnessQuality === "SHUBH"
+        ? "ROCK_SOLID"
+        : witnessQuality === "ASHUBH"
+          ? "SHAKY_AVERAGE"
+          : "AVERAGE"
+      : null,
     resultType: resultNature(resultFigure),
     status,
   };

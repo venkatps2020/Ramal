@@ -133,7 +133,7 @@ await combo.fill("witness");
 await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 14/ }).first().click();
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
-ok("witness house judged by auspiciousness", (await has("Witness house read directly")));
+ok("witness house shows the notes grade, not Yes/No", (await has("Witness grade:")) && (await has("does not answer Yes/No")) && !(await has("Final Outcome")));
 
 // chaining
 await page.getByRole("button", { name: /Relationship chaining/ }).click();

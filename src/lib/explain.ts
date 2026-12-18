@@ -151,13 +151,18 @@ export function explainResult(result: PredictionResult, house: number, type: Aga
   const sthir = fig(house);
   if (result.judgedBy === "WITNESS") {
     lines.push(
-      `Witness houses are judged by auspiciousness, not Agam/Nirgam (notes 9.1): auspicious = rock-solid, inauspicious = shaky, moderate = average.`
+      "A witness house does not answer Yes/No. It grades the result of the houses it supports (notes 9.1): auspicious = rock-solid, inauspicious = shaky/average."
     );
+    const f = FIGURES.find((x) => x.pattern.join("") === result.resultFigure!.join(""))!;
     lines.push(
       result.sthanBali
-        ? `The figure is House ${house}'s own Sthir figure (${sthir.sourceName}), so it is strong: Yes.`
-        : `The figure is ${FIGURES.find((f) => f.pattern.join("") === result.resultFigure!.join(""))!.auspiciousness}: ` +
-            (result.status === "YES" ? "confirmed, Yes." : "not confirmed, No.")
+        ? `The figure is House ${house}'s own Sthir figure (${sthir.sourceName}), strong in its own house: rock-solid.`
+        : `The figure is ${f.sourceName}, ${f.auspiciousness}: ` +
+            (result.witnessGrade === "ROCK_SOLID"
+              ? "rock-solid."
+              : result.witnessGrade === "SHAKY_AVERAGE"
+                ? "shaky / average."
+                : "average (moderate figures are neither auspicious nor inauspicious, so not rock-solid).")
     );
     return lines;
   }

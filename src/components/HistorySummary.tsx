@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FIGURES } from "@/lib/data/figures";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { describeEntry } from "@/lib/question-description";
+import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import type { HistoryEntry } from "@/lib/history";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -68,7 +69,7 @@ export default function HistorySummary({ entries, onClear }: { entries: HistoryE
                 </div>
                 <p className="mt-0.5 text-xs text-black/60 dark:text-white/60">
                   {figureNames} &middot; {entry.questionType} &middot; Short Timing:{" "}
-                  {entry.shortTiming ? "Yes" : "No"} &middot; {STATUS_LABEL[entry.status] ?? entry.status}
+                  {entry.shortTiming ? "Yes" : "No"} &middot; {entry.witnessGrade ? `Witness grade: ${WITNESS_GRADE_LABEL[entry.witnessGrade]}` : STATUS_LABEL[entry.status] ?? entry.status}
                   {entry.sthanBali && " · Sthan Bali"}
                   {entry.timingSummary && ` · ${entry.timingSummary}`}
                 </p>

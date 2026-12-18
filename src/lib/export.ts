@@ -6,6 +6,7 @@ import { FIGURES } from "@/lib/data/figures";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { methodLabel } from "@/lib/question-description";
+import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import type { AgamNirgam, FigurePattern, PredictionResult } from "@/lib/types";
 
 export interface PredictionExportInput {
@@ -74,6 +75,7 @@ export function buildPredictionCsv(input: PredictionExportInput): string {
   lines.push(csvRow(["Short Timing", input.shortTiming ? "Yes" : "No"]));
   lines.push(csvRow(["Gender", input.gender === "FEMALE" ? "Female" : "Male"]));
   lines.push(csvRow(["Status", result.status]));
+  if (result.witnessGrade) lines.push(csvRow(["Witness grade (notes 9.1)", WITNESS_GRADE_LABEL[result.witnessGrade]]));
   lines.push(csvRow(["Sthan Bali", result.sthanBali ? "Yes" : "No"]));
   if (result.questionHouseFigure) {
     lines.push(csvRow([`House ${input.questionHouse} Figure`, figureLabel(result.questionHouseFigure)]));

@@ -28,6 +28,8 @@ export interface HistoryEntry {
   /** Index (0-101) of the section 3.4 scenario picked. */
   scenarioIndex?: number | null;
   inqilabApplied?: boolean;
+  /** Notes 9.1 grade for a direct witness-house read (shown instead of Yes/No). */
+  witnessGrade?: "ROCK_SOLID" | "SHAKY_AVERAGE" | "AVERAGE" | null;
   gender?: "MALE" | "FEMALE";
 }
 

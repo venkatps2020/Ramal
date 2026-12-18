@@ -25,9 +25,10 @@ Neither. No source frames a witness house as an Agam/Nirgam question.
 - Final book pp. 71-80 and Ramal-jyotish p. 1: House 13 helps evaluate 1, 5, 9; House 14 confirms truth/falsehood and
   completion for 2, 6, 10 ("Ramal Darpan"); House 15 decides the effect for 3, 7, 11 ("Ramal Tula"); House 16 covers
   completion, peace and loss for 4, 8, 12.
-Change made: a direct read of House 13-16 is judged by auspiciousness. Own Sthir figure (Sthan Bali) or auspicious =
-Yes (confirmed); inauspicious = No (shaky); moderate (#4 Jamaat, #15 Ijtima) = No (average, not confirmed; this
-mapping of "average" to No is a judgement). Witness houses reached by chaining with + House 1 keep the standard
+Change made (owner ruling 2026-12-18, "do as per notes"): a direct read of House 13-16 shows the notes' grade
+instead of Yes/No. Own Sthir figure (Sthan Bali) or auspicious = "Rock-solid"; inauspicious = "Shaky / average";
+moderate (#4 Jamaat, #15 Ijtima) = "Average" (the notes grade only auspicious and inauspicious figures; a moderate
+figure is not auspicious, so it is not rock-solid). Witness houses reached by chaining with + House 1 keep the standard
 Agam/Nirgam test. Mirrored in oracle.py (auspiciousness taken from its own parse of the notes); exhaustive run:
 4,063,232 cases, 0 mismatches.
 

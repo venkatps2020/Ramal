@@ -145,18 +145,19 @@ export function runPrediction(input: PredictionInput): PredictionResult {
 
   if (judgement.judgedBy === "WITNESS") {
     trace.push({
-      label: "Witness judgement",
+      label: "Witness grade",
       detail:
-        `House ${questionHouse} is a witness (Sakshi) house read directly. Witness houses confirm the houses they support ` +
-        `and are judged by auspiciousness, not by Agam/Nirgam (notes 9.1). ` +
+        `House ${questionHouse} is a witness (Sakshi) house read directly. A witness house does not answer Yes/No; it grades ` +
+        `the result of the houses it supports (notes 9.1: "If auspicious, positive result is rock-solid; if inauspicious, ` +
+        `shaky/average"). ` +
         (judgement.sthanBali
-          ? "Its own Sthir figure sits there (Sthan Bali), so it is strong: YES."
+          ? "Its own Sthir figure sits there (Sthan Bali, strong in its own house): rock-solid."
           : judgement.witnessQuality === "SHUBH"
-            ? "The figure is auspicious, so the result is rock-solid: YES."
+            ? "The figure is auspicious: rock-solid."
             : judgement.witnessQuality === "ASHUBH"
-              ? "The figure is inauspicious, so the result is shaky: NO."
-              : "The figure is moderate, so the result is average and not confirmed: NO."),
-      output: { status: judgement.status, witnessQuality: judgement.witnessQuality },
+              ? "The figure is inauspicious: shaky / average."
+              : "The figure is moderate (neither auspicious nor inauspicious): average, not rock-solid."),
+      output: { witnessGrade: judgement.witnessGrade, witnessQuality: judgement.witnessQuality },
     });
   } else {
     trace.push({
@@ -224,6 +225,7 @@ export function runPrediction(input: PredictionInput): PredictionResult {
     sthanBali: judgement.sthanBali,
     judgedBy: judgement.judgedBy,
     witnessQuality: judgement.witnessQuality,
+    witnessGrade: judgement.witnessGrade,
     questionHouseFigure: judgement.questionHouseFigure,
     house1Figure: judgement.house1Figure,
     resultFigure: judgement.resultFigure,

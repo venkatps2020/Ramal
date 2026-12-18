@@ -56,8 +56,10 @@ the notes' values are used.
 ### Engine behaviour added
 - `calculateQuestion(house 1-16, type, chart, { method, formulaHouses })`: Target + H1 by default; House 5 and
   witness houses 13-16 read directly; Direct selectable; multi-house formulas add tier by tier. Sthan Bali always
-  compares with the queried house. A direct witness read (13-16) is judged by auspiciousness, not Agam/Nirgam
-  (`judgedBy: "WITNESS"`; notes 9.1).
+  compares with the queried house. A direct witness read (13-16) is not a Yes/No: it shows the notes' 9.1 grade
+  (`witnessGrade`): auspicious figure or the house's own Sthir figure = "Rock-solid", inauspicious = "Shaky /
+  average", moderate (#4 Jamaat, #15 Ijtima) = "Average". Owner ruling 2026-12-18 ("do as per notes"). Internally
+  `status` is YES only for rock-solid (oracle unchanged); no timing is shown for a witness read.
 - `casting.ts` (notes 2.3 methods 3-5), `inqilab.ts` (H1=H13+H1, H2=H14+H4, H3=H15+H7, H4=H16+H10; `inqilabSteps`),
   `chaining.ts` (Start + N - 1), `prastar.ts` (Places 13/14/15 -> Prastar 1-128).
 - `procedures.ts`: the 108 guided notes questions (technique tables, 5-step check, house counts, witness anatomy,

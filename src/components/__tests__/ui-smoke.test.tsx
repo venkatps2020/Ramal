@@ -111,4 +111,10 @@ describe("new UI renders", () => {
     expect(abandoned).toContain("abandon the reading");
     expect(renderToStaticMarkup(<BanNotice result={recast} onInqilab={() => {}} />)).toBe("");
   });
+  it("CSV records the witness grade", async () => {
+    const { buildPredictionCsv } = await import("@/lib/export");
+    const result = runPrediction({ draw: { figureIds: [2, 8, 4, 9] }, questionHouse: 14, questionType: "AGAM" });
+    const csv = buildPredictionCsv({ createdAt: "x", motherFigureIds: [2, 8, 4, 9], questionHouse: 14, questionType: "AGAM", shortTiming: false, gender: "FEMALE", result });
+    expect(csv).toMatch(/Witness grade \(notes 9\.1\),(Rock-solid|Shaky|Average)/);
+  });
 });

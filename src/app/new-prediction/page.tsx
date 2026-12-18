@@ -20,6 +20,7 @@ import GuidedProcedurePanel from "@/components/GuidedProcedurePanel";
 import ScenarioPanel from "@/components/ScenarioPanel";
 import WitnessHousePanel from "@/components/WitnessHousePanel";
 import { isWitnessHouse } from "@/lib/witness-houses";
+import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import type { QuestionSetup } from "@/lib/question-search";
 import HistorySummary from "@/components/HistorySummary";
 import Explain from "@/components/Explain";
@@ -263,6 +264,7 @@ export default function NewPredictionPage() {
         questionKey,
         scenarioIndex,
         inqilabApplied: r.inqilabApplied,
+        witnessGrade: r.witnessGrade ?? null,
         gender,
       })
     );
@@ -616,7 +618,9 @@ export default function NewPredictionPage() {
                   result.status === "YES" ? "text-emerald-700 dark:text-emerald-400" : "text-black/80 dark:text-white/80"
                 }`}
               >
-                Final Outcome: {STATUS_LABEL[result.status]}
+                {result.witnessGrade
+                  ? `Witness grade: ${WITNESS_GRADE_LABEL[result.witnessGrade]}`
+                  : `Final Outcome: ${STATUS_LABEL[result.status]}`}
               </p>
               <Explain
                 lines={explainResult(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType)}
@@ -624,11 +628,11 @@ export default function NewPredictionPage() {
               />
               {result.judgedBy === "WITNESS" && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  Witness house read directly: judged by the figure&apos;s auspiciousness (auspicious = confirmed),
-                  not by the Agam/Nirgam type (notes 9.1).
+                  A witness house does not answer Yes/No; it grades the result of the houses it supports: auspicious =
+                  rock-solid, inauspicious = shaky / average (notes 9.1). Ask the question in its topic house first.
                 </p>
               )}
-              {result.status === "NO" && (
+              {result.status === "NO" && !result.witnessGrade && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
                   Timing is not shown when the answer is No.
                 </p>
@@ -636,7 +640,7 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {result.timing && !shortTiming && result.status === "YES" && (
+          {result.timing && !shortTiming && result.status === "YES" && !result.witnessGrade && (
             <div>
               <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
                 Timing (Short Timing: No)
@@ -681,7 +685,7 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {result.quickDuration && shortTiming && result.status === "YES" && (
+          {result.quickDuration && shortTiming && result.status === "YES" && !result.witnessGrade && (
             <div>
               <h3 className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
                 Quick duration (Short Timing: Yes)
