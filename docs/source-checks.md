@@ -92,8 +92,11 @@ Tables in `src/lib/data/strength-tables.ts`; engine `src/lib/engines/strength.ts
   and book p. 316: houses by trikona, Fire 1, 5, 9, 13; Water 3, 7, 11, 15; Earth 4, 8, 12, 16. The app uses 2.6 /
   2.11 and shows the second scheme's grade when it differs (decisions-pending item 16).
 - **Figure elements** (notes 2.6.1 = book p. 315): agree with the Sthir Kundali data.
-- **Avdah life status** (notes 2.7 = book p. 272): agree on all 16. Result row: the book gives position 9 (Ukla)
-  auspicious where the notes give inauspicious; the notes are used.
+- **Avdah life status** (notes 2.7 = book p. 272): agree on all 16. Result row: the book's p. 272 prints position 9
+  (Ukla) as auspicious, but the book's own Sthir Kundali on p. 97 gives Ukla as "ati ashubh" (extremely inauspicious),
+  as do the notes; p. 272 is a misprint and inauspicious is used (owner pointed to p. 97, 2026-12-18).
+- Found on p. 97: the book's Sthir Kundali gives Tarikh (#16) the Air element, while its own p. 315 and the notes put
+  Tarikh in Water. The app keeps Water.
 - **Avdah friend / enemy / neutral** (notes 2.9 vs book p. 279, read at high resolution): three cells differ. Friend of
   7: book 00-0, notes 0--0. Friend of 8: book --00, notes -000. Neutral of 4: book -00-, notes -000. The notes are used
   (decisions-pending item 17).

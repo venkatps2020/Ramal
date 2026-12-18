@@ -57,7 +57,7 @@ export const AVDAH: Record<number, { status: LifeStatus; result: string }> = {
   16: { status: "Doubtful", result: "Neutral" },
 };
 export const AVDAH_BOOK_NOTE =
-  "The Final book (p. 272) gives position 9 (Ukla) as auspicious where the notes give inauspicious, and leaves position 16's result blank; both agree on every life status.";
+  "The Final book's Avdah table (p. 272) prints position 9 (Ukla) as auspicious, but the book's own Sthir Kundali (p. 97) and the notes give Ukla as extremely inauspicious, so inauspicious is used. Both sources agree on every life status.";
 
 /** Avdah position of a pattern ("0" = dot). */
 export function avdahPosition(p: readonly string[]): number {
