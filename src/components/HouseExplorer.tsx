@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import HouseDetailPanel from "@/components/HouseDetailPanel";
+import HouseCheatSheet from "@/components/HouseCheatSheet";
 
 /** Browsable grid of all 12 houses; click one for its full HouseDetailPanel breakdown. */
 export default function HouseExplorer() {
@@ -10,6 +11,7 @@ export default function HouseExplorer() {
 
   return (
     <div className="space-y-6">
+      <HouseCheatSheet />
       <p className="max-w-prose text-sm text-black/60 dark:text-white/60">
         All 12 houses of the Prashna Kundali. Pick one to see its full breakdown -- Direct source
         fields (green) and Interpretive fields (amber) organized by category.

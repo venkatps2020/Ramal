@@ -1472,7 +1472,8 @@ unregister every time it recurs.
 - Logged as decisions 35-42 in `docs/decisions-pending.md`. Still open: items 1, 3, 13, 18; gaps 4, 5, 6, 14, 24, 25; derived rules 8-10.
 
 ### 2026-12-21 display and data updates
-- **Version 1.0.** Footer reads "Version 1.0". The hidden `ramal-build:<hash>` marker is unchanged, so `npm run check:installed` still works.
+- **Version 1.0.** Footer reads the "Show the welcome tour" link above "Version 1.0" (nothing else). In Guided mode, changing step scrolls back to the step chips (`stepsTopRef`).
+- **House cheat sheet** (`components/HouseCheatSheet.tsx`): collapsible (open by default) 16-house table at the top of Reference > House meanings (`HouseExplorer`): House, Figure, What it covers, Body part, Planet, Confirmed by. Built from `CHEAT_SHEET` via `plainCheatRows`, the same data as the Life Areas cheat sheet; Houses 13-16 are tinted. The hidden `ramal-build:<hash>` marker is unchanged, so `npm run check:installed` still works.
 - **Larger text and pages.** `html { font-size: 125% }` in `globals.css` (rem-based sizes all scale); page width `max-w-6xl` (layout, footer, navbar); the 10/11 px labels are `text-xs`. Navbar is taller (`py-6`, brand mark 52 px, title `text-2xl`, links `text-base`).
 - **Popups never linger.** Word help (`Term.tsx`, `GlobalTermHelp.tsx`) shows only on hover or click/tap and closes itself (see Word help above). The welcome tour is unchanged (first launch only).
 - **Tariq (#16) element = Air** (decision 40, superseded): Final book p. 97 and Ramal-jyotish p. 4 agree, so only that is kept. `figures.ts` is Air; Air has five figures, Water three. `scripts/extract-notes.py` overrides Tariq to Air (`ELEMENT_OVERRIDE`) until the notes are edited. Checked against the Ramal Pravesh p. 23 JPEG: it differs on Ankeesh, Bayaz and Tariq auspiciousness and Humra's gender; the book (p. 97, Ramal-jyotish p. 4) wins and the software already matches it.

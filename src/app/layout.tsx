@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WelcomeTour />
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <footer className="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-xs text-black/40 dark:text-white/40 print:hidden">
-          Ramal Astrology -- rules from the Ramal Shastra notes and the Final Ramal book. Every answer shows its working. Hover over or tap an underlined Ramal word to see what it means. <WelcomeLink />
+          <WelcomeLink />
           <span className="mt-1 block text-xs text-black/30 dark:text-white/30">Version 1.0</span>
           <span hidden>{`ramal-build:${(process.env.NEXT_PUBLIC_BUILD_ID ?? "").split("-").pop()}`}</span>
         </footer>

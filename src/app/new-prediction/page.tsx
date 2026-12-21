@@ -157,6 +157,17 @@ export default function NewPredictionPage() {
     } catch {}
   }
   const showStep = (n: number) => !guided || step === n;
+  // In guided mode, moving to another step brings its top (the step chips) back into view; otherwise the page
+  // stays scrolled where Next / Back was pressed and the start of the new step is off screen.
+  const stepsTopRef = useRef<HTMLDivElement | null>(null);
+  const stepSeenRef = useRef(false);
+  useEffect(() => {
+    if (!stepSeenRef.current) {
+      stepSeenRef.current = true;
+      return;
+    }
+    if (guided) stepsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [step, guided]);
   // After Calculate, bring the answer into view (the report sits below the three steps).
   useEffect(() => {
     if (runId > 0) reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -403,7 +414,7 @@ export default function NewPredictionPage() {
 
   return (
     <div className="space-y-8">
-      <div className="print:hidden">
+      <div ref={stepsTopRef} className="scroll-mt-4 print:hidden">
         <h1 className="font-display text-3xl font-semibold tracking-tight">Ask a Question</h1>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
           Three simple steps: draw four figures while thinking of your question, pick the question, then press Calculate. Each step explains what to do.
