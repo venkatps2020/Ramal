@@ -3,7 +3,7 @@
 // 2026-12-21); the differences are listed here and in docs/source-checks.md section 7.
 export type Element = "Fire" | "Air" | "Water" | "Earth";
 
-/** Notes 2.6.2 / 2.5 (same as Final book p. 316): friendship, enmity and moderate friendship among the elements. */
+/** Final book p. 316: friendship, enmity and moderate friendship among the elements. */
 export const ELEMENT_RELATION: Record<Element, { friend: Element; enemy: Element; moderate: Element }> = {
   Fire: { friend: "Air", enemy: "Water", moderate: "Earth" },
   Air: { friend: "Fire", enemy: "Earth", moderate: "Water" },
@@ -12,7 +12,7 @@ export const ELEMENT_RELATION: Record<Element, { friend: Element; enemy: Element
 };
 
 /**
- * Element of each house, by trikona: the Final book p. 316 (the authority) and the notes' 2.6.2 worked example. Fire 1, 5,
+ * Element of each house, by trikona: the Final book p. 316 (the only source used for this). Fire 1, 5,
  * 9, 13; Water 3, 7, 11, 15; Earth 4, 8, 12, 16; Air, by elimination, 2, 6, 10, 14. Owner ruling 2026-12-21: the book is
  * authentic, so this is the scheme used.
  */
@@ -22,17 +22,6 @@ export const HOUSE_ELEMENT: Record<number, Element> = {
   3: "Water", 7: "Water", 11: "Water", 15: "Water",
   4: "Earth", 8: "Earth", 12: "Earth", 16: "Earth",
 };
-/**
- * The other scheme, notes 2.6 ("Fire Houses 1, 3, 10, 12; Air 5, 8, 14, 15; Water 9, 11, 13, 16; Earth 2, 4, 6, 7") and
- * the 2.11 master table: the element of the house's own Sthir figure. Not used for grading; shown as a second reading.
- */
-export const HOUSE_ELEMENT_NOTES: Record<number, Element> = {
-  1: "Fire", 3: "Fire", 10: "Fire", 12: "Fire",
-  5: "Air", 8: "Air", 14: "Air", 15: "Air",
-  9: "Water", 11: "Water", 13: "Water", 16: "Water",
-  2: "Earth", 4: "Earth", 6: "Earth", 7: "Earth",
-};
-
 /**
  * Avdah / Tamtam row chart, notes 2.7 and 2.7.1 (= Final book pp. 272-273). Positions 1-16 are the figures in binary
  * order of their dots (position = 1 + sum of 2^row for each dot; all lines = 16). Life status: Alive (active, able to

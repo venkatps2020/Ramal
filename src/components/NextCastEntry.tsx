@@ -48,7 +48,7 @@ export default function NextCastEntry({
       {method === "CARDS" && (
         <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:grid-cols-4">
           {[3, 2, 1, 0].map((i) => (
-            <label key={i} className="text-[11px] uppercase tracking-wide text-black/50 dark:text-white/50">
+            <label key={i} className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">
               Card {i + 1} (House {i + 1})
               <select
                 aria-label={`Next cast card ${i + 1}`}

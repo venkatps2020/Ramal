@@ -26,7 +26,7 @@ function Answer({ title, children }: { title: string; children: React.ReactNode 
   return (
     <div className="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-[1.5px] shadow-md" data-testid="quick-answer">
       <div className="rounded-[calc(1rem-1px)] bg-white p-4 dark:bg-[#17172a]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-300">{title}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-300">{title}</p>
         <div className="mt-1 space-y-2">{children}</div>
       </div>
     </div>

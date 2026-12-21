@@ -43,15 +43,15 @@ export default function Navbar() {
   }
   return (
     <header className="z-30 sm:sticky sm:top-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white shadow-lg shadow-indigo-900/20 print:hidden">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6">
         <Link href="/" className="flex items-center gap-3">
-          <BrandMark />
+          <BrandMark size={52} />
           <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-tight">Ramal Astrology</span>
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-white/70">Prashna Kundali</span>
+            <span className="block font-display text-2xl font-semibold tracking-tight">Ramal Astrology</span>
+            <span className="block text-xs uppercase tracking-[0.18em] text-white/70">Prashna Kundali</span>
           </span>
         </Link>
-        <div className="flex w-full flex-wrap items-center gap-1 text-sm sm:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-1.5 text-base sm:w-auto">
           {LINKS.map((l) => {
             const active = l.href === "/" ? pathname === "/" : [l.href, ...(("also" in l && l.also) || [])].some((h) => pathname?.startsWith(h));
             return (
@@ -59,7 +59,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1.5 font-medium transition sm:px-3.5 ${
+                className={`rounded-full px-3.5 py-2.5 font-medium transition sm:px-5 ${
                   active ? "bg-white text-indigo-700 shadow" : "text-white/85 hover:bg-white/15 hover:text-white"
                 }`}
               >
@@ -71,7 +71,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleDark}
             aria-label="Toggle dark mode"
-            className="ml-auto rounded-full border border-white/30 sm:ml-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/15"
+            className="ml-auto rounded-full border border-white/30 sm:ml-2 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/15"
           >
             {dark ? "Light" : "Dark"}
           </button>

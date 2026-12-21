@@ -27,7 +27,7 @@ export default function HouseExplorer() {
                 : "border-black/10 hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
             }`}
           >
-            <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
+            <p className="text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
               House {house.id} &middot; {house.figureName}
             </p>
             <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>

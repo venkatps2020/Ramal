@@ -116,7 +116,7 @@ export default function HouseCombobox({ value, onChange }: { value: number; onCh
                   House {r.house.id} -- {r.house.primaryTheme}
                 </span>
                 {r.matchedField && (
-                  <span className="shrink-0 rounded-lg border border-black/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-black/50 dark:border-white/15 dark:text-white/50">
+                  <span className="shrink-0 rounded-lg border border-black/15 px-1.5 py-0.5 text-xs uppercase tracking-wide text-black/50 dark:border-white/15 dark:text-white/50">
                     {r.matchedField}
                   </span>
                 )}

@@ -12,7 +12,7 @@ import { GUIDE } from "@/lib/data/practitioner-guide";
 import { PRASTARS } from "@/lib/data/prastar";
 import { QUICK } from "@/lib/data/quick-methods";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
-import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, HOUSE_ELEMENT_NOTES, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
+import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
 import { HOUSE_THEME } from "@/lib/question-index";
 import { VOWEL_LABEL, shodashiQuestions } from "@/lib/engines/quick-methods";
 import { figuresOfPlanet } from "@/lib/remedies";
@@ -156,7 +156,7 @@ const NATURES: Array<[string, string, string]> = [
 export function ClassificationTables() {
   return (
     <div className="space-y-6" data-testid="ref-classification">
-      <Lead>The 16 figures grouped by movement (notes 2.2, 2.13.1) and by element (notes 2.6.1, 2.13.2), with each figure&apos;s planet and auspiciousness.</Lead>
+      <Lead>The 16 figures grouped by movement and by element (Final book p. 97), with each figure&apos;s planet and auspiciousness.</Lead>
       <div className="grid gap-3 md:grid-cols-2">
         {NATURES.map(([n, title, sub]) => (
           <div key={n} className="rounded-2xl bg-white p-4 ring-1 ring-black/10 dark:bg-white/[0.03] dark:ring-white/10">
@@ -212,7 +212,7 @@ export function ChartTables() {
     <div className="space-y-8" data-testid="ref-charts">
       <section className="space-y-2">
         <h3 className="section-title text-lg">Element of each house</h3>
-        <Lead>The Final book&apos;s trikona scheme (p. 316), which the app uses, and the notes&apos; 2.6 / 2.11 scheme, shown for comparison.</Lead>
+        <Lead>The element of each house, by the Final book&apos;s trikona scheme (p. 316).</Lead>
         <Scroll>
           <table className="w-full min-w-[640px] text-sm">
             <thead className={thead}>
@@ -227,18 +227,10 @@ export function ChartTables() {
             </thead>
             <tbody>
               <tr className={row}>
-                <td className="px-3 py-2 font-semibold">Book p. 316 (used)</td>
+                <td className="px-3 py-2 font-semibold">Final book p. 316</td>
                 {positions.map((h) => (
                   <td key={h} className="px-3 py-2">
                     {HOUSE_ELEMENT[h]}
-                  </td>
-                ))}
-              </tr>
-              <tr className={row}>
-                <td className="px-3 py-2 font-semibold">Notes 2.6</td>
-                {positions.map((h) => (
-                  <td key={h} className="px-3 py-2">
-                    {HOUSE_ELEMENT_NOTES[h]}
                   </td>
                 ))}
               </tr>
@@ -312,7 +304,7 @@ export function ChartTables() {
                     <td key={i} className="px-3 py-2">
                       <span className="flex flex-col items-start gap-1">
                         <Glyph p={p} />
-                        <span className="text-[11px] text-black/60 dark:text-white/60">{byPattern(p)?.sourceName}</span>
+                        <span className="text-xs text-black/60 dark:text-white/60">{byPattern(p)?.sourceName}</span>
                       </span>
                     </td>
                   ))}

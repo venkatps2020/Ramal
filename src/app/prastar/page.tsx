@@ -143,7 +143,7 @@ export default function PrastarWalkthrough() {
                       <FigureGlyph pattern={toPattern(p)} />
                     </span>
                     <span>
-                      <span className="block text-[11px] uppercase tracking-wide text-white/70">{l}</span>
+                      <span className="block text-xs uppercase tracking-wide text-white/70">{l}</span>
                       {nameOf(p)}
                     </span>
                   </span>

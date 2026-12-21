@@ -26,12 +26,12 @@ export default function SelectedQuestion({
       <div className="rounded-[calc(1rem-1px)] bg-white p-4 dark:bg-[#17172a]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-300">
               {e ? KIND_LABEL[e.kind] : "Question"} chosen
             </p>
             <p className="mt-0.5 text-base font-semibold">Selected: {label}{formulaHouses ? ` -- formula ${formulaHouses.map((h) => `H${h}`).join(" + ")}` : ""}</p>
             {e && <p className="mt-0.5 text-sm text-black/65 dark:text-white/65">{e.detail}</p>}
-            <p className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <p className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
               <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200">
                 House {house}: {HOUSE_THEME[house]}
               </span>

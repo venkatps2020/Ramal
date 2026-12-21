@@ -27,7 +27,7 @@ export default function JudgementResults({ chart, ctx }: { chart: PrashnaChart; 
           <a
             key={category}
             href={`#${categoryAnchor(category)}`}
-            className="rounded-lg border border-black/15 px-2 py-1 text-[11px] uppercase tracking-wide hover:border-[#4f46e5]/40 hover:text-[#4f46e5] dark:border-white/15 dark:hover:border-[#a5b4fc]/40 dark:hover:text-[#a5b4fc]"
+            className="rounded-lg border border-black/15 px-2 py-1 text-xs uppercase tracking-wide hover:border-[#4f46e5]/40 hover:text-[#4f46e5] dark:border-white/15 dark:hover:border-[#a5b4fc]/40 dark:hover:text-[#a5b4fc]"
           >
             {CATEGORY_LABEL[category]}
           </a>
@@ -44,7 +44,7 @@ export default function JudgementResults({ chart, ctx }: { chart: PrashnaChart; 
                     <span className="mono text-xs text-black/40 dark:text-white/40">#{rule.itemNo}</span>{" "}
                     <span className="font-medium">{rule.questionEn}</span>
                   </div>
-                  <span className={`rounded-lg border px-2 py-0.5 text-[10px] uppercase tracking-wide ${STATUS_PILL[rule.sourceStatus]}`}>
+                  <span className={`rounded-lg border px-2 py-0.5 text-xs uppercase tracking-wide ${STATUS_PILL[rule.sourceStatus]}`}>
                     {rule.sourceStatus.replace("_", " ")}
                   </span>
                 </div>

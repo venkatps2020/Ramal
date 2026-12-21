@@ -435,7 +435,7 @@ export default function NewPredictionPage() {
                 <div className="mt-1 text-sm font-medium">
                   #{id} {figureById(id).sourceName}
                 </div>
-                <p className="mt-1 text-left text-[11px] leading-snug text-black/50 dark:text-white/50">
+                <p className="mt-1 text-left text-xs leading-snug text-black/50 dark:text-white/50">
                   {explainCastCard(castMethod, id)}
                 </p>
               </div>
@@ -531,7 +531,7 @@ export default function NewPredictionPage() {
                     </button>
                   ))}
               </div>
-              <p className="mt-1 max-w-xs text-[11px] text-black/40 dark:text-white/40">
+              <p className="mt-1 max-w-xs text-xs text-black/40 dark:text-white/40">
                 Houses 3, 4, 6, 7, 8 and 12 have optional Direct techniques in the notes.
               </p>
             </div>
@@ -554,7 +554,7 @@ export default function NewPredictionPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-1 max-w-xs text-[11px] text-black/45 dark:text-white/45">
+            <p className="mt-1 max-w-xs text-xs text-black/45 dark:text-white/45">
               Is it something coming to you (<Term name="Agam">Agam</Term>) or leaving you (<Term name="Nirgam">Nirgam</Term>)?
             </p>
           </div>
@@ -653,7 +653,7 @@ export default function NewPredictionPage() {
                       <li key={i}>{l}</li>
                     ))}
                   </ul>
-                  <p className="mt-1 text-[10px] text-black/60">The full chart and working follow.</p>
+                  <p className="mt-1 text-xs text-black/60">The full chart and working follow.</p>
                 </div>
               );
             })()}

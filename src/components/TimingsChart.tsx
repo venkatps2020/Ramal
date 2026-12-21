@@ -4,9 +4,9 @@ import { useState } from "react";
 import Explain from "@/components/Explain";
 import { TIMING_BLOCKS } from "@/lib/data/timings";
 
-/** All 16 Timings blocks (one per Sthir figure), each a 16-place Days/Months/Years table. Collapsed per-block by default. */
+/** All 16 Timings blocks (one per Sthir figure), each a 16-place Days/Months/Years table. Every block is open by default; each can be hidden. */
 export default function TimingsChart() {
-  const [openBlock, setOpenBlock] = useState<number | null>(null);
+  const [closed, setClosed] = useState<Set<number>>(new Set());
 
   return (
     <div className="space-y-6">
@@ -27,18 +27,25 @@ export default function TimingsChart() {
       />
       <div className="divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/10">
         {TIMING_BLOCKS.map((block) => {
-          const open = openBlock === block.timingNumber;
+          const open = !closed.has(block.timingNumber);
           return (
             <div key={block.timingNumber}>
               <button
                 type="button"
-                onClick={() => setOpenBlock((prev) => (prev === block.timingNumber ? null : block.timingNumber))}
+                onClick={() =>
+                  setClosed((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(block.timingNumber)) next.delete(block.timingNumber);
+                    else next.add(block.timingNumber);
+                    return next;
+                  })
+                }
                 className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/5"
               >
                 <span>
-                  <span className="font-medium">Timings Number {block.timingNumber}</span>{" "}
+                  <span className="font-medium">{block.timingNumber}. {block.shakalName}</span>{" "}
                   <span className="text-black/60 dark:text-white/60">
-                    &middot; {block.shakalName} &middot; original house {block.originalHouse}
+                    &middot; original house {block.originalHouse}
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
@@ -47,22 +54,33 @@ export default function TimingsChart() {
               </button>
               {open && (
                 <div className="overflow-x-auto px-3 pb-3">
-                  <table className="w-full min-w-[420px] text-sm">
+                  {/* Laid out like the Final book (pp. 105-111): places run across the top in the book's order, then Days, Months and Years rows. */}
+                  <table className="w-full min-w-[640px] border-collapse text-center text-sm">
                     <thead>
-                      <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wide text-black/50 dark:border-white/10 dark:text-white/50">
-                        <th className="px-2 py-1">Place</th>
-                        <th className="px-2 py-1">Years</th>
-                        <th className="px-2 py-1">Months</th>
-                        <th className="px-2 py-1">Days</th>
+                      <tr className="border border-black/20 dark:border-white/20">
+                        <th className="border border-black/20 px-2 py-1 text-left font-semibold dark:border-white/20">Place</th>
+                        {block.entries.map((entry) => (
+                          <th key={entry.place} className="border border-black/20 px-2 py-1 font-semibold dark:border-white/20">
+                            {entry.place}
+                          </th>
+                        ))}
                       </tr>
                     </thead>
                     <tbody>
-                      {block.entries.map((entry) => (
-                        <tr key={entry.place} className="border-b border-black/5 last:border-0 dark:border-white/5">
-                          <td className="px-2 py-1 font-mono">{entry.place}</td>
-                          <td className="px-2 py-1">{entry.years}</td>
-                          <td className="px-2 py-1">{entry.months}</td>
-                          <td className="px-2 py-1">{entry.days}</td>
+                      {(
+                        [
+                          ["Days", "days"],
+                          ["Months", "months"],
+                          ["Years", "years"],
+                        ] as const
+                      ).map(([label, key]) => (
+                        <tr key={key}>
+                          <th className="border border-black/20 px-2 py-1 text-left font-semibold dark:border-white/20">{label}</th>
+                          {block.entries.map((entry) => (
+                            <td key={entry.place} className="border border-black/20 px-2 py-1 dark:border-white/20">
+                              {entry[key]}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                     </tbody>

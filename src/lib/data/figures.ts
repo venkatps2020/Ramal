@@ -241,7 +241,7 @@ export const FIGURES: Figure[] = [
     meaning: "Changeable / transforming",
     gender: "Neutral/Female",
     direction: "North",
-    element: "Water",
+    element: "Air",
     timingNumber: 16,
   },
 ];

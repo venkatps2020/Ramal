@@ -45,7 +45,7 @@ export default function Answers31Tab() {
                   <FigureGlyph pattern={p.split("") as FigurePattern} />
                 </span>
                 <span>
-                  <span className="block text-[11px] uppercase tracking-wide text-white/70">{l}</span>
+                  <span className="block text-xs uppercase tracking-wide text-white/70">{l}</span>
                   {nameOf(p)}
                 </span>
               </span>

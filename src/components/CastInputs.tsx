@@ -63,7 +63,7 @@ export default function CastInputs({ mode, onUse }: { mode: CastNumberMode; onUs
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[3, 2, 1, 0].map((i) => ({ id: result.ids![i], i })).map(({ id, i }) => (
               <div key={i} className="rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
-                <div className="text-[11px] uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1} (House {i + 1})</div>
+                <div className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">Card {i + 1} (House {i + 1})</div>
                 <div className="font-medium">
                   Shakal #{id} {FIGURES.find((f) => f.id === id)!.sourceName}
                 </div>

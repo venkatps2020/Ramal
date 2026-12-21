@@ -82,9 +82,10 @@ describe("question formulas", () => {
 });
 
 describe("notes-audited figure data", () => {
-  it("Tariq (#16) is Water, giving four figures per element (notes 2.1 and 2.13.2)", () => {
-    expect(FIGURES.find((f) => f.id === 16)!.element).toBe("Water");
-    for (const el of ["Fire", "Air", "Water", "Earth"]) expect(FIGURES.filter((f) => f.element === el)).toHaveLength(4);
+  it("Tariq (#16) is Air per Final book p. 97 and Ramal-jyotish p. 4 (the printed Sthir Kundali), so Air has five figures and Water three", () => {
+    expect(FIGURES.find((f) => f.id === 16)!.element).toBe("Air");
+    const count = (el: string) => FIGURES.filter((f) => f.element === el).length;
+    expect([count("Fire"), count("Air"), count("Water"), count("Earth")]).toEqual([4, 5, 3, 4]);
   });
   it("every figure's polarity family follows its first and last symbol (notes 2.2)", () => {
     const fam = (p: string[]) => ({ "-0": "DAKHIL", "--": "SABIT", "00": "MUNQALIB", "0-": "KHARIJ" })[p[0] + p[3]];

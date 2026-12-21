@@ -30,7 +30,7 @@ export default function FigureExplorer() {
           >
             <FigureGlyph pattern={figure.pattern} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
             <div>
-              <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">{figure.id}</p>
+              <p className="text-xs uppercase tracking-wide text-black/40 dark:text-white/40">{figure.id}</p>
               <p className="text-sm font-medium text-black/85 dark:text-white/85">{figure.sourceName}</p>
             </div>
           </button>

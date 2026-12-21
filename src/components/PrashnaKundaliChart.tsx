@@ -36,17 +36,17 @@ function Cell({ place, chart }: { place: number; chart: PrashnaChart }) {
   const match = FIGURES.find((f) => patternsEqual(f.pattern, pattern));
   return (
     <div className={`flex flex-col items-center justify-center gap-1 px-2 py-3 text-center ${divisionTint(place)}`}>
-      <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 font-mono text-[11px] font-bold text-indigo-700 shadow-sm ring-1 ring-black/5 dark:bg-white/10 dark:text-indigo-200">
+      <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 font-mono text-xs font-bold text-indigo-700 shadow-sm ring-1 ring-black/5 dark:bg-white/10 dark:text-indigo-200">
         {place}
       </span>
       <FigureGlyph pattern={pattern} className={match ? ELEMENT_COLOUR[match.element] ?? "" : ""} />
-      <span className="text-[11px] font-medium leading-tight text-black/70 dark:text-white/70">{match?.sourceName ?? "?"}</span>
+      <span className="text-xs font-medium leading-tight text-black/70 dark:text-white/70">{match?.sourceName ?? "?"}</span>
     </div>
   );
 }
 function DivisionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-2 py-1.5 text-center text-[10px] uppercase tracking-wide text-black/40 dark:text-white/40">
+    <p className="px-2 py-1.5 text-center text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
       {children}
     </p>
   );
@@ -88,7 +88,7 @@ export default function PrashnaKundaliChart({ chart }: { chart: PrashnaChart }) 
           </div>
         </div>
         <DivisionLabel>Places 13-16 -- Jaydat / Jawaydat division</DivisionLabel>
-        <div className="flex flex-wrap justify-center gap-3 border-t border-black/10 px-3 py-2 text-[11px] text-black/55 dark:border-white/10 dark:text-white/55">
+        <div className="flex flex-wrap justify-center gap-3 border-t border-black/10 px-3 py-2 text-xs text-black/55 dark:border-white/10 dark:text-white/55">
           {Object.entries(ELEMENT_COLOUR).map(([el, cls]) => (
             <span key={el} className="flex items-center gap-1.5">
               <span className={`h-2.5 w-2.5 rounded-full bg-current ${cls}`} />

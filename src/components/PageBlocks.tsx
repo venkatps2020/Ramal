@@ -70,7 +70,7 @@ export default function PageBlocks({ blocks }: { blocks: PageBlock[] }) {
                   <div key={j} className="rounded-lg bg-indigo-50/60 p-2.5 ring-1 ring-indigo-100 dark:bg-white/5 dark:ring-white/10">
                     {m ? (
                       <>
-                        <dt className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">{m[1]}</dt>
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">{m[1]}</dt>
                         <dd className="mt-0.5 text-sm text-black/80 dark:text-white/80">
                           <Cell text={m[2]} />
                         </dd>

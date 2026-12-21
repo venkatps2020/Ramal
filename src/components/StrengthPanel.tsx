@@ -41,7 +41,7 @@ export default function StrengthPanel({ chart, house, result }: { chart: Prashna
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold">{f.title}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${st.chip}`}>{st.word}</span>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${st.chip}`}>{st.word}</span>
                   </span>
                   <span className="mt-0.5 block text-sm text-black/70 dark:text-white/70">{f.text}</span>
                 </span>

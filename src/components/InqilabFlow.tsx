@@ -95,15 +95,15 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
                 New H{s.newHouse} = H{s.a} + H{s.b}
               </div>
               <div className="mt-2 flex items-center justify-between gap-1 text-[#4f46e5] dark:text-[#a5b4fc]">
-                <span className="flex flex-col items-center text-[11px]">
+                <span className="flex flex-col items-center text-xs">
                   <FigureGlyph pattern={s.aFigure} />H{s.a}
                 </span>
                 <span>+</span>
-                <span className="flex flex-col items-center text-[11px]">
+                <span className="flex flex-col items-center text-xs">
                   <FigureGlyph pattern={s.bFigure} />H{s.b}
                 </span>
                 <span>=</span>
-                <span className="flex flex-col items-center text-[11px] font-semibold">
+                <span className="flex flex-col items-center text-xs font-semibold">
                   <FigureGlyph pattern={s.result} />#{s.resultId}
                 </span>
               </div>

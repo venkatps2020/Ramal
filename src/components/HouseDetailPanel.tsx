@@ -39,7 +39,7 @@ const TONE_STYLES: Record<Tone, { badge: string; dot: string }> = {
 
 function Badge({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
-    <span className={`rounded-lg border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${TONE_STYLES[tone].badge}`}>
+    <span className={`rounded-lg border px-1.5 py-0.5 text-xs uppercase tracking-wide ${TONE_STYLES[tone].badge}`}>
       {children}
     </span>
   );
@@ -141,7 +141,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
   return (
     <div className="mt-3 divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/10">
       <div className="p-4">
-        <p className="text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
+        <p className="text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
           House {house.id} &middot; {house.figureName}
         </p>
         <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>
@@ -165,7 +165,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
           </dl>
           <p className="text-[13px] leading-snug text-black/80 dark:text-white/80">{summary.core}</p>
           <div>
-            <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">Domain significations</h5>
+            <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">Domain significations</h5>
             <ItemList items={summary.significations} tone="direct" />
           </div>
           {([["Student consultation questions", summary.student], ["Classical and reference prashna questions", summary.classical]] as const).map(([label, items]) => (
@@ -185,7 +185,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
           <div className="mt-2 grid gap-4 sm:grid-cols-3">
             {categoryItems.map(([label, direct, interpretive]) => (
               <div key={label}>
-                <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">{label}</h5>
+                <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">{label}</h5>
                 <ItemList items={direct} tone="direct" />
                 <ItemList items={interpretive} tone="interpretive" />
               </div>
@@ -203,7 +203,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
             </h4>
           </div>
           <ItemList items={dhruvankQuestions} tone="reference" />
-          <p className="mt-2 text-[11px] italic text-black/40 dark:text-white/40">
+          <p className="mt-2 text-xs italic text-black/40 dark:text-white/40">
             From the source workbook&apos;s &quot;Dhruvank Questions&quot; sheet -- question wording only. The
             sheet&apos;s own numeric code per question is undecoded (no formula or legend explains it), so it
             isn&apos;t shown and these aren&apos;t computed answers.
@@ -222,7 +222,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
           <div className="mt-3 space-y-4">
             {specialItems.length > 0 && (
               <div>
-                <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+                <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
                   Special / derived associations
                 </h5>
                 <ItemList items={specialItems} tone="interpretive" />
@@ -230,14 +230,14 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
             )}
             {questionItems.length > 0 && (
               <div>
-                <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+                <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
                   Used for questions about
                 </h5>
                 <ItemList items={questionItems} tone="direct" />
               </div>
             )}
             <div>
-              <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+              <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
                 Secondary supporting houses
               </h5>
               <p className="mt-1 text-[13px] leading-snug text-black/80 dark:text-white/80">{house.secondarySupportingHouses}</p>

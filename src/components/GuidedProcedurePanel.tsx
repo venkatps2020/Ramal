@@ -34,7 +34,7 @@ export default function GuidedProcedurePanel({ questionKey, chart }: { questionK
         ]}
         label="How was this worked out?"
       />
-      <p className="mt-2 text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
+      <p className="mt-2 text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
         {COVERAGE_LABEL[r.coverage]}
       </p>
       {r.coverageNote && <p className="mt-1 text-xs italic text-black/50 dark:text-white/50">{r.coverageNote}</p>}

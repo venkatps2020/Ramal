@@ -25,7 +25,7 @@ export default function FigurePicker({ value, onChange, label = "Figure drawn" }
             }`}
           >
             <FigureGlyph pattern={f.pattern} />
-            <span className={`text-[10px] font-semibold leading-tight ${value === f.id ? "text-white" : "text-black/70 dark:text-white/70"}`}>
+            <span className={`text-xs font-semibold leading-tight ${value === f.id ? "text-white" : "text-black/70 dark:text-white/70"}`}>
               {f.id}. {f.sourceName}
             </span>
           </button>

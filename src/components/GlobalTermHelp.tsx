@@ -80,11 +80,21 @@ export default function GlobalTermHelp() {
       if (x < rect.left - 2 || x > rect.right + 2 || y < rect.top - 2 || y > rect.bottom + 2) return null;
       return { key: m.key, rect };
     }
+    let hideTimer: ReturnType<typeof setTimeout> | null = null;
     function show(e: MouseEvent) {
       const t = termAt(e.clientX, e.clientY);
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = null;
       setTip(t ? { x: Math.min(t.rect.left, window.innerWidth - 280), y: t.rect.bottom + 6, key: t.key } : null);
+      // A click/tap (no later mouse movement) must not leave the popup up: close it after a few seconds.
+      if (t && e.type === "click") hideTimer = setTimeout(() => setTip(null), 4000);
     }
-    const hide = () => setTip(null);
+    const hide = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      setTip(null);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && hide();
+    document.addEventListener("keydown", esc);
     root.addEventListener("mousemove", show);
     root.addEventListener("click", show);
     root.addEventListener("mouseleave", hide);
@@ -95,6 +105,8 @@ export default function GlobalTermHelp() {
       root.removeEventListener("click", show);
       root.removeEventListener("mouseleave", hide);
       window.removeEventListener("scroll", hide, true);
+      document.removeEventListener("keydown", esc);
+      if (hideTimer) clearTimeout(hideTimer);
       hl?.delete("ramal-term");
       if (timer.current) clearTimeout(timer.current);
     };

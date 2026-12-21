@@ -43,7 +43,7 @@ function Highlight({ text, stems }: { text: string; stems: Set<string> }) {
 function Badges({ e }: { e: IndexEntry }) {
   const s = e.setup;
   return (
-    <span className="mt-1 flex flex-wrap gap-1 text-[11px] font-semibold">
+    <span className="mt-1 flex flex-wrap gap-1 text-xs font-semibold">
       <span className={`rounded-full px-2 py-0.5 ${KIND_STYLE[e.kind]}`}>{KIND_LABEL[e.kind]}</span>
       <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">House {s.house}</span>
       {s.formulaHouses && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.formulaHouses.map((h) => `H${h}`).join(" + ")}</span>}
@@ -72,7 +72,7 @@ function ResultButton({ hit, stems, active, onPick, onHover }: { hit: SearchHit;
         <Highlight text={e.detail} stems={stems} />
       </span>
       <Badges e={e} />
-      {hit.missing.length > 0 && <span className="mt-1 block text-[11px] text-black/45 dark:text-white/45">Not found: {hit.missing.join(", ")}</span>}
+      {hit.missing.length > 0 && <span className="mt-1 block text-xs text-black/45 dark:text-white/45">Not found: {hit.missing.join(", ")}</span>}
     </button>
   );
 }
@@ -188,7 +188,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
             </button>
           )}
         </div>
-        <p className="mt-1 text-[11px] text-black/45 dark:text-white/45">
+        <p className="mt-1 text-xs text-black/45 dark:text-white/45">
           Searches the notes&apos; 800 questions, 102 scenarios, 31 classic topics and 124 relatives. Everyday words work too (wife, abroad, sick).
           Use the arrow keys and Enter to choose.
         </p>

@@ -79,8 +79,8 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 35 | Children, items 15 and 16 (was 2) | Book is authentic: Final book p. 326 reads House 5 directly (Dakhil, Sabit, or Lahyan). Item 15 now uses that rule; the older Ramal-jyotish rule is dropped. 2026-12-21. |
 | 36 | Rule 7.2, man's second marriage (was 11) | Book p. 334 prints "(1) + (2)" but its next sentences use H1 + H12 and H1 + H7, so the rule tests H1 + H12 (final figure and H1 + H12 auspicious). 2026-12-21. |
 | 37 | Rule 10.3, government approval (was 12) | Book p. 342: H1 + H3 only. The notes' "[or 10th]" alternative is removed. 2026-12-21. |
-| 38 | Element of each house (was 16) | Book p. 316 (houses by trikona: Fire 1, 5, 9, 13; Air 2, 6, 10, 14; Water 3, 7, 11, 15; Earth 4, 8, 12, 16) is used for grading. The notes' 2.6 / 2.11 scheme (element of the house's own figure) is shown as a second reading. 2026-12-21. |
+| 38 | Element of each house (was 16) | Book p. 316 (houses by trikona: Fire 1, 5, 9, 13; Air 2, 6, 10, 14; Water 3, 7, 11, 15; Earth 4, 8, 12, 16) is used for grading. The notes' 2.6 / 2.11 scheme is no longer used or shown (owner, 2026-12-21: figures and elements cite only the book). 2026-12-21. |
 | 39 | Avdah friend / enemy table (was 17) | Book p. 279 values: Friend of 7 = 00-0, Friend of 8 = --00, Neutral of 4 = -00-. 2026-12-21. |
-| 40 | Element of Tariq (was 23) | Water, per book p. 315, the notes and the Revision. Book p. 97 prints Air and contradicts the book's own p. 315; the three agreeing sources win. 2026-12-21. |
+| 40 | Element of Tariq (was 23) | **Air** -- superseded 2026-12-21 by the owner: where Final book p. 97 and Ramal-jyotish p. 4 (the printed Sthir Kundali) agree, only that is kept. Earlier ruling was Water (book p. 315, notes, Revision). |
 | 41 | Deity question house (was 7) | House 5, as book p. 330 says. 2026-12-21. |
 | 42 | Partial names in the book (was 15) | The notes spell the full names (Nusratul Dakhil, 7th house); the Revision agrees for 2.8. The notes' reading is followed. 2026-12-21. |

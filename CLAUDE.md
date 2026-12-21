@@ -47,7 +47,7 @@ Hand-authored (not generated): `technique-tables.ts` (Direct technique tables tr
 `sangraha-topic-map.ts` (owner-confirmed). Topic 13 (sex of an unborn child) is shown with a one-line note (`TOPIC_NOTES`, owner ruling item 22; replaced the old `WITHHELD_SANGRAHA_TOPICS`).
 
 ### What the audit changed in existing data
-Tariq (#16) element Air -> Water (4 figures per element). Auspiciousness and gender wording from notes 2.1
+Tariq (#16) element Air -> Water (4 figures per element; reversed 2026-12-21, see the last section: Tariq is Air again, so the script now overrides #16 to Air via `ELEMENT_OVERRIDE`). Auspiciousness and gender wording from notes 2.1
 (`judgement.ts` level sets: "Extremely ...", "Moderate"). Six figures (#5, #7, #10, #13, #14, #15) whose dice marks
 in notes 2.1 contradict notes 2.2, 2.13 and the printed Sthir Kundali page keep the app's patterns. 24 Harfa cells now
 follow the notes. Live-workbook drift: auspiciousness of #7, #9, #16 differs from the copy the app was first built from;
@@ -294,8 +294,9 @@ src/
                                    etc.); also used by FigureExplorer
     FigureExplorer.tsx          -- Browsable grid of all 16 figures -> FigureDetailPanel;
                                    the "Figures" tab of reference/page.tsx (see below)
-    TimingsChart.tsx           -- All 16 Timings blocks, each a collapsed-by-default
-                                   16-place Days/Months/Years table; the "Timings" tab of
+    TimingsChart.tsx           -- All 16 Timings blocks, each open by default (can be hidden),
+                                   laid out like Final book pp. 105-111: places across the top,
+                                   then Days / Months / Years rows; the "Timings" tab of
                                    reference/page.tsx (see below)
     JudgementResults.tsx       -- Category-grouped rendering of all 42 rules, used by
                                    new-prediction/page.tsx (kept as its own component even
@@ -1444,7 +1445,7 @@ unregister every time it recurs.
 - **Annual forecast** (`AnnualTakrarTab.tsx`): each attempt shows all 16 houses as figure cards; H1-H4 always, H5-H16 in an open-by-default `<details>`. Re-seeded houses (13, 10, 11, 14) are amber and say which new house they feed; a re-seed box lists "new H1 = old H13 = #figure". No "how the 16 places were built" table here.
 - **"How was this worked out?"** (`Explain`) now also on: Annual forecast (rule, pair checks, grade), scenarios, guided procedures, relationship chaining and directory, Timings table, Vijadah timing, First figure (planet/weekday), 16-question chart, number grid, yantras, 31 answers. Helpers in `lib/explain.ts` (`explainFormulaHouses`, `explainChainSteps`, `TAKRAR_EXPLAIN`).
 - **Plain language**: nav is Ask a Question / Quick Answers / Life Areas / Learn & Reference (routes unchanged). Home has task cards. New Prediction has step help, an "Advanced settings (optional)" `<details>`, and a "In plain words" box (`lib/plain-summary.ts`).
-- **Word help** (`GlobalTermHelp.tsx`, `lib/data/plain-terms.ts`): in the root layout, scans `<main>` for Ramal words (`AUTO_TERMS`), underlines them with the CSS Custom Highlight API (`::highlight(ramal-term)` in `globals.css`) and shows a floating tooltip on hover/tap. It never edits React's DOM. Add a word by adding it to `PLAIN_TERMS` and `AUTO_TERMS`. `Term.tsx` is the manual inline version (marked `data-no-term`). Not meant for: inputs, selects, print.
+- **Word help** (`GlobalTermHelp.tsx`, `lib/data/plain-terms.ts`): in the root layout, scans `<main>` for Ramal words (`AUTO_TERMS`), underlines them with the CSS Custom Highlight API (`::highlight(ramal-term)` in `globals.css`) and shows a floating tooltip on hover, or for 4 s after a click/tap (closes on mouse-leave, Esc, scroll, outside click). It never edits React's DOM. Add a word by adding it to `PLAIN_TERMS` and `AUTO_TERMS`. `Term.tsx` is the manual inline version (marked `data-no-term`; client component, opens on hover/click/focus and closes on mouse-leave, blur, Esc, outside click or after 4 s, never lingers on focus). Not meant for: inputs, selects, print.
 
 - **Simplified technical screens (2026-12-21)**: Reference tabs show plain labels with a one-line description (`SHOWN` map in `app/reference/page.tsx`; tab keys/slugs unchanged); Guide, Houses, Prastar ("Classic answers for this chart") and house-page headings use everyday wording; New Prediction results say "How long it may take", "Supporting house", "step-by-step working" and "42 extra checks" (CSV/PDF export still uses the source names, e.g. "Judgement Library").
 - **Shakal ranking**: `data/figure-notes-rank.ts` = the notes (2.1) Rank column, confirmed identical by the handwritten `Ramal Course/Notes/Prediction/Shakal Ranking.jpg` (Jamaat and Utpatul Dakhil both 4th, no 5th: deliberate). The sheet also marks which figures are Nirgam (highlighted) vs Agam.
@@ -1460,12 +1461,19 @@ unregister every time it recurs.
 - **Client printout**: the print-only header on Ask a Question now carries the question and the plain-words answer (`data-testid="print-summary"`), then the chart and working.
 - **Welcome tour** (`components/WelcomeTour.tsx`): 4-slide dialog on first launch (localStorage `ramal.welcomeSeen.v1`); reopened from the footer link. Browser checks must set that key first or the overlay blocks clicks.
 - **House pages** (`HousePageView.tsx`): plain topic above the technical title; tabs "Readings for your chart / About this house / Common questions / Situations & relatives"; "Confirmed by House N".
-- **Version check**: footer shows `Version <git sha>-<src hash>` and a hidden `ramal-build:<hash>` marker (`scripts/build-id.mjs`, set via `NEXT_PUBLIC_BUILD_ID` in `next.config.ts`). `npm run check:installed` greps /Applications/Ramal.app for the current hash and says OK or STALE.
+- **Version check**: footer shows `Version 1.0` (since 2026-12-21; `package.json` is 1.0.0; bump both by hand) and a hidden `ramal-build:<hash>` marker (`scripts/build-id.mjs`, set via `NEXT_PUBLIC_BUILD_ID` in `next.config.ts`). `npm run check:installed` greps /Applications/Ramal.app for the current hash and says OK or STALE.
 - **Remedies**: a planet's own description line ("Rahu governs ...") is lifted out of the habit bullets into "What this planet stands for" (`liftPlanetSummary`).
 - **Not done (needs the owner)**: in-app workbook import with versions/approval (would need a parser dependency plus a mapping for every sheet; the Python extraction scripts are the working path), and Judgement item 42 places 7-16 (needs a clearer scan or a retranscription of Page 18).
 
 ### 2026-12-21 book rulings applied (owner: "the Final book is authentic")
-- Element of each house = trikona scheme (book p. 316): `HOUSE_ELEMENT`; the notes' 2.6 own-figure scheme is `HOUSE_ELEMENT_NOTES` (shown as a second reading).
+- Element of each house = trikona scheme (book p. 316): `HOUSE_ELEMENT`. Later the same day the notes' own-figure scheme (`HOUSE_ELEMENT_NOTES`) and its second-reading line / Reference row were removed: figures and elements cite only the Final book (p. 97 figures, p. 316 elements).
 - Avdah friend/neutral cells follow book p. 279 (Friend of 7 = 00-0, Friend of 8 = --00, Neutral of 4 = -00-).
 - Rule 10.3 is H1 + H3 only (book p. 342); rule 7.2 for a man tests H1 + H12 (book p. 334 prints "(1)+(2)", read as a misprint); Judgement item 15 uses the book's House 5 rule (p. 326) like item 16.
 - Logged as decisions 35-42 in `docs/decisions-pending.md`. Still open: items 1, 3, 13, 18; gaps 4, 5, 6, 14, 24, 25; derived rules 8-10.
+
+### 2026-12-21 display and data updates
+- **Version 1.0.** Footer reads "Version 1.0". The hidden `ramal-build:<hash>` marker is unchanged, so `npm run check:installed` still works.
+- **Larger text and pages.** `html { font-size: 125% }` in `globals.css` (rem-based sizes all scale); page width `max-w-6xl` (layout, footer, navbar); the 10/11 px labels are `text-xs`. Navbar is taller (`py-6`, brand mark 52 px, title `text-2xl`, links `text-base`).
+- **Popups never linger.** Word help (`Term.tsx`, `GlobalTermHelp.tsx`) shows only on hover or click/tap and closes itself (see Word help above). The welcome tour is unchanged (first launch only).
+- **Tariq (#16) element = Air** (decision 40, superseded): Final book p. 97 and Ramal-jyotish p. 4 agree, so only that is kept. `figures.ts` is Air; Air has five figures, Water three. `scripts/extract-notes.py` overrides Tariq to Air (`ELEMENT_OVERRIDE`) until the notes are edited. Checked against the Ramal Pravesh p. 23 JPEG: it differs on Ankeesh, Bayaz and Tariq auspiciousness and Humra's gender; the book (p. 97, Ramal-jyotish p. 4) wins and the software already matches it.
+- **Timings tab** matches the book's layout and opens all blocks (see `TimingsChart.tsx` above).

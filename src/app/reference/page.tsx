@@ -61,7 +61,7 @@ export default function ReferencePage() {
       <div className="grid gap-2 rounded-2xl bg-white/70 p-2 shadow-sm ring-1 ring-black/5 sm:grid-cols-2 lg:grid-cols-4 dark:bg-white/5 dark:ring-white/10">
         {GROUPS.map((g) => (
           <div key={g.label} className="rounded-xl p-1.5">
-            <p className="px-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wide text-indigo-700/70 dark:text-indigo-300/70">{g.label}</p>
+            <p className="px-1.5 pb-1 text-xs font-semibold uppercase tracking-wide text-indigo-700/70 dark:text-indigo-300/70">{g.label}</p>
             <div className="flex flex-wrap gap-1.5">
               {g.tabs.map((t) => (
                 <button
