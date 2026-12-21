@@ -7,6 +7,8 @@ import WelcomeTour, { WelcomeLink } from "@/components/WelcomeTour";
 export const metadata: Metadata = {
   title: "Ramal",
   description: "Ramal Astrology prediction tool -- four-figure geomancy question engine.",
+  // iPad / iPhone: "Add to Home Screen" opens it full-screen under the name Ramal.
+  appleWebApp: { capable: true, title: "Ramal", statusBarStyle: "default" },
 };
 
 const DARK_MODE_INIT = `
