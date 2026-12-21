@@ -36,6 +36,11 @@ import type { SavedReading } from "@/lib/saved-readings";
 import Explain from "@/components/Explain";
 import Term from "@/components/Term";
 import { plainSummary } from "@/lib/plain-summary";
+import { approxDate, plainTiming } from "@/lib/plain-timing";
+import { figureOneLiner, houseOneLiner } from "@/lib/plain-figure";
+import { readingStrength, resultIsInauspicious } from "@/lib/confidence";
+import { strengthReport } from "@/lib/engines/strength";
+import { buildShareText } from "@/lib/share-text";
 import ChartExplanation from "@/components/ChartExplanation";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
 import { explainCastCard, explainQuickDuration, explainResult, explainTiming } from "@/lib/explain";
@@ -133,6 +138,36 @@ export default function NewPredictionPage() {
   const [traceOpen, setTraceOpen] = useState(false);
   const [runId, setRunId] = useState(0);
   const [judgementOpen, setJudgementOpen] = useState(false);
+  const reportRef = useRef<HTMLElement | null>(null);
+  // Guided mode: one step at a time with Back / Next (remembered between visits). Off by default: all three steps show.
+  const [guided, setGuided] = useState(false);
+  const [step, setStep] = useState(1);
+  const [copied, setCopied] = useState<"" | "yes" | "no">("");
+  useEffect(() => {
+    try {
+      setGuided(window.localStorage.getItem("ramal.guided.v1") === "1");
+    } catch {}
+  }, []);
+  function toggleGuided() {
+    const next = !guided;
+    setGuided(next);
+    setStep(1);
+    try {
+      window.localStorage.setItem("ramal.guided.v1", next ? "1" : "0");
+    } catch {}
+  }
+  const showStep = (n: number) => !guided || step === n;
+  // After Calculate, bring the answer into view (the report sits below the three steps).
+  useEffect(() => {
+    if (runId > 0) reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [runId]);
+  function askAnother() {
+    setResult(null);
+    setCalculatedInputs(null);
+    setTraceOpen(false);
+    setJudgementOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [pendingRun, setPendingRun] = useState(false);
   const pendingPrintRestoreRef = useRef<(() => void) | null>(null);
@@ -232,6 +267,25 @@ export default function NewPredictionPage() {
     setHistory([]);
   }
 
+  async function copySummary() {
+    if (!result || !calculatedInputs) return;
+    const text = buildShareText({
+      result,
+      figureIds: calculatedInputs.figureIds,
+      house: calculatedInputs.questionHouse,
+      type: calculatedInputs.questionType,
+      questionLabel: calculatedInputs.questionLabel,
+      shortTiming: calculatedInputs.shortTiming,
+      strength: reportStrength,
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("yes");
+    } catch {
+      setCopied("no");
+    }
+    setTimeout(() => setCopied(""), 2500);
+  }
   function exportCsv() {
     if (!result || !calculatedInputs) return;
     const csv = buildPredictionCsv({
@@ -335,6 +389,18 @@ export default function NewPredictionPage() {
     );
   }
 
+  const strengthCounts =
+    result && calculatedInputs && result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR"
+      ? strengthReport(result.chart, calculatedInputs.questionHouse, result.resultFigure)
+      : null;
+  const reportStrength =
+    result && strengthCounts ? readingStrength(result, { supports: strengthCounts.supports, weakens: strengthCounts.weakens, total: strengthCounts.factors.length }) : null;
+  const remediesFirst = !!result && !!result.resultFigure && (result.status === "NO" || resultIsInauspicious(result.resultFigure));
+  const remedyBlock =
+    result && result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && calculatedInputs ? (
+      <RemedyHints house={calculatedInputs.questionHouse} houseFigure={result.chart[calculatedInputs.questionHouse]} result={result.resultFigure} />
+    ) : null;
+
   return (
     <div className="space-y-8">
       <div className="print:hidden">
@@ -342,17 +408,32 @@ export default function NewPredictionPage() {
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
           Three simple steps: draw four figures while thinking of your question, pick the question, then press Calculate. Each step explains what to do.
         </p>
-        <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-          {["Draw your four figures", "Pick your question", "Get the answer"].map((t, i) => (
-            <li key={t} className="flex items-center gap-2 rounded-full bg-white/80 py-1 pl-1 pr-3 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white">{i + 1}</span>
-              {t}
-            </li>
-          ))}
-        </ol>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <ol className="flex flex-wrap gap-2 text-xs font-semibold">
+            {["Draw your four figures", "Pick your question", "Get the answer"].map((t, i) => (
+              <li key={t}>
+                <button
+                  type="button"
+                  disabled={!guided}
+                  onClick={() => setStep(i + 1)}
+                  aria-current={guided && step === i + 1 ? "step" : undefined}
+                  className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 shadow-sm ring-1 ring-black/5 disabled:cursor-default dark:ring-white/10 ${
+                    guided && step === i + 1 ? "bg-indigo-600 text-white" : "bg-white/80 dark:bg-white/5"
+                  }`}
+                >
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white">{i + 1}</span>
+                  {t}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button type="button" onClick={toggleGuided} aria-pressed={guided} className="btn-secondary text-xs" data-testid="guided-toggle">
+            {guided ? "Guided mode: on (show all steps)" : "Guided mode: one step at a time"}
+          </button>
+        </div>
       </div>
 
-      <section className="card space-y-4 print:hidden">
+      <section className={`card space-y-4 print:hidden ${showStep(1) ? "" : "hidden"}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="step-header">
             <span className="step-badge">1</span>
@@ -435,6 +516,9 @@ export default function NewPredictionPage() {
                 <div className="mt-1 text-sm font-medium">
                   #{id} {figureById(id).sourceName}
                 </div>
+                <p className="mt-1 text-left text-xs font-medium leading-snug text-indigo-800/80 dark:text-indigo-200/80" data-testid="figure-oneliner">
+                  {figureOneLiner(id)}
+                </p>
                 <p className="mt-1 text-left text-xs leading-snug text-black/50 dark:text-white/50">
                   {explainCastCard(castMethod, id)}
                 </p>
@@ -448,7 +532,7 @@ export default function NewPredictionPage() {
         </p>
       </section>
 
-      <section className="card space-y-4 print:hidden">
+      <section className={`card space-y-4 print:hidden ${showStep(2) ? "" : "hidden"}`}>
         <div className="step-header">
           <span className="step-badge">2</span>
           <div>
@@ -471,6 +555,9 @@ export default function NewPredictionPage() {
             No question chosen yet: the answer will use House {questionHouse} with the standard rule. Search or browse below to pick one.
           </p>
         )}
+        <p className="rounded-xl bg-black/[0.03] px-4 py-2 text-xs text-black/70 dark:bg-white/5 dark:text-white/70" data-testid="house-oneliner">
+          {houseOneLiner(questionHouse)}
+        </p>
         <QuestionPicker onPick={applySetup} history={history} compact={Boolean(pickedLabel)} />
         <div className="rounded-2xl bg-black/[0.02] p-4 ring-1 ring-black/5 dark:bg-white/[0.03] dark:ring-white/10">
           <details className="group">
@@ -613,7 +700,7 @@ export default function NewPredictionPage() {
         </div>
       </section>
 
-      <div className="card flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <div className={`card flex flex-wrap items-center justify-between gap-4 print:hidden ${showStep(3) ? "" : "hidden"}`}>
         <div className="step-header">
           <span className="step-badge">3</span>
           <div>
@@ -622,6 +709,11 @@ export default function NewPredictionPage() {
               House {questionHouse} -- {questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
               {pickedLabel ? ` -- ${pickedLabel}` : ""}
             </p>
+            {!pickedLabel && (
+              <p className="text-xs text-amber-700 dark:text-amber-400" data-testid="no-question-hint">
+                No question picked in step 2, so the answer will be for House {questionHouse} as shown here. Pick a question above to get a reading for it.
+              </p>
+            )}
           </div>
         </div>
         <button type="button" onClick={() => calculate()} className="btn-primary px-8 text-base">
@@ -629,8 +721,20 @@ export default function NewPredictionPage() {
         </button>
       </div>
 
+      {guided && (
+        <div className="flex items-center justify-between gap-3 print:hidden" data-testid="guided-nav">
+          <button type="button" disabled={step === 1} onClick={() => setStep((n) => Math.max(1, n - 1))} className="btn-secondary disabled:opacity-40">
+            Back
+          </button>
+          <span className="text-xs font-semibold text-black/55 dark:text-white/55">Step {step} of 3</span>
+          <button type="button" disabled={step === 3} onClick={() => setStep((n) => Math.min(3, n + 1))} className="btn-primary px-6 disabled:opacity-40">
+            Next
+          </button>
+        </div>
+      )}
+
       {result && (
-        <section className="card space-y-6">
+        <section ref={reportRef} id="report" className="card scroll-mt-24 space-y-6">
           <div className="hidden print:block">
             <h2 className="font-display text-lg font-semibold">Ramal Prediction Report</h2>
             <p className="text-xs text-black/60">
@@ -669,13 +773,56 @@ export default function NewPredictionPage() {
             <button type="button" onClick={exportPdf} className="btn-secondary">
               Export PDF
             </button>
+            <button type="button" onClick={copySummary} className="btn-secondary" data-testid="copy-summary">
+              {copied === "yes" ? "Copied" : copied === "no" ? "Copy failed" : "Copy summary"}
+            </button>
+            <button type="button" onClick={askAnother} className="btn-secondary">
+              Ask another question
+            </button>
           </div>
 
+          <nav aria-label="Jump to a part of the report" className="flex flex-wrap items-center gap-1.5 text-xs print:hidden">
+            <span className="font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">Jump to</span>
+            {(() => {
+              const ok = result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR";
+              const yes = result.status === "YES";
+              return [
+                [ok, "rep-answer", "Answer"],
+                [!!result.chart, "rep-chart", "Chart"],
+                [ok && !!result.chart && !!result.resultFigure, "rep-strength", "Strength"],
+                [yes && (shortTiming ? !!result.quickDuration : !!result.timing), "rep-timing", "Timing"],
+                [true, "rep-working", "Working"],
+                [!!result.chart, "rep-checks", "Extra checks"],
+              ]
+                .filter(([show]) => show)
+                .map(([, id, label]) => [id, label] as [string, string]);
+            })().map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-100 hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
+                {label}
+              </a>
+            ))}
+          </nav>
+
           {result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
-            <div className={`flex items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg print:hidden ${outcomeTone(result)}`} data-testid="answer-at-a-glance">
+            <div id="rep-answer" className={`flex scroll-mt-24 items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg print:hidden ${outcomeTone(result)}`} data-testid="answer-at-a-glance">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Your answer</p>
                 <p className="text-2xl font-bold leading-tight">{plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType).headline.replace("In plain words: ", "").replace(/\.$/, "")}</p>
+                {result.status === "YES" && result.timing && !shortTiming && !result.timing.unavailable && !result.timing.noPlaceMatch && (
+                  <p className="mt-1 text-base font-semibold text-white" data-testid="glance-timing">
+                    Expected in {plainTiming({ years: result.timing.totalYears, months: result.timing.totalMonths, days: result.timing.totalDays })} ({approxDate({ years: result.timing.totalYears, months: result.timing.totalMonths, days: result.timing.totalDays })})
+                  </p>
+                )}
+                {result.status === "YES" && shortTiming && result.quickDuration?.unitLabel && (
+                  <p className="mt-1 text-base font-semibold text-white" data-testid="glance-timing">
+                    Expected within about {result.quickDuration.count} {result.quickDuration.unitLabel}
+                  </p>
+                )}
+                {reportStrength && (
+                  <p className="mt-1 text-sm font-semibold text-white" data-testid="glance-strength">
+                    How firm: {reportStrength.label} <span className="font-normal text-white/85">&middot; {reportStrength.detail}</span>
+                  </p>
+                )}
                 <p className="text-sm text-white/85">Scroll down for the chart, the strength of the answer, the timing and the full working. <a href="#saved-readings" className="font-semibold underline">Save this reading</a></p>
               </div>
             </div>
@@ -696,15 +843,16 @@ export default function NewPredictionPage() {
             </div>
           )}
 
+          {remediesFirst && <div data-testid="remedies-first">{remedyBlock}</div>}
           <BanNotice key={runId} result={result} onInqilab={() => calculate({ inqilab: true })} />
           {result.inqilabApplied ? (
-            <div>
+            <div id="rep-chart" className="scroll-mt-24">
               <InqilabCharts result={result} />
               <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
             </div>
           ) : (
             result.chart && (
-              <div>
+              <div id="rep-chart" className="scroll-mt-24">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                   16-place Prashna Kundali
                 </h3>
@@ -806,13 +954,13 @@ export default function NewPredictionPage() {
           )}
 
           {result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
-            <StrengthPanel chart={result.chart} house={calculatedInputs!.questionHouse} result={result.resultFigure} />
+            <div id="rep-strength" className="scroll-mt-24">
+              <StrengthPanel chart={result.chart} house={calculatedInputs!.questionHouse} result={result.resultFigure} />
+            </div>
           )}
-          {result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
-            <RemedyHints house={calculatedInputs!.questionHouse} houseFigure={result.chart[calculatedInputs!.questionHouse]} result={result.resultFigure} />
-          )}
+          {!remediesFirst && remedyBlock}
           {result.timing && !shortTiming && result.status === "YES" && (
-            <div>
+            <div id="rep-timing" className="scroll-mt-24">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                 How long it may take
               </h3>
@@ -831,9 +979,21 @@ export default function NewPredictionPage() {
                 </>
               ) : (
                 <>
-                  <p className="mt-1 font-mono text-sm">
-                    {result.timing.totalYears}y {result.timing.totalMonths}m {result.timing.totalDays}d
-                  </p>
+                  {(() => {
+                    const tt = { years: result.timing.totalYears, months: result.timing.totalMonths, days: result.timing.totalDays };
+                    const words = plainTiming(tt);
+                    return (
+                      <>
+                        <p className="mt-1 text-base font-semibold" data-testid="timing-plain">
+                          {words[0].toUpperCase() + words.slice(1)}{" "}
+                          <span className="text-sm font-normal text-black/60 dark:text-white/60">({approxDate(tt)}, counted from today)</span>
+                        </p>
+                        <p className="font-mono text-xs text-black/50 dark:text-white/50">
+                          {tt.years}y {tt.months}m {tt.days}d
+                        </p>
+                      </>
+                    );
+                  })()}
                   <p className="mt-1 text-xs text-black/50 dark:text-white/50">
                     Read from the timing table (figure {result.timing.sthirHouseId}), found in place
                     {result.timing.matches.length === 1 ? "" : "s"}{" "}
@@ -855,7 +1015,7 @@ export default function NewPredictionPage() {
           )}
 
           {result.quickDuration && shortTiming && result.status === "YES" && (
-            <div>
+            <div id="rep-timing" className="scroll-mt-24">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
                 How soon (within a day)
               </h3>
@@ -882,7 +1042,7 @@ export default function NewPredictionPage() {
           {result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
             <PrastarPanel chart={result.chart} highlightTopic={calculatedInputs!.topicNo} />
           )}
-          <div>
+          <div id="rep-working" className="scroll-mt-24">
             <button
               type="button"
               onClick={() => setTraceOpen((v) => !v)}
@@ -903,7 +1063,7 @@ export default function NewPredictionPage() {
           </div>
 
           {result.chart && (
-            <div>
+            <div id="rep-checks" className="scroll-mt-24">
               <button
                 type="button"
                 onClick={() => setJudgementOpen((v) => !v)}

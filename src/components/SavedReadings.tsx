@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { FIGURES } from "@/lib/data/figures";
+import CompareReadings from "@/components/CompareReadings";
 import { deleteSaved, loadSaved, saveReading, type SavedReading } from "@/lib/saved-readings";
 
 const figName = (id: number) => FIGURES.find((f) => f.id === id)?.sourceName ?? "?";
@@ -99,6 +100,7 @@ export default function SavedReadings({
           </ul>
         )}
       </div>
+      {open && <CompareReadings list={list} />}
     </section>
   );
 }
