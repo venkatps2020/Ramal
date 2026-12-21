@@ -4,7 +4,7 @@ import GuideReferenceSwitch from "@/components/layout/GuideReferenceSwitch";
 import FigureGlyph from "@/components/FigureGlyph";
 import PageBlocks from "@/components/PageBlocks";
 import { GUIDE } from "@/lib/data/practitioner-guide";
-import { plainRemedyTitle, tidyRemedyItems } from "@/lib/plain-wording";
+import { liftPlanetSummary, plainRemedyTitle, tidyRemedyItems } from "@/lib/plain-wording";
 import { figuresOfPlanet } from "@/lib/remedies";
 
 type Tab = "guide" | "remedies" | "rituals";
@@ -37,6 +37,7 @@ export default function GuidePage() {
     if (p && GUIDE.planets.some((x) => x.planet === p)) setPlanet(p);
   }, []);
   const pr = GUIDE.planets.find((p) => p.planet === planet)!;
+  const lifted = liftPlanetSummary(pr.planet, pr.categories);
   return (
     <div className="space-y-6">
       <GuideReferenceSwitch current="guide" />
@@ -127,13 +128,13 @@ export default function GuidePage() {
             <div>
               <h3 className="field-label">What this planet stands for</h3>
               <ul className="mt-1.5 space-y-1 text-sm text-black/75 dark:text-white/75">
-                {pr.significations.map((s, i) => (
-                  <li key={i}>{s}</li>
+                {[...lifted.summary, ...pr.significations].map((s, i) => (
+                  <li key={i}>{s.charAt(0).toUpperCase() + s.slice(1)}{/[.!?]$/.test(s) ? "" : "."}</li>
                 ))}
               </ul>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
-              {pr.categories.map((c) => (
+              {lifted.categories.map((c) => (
                 <div key={c.title} className="rounded-xl bg-white p-3 ring-1 ring-black/10 dark:bg-white/[0.03] dark:ring-white/10">
                   <h3 className="text-sm font-semibold text-indigo-700 dark:text-indigo-300">{plainRemedyTitle(c.title)}</h3>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-black/75 dark:text-white/75">

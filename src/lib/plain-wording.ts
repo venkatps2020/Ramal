@@ -88,3 +88,17 @@ export function plainCheatRows(rows: string[][]): string[][] {
       : r.map((c, k) => (k === 3 ? plainNature(c) : k === 8 ? plainRule(c) : k === 7 && /^H\d+$/.test(c) ? c.replace("H", "House ") : c))
   );
 }
+
+/** Some planets list a one-line description ("Rahu governs ...") as the first remedy bullet. Lifts it out so it reads as a description. */
+export function liftPlanetSummary<T extends { items: string[] }>(planet: string, categories: T[]): { summary: string[]; categories: T[] } {
+  const re = new RegExp(`^${planet} (governs|represents|is) `, "i");
+  const summary: string[] = [];
+  const cleaned = categories
+    .map((c) => {
+      const keep: string[] = [];
+      for (const it of c.items.flatMap(splitRemedyItem)) (re.test(it) ? summary : keep).push(it);
+      return { ...c, items: keep };
+    })
+    .filter((c) => c.items.length > 0);
+  return { summary, categories: cleaned };
+}

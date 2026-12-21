@@ -51,7 +51,7 @@ export default function HousesIndex() {
               <p className="mt-3 text-sm font-semibold leading-snug text-black/85 dark:text-white/85">{PLAIN_THEME[h]}</p>
               <h2 className="mt-1 text-xs leading-snug text-black/50 group-hover:text-indigo-700 dark:text-white/50 dark:group-hover:text-indigo-300">{pageTitle(h)}</h2>
               <p className="mt-1 text-xs text-black/55 dark:text-white/55">
-                {h >= 13 ? `Witness for Houses ${tri.houses.join(", ")}` : `${tri.name} -- ${n} classical rules`}
+                {h >= 13 ? `Witness for Houses ${tri.houses.join(", ")}` : `${tri.name} -- ${n} readings for your chart`}
               </p>
             </Link>
           );

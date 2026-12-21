@@ -31,6 +31,8 @@ import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
 import Link from "next/link";
 import HistorySummary from "@/components/HistorySummary";
+import SavedReadings from "@/components/SavedReadings";
+import type { SavedReading } from "@/lib/saved-readings";
 import Explain from "@/components/Explain";
 import Term from "@/components/Term";
 import { plainSummary } from "@/lib/plain-summary";
@@ -132,6 +134,7 @@ export default function NewPredictionPage() {
   const [runId, setRunId] = useState(0);
   const [judgementOpen, setJudgementOpen] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [pendingRun, setPendingRun] = useState(false);
   const pendingPrintRestoreRef = useRef<(() => void) | null>(null);
   const originalOpenStateRef = useRef<{ trace: boolean; judgement: boolean } | null>(null);
 
@@ -160,6 +163,30 @@ export default function NewPredictionPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // A saved reading was opened: its inputs are now in state, so run the calculation on this render.
+  useEffect(() => {
+    if (pendingRun) {
+      setPendingRun(false);
+      calculate();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingRun]);
+
+  function openSaved(r: SavedReading) {
+    setFigureIds(r.figureIds);
+    setQuestionHouse(r.questionHouse);
+    setQuestionType(r.questionType);
+    setMethod(r.method);
+    setFormulaHouses(r.formulaHouses);
+    setTopicNo(r.topicNo);
+    setQuestionKey(r.questionKey);
+    setScenarioIndex(r.scenarioIndex);
+    setPickedLabel(r.questionLabel);
+    setShortTiming(r.shortTiming);
+    setGender(r.gender);
+    setPendingRun(true);
+  }
 
   useEffect(() => {
     return () => {
@@ -615,6 +642,21 @@ export default function NewPredictionPage() {
               {calculatedInputs!.shortTiming ? "Yes" : "No"} -- Gender:{" "}
               {calculatedInputs!.gender === "FEMALE" ? "Female" : "Male"}
             </p>
+            {(() => {
+              const ps = plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType);
+              return (
+                <div className="mt-3 rounded border border-black/30 p-3" data-testid="print-summary">
+                  {calculatedInputs!.questionLabel && <p className="text-xs">Question: {calculatedInputs!.questionLabel}</p>}
+                  <p className="text-base font-bold">{ps.headline}</p>
+                  <ul className="list-disc pl-5 text-xs">
+                    {ps.lines.map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-1 text-[10px] text-black/60">The full chart and working follow.</p>
+                </div>
+              );
+            })()}
           </div>
 
           <div className="flex flex-wrap gap-2 print:hidden">
@@ -634,7 +676,7 @@ export default function NewPredictionPage() {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Your answer</p>
                 <p className="text-2xl font-bold leading-tight">{plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType).headline.replace("In plain words: ", "").replace(/\.$/, "")}</p>
-                <p className="text-sm text-white/85">Scroll down for the chart, the strength of the answer, the timing and the full working.</p>
+                <p className="text-sm text-white/85">Scroll down for the chart, the strength of the answer, the timing and the full working. <a href="#saved-readings" className="font-semibold underline">Save this reading</a></p>
               </div>
             </div>
           )}
@@ -885,6 +927,27 @@ export default function NewPredictionPage() {
         </section>
       )}
 
+      <SavedReadings
+        current={
+          result && calculatedInputs && result.status !== "CALCULATION_ERROR"
+            ? {
+                figureIds: calculatedInputs.figureIds,
+                questionHouse: calculatedInputs.questionHouse,
+                questionType: calculatedInputs.questionType,
+                method: calculatedInputs.method,
+                formulaHouses: calculatedInputs.formulaHouses,
+                topicNo: calculatedInputs.topicNo,
+                questionKey: calculatedInputs.questionKey,
+                scenarioIndex: calculatedInputs.scenarioIndex,
+                questionLabel: calculatedInputs.questionLabel,
+                shortTiming: calculatedInputs.shortTiming,
+                gender: calculatedInputs.gender,
+                answer: result.witnessGrade ? WITNESS_GRADE_LABEL[result.witnessGrade] : STATUS_LABEL[result.status],
+              }
+            : null
+        }
+        onOpen={openSaved}
+      />
       <div className="print:hidden">
         <HistorySummary entries={history} onClear={clearAllHistory} />
       </div>

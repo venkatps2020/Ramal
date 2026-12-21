@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { tidyRemedyItems, plainNature, plainRule, plainRemedyTitle, splitRemedyItem, plainCheatRows } from "@/lib/plain-wording";
+import { liftPlanetSummary, tidyRemedyItems, plainNature, plainRule, plainRemedyTitle, splitRemedyItem, plainCheatRows } from "@/lib/plain-wording";
 import { CHEAT_SHEET } from "@/lib/data/house-pages";
 
 describe("plain wording", () => {
@@ -23,5 +23,11 @@ describe("plain wording", () => {
     const rows = plainCheatRows((table as { rows: string[][] }).rows);
     expect(rows[0][0]).toBe("House");
     for (const r of rows.slice(1)) expect(r[3]).not.toMatch(/[a-z][A-Z]|Kharij|Dakhil|Sabit|Munqalib|Shubh/);
+  });
+
+  it("lifts a planet's own description out of the remedy bullets", () => {
+    const r = liftPlanetSummary("Rahu", [{ title: "Habits", items: ["Rahu governs sudden events", "eat meals in the kitchen"] }, { title: "Only", items: ["Rahu governs fear"] }]);
+    expect(r.summary).toEqual(["Rahu governs sudden events", "Rahu governs fear"]);
+    expect(r.categories).toEqual([{ title: "Habits", items: ["eat meals in the kitchen"] }]);
   });
 });

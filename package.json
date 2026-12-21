@@ -22,7 +22,8 @@
     "check:browser": "node scripts/browser-check/web-check.mjs",
     "check:app": "node scripts/browser-check/app-check.mjs",
     "validate:oracle:inqilab": "python3 scripts/oracle.py inqilab | npx tsx scripts/oracle-diff-inqilab.mts",
-    "validate:oracle:all": "npm run validate:oracle && npm run validate:oracle:inqilab"
+    "validate:oracle:all": "npm run validate:oracle && npm run validate:oracle:inqilab",
+    "check:installed": "node scripts/check-installed.mjs"
   },
   "build": {
     "appId": "com.ramal.app",

@@ -84,11 +84,11 @@ describe("new UI renders", () => {
     const idx = renderToStaticMarkup(<HousesIndex />);
     for (let h = 1; h <= 16; h++) expect(idx).toContain(`href="/houses/${h}"`);
     const h5 = renderToStaticMarkup(<HousePageView house={5} />);
-    expect(h5).toContain("Classical rules (16)");
+    expect(h5).toContain("Readings for your chart (16)");
     expect(h5).toContain('data-testid="rule-5.14"');
     const h13 = renderToStaticMarkup(<HousePageView house={13} />);
-    expect(h13).toContain("About the house");
-    expect(h13).not.toContain("Classical rules");
+    expect(h13).toContain("About this house");
+    expect(h13).not.toContain("Readings for your chart");
   });
   it("Phase 7 Reference tabs render their data", () => {
     expect(renderToStaticMarkup(<FigureHouseMatrix />)).toContain("256 of 256 shown");

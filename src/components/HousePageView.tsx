@@ -5,6 +5,7 @@ import FigureGlyph from "@/components/FigureGlyph";
 import NextCastEntry from "@/components/NextCastEntry";
 import PageBlocks from "@/components/PageBlocks";
 import { FIGURES } from "@/lib/data/figures";
+import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
 import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
@@ -31,6 +32,13 @@ function parseCast(s: string | null): FourIds | null {
 
 type Tab = "rules" | "about" | "questions" | "links";
 
+const WITNESS_TOPIC: Record<number, string> = {
+  13: "Confirms Houses 1, 5, 9",
+  14: "Confirms Houses 2, 6, 10",
+  15: "The judge: Houses 3, 7, 11",
+  16: "The final outcome: Houses 4, 8, 12",
+};
+
 export default function HousePageView({ house }: { house: number }) {
   const [ids, setIds] = useState<FourIds>([2, 8, 4, 9]);
   const [editCast, setEditCast] = useState(false);
@@ -51,10 +59,10 @@ export default function HousePageView({ house }: { house: number }) {
   const relations = NOTES_RELATIONSHIPS.filter((r) => r.targetHouse === house);
   const castParam = ids.join(",");
   const tabs: Array<[Tab, string]> = [
-    ...(rules.length ? ([["rules", `Classical rules (${rules.length})`]] as Array<[Tab, string]>) : []),
-    ["about", "About the house"],
-    ["questions", `Questions (${questions.length})`],
-    ["links", `Scenarios & relationships (${scenarios.length + relations.length})`],
+    ...(rules.length ? ([["rules", `Readings for your chart (${rules.length})`]] as Array<[Tab, string]>) : []),
+    ["about", "About this house"],
+    ["questions", `Common questions (${questions.length})`],
+    ["links", `Situations & relatives (${scenarios.length + relations.length})`],
   ];
 
   return (
@@ -85,18 +93,21 @@ export default function HousePageView({ house }: { house: number }) {
             <span className="font-display text-4xl font-semibold leading-none">{house}</span>
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{pageTitle(house)}</h1>
+            <p className="text-sm font-semibold text-amber-200" data-testid="house-plain-topic">
+              {HOUSE_INTERPRETATIONS.find((h) => h.id === house)?.primaryTheme ?? WITNESS_TOPIC[house]}
+            </p>
+            <h1 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{pageTitle(house)}</h1>
             <p className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
               <span className="rounded-full bg-white/15 px-3 py-1">
-                Sthir figure: {sthir.sourceName} (#{sthir.id})
+                Its own figure: {sthir.sourceName} (#{sthir.id})
               </span>
               <span className="rounded-full bg-white/15 px-3 py-1">
-                {tri.name}: Houses {tri.houses.join(", ")}
+                Group: {tri.name}, Houses {tri.houses.join(", ")}
               </span>
               <span className="rounded-full bg-white/15 px-3 py-1">
-                {house >= 13 ? `Witness for Houses ${tri.houses.join(", ")}` : `Witness: House ${tri.witness}`}
+                {house >= 13 ? `Confirms Houses ${tri.houses.join(", ")}` : `Confirmed by House ${tri.witness}`}
               </span>
-              <span className="rounded-full bg-white/15 px-3 py-1">Notes section {page.section}</span>
+              <span className="rounded-full bg-white/15 px-3 py-1">Source: notes {page.section}</span>
             </p>
           </div>
           <div className="rounded-2xl bg-white p-3 text-indigo-700 shadow-lg">
@@ -130,7 +141,7 @@ export default function HousePageView({ house }: { house: number }) {
               <div>
                 <h2 className="section-title">The chart these readings use</h2>
                 <p className="text-xs text-black/55 dark:text-white/55">
-                  Each rule below is worked out on this chart. It is your last calculated cast, or the one passed from New Prediction.
+                  Each rule below is worked out on this chart. It is your last calculated cast, or the one passed from Ask a Question.
                 </p>
               </div>
               <button type="button" className="btn-secondary" onClick={() => setEditCast((v) => !v)}>
@@ -305,10 +316,10 @@ function RuleCard({ rule, chart }: { rule: ClassicalRule; chart: PrashnaChart })
       )}
       <footer className="flex flex-wrap items-center gap-2 text-xs">
         <button type="button" onClick={() => setShowText((v) => !v)} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-100 hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
-          {showText ? "Hide the notes' text" : "Show the notes' text"}
+          {showText ? "Hide the original notes" : "Show the original notes"}
         </button>
         <span className="rounded-full bg-amber-50 px-3 py-1 font-medium text-amber-900 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20">
-          Final book p. {rule.book.join(", ")}: {rule.check}
+          Checked against the Final book (p. {rule.book.join(", ")}): {rule.check}
         </span>
       </footer>
       {showText && (

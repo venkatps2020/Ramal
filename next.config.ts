@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { buildLabel } from "./scripts/build-id.mjs";
 
 // Gated behind an env var (set by the electron:build/electron:dev scripts)
 // rather than applied unconditionally like Nameology's own next.config.ts --
@@ -11,6 +12,7 @@ const isElectronBuild = process.env.ELECTRON_BUILD === "true";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_BUILD_ID: buildLabel() },
   ...(isElectronBuild ? { output: "export" as const, trailingSlash: true } : {}),
 };
 

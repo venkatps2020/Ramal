@@ -1,7 +1,7 @@
 # Decisions pending (owner)
 
 Open questions where the sources are silent, disagree, or need an owner ruling. Until decided, the app does what the
-"Current behaviour" column says. Last updated 2026-12-18 (after the 31-answer walk-through page). The app shows this list in Reference > Sources; after editing, run
+"Current behaviour" column says. Last updated 2026-12-21 (after the Ramal Notes Revision and Houses Summary checks). The app shows this list in Reference > Sources; after editing, run
 `python3 scripts/extract-decisions.py` to refresh it.
 
 ## Summary (2026-12-18)
@@ -44,6 +44,8 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 7 | Deity (H9.4) | The question bank puts this under House 9 ("Planet Lord Lookup"), but both deity tables read House 5. | Reads House 5. |
 | 14 | Classical rules: figures not covered | Several rules name no reading for some figures (e.g. 1.1 Jamaat, Ijjatama, Tareekh; 1.3 a repeat in House 7; 7.1 Farha, Tareekh; 7.8 and 9.4 Naki; 10.1 job type for Jamaat, Utpatul Kharij, Naki). Both sources agree. | "The rule gives no reading" for that figure. |
 | 15 | Classical rules: book prints a partial name | The book prints "Nusratul" without Kharij/Dakhil in 2.8, 7.3 and 9.5, and drops the 7th house in 7.6. | Follows the notes' reading (Dakhil; 7th). |
+| 24 | Houses Summary: House 3 "early/basic primary education" | Not in the Final book (pp. 310-313) or the notes; the notes put basic studies under House 5. | Shown as in the Houses Summary; unverified. |
+| 25 | Houses Summary: House 6 "digital fraud" | Not in the Final book or the notes. | Shown as in the Houses Summary; unverified. |
 
 ## Derived rules to confirm (no rule in any source)
 
@@ -73,3 +75,12 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 22a | Unborn child's sex (rule 5.8, 16-question chart Q12, Sangraha question 13) | Give the reading. A one-line note cites notes 1.1.2 boundary 3. Sangraha question 13 is no longer withheld; its Prastar answer shows with the same note (`TOPIC_NOTES`). |
 | 22b | Gambling, lottery, betting, markets readings | Follow the notes and the book and interpret them (rule 5.16 and the markets questions stay as the sources give them). |
 | 22c | Casting on Amavasya, Purnima and Tuesdays | Do not block; show a message. New Prediction shows it when the current lunar day is Amavasya or Purnima, or today is Tuesday (`lib/casting-day.ts`). The chart-based ban (Jamaat / Tariq in Place 1 or 15) is unchanged. |
+| 26 | Revision vs book (owner: the book is authentic, 2026-12-21): 1.1 happy life | Book: shubh Dakhil / Sabit happy; Utpatul Dakhil is only madhyam shubh, so moderate (Revision: happy). Jamaat and Ijjatama moderate from the Revision (book silent). |
+| 27 | Revision vs book (owner: the book is authentic, 2026-12-21): 2.6 loan recovery | Book: only inauspicious Kharij gives partial recovery; Ukla and Naki mean none (Revision adds Munqalib: not followed). |
+| 28 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.2 property in destiny | Book: any Dakhil or Sabit figure (Revision: shubh only; not followed). |
+| 29 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.3 buying a house | Book: average profit for the three Dakhil figures; Ankish, Kharij, Munqalib mean loss (Revision: certain profit, moderate for others; not followed). |
+| 30 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.4 water in a well | Book: not lasting for Ankish, Kabjatul Kharij, Ukla, Utpatul Kharij, Nusratul Dakhil (Revision lists Nusratul Kharij; not followed). |
+| 31 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.5 missing person | Book: low chance of being alive for Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki (Revision: three figures; not followed). The Revision's "alive and returns" line for Dakhil/Bayaj agrees with book 4.6 and is added. |
+| 32 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.7 current house, 4.9 buried treasure | Book lists (4.7: nine figures; 4.9: any Sabit or Dakhil) are kept; the Revision's narrower lists are not followed. |
+| 33 | Revision vs book (owner: the book is authentic, 2026-12-21): Gap-fills taken from the Revision | 2.1 and 2.7 (Jamaat, Ijjatama as delayed gain; loss for inauspicious figures in 2.7), 3.4 (lasting vs short-lived writer split), 1.3 (a repeat of House 1 in House 7 = spouse trouble). |
+| 34 | Revision vs book (owner: the book is authentic, 2026-12-21): Houses Summary corrections | House 9: long journeys within the country (foreign travel is House 12); House 10: a son's illness (not a great-grandson), per the book. |
