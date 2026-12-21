@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import GuideReferenceSwitch from "@/components/layout/GuideReferenceSwitch";
 import FigureGlyph from "@/components/FigureGlyph";
 import PageBlocks from "@/components/PageBlocks";
 import { GUIDE } from "@/lib/data/practitioner-guide";
@@ -37,6 +38,7 @@ export default function GuidePage() {
   const pr = GUIDE.planets.find((p) => p.planet === planet)!;
   return (
     <div className="space-y-6">
+      <GuideReferenceSwitch current="guide" />
       <div>
         <h1 className="font-display text-3xl font-semibold tracking-tight">Guide & remedies</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">

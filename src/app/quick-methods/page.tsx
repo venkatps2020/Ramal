@@ -3,13 +3,19 @@ import { useEffect, useState } from "react";
 import FigurePicker from "@/components/FigurePicker";
 import { FIGURES } from "@/lib/data/figures";
 import { QUICK } from "@/lib/data/quick-methods";
+import ChooseQuestionTab from "@/components/quick/ChooseQuestionTab";
+import AnnualTakrarTab from "@/components/quick/AnnualTakrarTab";
+import Answers31Tab from "@/components/quick/Answers31Tab";
 import { SEX_CAUTION } from "@/lib/data/house-rules";
 import { SHODASHI_SWAP_NOTE, firstFigure, numberGrid, shodashi, shodashiQuestions, yantraReading } from "@/lib/engines/quick-methods";
 
-type Tab = "first" | "shodashi" | "grid" | "yantra";
+type Tab = "first" | "shodashi" | "grid" | "yantra" | "annual" | "answers31" | "choose";
 const TABS: Array<[Tab, string, string]> = [
   ["first", "First figure", "Read one figure alone (Shakunavali, Prashnavali and Chakravali)"],
   ["shodashi", "16-question chart", "Ramal Shodashi: pick a question, draw a figure"],
+  ["answers31", "31 questions", "Classic answers for your cast (Ramal Jyotish Sangraha)"],
+  ["annual", "Annual forecast", "Iterative Takrar: how any coming year will unfold"],
+  ["choose", "Choose the question", "800 questions, 102 scenarios, 124 relationships, or search"],
   ["grid", "Number grid", "Touch two numbers from 1 to 5"],
   ["yantra", "Four yantras", "Touch one number in each magic square"],
 ];
@@ -33,11 +39,11 @@ export default function QuickMethodsPage() {
       <div>
         <h1 className="font-display text-3xl font-semibold tracking-tight">Quick methods</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
-          Short answers without building the 16-house chart, from the notes&apos; chapter 11 and the Trifala Ramal 16-question chart. For a full
+          Short answers without a full reading: single figures, number methods, the annual Takrar forecast and the 31 classic questions. For a full
           reading use New Prediction.
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-4">
+      <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
         {TABS.map(([t, label, sub]) => (
           <button
             key={t}
@@ -57,6 +63,9 @@ export default function QuickMethodsPage() {
       {tab === "shodashi" && <ShodashiTab />}
       {tab === "grid" && <GridTab />}
       {tab === "yantra" && <YantraTab />}
+      {tab === "annual" && <AnnualTakrarTab />}
+      {tab === "answers31" && <Answers31Tab />}
+      {tab === "choose" && <ChooseQuestionTab />}
     </div>
   );
 }

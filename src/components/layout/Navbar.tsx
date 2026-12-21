@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "/", label: "Home" },
+  { href: "/quick-methods", label: "Quick methods" },
   { href: "/new-prediction", label: "New Prediction" },
   { href: "/houses", label: "Houses" },
-  { href: "/quick-methods", label: "Quick methods" },
-  { href: "/guide", label: "Guide" },
-  { href: "/reference", label: "Reference" },
+  { href: "/guide", label: "Guide & Reference", also: ["/reference"] },
 ];
 
 /** Brand mark: a Ramal figure (Lahyan, 0 - - -) inside a gradient tile. */
@@ -54,7 +53,7 @@ export default function Navbar() {
         </Link>
         <div className="flex w-full flex-wrap items-center gap-1 text-sm sm:w-auto">
           {LINKS.map((l) => {
-            const active = l.href === "/" ? pathname === "/" : pathname?.startsWith(l.href);
+            const active = l.href === "/" ? pathname === "/" : [l.href, ...(("also" in l && l.also) || [])].some((h) => pathname?.startsWith(h));
             return (
               <Link
                 key={l.href}

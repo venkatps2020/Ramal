@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import GuideReferenceSwitch from "@/components/layout/GuideReferenceSwitch";
 import StihirKundaliTable from "@/components/StihirKundaliTable";
 import FigureExplorer from "@/components/FigureExplorer";
 import HouseExplorer from "@/components/HouseExplorer";
@@ -31,6 +32,7 @@ export default function ReferencePage() {
   }
   return (
     <div className="space-y-6">
+      <GuideReferenceSwitch current="reference" />
       <div>
         <h1 className="font-display text-3xl font-semibold tracking-tight">Reference</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
