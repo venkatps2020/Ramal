@@ -234,3 +234,39 @@ export function explainPrastar(chart: PrashnaChart, number: number): string[] {
 }
 
 export { sym as symbolName };
+
+// ---------------------------------------------------------------------------- other screens
+/** Houses added in order, tier by tier ("H1 + H4 + H9"). A single house is read directly. */
+export function explainFormulaHouses(chart: PrashnaChart, houses: number[]): string[] {
+  if (houses.length === 0) return [];
+  if (houses.length === 1) return [`House ${houses[0]} is read directly (no House 1 added): ${figureText(chart[houses[0]])}.`];
+  const out: string[] = [];
+  let acc = chart[houses[0]];
+  let label = `H${houses[0]}`;
+  for (const h of houses.slice(1)) {
+    out.push(`${label} + H${h}:`);
+    for (const l of explainAddition(acc, chart[h], label, `H${h}`)) out.push(`  ${l}`);
+    acc = addFigure(acc, chart[h]);
+    label = `(${label} + H${h})`;
+  }
+  return out;
+}
+
+/** "Start + N - 1" relationship counting, step by step. */
+export function explainChainSteps(path: number[], steps: number[], final: number): string[] {
+  const out = steps.map((n, i) => {
+    const raw = path[i] + n - 1;
+    return `Step ${i + 1}: House ${path[i]} + ${n} - 1 = ${raw}${raw > 16 ? `, more than 16, so subtract 16 -> House ${path[i + 1]}` : ` -> House ${path[i + 1]}`}.`;
+  });
+  return [...out, `The relative's house is House ${final}; House 1 is then added to it, as for any question.`];
+}
+
+export const TAKRAR_EXPLAIN = [
+  "Houses 1 to 4 are the four Mother figures (Attempt 1: the four you cast).",
+  "Houses 5 to 8: each row of H1 to H4 is turned into a column (H5 = top row, H6 = second row, H7 = third row, H8 = bottom row).",
+  "Houses 9 to 12: H9 = H1 + H2, H10 = H3 + H4, H11 = H5 + H6, H12 = H7 + H8. Houses 13 to 16: H13 = H9 + H10, H14 = H11 + H12, H15 = H13 + H14, H16 = H15 + H1.",
+  "Addition is tier by tier: the same symbols give Rekha (-), different symbols give Bindu (0).",
+  "The four pairs checked are H1 = H13, H2 = H10, H3 = H11 and H4 = H14. All four must hold at once.",
+  "If any pair fails, the next attempt is re-seeded: new H1 = old H13, new H2 = old H10, new H3 = old H11, new H4 = old H14; no new cards are drawn.",
+  "The attempt at which all four pairs match gives the grade: 1 greatest, 2 exceptional, 3 very good, 4 good, 5 average, 6 or more a difficult year (notes, Module 2).",
+];

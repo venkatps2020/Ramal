@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import Explain from "@/components/Explain";
 import { searchRelationships } from "@/lib/relationship-search";
 
 /** Browsable, searchable table of the notes' 124 relationship derivations (section 3.3). */
@@ -43,6 +44,15 @@ export default function RelationshipDirectory() {
           {rows.length} of 124 shown
         </p>
       </div>
+      <Explain
+        lines={[
+          "Start at the house of the first person named and count forward for each further relative: moving N houses ahead is Start + N - 1 (the starting house counts as 1).",
+          "If the count passes 16, subtract 16 and carry on.",
+          "The house reached is the relative's house; House 1 is then added to it (when the table shows + H1).",
+          "Example from the notes: father's younger brother starts at House 4 (father), adds House 3 (younger sibling): 4 + 3 - 1 = House 6.",
+        ]}
+        label="How are these houses counted?"
+      />
       <div className="overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
         <table className="w-full text-left text-sm">
           <thead className="bg-black/5 text-xs uppercase tracking-wide dark:bg-white/5">

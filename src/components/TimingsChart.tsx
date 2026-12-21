@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Explain from "@/components/Explain";
 import { TIMING_BLOCKS } from "@/lib/data/timings";
 
 /** All 16 Timings blocks (one per Sthir figure), each a 16-place Days/Months/Years table. Collapsed per-block by default. */
@@ -15,6 +16,15 @@ export default function TimingsChart() {
         Prashna Kundali places the result figure could be found at.
       </p>
 
+      <Explain
+        lines={[
+          "Find the result figure of the question (the answer figure).",
+          "Pick the block whose Timings Number belongs to that figure.",
+          "Find the Prashna Kundali place(s) where the same figure sits; that row gives the time in Years, Months and Days.",
+          "If the figure sits in no place of the chart, the quick duration is used instead.",
+        ]}
+        label="How is the timing read from this table?"
+      />
       <div className="divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/10">
         {TIMING_BLOCKS.map((block) => {
           const open = openBlock === block.timingNumber;

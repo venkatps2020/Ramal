@@ -4,6 +4,7 @@ import { useState } from "react";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { SPECIAL_DERIVED_CATEGORY, normalizeSpecialDerivedItem } from "@/lib/data/special-derived-categories";
 import { QUESTION_USE_CATEGORY } from "@/lib/data/question-use-categories";
+import { HOUSE_SUMMARY } from "@/lib/data/houses-summary";
 import { QUESTION_MASTER } from "@/lib/data/questions";
 import type { HouseInterpretation } from "@/lib/types";
 
@@ -134,6 +135,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
   // legend anywhere in the source explains what it means -- so it's never
   // surfaced here, per the same discipline that keeps unverified content
   // out of the Judgement Library.
+  const summary = HOUSE_SUMMARY[house.id];
   const dhruvankQuestions = QUESTION_MASTER.filter((q) => q.house === house.id).map((q) => q.text);
 
   return (
@@ -144,6 +146,38 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
         </p>
         <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>
       </div>
+
+      {summary && (
+        <div className="space-y-3 p-4" data-testid="house-summary">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="direct">Houses Summary</Badge>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-black/55 dark:text-white/55">{summary.classicalName}</h4>
+          </div>
+          <dl className="grid gap-x-6 gap-y-1 text-[13px] sm:grid-cols-2">
+            <div>
+              <dt className="inline text-black/45 dark:text-white/45">Fixed Sthir Kundali shakal: </dt>
+              <dd className="inline font-semibold">{summary.fixedShakal}</dd>
+            </div>
+            <div>
+              <dt className="inline text-black/45 dark:text-white/45">Body part: </dt>
+              <dd className="inline font-semibold">{summary.bodyPart}</dd>
+            </div>
+          </dl>
+          <p className="text-[13px] leading-snug text-black/80 dark:text-white/80">{summary.core}</p>
+          <div>
+            <h5 className="text-[11px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">Domain significations</h5>
+            <ItemList items={summary.significations} tone="direct" />
+          </div>
+          {([["Student consultation questions", summary.student], ["Classical and reference prashna questions", summary.classical]] as const).map(([label, items]) => (
+            <details key={label}>
+              <summary className="cursor-pointer text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                {label} ({items.length})
+              </summary>
+              <ItemList items={[...items]} tone="reference" />
+            </details>
+          ))}
+        </div>
+      )}
 
       {categoryItems.length > 0 && (
         <div className="p-4">

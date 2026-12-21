@@ -93,11 +93,11 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   {
     key: "1.1", house: 1, no: 1, question: "Will my life pass happily?", formula: [1, 4], book: [318],
     parts: [{ outcomes: [
-      ok({ nature: [D, S], grade: ["STRONG"] }, "Life will be happy."),
-      mid({ any: [{ grade: ["MOD_SHUBH"] }, { nature: [K], grade: ["SHUBH"] }] }, "Life will be moderately happy."),
+      ok([2, 9, 11], "Life will be happy."),
+      mid([1, 4, 5, 10, 14, 15], "Life will be moderately happy."),
       bad({ grade: ["ASHUBH"] }, "Life will be painful."),
     ] }],
-    check: `${SAME} Neither source covers the moderate figures (Jamaat, Ijjatama) or Tareekh (an auspicious changeable figure).`,
+    check: `Book p. 318 (authority): shubh Dakhil/Sabit happy; madhyam shubh or shubh Kharij moderate. Utpatul Dakhil is only madhyam shubh, so it stays moderate (the Revision calls it happy; the book wins). Jamaat and Ijjatama are not in the book; the Revision's moderate reading fills the gap.`,
   },
   {
     key: "1.2", house: 1, no: 2, question: "Will my health remain good?", formula: [1, 6], book: [318],
@@ -307,8 +307,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   // ======================================================================== House 2 (notes 6.1.5, book pp. 320-323)
   {
     key: "2.1", house: 2, no: 1, question: "Will I gain money today?", formula: [1, 2], book: [320],
-    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "Financial gain is certain."), mid({ nature: [S], grade: ["SHUBH"] }, "Money will be gained after a delay."), bad({ nature: [M, K] }, "No money will be gained at all.")] }],
-    check: SAME,
+    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "Financial gain is certain."), mid([4, 9, 15], "Money will be gained after a delay."), bad({ nature: [M, K] }, "No money will be gained at all.")] }],
+    check: `Book p. 320: shubh Sabit gives money after a delay; Jamaat and Ijjatama are not named there. Added from the Revision (gap-fill, no conflict).`,
   },
   {
     key: "2.2", house: 2, no: 2, question: "Will I make a profit from this specific work?", formula: [2, 14], book: [320],
@@ -325,12 +325,12 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   {
     key: "2.6", house: 2, no: 6, question: "Will the loan I gave to someone be recovered?", formula: [2, 1], book: [321],
     parts: [{ outcomes: [ok({ nature: [K, M], grade: ["SHUBH"] }, "Recovery will happen easily."), mid({ nature: [K], grade: ["ASHUBH"] }, "Recovery will be average / partial.")], otherwise: "Recovering the loan is impossible." }],
-    check: SAME,
+    check: `Book p. 321 (authority): only inauspicious Kharij gives partial recovery; every other figure, including Ukla and Naki, means recovery is impossible. The Revision's Munqalib addition is not followed.`,
   },
   {
     key: "2.7", house: 2, no: 7, question: "Will I make a profit by selling goods?", formula: [1, 2], book: [322],
-    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "The goods will sell immediately and bring pure profit."), mid({ nature: [S], grade: ["SHUBH"] }, "There will be profit, but you will have to work hard for it."), mid({ nature: [K], grade: ["SHUBH"] }, "The profit will be very small.")] }],
-    check: SAME,
+    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "The goods will sell immediately and bring pure profit."), mid([4, 9, 15], "There will be profit, but you will have to work hard for it."), mid({ nature: [K], grade: ["SHUBH"] }, "The profit will be very small."), bad([3, 6, 7, 8, 12, 13], "Loss or unsold stock: hold off on selling.")] }],
+    check: `Book p. 322 names only Dakhil, Sabit and Kharij outcomes. Jamaat, Ijjatama and the loss line for inauspicious figures are added from the Revision (gap-fill, no conflict).`,
   },
   {
     key: "2.8", house: 2, no: 8, question: "Can the joint family break apart?", formula: [1, 2], book: [322],
@@ -532,8 +532,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "3.4", house: 3, no: 4, question: "Is becoming a writer in my destiny?", formula: [1, 3], book: [324],
-    parts: [{ outcomes: [ok([1, 2, 5, 4, 10, 11, 14, 15, 16], "Becoming a writer is in your destiny.")] }, { outcomes: [mid([1, 5, 10, 16], "This figure makes a writer, though it may not sustain it to the end.")], otherwise: "" }],
-    check: SAME,
+    parts: [{ outcomes: [ok([2, 4, 11, 14, 15], "Becoming a writer is in your destiny, with a lasting, sustained career."), mid([1, 5, 10, 16], "You will write and publish, though you may not sustain writing to the very end.")], otherwise: "" }],
+    check: `Book p. 323 lists all nine as writers, then says Lahyan, Farha, Nusratul Kharij and Tareekh do not sustain it. The Revision only separates the two groups (no conflict).`,
   },
   // ======================================================================== House 7 (notes 7.2.6, book pp. 333-337)
   {
@@ -640,22 +640,22 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   {
     key: "4.2", house: 4, no: 2, question: "Is owning property in my destiny?", formula: [4, 1], book: [324],
     parts: [{ outcomes: [ok({ nature: [D, S] }, "Property happiness is in your destiny.")] }],
-    check: SAME,
+    check: `Book p. 324 (authority): any Dakhil or Sabit figure. The Revision narrows this to shubh figures only; not followed.`,
   },
   {
     key: "4.3", house: 4, no: 3, question: "Will buying this house or flat be profitable?", formula: [4, 8], book: [324, 325],
     parts: [{ outcomes: [ok([2, 11, 14], "There will be moderate profit."), bad({ any: [{ nature: [D], grade: ["ASHUBH"] }, [7], { nature: [K, M] }] }, "Do not buy the house; it will only bring loss.")] }],
-    check: SAME,
+    check: `Book pp. 324-325 (authority): average profit for the three Dakhil figures; Ankish, Kharij and Munqalib mean loss. The Revision (certain profit; moderate for other auspicious figures) is not followed.`,
   },
   {
     key: "4.4", house: 4, no: 4, question: "Will there be water in this well?", formula: [1, 4], book: [325],
     parts: [{ outcomes: [ok([9, 16], "Water will definitely be found."), mid([7, 3, 6, 12, 11], "Water will come, but it will not last many days.")], otherwise: "There is little chance of finding water." }],
-    check: SAME,
+    check: `Book p. 325 (authority): water that does not last = Ankish, Kabjatul Kharij, Ukla, Utpatul Kharij, Nusratul Dakhil. The Revision lists Nusratul Kharij instead; not followed.`,
   },
   {
     key: "4.5", house: 4, no: 5, question: "A person who left home has not returned. Are they alive?", formula: [1, 4], book: [325],
-    parts: [{ outcomes: [bad([3, 6, 8, 12, 13], "The chances of their being alive seem low. Do not predict death (classical Ramal forbids it); only say that their return is not possible."), mid([1, 10, 16], "The person is alive, though unlikely to return home.")] }],
-    check: SAME,
+    parts: [{ outcomes: [bad([3, 6, 8, 12, 13], "The chances of their being alive seem low. Do not predict death (classical Ramal forbids it); only say that their return is not possible."), mid([1, 10, 16], "The person is alive, though unlikely to return home on their own (they must be traced)."), ok([2, 9, 11, 14], "The person is alive and will return home safely.")], otherwise: "Do not make a definite statement about life or death; return is improbable.", otherwiseTone: "info" }],
+    check: `Book p. 325 (authority) for the low-chance list (Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki). The Revision's alive-and-returns line for Dakhil/Bayaj agrees with the book's 4.6 and is added.`,
   },
   {
     key: "4.6", house: 4, no: 6, question: "If the person is alive, will they return? Which direction are they in?", formula: [1, 4], book: [325],
@@ -665,7 +665,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   {
     key: "4.7", house: 4, no: 7, question: "Is the house I live in good for me? Should I change houses?", formula: [1, 4], book: [326],
     parts: [{ outcomes: [ok([1, 2, 4, 8, 9, 11, 14, 15, 16], "The house is good; there is no need to change it.")], otherwise: "It is advisable to change the house.", otherwiseTone: "mid" }],
-    check: SAME,
+    check: `Book p. 326 (authority): Lahyan, Kabjatul Dakhil, Jamaat, Humra, Bayaj, Nusratul Dakhil, Utpatul Dakhil, Ijjatama, Tareekh. The Revision's narrower list is not followed.`,
   },
   {
     key: "4.8", house: 4, no: 8, question: "Will my property sell? Will selling bring profit or loss?", formula: [1, 4], book: [326],
@@ -678,7 +678,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   {
     key: "4.9", house: 4, no: 9, question: "Is there hidden treasure buried in this land?", formula: [1, 4], book: [326],
     parts: [{ outcomes: [ok({ nature: [S, D] }, "Wealth / treasure is buried in that spot.")], otherwise: "There is none.", otherwiseTone: "info" }],
-    check: SAME,
+    check: `Book p. 326 (authority): any Sabit or Dakhil figure. The Revision narrows it; not followed.`,
   },
   // ======================================================================== House 8 (notes 8.2.7, book p. 338)
   {

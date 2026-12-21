@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/quick-methods", label: "Quick methods" },
-  { href: "/new-prediction", label: "New Prediction" },
-  { href: "/houses", label: "Houses" },
-  { href: "/guide", label: "Guide & Reference", also: ["/reference"] },
+  { href: "/new-prediction", label: "Ask a Question" },
+  { href: "/quick-methods", label: "Quick Answers" },
+  { href: "/houses", label: "Life Areas" },
+  { href: "/guide", label: "Learn & Reference", also: ["/reference"] },
 ];
 
 /** Brand mark: a Ramal figure (Lahyan, 0 - - -) inside a gradient tile. */
@@ -42,7 +42,7 @@ export default function Navbar() {
     window.localStorage.setItem("ramal.theme", next ? "dark" : "light");
   }
   return (
-    <header className="sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white shadow-lg shadow-indigo-900/20 print:hidden">
+    <header className="z-30 sm:sticky sm:top-0 bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white shadow-lg shadow-indigo-900/20 print:hidden">
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="flex items-center gap-3">
           <BrandMark />

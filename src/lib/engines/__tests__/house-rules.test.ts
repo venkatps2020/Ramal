@@ -40,6 +40,40 @@ function chartWith(over: Record<number, number>, fill = 2): PrashnaChart {
 const rule = (key: string) => CLASSICAL_RULES.find((r) => r.key === key)!;
 const first = (key: string, c: PrashnaChart, opts = {}) => readRule(rule(key), c, opts).lines[0]?.text ?? "";
 
+const REVISED = ["1.1", "2.1", "2.7", "3.4", "4.5"]; // gap-fills only; where the Final book disagrees with the Revision the book wins
+const sample = (key: string, id: number) => {
+  const r = rule(key);
+  return r.parts![0].outcomes!.find((o) => matches(o.when, id))?.text ?? r.parts![0].otherwise ?? "";
+};
+describe("Ramal Notes Revision gap-fills (book wins on conflicts)", () => {
+  it("1.1: Utpatul Dakhil stays moderate (book); Jamaat and Ijjatama moderate (Revision)", () => {
+    for (const i of [2, 9, 11]) expect(sample("1.1", i)).toMatch(/happy\./);
+    for (const i of [1, 4, 5, 10, 14, 15]) expect(sample("1.1", i)).toMatch(/moderately/);
+    for (const i of [3, 6, 7, 8, 12, 13]) expect(sample("1.1", i)).toMatch(/painful/);
+  });
+  it("2.1 / 2.7: Jamaat and Ijjatama join Bayaj as delayed gain", () => {
+    for (const i of [4, 9, 15]) expect(sample("2.1", i)).toMatch(/delay/);
+    for (const i of [4, 9, 15]) expect(sample("2.7", i)).toMatch(/work hard/);
+    expect(sample("2.7", 7)).toMatch(/Loss/);
+  });
+  it("2.6 follows the book: Ukla and Naki cannot recover the loan", () => {
+    for (const i of [6, 13]) expect(sample("2.6", i)).toMatch(/impossible/);
+    for (const i of [3, 12]) expect(sample("2.6", i)).toMatch(/partial/);
+  });
+  it("3.4: lasting vs short-lived writer are exclusive", () => {
+    const r = rule("3.4");
+    for (const i of [2, 4, 11, 14, 15]) expect(matches(r.parts![0].outcomes![0].when, i) && !matches(r.parts![0].outcomes![1].when, i)).toBe(true);
+    for (const i of [1, 5, 10, 16]) expect(matches(r.parts![0].outcomes![1].when, i)).toBe(true);
+  });
+  it("4.2 / 4.7 / 4.9 follow the book, not the narrower Revision lists", () => {
+    for (const i of [4, 7, 8, 15]) expect(matches(rule("4.2").parts![0].outcomes![0].when, i)).toBe(true);
+    expect(matches(rule("4.7").parts![0].outcomes![0].when, 8)).toBe(true);
+    expect(matches(rule("4.9").parts![0].outcomes![0].when, 4)).toBe(true);
+    expect(sample("4.4", 11)).toMatch(/not last/);
+    expect(sample("4.5", 12)).toMatch(/low/);
+    expect(sample("4.5", 14)).toMatch(/return home safely/);
+  });
+});
 describe("classical Prashna Samooh rules: coverage", () => {
   it("encodes all 101 rules of the notes, one per Q&A, with a book page and a check note", () => {
     expect(CLASSICAL_RULES).toHaveLength(101);
@@ -52,7 +86,8 @@ describe("classical Prashna Samooh rules: coverage", () => {
   });
   it("every figure the notes name in a rule is encoded in it, and nothing else (list rules)", () => {
     // Tables drawn from book-lookups.ts are checked in multi-cast.test.ts; rules computed in code are tested below.
-    const skip = new Set(["5.14", "9.8", "9.9", "11.3"]);
+    // REVISED = rules deliberately changed to the Ramal Notes Revision (Dec 2026); tested in the next block.
+    const skip = new Set(["5.14", "9.8", "9.9", "11.3", ...REVISED]);
     for (const r of CLASSICAL_RULES) {
       if (!r.parts || skip.has(r.key)) continue;
       const text = CLASSICAL_RULE_TEXT[r.key].join(" ").replace(/^Q\d+\.[^?]*\?/, "");

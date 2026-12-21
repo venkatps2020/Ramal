@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FIGURES } from "@/lib/data/figures";
+import { FIGURES, auspiciousnessRank } from "@/lib/data/figures";
 import { FIGURE_NAME_GLOSS, type GlossConfidence } from "@/lib/data/figure-name-glosses";
 import { patternsEqual } from "@/lib/engines/figure";
+import { NOTES_RANK } from "@/lib/data/figure-notes-rank";
 import FigureGlyph from "@/components/FigureGlyph";
 import type { PrashnaChart } from "@/lib/types";
 
@@ -16,6 +17,8 @@ const GLOSS_STYLE: Record<GlossConfidence, string> = {
 /** Full "Stihir Kundali" sheet reference table: the 16 fixed canonical figures. Collapsed by default. */
 export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | null }) {
   const [open, setOpen] = useState(false);
+  const [byRank, setByRank] = useState(false);
+  const rows = byRank ? [...FIGURES].sort((a, b) => auspiciousnessRank(a.id) - auspiciousnessRank(b.id) || a.id - b.id) : FIGURES;
 
   function matchedPlaces(figureId: number): number[] {
     if (!chart) return [];
@@ -47,8 +50,19 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
         {open ? "Hide table" : "Show table"}
       </button>
       {open && (
+      <>
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-black/60 dark:text-white/60">
+        <li><span className="font-semibold">Rank</span>: 1 is the most auspicious of all 16 figures. Figures at the same level share a rank.</li>
+        <li><span className="font-semibold">Notes rank</span>: the Rank printed in the notes&apos; Sthir Kundali table (section 2.1). It orders figures inside their own group, outgoing (Nirgam) or incoming (Agam). Jamaat and Utpatul Dakhil are both 4th; the course&apos;s handwritten Shakal Ranking sheet agrees, so this is deliberate.</li>
+        <li><span className="font-semibold">Timing #</span> is not a rank: it is only the number of the figure&apos;s block in the timing tables.</li>
+      </ul>
+      <p className="mt-2 text-xs">
+        <button type="button" onClick={() => setByRank((v) => !v)} className="font-semibold text-indigo-700 underline dark:text-indigo-300">
+          {byRank ? "Show in figure order" : "Sort by rank"}
+        </button>
+      </p>
       <div className="mt-3 overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
-        <table className="w-full min-w-[1180px] text-sm">
+        <table className="w-full min-w-[1100px] text-sm">
           <thead>
             <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wide text-black/50 dark:border-white/10 dark:text-white/50">
               <th className="px-3 py-2">#</th>
@@ -60,6 +74,8 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
               <th className="px-3 py-2">Type</th>
               <th className="px-3 py-2">Nature</th>
               <th className="px-3 py-2">Auspiciousness</th>
+              <th className="px-2 py-2" title="1 = most auspicious of all 16 figures; figures at the same level share a rank">Rank</th>
+              <th className="px-2 py-2" title="The Rank printed in the notes: the figure's order within its own group, Agam or Nirgam">Notes rank</th>
               <th className="px-3 py-2">Gender</th>
               <th className="px-3 py-2">Direction</th>
               <th className="px-3 py-2">Element</th>
@@ -69,7 +85,7 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
             </tr>
           </thead>
           <tbody>
-            {FIGURES.map((f) => {
+            {rows.map((f) => {
               const places = matchedPlaces(f.id);
               const isMatch = places.length > 0;
               return (
@@ -95,6 +111,8 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
                   <td className="px-3 py-2">{f.type}</td>
                   <td className="px-3 py-2">{f.nature}</td>
                   <td className="px-3 py-2">{f.auspiciousness}</td>
+                  <td className="px-2 py-2 font-mono font-semibold">{auspiciousnessRank(f.id)}</td>
+                  <td className="px-2 py-2 font-mono font-semibold">{NOTES_RANK[f.id]}</td>
                   <td className="px-3 py-2">{f.gender}</td>
                   <td className="px-3 py-2">{f.direction}</td>
                   <td className="px-3 py-2">{f.element}</td>
@@ -111,6 +129,7 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
           </tbody>
         </table>
       </div>
+      </>
       )}
     </section>
   );

@@ -1,31 +1,16 @@
 import Link from "next/link";
 
 const STEPS = [
-  {
-    n: 1,
-    title: "Cast the four figures",
-    text: "Use 16 cards, one throw of the dice, four numbers, sixteen numbers or circle counts. The app builds all 16 places.",
-    tone: "from-amber-400 to-orange-500",
-  },
-  {
-    n: 2,
-    title: "Choose the question",
-    text: "Pick from 800 standard questions, 102 scenarios and 124 relationships, or search by keyword.",
-    tone: "from-indigo-500 to-violet-600",
-  },
-  {
-    n: 3,
-    title: "Read the answer",
-    text: "Yes or No with Sthan Bali, witness grades, timing, Prastar answers and the full working behind each step.",
-    tone: "from-emerald-500 to-teal-600",
-  },
+  { n: 1, title: "Draw four figures", text: "Think of your question and draw four figures with cards, dice or numbers. Or let the app draw them for you.", tone: "from-amber-400 to-orange-500" },
+  { n: 2, title: "Pick your question", text: "Type what you want to know, or browse by area of life such as money, health, marriage or career.", tone: "from-indigo-500 to-violet-600" },
+  { n: 3, title: "Read the answer", text: "You get a Yes or No in plain words, how strong it is, a time estimate where possible, and the working if you want to see it.", tone: "from-emerald-500 to-teal-600" },
 ];
 
-const REFERENCE = [
-  { title: "Sthir Kundali", text: "The 16 fixed figures with lord, sign, element and direction." },
-  { title: "Houses", text: "A page per house: meanings, techniques and classical rules on your chart.", href: "/houses" },
-  { title: "Timings", text: "Timing tables for every figure and place." },
-  { title: "Quick methods", text: "One figure, a 16-question chart, a number grid or four yantras.", href: "/quick-methods" },
+const TASKS = [
+  { title: "Ask a question", text: "Get a full answer to any question about your life.", href: "/new-prediction", cta: "Start here" },
+  { title: "Quick answers", text: "Short answers: one figure, a number grid, the 31 classic questions, or how your coming year will go.", href: "/quick-methods", cta: "Try it" },
+  { title: "Explore life areas", text: "What each of the 16 houses means: family, money, health, work and more.", href: "/houses", cta: "Browse" },
+  { title: "Learn and look up", text: "A beginner's guide, the 16 figures and the timing tables.", href: "/guide", cta: "Open" },
 ];
 
 export default function Home() {
@@ -38,23 +23,36 @@ export default function Home() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">Ramal Shastra</p>
           <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Ramal Astrology</h1>
           <p className="mt-4 text-base text-white/85">
-            Cast four figures, ask a question, and get a clear Yes or No with every step of the working shown: the
-            16-place Prashna Kundali, Sthan Bali, the Agam / Nirgam judgement and the timing.
+            Ask a question, draw four figures, and get a clear Yes or No explained in plain words. No astrology
+            knowledge is needed: every step is explained, and you can open the full working whenever you like.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/new-prediction"
               className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 shadow-lg transition hover:bg-amber-50"
             >
-              Get started
+              Ask a question
             </Link>
             <Link
-              href="/reference"
+              href="/guide"
               className="rounded-xl border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Look up figures and houses
+              New here? Read the guide
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">What would you like to do?</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TASKS.map((t) => (
+            <Link key={t.title} href={t.href} className="card block transition hover:-translate-y-0.5 hover:shadow-md">
+              <h3 className="font-semibold text-indigo-700 dark:text-indigo-300">{t.title}</h3>
+              <p className="mt-1 text-sm text-black/60 dark:text-white/60">{t.text}</p>
+              <span className="mt-3 inline-block text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-300">{t.cta} &rarr;</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -69,23 +67,6 @@ export default function Home() {
               <h3 className="mt-3 font-semibold">{s.title}</h3>
               <p className="mt-1 text-sm text-black/60 dark:text-white/60">{s.text}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-end justify-between">
-          <h2 className="section-title">Reference</h2>
-          <Link href="/reference" className="text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
-            View all
-          </Link>
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {REFERENCE.map((r) => (
-            <Link key={r.title} href={"href" in r && r.href ? r.href : "/reference"} className="card block transition hover:-translate-y-0.5 hover:shadow-md">
-              <h3 className="font-semibold text-indigo-700 dark:text-indigo-300">{r.title}</h3>
-              <p className="mt-1 text-sm text-black/60 dark:text-white/60">{r.text}</p>
-            </Link>
           ))}
         </div>
       </section>

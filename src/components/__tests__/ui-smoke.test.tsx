@@ -103,13 +103,13 @@ describe("new UI renders", () => {
     expect(src).toContain("Ramal_Shastra_Notes_Final.docx");
     expect(src).toContain("Decided (owner rulings)");
     const ref = renderToStaticMarkup(<ReferencePage />);
-    for (const t of ["Classification", "Charts &amp; tables", "Figure in house", "Scenarios", "Prastar index", "Vowel chart", "Remedies", "Sources"]) expect(ref).toContain(t);
+    for (const t of ["Figure groups", "Charts &amp; tables", "Figure in a house", "Situations", "128 patterns", "Vowel chart", "Remedies", "Sources"]) expect(ref).toContain(t);
   });
   it("Relationship directory lists all 124 rows and the Reference page has the tab", () => {
     const html = renderToStaticMarkup(<RelationshipDirectory />);
     expect(html).toContain("124 of 124 shown");
     expect(html).toContain("Father");
-    expect(renderToStaticMarkup(<ReferencePage />)).toContain("Relationships");
+    expect(renderToStaticMarkup(<ReferencePage />)).toContain("Relatives");
   });
   it("Dice entry shows each throw's Shakal number and name, and toggling a die changes the figure", () => {
     const html = renderToStaticMarkup(<DiceEntry ids={[1, 2, 3, 4]} onChange={() => {}} />);

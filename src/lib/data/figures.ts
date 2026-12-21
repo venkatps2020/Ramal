@@ -245,3 +245,20 @@ export const FIGURES: Figure[] = [
     timingNumber: 16,
   },
 ];
+
+/** Auspiciousness levels, best first. */
+export const AUSPICIOUSNESS_ORDER = [
+  "Extremely Auspicious",
+  "Auspicious",
+  "Moderately Auspicious",
+  "Moderate",
+  "Moderately Inauspicious",
+  "Inauspicious",
+  "Extremely Inauspicious",
+] as const;
+
+/** Rank 1 = most auspicious. Figures at the same level share a rank and the next rank is skipped (1, 1, 1, 1, 5, ...). */
+export function auspiciousnessRank(figureId: number): number {
+  const level = (id: number) => AUSPICIOUSNESS_ORDER.indexOf(FIGURES.find((f) => f.id === id)!.auspiciousness as (typeof AUSPICIOUSNESS_ORDER)[number]);
+  return 1 + FIGURES.filter((f) => level(f.id) < level(figureId)).length;
+}

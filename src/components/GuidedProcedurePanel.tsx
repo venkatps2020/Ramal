@@ -1,5 +1,6 @@
 import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { runProcedure } from "@/lib/engines/procedures";
+import Explain from "@/components/Explain";
 import ProcedureSessionTool from "@/components/ProcedureSessionTool";
 import type { PrashnaChart } from "@/lib/types";
 
@@ -23,6 +24,16 @@ export default function GuidedProcedurePanel({ questionKey, chart }: { questionK
           <li key={i}>{l}</li>
         ))}
       </ul>
+      <Explain
+        lines={[
+          `Question ${q.house}.${q.no}: ${q.topic}.`,
+          `Notes rule: ${q.rule}`,
+          q.method === "DIRECT" ? `House ${q.house} is read directly (no House 1 added).` : `House ${q.house} is added to House 1 tier by tier (same symbols give Rekha, different give Bindu).`,
+          ...(q.note ? [`Procedure: ${q.note}`] : []),
+          "The lines above show the figures read and the table row applied.",
+        ]}
+        label="How was this worked out?"
+      />
       <p className="mt-2 text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
         {COVERAGE_LABEL[r.coverage]}
       </p>

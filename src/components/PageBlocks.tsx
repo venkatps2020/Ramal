@@ -102,8 +102,8 @@ export default function PageBlocks({ blocks }: { blocks: PageBlock[] }) {
                 {rows.map((r, j) => (
                   <tr key={j} className="align-top odd:bg-white even:bg-indigo-50/40 dark:odd:bg-transparent dark:even:bg-white/[0.03]">
                     {r.map((c, k) => (
-                      <td key={k} className={`px-3 py-2 ${k === 0 ? "font-medium" : "text-black/75 dark:text-white/75"}`}>
-                        <Cell text={c} />
+                      <td key={k} className={`whitespace-pre-line px-3 py-2 ${k === 0 ? "font-medium" : "text-black/75 dark:text-white/75"}`}>
+                        <Cell text={c.replace(/([a-z])(Kharij|Dakhil|Munqalib|Sabit)/g, "$1 / $2")} />
                       </td>
                     ))}
                   </tr>

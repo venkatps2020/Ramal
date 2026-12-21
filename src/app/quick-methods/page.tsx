@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Explain from "@/components/Explain";
 import FigurePicker from "@/components/FigurePicker";
 import { FIGURES } from "@/lib/data/figures";
 import { QUICK } from "@/lib/data/quick-methods";
@@ -11,13 +12,13 @@ import { SHODASHI_SWAP_NOTE, firstFigure, numberGrid, shodashi, shodashiQuestion
 
 type Tab = "first" | "shodashi" | "grid" | "yantra" | "annual" | "answers31" | "choose";
 const TABS: Array<[Tab, string, string]> = [
-  ["first", "First figure", "Read one figure alone (Shakunavali, Prashnavali and Chakravali)"],
-  ["shodashi", "16-question chart", "Ramal Shodashi: pick a question, draw a figure"],
-  ["answers31", "31 questions", "Classic answers for your cast (Ramal Jyotish Sangraha)"],
-  ["annual", "Annual forecast", "Iterative Takrar: how any coming year will unfold"],
-  ["choose", "Choose the question", "800 questions, 102 scenarios, 124 relationships, or search"],
-  ["grid", "Number grid", "Touch two numbers from 1 to 5"],
-  ["yantra", "Four yantras", "Touch one number in each magic square"],
+  ["first", "One figure", "Draw a single figure for a quick reading"],
+  ["shodashi", "16 questions", "Pick one of 16 common questions, draw a figure"],
+  ["answers31", "31 classic questions", "Answers to 31 set questions for your four figures"],
+  ["annual", "Year ahead", "How will the coming year go for you?"],
+  ["choose", "Find your question", "Search 800 questions, scenarios and relationships"],
+  ["grid", "Number grid", "Choose two numbers from 1 to 5"],
+  ["yantra", "Number squares", "Choose one number in each of four squares"],
 ];
 const figName = (id: number) => FIGURES.find((f) => f.id === id)!.sourceName;
 
@@ -37,10 +38,9 @@ export default function QuickMethodsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Quick methods</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Quick Answers</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
-          Short answers without a full reading: single figures, number methods, the annual Takrar forecast and the 31 classic questions. For a full
-          reading use New Prediction.
+          Short answers without a full reading. Pick a method below; each tells you what to do. For a complete answer to a specific question use Ask a Question.
         </p>
       </div>
       <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
@@ -111,6 +111,14 @@ function FirstFigureTab() {
               {r.todayIsLordDay ? `It is ${r.lord}'s own day: positive results multiply and negative effects diminish.` : `${r.lord}'s strength also depends on its current transit (check an ephemeris).`}
             </p>
             {r.lordNote && <p className="mt-2 text-xs text-black/55 dark:text-white/55">{r.lordNote}</p>}
+            <Explain
+              lines={[
+                `The figure's ruling planet (${r.lord}) comes from the Sthir Kundali table.`,
+                `Today's weekday (${r.today}) is taken from this device's date and compared with the weekday ruled by ${r.lord}.`,
+                r.todayIsLordDay ? `They match, so it is ${r.lord}'s own day.` : `They differ, so it is not ${r.lord}'s own day.`,
+              ]}
+              label="How was this worked out?"
+            />
           </div>
           <p className="text-xs text-black/55 dark:text-white/55">
             When the two systems differ: {(QUICK.conflictRule.split("Differ:")[1] ?? "").split("Worked Example:")[0].trim()} (notes 11.9)
@@ -152,7 +160,7 @@ function ShodashiTab() {
         <Answer title={`Vowel "${r.vowelLabel}"`}>
           {row === 12 && <p className="text-xs text-black/50 dark:text-white/50">{SEX_CAUTION}</p>}
           <p className="text-base font-semibold">{r.answer}</p>
-          <p className="text-xs text-black/55 dark:text-white/55">{r.working}</p>
+          <Explain lines={[r.working]} />
         </Answer>
       )}
       <p className="text-xs text-black/50 dark:text-white/50">Source: Ramal Shodashi question chart and vowel answer tables (Trifala Ramal workbook). {SHODASHI_SWAP_NOTE}</p>
@@ -191,7 +199,7 @@ function GridTab() {
           <p className="text-sm">
             Start in the daytime on {r.day}; if not possible, on the night of {r.night}.
           </p>
-          <p className="text-xs text-black/55 dark:text-white/55">{r.working} (notes 11.11.1)</p>
+          <Explain lines={[`${r.working} (notes 11.11.1)`]} />
         </Answer>
       )}
     </section>
@@ -244,7 +252,7 @@ function YantraTab() {
       {r && (
         <Answer title={`${r.topic}: remainder ${r.remainder}`}>
           <p className="text-base font-semibold">{r.answer}</p>
-          <p className="text-xs text-black/55 dark:text-white/55">{r.working} (notes 11.11.2)</p>
+          <Explain lines={[`${r.working} (notes 11.11.2)`]} />
         </Answer>
       )}
     </section>

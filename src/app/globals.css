@@ -92,3 +92,10 @@ button[aria-pressed="true"] {
     box-shadow: none !important;
   }
 }
+
+/* Ramal words with a plain-English meaning (see GlobalTermHelp): dotted underline, no DOM changes */
+::highlight(ramal-term) {
+  text-decoration: underline dotted;
+  text-decoration-color: rgb(129 140 248);
+  text-underline-offset: 3px;
+}

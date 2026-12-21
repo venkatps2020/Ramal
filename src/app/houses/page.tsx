@@ -1,5 +1,7 @@
+import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import Link from "next/link";
 import FigureGlyph from "@/components/FigureGlyph";
+import { plainCheatRows } from "@/lib/plain-wording";
 import PageBlocks from "@/components/PageBlocks";
 import { pageTitle, trikonaOf } from "@/lib/house-page-helpers";
 import { FIGURES } from "@/lib/data/figures";
@@ -13,14 +15,24 @@ const TONES: Record<string, string> = {
   "Moksha Trikona": "from-indigo-500 to-violet-600",
 };
 
+const PLAIN_THEME: Record<number, string> = Object.fromEntries(HOUSE_INTERPRETATIONS.map((x) => [x.id, x.primaryTheme]));
+for (const [h, t] of [[13, "Confirms Houses 1, 5, 9"], [14, "Confirms Houses 2, 6, 10"], [15, "The judge: Houses 3, 7, 11"], [16, "Final outcome: Houses 4, 8, 12"]] as const) PLAIN_THEME[h] = t;
+
+const CHEAT_BLOCKS = CHEAT_SHEET.map((b) =>
+  b.kind === "table"
+    ? { ...b, rows: plainCheatRows(b.rows) }
+    : b.kind === "p"
+      ? { ...b, text: "A one-page summary of all 16 houses: the figure each one belongs to, what it covers, the body part, which house confirms it and how it is read." }
+      : b
+);
+
 export default function HousesIndex() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">The 16 Houses</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Life Areas: the 16 Houses</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
-          One page per house, from the notes: what the house governs, its figure, its special techniques, its classical rules worked out on
-          your chart, and its 50 standard questions.
+          Each of the 16 houses stands for an area of life, such as money, family, health or career. Open a house to see what it covers, the questions people ask about it, and the readings for your chart.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -36,7 +48,8 @@ export default function HousesIndex() {
                   <FigureGlyph pattern={f.pattern} />
                 </span>
               </div>
-              <h2 className="mt-3 text-sm font-semibold leading-snug group-hover:text-indigo-700 dark:group-hover:text-indigo-300">{pageTitle(h)}</h2>
+              <p className="mt-3 text-sm font-semibold leading-snug text-black/85 dark:text-white/85">{PLAIN_THEME[h]}</p>
+              <h2 className="mt-1 text-xs leading-snug text-black/50 group-hover:text-indigo-700 dark:text-white/50 dark:group-hover:text-indigo-300">{pageTitle(h)}</h2>
               <p className="mt-1 text-xs text-black/55 dark:text-white/55">
                 {h >= 13 ? `Witness for Houses ${tri.houses.join(", ")}` : `${tri.name} -- ${n} classical rules`}
               </p>
@@ -45,9 +58,9 @@ export default function HousesIndex() {
         })}
       </div>
       <section className="card">
-        <h2 className="section-title">Quick-scan cheat sheet (notes section 3.5)</h2>
+        <h2 className="section-title">Quick cheat sheet: which house for which topic</h2>
         <div className="mt-3">
-          <PageBlocks blocks={CHEAT_SHEET} />
+          <PageBlocks blocks={CHEAT_BLOCKS} />
         </div>
       </section>
     </div>

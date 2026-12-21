@@ -73,6 +73,7 @@ export default function Answers31Tab() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">{x.topic}</p>
                     <p className="text-sm text-black/60 dark:text-white/60">{x.fullQuestion}</p>
                     <p className="mt-2 text-base font-semibold">{prastar.answers[x.no - 1]}</p>
+                    <Explain lines={[`Your four figures give Prastar ${prastar.number} of 128 (see "How was the Prastar found?" above).`, `The answer is the entry for Prastar ${prastar.number} under question ${x.no} in the Ramal Jyotish Sangraha table.`]} />
                     {TOPIC_NOTES[x.no] && <p className="mt-1 text-xs text-black/50 dark:text-white/50">{TOPIC_NOTES[x.no]}</p>}
                   </div>
                 </div>

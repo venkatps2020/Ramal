@@ -128,7 +128,7 @@ export default function HousePageView({ house }: { house: number }) {
           <div className="card space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="section-title">Chart used for the readings</h2>
+                <h2 className="section-title">The chart these readings use</h2>
                 <p className="text-xs text-black/55 dark:text-white/55">
                   Each rule below is worked out on this chart. It is your last calculated cast, or the one passed from New Prediction.
                 </p>
@@ -175,7 +175,7 @@ export default function HousePageView({ house }: { house: number }) {
 
       {tab === "questions" && (
         <section className="card">
-          <h2 className="section-title">The notes&apos; {questions.length} standard questions for House {house}</h2>
+          <h2 className="section-title">Common questions about House {house} ({questions.length})</h2>
           <ol className="mt-3 divide-y divide-black/5 dark:divide-white/10">
             {questions.map((q) => (
               <li key={q.no} className="flex flex-wrap items-start gap-3 py-2.5">

@@ -98,6 +98,7 @@ const TAKRAR_TEXT: Record<number, string> = {
   4: "You will face trouble due to loss of property or real estate.",
   5: "You will experience sorrow from your children.",
   6: "Illnesses will trouble you.",
+  7: "Friction or health trouble involving your spouse or partner (Ramal Notes Revision; the book gives no reading for House 7).",
   8: "Sorrow due to lack of money will persist.",
   9: "You will face trouble because of living in a foreign or distant land.",
   10: "You will face trouble from the government or authorities.",

@@ -1,7 +1,7 @@
 // Iterative Takrar Annual Forecast (Ramal Notes Revision, Module 2). Works for any coming year.
 //   Cast Attempt 1 (H1-H4, then H5-H16). The four pairs H1=H13, H2=H10, H3=H11, H4=H14 must ALL match (no partial credit).
 //   If not, Attempt n+1 is re-seeded from the previous chart: new H1 = old H13, H2 = old H10, H3 = old H11, H4 = old H14,
-//   and the 16 houses are rebuilt. Repeat until all four pairs match. Amavasya (#16) / Purnima (#4) restrictions are ignored here.
+//   and the 16 houses are rebuilt. Repeat until all four pairs match. Amavasya (#4 Jamaat) / Purnima (#16 Tariq), labels per the Final book p. 98, restrictions are ignored here.
 import { patternToFigureId, type FourIds } from "@/lib/engines/casting";
 import { patternsEqual } from "@/lib/engines/figure";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";

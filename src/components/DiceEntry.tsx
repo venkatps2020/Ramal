@@ -29,7 +29,7 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
         One throw gives all four Shakals. Each column below is one Shakal made of four dice, top to bottom. One dot = Bindu
         (0). Two dots = Rekha (-). Shakal 1 (House 1) is at the right.
       </p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
         {order.map((t) => {
           const id = ids[t];
           const f = FIGURES.find((x) => x.id === id)!;

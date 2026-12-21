@@ -88,10 +88,9 @@ export default function PrastarWalkthrough() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">31 answers for this chart</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Classic answers for this chart</h1>
         <p className="mt-1 max-w-prose text-sm text-black/60 dark:text-white/60">
-          Every chart falls on one of the 128 Prastars of Ramal Jyotish Sangraha, fixed by the figures in Places 14, 15 and 13. Each Prastar
-          answers the same 31 classic questions. Walk through them one at a time, or see them all.
+          Every chart matches one of 128 fixed patterns (called a Prastar), and each pattern has a ready answer to the same 31 classic questions, such as marriage, wealth and health. Step through the questions one at a time, or see them all.
         </p>
       </div>
 

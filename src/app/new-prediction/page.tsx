@@ -32,6 +32,8 @@ import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
 import Link from "next/link";
 import HistorySummary from "@/components/HistorySummary";
 import Explain from "@/components/Explain";
+import Term from "@/components/Term";
+import { plainSummary } from "@/lib/plain-summary";
 import ChartExplanation from "@/components/ChartExplanation";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
 import { explainCastCard, explainQuickDuration, explainResult, explainTiming } from "@/lib/explain";
@@ -309,12 +311,12 @@ export default function NewPredictionPage() {
   return (
     <div className="space-y-8">
       <div className="print:hidden">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">New Prediction</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Ask a Question</h1>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
-          Draw the four Mother Figures, choose the question&apos;s house and type, then calculate.
+          Three simple steps: draw four figures while thinking of your question, pick the question, then press Calculate. Each step explains what to do.
         </p>
         <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-          {["Cast the figures", "Choose the question", "Calculate and read"].map((t, i) => (
+          {["Draw your four figures", "Pick your question", "Get the answer"].map((t, i) => (
             <li key={t} className="flex items-center gap-2 rounded-full bg-white/80 py-1 pl-1 pr-3 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white">{i + 1}</span>
               {t}
@@ -324,10 +326,13 @@ export default function NewPredictionPage() {
       </div>
 
       <section className="card space-y-4 print:hidden">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="step-header">
             <span className="step-badge">1</span>
-            <h2 className="section-title">Four Mother Figures</h2>
+            <div>
+              <h2 className="section-title">Your four starting figures</h2>
+              <p className="text-xs text-black/55 dark:text-white/55">Think of your question calmly, then draw the four <Term name="Mother Figures">Mother Figures</Term> by any method below, or press Draw random.</p>
+            </div>
           </div>
           <button type="button" onClick={drawRandom} className="btn-secondary">
             Draw random
@@ -361,7 +366,7 @@ export default function NewPredictionPage() {
           <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">2. Enter the cast</label>
           <div className="mt-1">
             {castMethod === "CARDS" && (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
                 {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
                   <div key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
                     <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
@@ -391,7 +396,7 @@ export default function NewPredictionPage() {
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">3. Shakals cast</label>
-          <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-1 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
             {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
               <div key={i} className="rounded-lg border border-black/10 p-3 text-center dark:border-white/10">
                 <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
@@ -419,7 +424,10 @@ export default function NewPredictionPage() {
       <section className="card space-y-4 print:hidden">
         <div className="step-header">
           <span className="step-badge">2</span>
-          <h2 className="section-title">Question</h2>
+          <div>
+            <h2 className="section-title">Your question</h2>
+            <p className="text-xs text-black/55 dark:text-white/55">Search in your own words, or browse by area of life. The app fills in the rest.</p>
+          </div>
         </div>
         {pickedLabel ? (
           <SelectedQuestion
@@ -438,9 +446,10 @@ export default function NewPredictionPage() {
         )}
         <QuestionPicker onPick={applySetup} history={history} compact={Boolean(pickedLabel)} />
         <div className="rounded-2xl bg-black/[0.02] p-4 ring-1 ring-black/5 dark:bg-white/[0.03] dark:ring-white/10">
-          <p className="field-label">Question settings</p>
-          <p className="mb-3 mt-0.5 text-xs text-black/50 dark:text-white/50">
-            Filled in from the question you pick. Change them only if you know the rule you want.
+          <details className="group">
+          <summary className="cursor-pointer text-sm font-semibold text-indigo-700 dark:text-indigo-300">Advanced settings (optional)</summary>
+          <p className="mb-3 mt-1 text-xs text-black/50 dark:text-white/50">
+            These are filled in automatically from the question you pick. Most people never need to change them.
           </p>
         <div className="flex flex-wrap gap-4">
           <div>
@@ -518,10 +527,13 @@ export default function NewPredictionPage() {
                 </button>
               ))}
             </div>
+            <p className="mt-1 max-w-xs text-[11px] text-black/45 dark:text-white/45">
+              Is it something coming to you (<Term name="Agam">Agam</Term>) or leaving you (<Term name="Nirgam">Nirgam</Term>)?
+            </p>
           </div>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-              Short Timing (within one day)
+              Quick timing (within one day)
             </label>
             <button
               type="button"
@@ -537,7 +549,7 @@ export default function NewPredictionPage() {
           </div>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-              Gender (for Judgement Library item 21)
+              Gender (used by one rule in the extra checks)
             </label>
             <div className="mt-1 flex gap-2">
               {(["FEMALE", "MALE"] as const).map((g) => (
@@ -570,6 +582,7 @@ export default function NewPredictionPage() {
               }}
             />
           </div>
+        </details>
         </div>
       </section>
 
@@ -616,6 +629,16 @@ export default function NewPredictionPage() {
             </button>
           </div>
 
+          {result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <div className={`flex items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg print:hidden ${outcomeTone(result)}`} data-testid="answer-at-a-glance">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Your answer</p>
+                <p className="text-2xl font-bold leading-tight">{plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType).headline.replace("In plain words: ", "").replace(/\.$/, "")}</p>
+                <p className="text-sm text-white/85">Scroll down for the chart, the strength of the answer, the timing and the full working.</p>
+              </div>
+            </div>
+          )}
+
           {(!result.resultFigure || result.sthanBali) && (
             <div className="flex flex-wrap items-center gap-3">
               {!result.resultFigure && (
@@ -625,7 +648,7 @@ export default function NewPredictionPage() {
               )}
               {result.sthanBali && (
                 <span className="rounded-lg border border-[#d97706]/40 bg-[#d97706]/10 px-3 py-1 text-xs uppercase tracking-wide text-[#d97706]">
-                  Sthan Bali
+                  <Term name="Sthan Bali">Sthan Bali</Term>
                 </span>
               )}
             </div>
@@ -653,7 +676,7 @@ export default function NewPredictionPage() {
 
           {result.resultFigure && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Result figure</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">The figure that decides the answer</h3>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
                 {result.formulaHouses.map((h, i) => (
                   <span key={`${h}-${i}`} className="flex items-center gap-1.5">
@@ -694,16 +717,29 @@ export default function NewPredictionPage() {
                 </span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
-                    {result.witnessGrade ? "Witness house" : "Answer"}
+                    {result.witnessGrade ? "Supporting house" : "Answer"}
                   </p>
                   <p className="text-2xl font-bold leading-tight">
                     {result.witnessGrade
                       ? `Witness grade: ${WITNESS_GRADE_LABEL[result.witnessGrade]}`
-                      : `Final Outcome: ${STATUS_LABEL[result.status]}`}
+                      : `Answer: ${STATUS_LABEL[result.status]}`}
                   </p>
                   {result.sthanBali && <p className="text-sm text-white/85">Sthan Bali: the house&apos;s own figure, a strong Yes.</p>}
                 </div>
               </div>
+              {(() => {
+                const ps = plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType);
+                return (
+                  <div className="mt-3 rounded-xl bg-indigo-50/80 p-4 ring-1 ring-indigo-100 dark:bg-indigo-400/10 dark:ring-indigo-400/20" data-testid="plain-summary">
+                    <p className="text-base font-semibold">{ps.headline}</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-black/70 dark:text-white/70">
+                      {ps.lines.map((l, i) => (
+                        <li key={i}>{l}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
               <Explain
                 lines={explainResult(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType)}
                 label="Why this answer?"
@@ -736,20 +772,18 @@ export default function NewPredictionPage() {
           {result.timing && !shortTiming && result.status === "YES" && (
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                Timing (Short Timing: No)
+                How long it may take
               </h3>
               {result.timing.unavailable ? (
-                <p className="mt-1 text-sm text-black/60 dark:text-white/60">Unavailable -- no Sthir Kundali match.</p>
+                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
               ) : result.timing.noPlaceMatch ? (
                 <>
                   <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
-                    Result figure matches Sthir house {result.timing.sthirHouseId} (Timings Number{" "}
-                    {result.timing.timingNumber}) -- not available in this Prashna Kundali chart (matches no place
-                    among the current 16).
+                    No exact time can be read from this chart, so a rough estimate is given instead.
                   </p>
                   {result.quickDuration && result.quickDuration.unitLabel && (
                     <p className="mt-1 font-mono text-sm">
-                      Quick Duration estimate: {result.quickDuration.count} {result.quickDuration.unitLabel}
+                      Rough estimate: {result.quickDuration.count} {result.quickDuration.unitLabel}
                     </p>
                   )}
                 </>
@@ -759,8 +793,7 @@ export default function NewPredictionPage() {
                     {result.timing.totalYears}y {result.timing.totalMonths}m {result.timing.totalDays}d
                   </p>
                   <p className="mt-1 text-xs text-black/50 dark:text-white/50">
-                    Result figure matches Sthir house {result.timing.sthirHouseId} (Timings Number{" "}
-                    {result.timing.timingNumber}) -- found in Prashna Kundali place
+                    Read from the timing table (figure {result.timing.sthirHouseId}), found in place
                     {result.timing.matches.length === 1 ? "" : "s"}{" "}
                     {result.timing.matches.map((m) => m.place).join(", ")}.
                   </p>
@@ -782,10 +815,10 @@ export default function NewPredictionPage() {
           {result.quickDuration && shortTiming && result.status === "YES" && (
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                Quick duration (Short Timing: Yes)
+                How soon (within a day)
               </h3>
               {result.quickDuration.sthirHouseId === null ? (
-                <p className="mt-1 text-sm text-black/60 dark:text-white/60">Unavailable -- no Sthir Kundali match.</p>
+                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
               ) : (
                 <p className="mt-1 font-mono text-sm">
                   {result.quickDuration.count} {result.quickDuration.unitLabel}
@@ -813,7 +846,7 @@ export default function NewPredictionPage() {
               onClick={() => setTraceOpen((v) => !v)}
               className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
             >
-              {traceOpen ? "Hide calculation trace" : "Show calculation trace"}
+              {traceOpen ? "Hide the step-by-step working" : "Show the step-by-step working"}
             </button>
             {traceOpen && (
               <ol className="mt-3 space-y-2 border-l border-black/10 pl-4 dark:border-white/10">
@@ -834,11 +867,10 @@ export default function NewPredictionPage() {
                 onClick={() => setJudgementOpen((v) => !v)}
                 className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
               >
-                {judgementOpen ? "Hide Judgement Library" : "Show Judgement Library"}
+                {judgementOpen ? "Hide the extra checks" : "Show 42 extra checks"}
               </button>
               <p className="mt-1 text-xs text-black/45 dark:text-white/45 print:hidden">
-                42 practical judgement rules (loans, property, marriage, theft, and more) computed
-                live against these same four Mother Figures.
+                42 ready-made checks for common situations (loans, property, marriage, theft and more), worked out from your same four figures.
               </p>
               {judgementOpen && (
                 <div className="mt-3">
@@ -864,9 +896,15 @@ export default function NewPredictionPage() {
 function VijadahLine({ chart, result }: { chart: NonNullable<PredictionResult["chart"]>; result: FigurePattern }) {
   const v = vijadahTiming(chart, result);
   return (
-    <p className="mt-1 text-xs text-black/55 dark:text-white/55" data-testid="vijadah-timing">
-      Vijadah row time chart (notes 2.10, Final book p. 277):{" "}
-      {v.length ? v.map((x) => `${x.value} ${x.unit} (place ${x.place})`).join("; ") : "the result figure is in no place of this chart, so the chart gives no value."}
-    </p>
+    <div>
+      <p className="mt-1 text-xs text-black/55 dark:text-white/55" data-testid="vijadah-timing">
+        Vijadah row time chart (notes 2.10, Final book p. 277):{" "}
+        {v.length ? v.map((x) => `${x.value} ${x.unit} (place ${x.place})`).join("; ") : "the result figure is in no place of this chart, so the chart gives no value."}
+      </p>
+      <Explain
+        lines={["Find every place of the 16-place chart that holds the same figure as the result figure.", "Each place has a fixed value and unit in the Vijadah row time chart; the places found are listed above with their values."]}
+        label="How was the Vijadah timing found?"
+      />
+    </div>
   );
 }

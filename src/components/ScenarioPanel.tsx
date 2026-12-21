@@ -1,4 +1,6 @@
 import { runScenario, scenarioAt } from "@/lib/engines/scenario";
+import Explain from "@/components/Explain";
+import { explainFormulaHouses } from "@/lib/explain";
 import ProcedureSessionTool from "@/components/ProcedureSessionTool";
 import type { AgamNirgam, PrashnaChart } from "@/lib/types";
 
@@ -32,6 +34,10 @@ export default function ScenarioPanel({ index, chart, type }: { index: number; c
           {type === "AGAM" ? "Agam" : "Nirgam"} (default: {r.setup.typeBasis})
         </dd>
       </dl>
+      <Explain
+        lines={[`Rule from the notes: ${r.rule}`, `Final house: ${r.finalColumn}`, ...explainFormulaHouses(chart, r.primary.formula), `Read as ${type === "AGAM" ? "Agam (a Rekha on top is Yes)" : "Nirgam (a Bindu on top is Yes)"}; the same figure in the queried house is Sthan Bali.`]}
+        label="How was this worked out?"
+      />
       {r.witnesses.length > 0 && (
         <div>
           <h4 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Witness houses</h4>

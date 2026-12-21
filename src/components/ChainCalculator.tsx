@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import Explain from "@/components/Explain";
+import { explainChainSteps } from "@/lib/explain";
 import { resolveChain } from "@/lib/engines/chaining";
 import { BASE_RELATIVES } from "@/lib/relative-houses";
 
@@ -73,6 +75,7 @@ export default function ChainCalculator({ onUse }: { onUse: (finalHouse: number,
             </button>
           </div>
           <p className="font-mono text-xs">{description}</p>
+          {steps.length > 0 && <Explain lines={explainChainSteps(chain.path, steps, chain.final)} label="How was this counted?" />}
           <button
             type="button"
             onClick={() => onUse(chain.final, `Chain ${description}, then + House 1`)}
