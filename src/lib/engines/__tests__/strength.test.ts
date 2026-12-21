@@ -23,11 +23,11 @@ describe("strength tables match the notes", () => {
     expect(AVDAH_RELATION[8].friend).toBe("--00");
     expect(AVDAH_RELATION[4].neutral).toBe("-00-");
   });
-  it("figure elements follow the printed Sthir Kundali (Final book p. 97; Tariq = Air)", () => {
+  it("figure elements follow the printed Sthir Kundali (Final book p. 97; Tariq = Water)", () => {
     const by = (e: string) => FIGURES.filter((f) => f.element === e).map((f) => f.id);
     expect(by("Fire")).toEqual([1, 3, 10, 12]);
-    expect(by("Air")).toEqual([5, 8, 14, 15, 16]);
-    expect(by("Water")).toEqual([9, 11, 13]);
+    expect(by("Air")).toEqual([5, 8, 14, 15]);
+    expect(by("Water")).toEqual([9, 11, 13, 16]);
     expect(by("Earth")).toEqual([2, 4, 6, 7]);
   });
   it("element relations are symmetric as the notes state (Fire-Air friends, Fire-Water and Earth-Air enemies)", () => {

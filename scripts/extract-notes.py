@@ -73,14 +73,8 @@ for r in fig_t[1:]:
     }
 assert len(NOTES_FIG) == 16, len(NOTES_FIG)
 
-# Owner ruling 2026-12-21 (decisions-pending item 40): where Final book p. 97 and Ramal-jyotish p. 4 (the printed
-# Sthir Kundali) agree, only that is kept. Both print Tariq (#16) as Air; the notes (2.1, 2.6.1, 2.11, 2.13.2) still
-# say Water until the owner edits them by hand. Overriding here keeps figures.ts and notes-canonical.json on Air.
-ELEMENT_OVERRIDE = {16: "Air"}
-for _i, _el in ELEMENT_OVERRIDE.items():
-    if NOTES_FIG[_i]["element"] != _el:
-        print(f"note: #{_i} element overridden {NOTES_FIG[_i]['element']} -> {_el} (printed Sthir Kundali, book p. 97)")
-        NOTES_FIG[_i]["element"] = _el
+# Owner ruling 2026-12-21 (decisions-pending item 40): Tariq (#16) is Water in the Sthir Kundali. The notes
+# (2.1, 2.6.1, 2.11, 2.13.2) already say Water, so no override is needed.
 
 # current app figures (from figures.ts)
 fig_ts_path = os.path.join(DATA_DIR, "figures.ts")

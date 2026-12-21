@@ -292,7 +292,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "40",
     "Element of Tariq (was 23)",
-    "Water, per book p. 315, the notes and the Revision. Book p. 97 prints Air and contradicts the book's own p. 315; the three agreeing sources win. 2026-12-21."
+    "Water, as the owner confirmed for the Sthir Kundali (book p. 315, the notes and the Revision). Supersedes the interim Air ruling from book p. 97. 2026-12-21."
    ],
    [
     "41",
