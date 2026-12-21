@@ -1463,3 +1463,9 @@ unregister every time it recurs.
 - **Version check**: footer shows `Version <git sha>-<src hash>` and a hidden `ramal-build:<hash>` marker (`scripts/build-id.mjs`, set via `NEXT_PUBLIC_BUILD_ID` in `next.config.ts`). `npm run check:installed` greps /Applications/Ramal.app for the current hash and says OK or STALE.
 - **Remedies**: a planet's own description line ("Rahu governs ...") is lifted out of the habit bullets into "What this planet stands for" (`liftPlanetSummary`).
 - **Not done (needs the owner)**: in-app workbook import with versions/approval (would need a parser dependency plus a mapping for every sheet; the Python extraction scripts are the working path), and Judgement item 42 places 7-16 (needs a clearer scan or a retranscription of Page 18).
+
+### 2026-12-21 book rulings applied (owner: "the Final book is authentic")
+- Element of each house = trikona scheme (book p. 316): `HOUSE_ELEMENT`; the notes' 2.6 own-figure scheme is `HOUSE_ELEMENT_NOTES` (shown as a second reading).
+- Avdah friend/neutral cells follow book p. 279 (Friend of 7 = 00-0, Friend of 8 = --00, Neutral of 4 = -00-).
+- Rule 10.3 is H1 + H3 only (book p. 342); rule 7.2 for a man tests H1 + H12 (book p. 334 prints "(1)+(2)", read as a misprint); Judgement item 15 uses the book's House 5 rule (p. 326) like item 16.
+- Logged as decisions 35-42 in `docs/decisions-pending.md`. Still open: items 1, 3, 13, 18; gaps 4, 5, 6, 14, 24, 25; derived rules 8-10.

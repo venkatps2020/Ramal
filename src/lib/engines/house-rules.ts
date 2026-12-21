@@ -183,10 +183,9 @@ const CUSTOM: Record<string, Custom> = {
     if (opts.gender !== "FEMALE") {
       const a = v([1, 7]);
       const b = v([1, 12]);
-      const c2 = v([1, 2]);
       const fin = v([[1, 7], [1, 12]]);
-      working.push(`Man asking: H1 + H7 = ${figLabel(a)}; H1 + H12 = ${figLabel(b)}; together ${figLabel(fin)}; H1 + H2 = ${figLabel(c2)}.`);
-      if (shubh(fin) && shubh(c2)) out.push({ text: "The final figure and H1 + H2 are auspicious: he will marry a second woman and find happiness.", tone: "good" });
+      working.push(`Man asking: H1 + H7 = ${figLabel(a)}; H1 + H12 = ${figLabel(b)}; together ${figLabel(fin)}.`);
+      if (shubh(fin) && shubh(b)) out.push({ text: "The final figure and H1 + H12 are auspicious: he will marry a second woman and find happiness.", tone: "good" });
       if (ashubh(b) && shubh(a)) out.push({ text: "H1 + H12 is inauspicious and H1 + H7 auspicious: he will not find a second wife to his liking; only the first wife brings happiness.", tone: "mid" });
       if (ashubh(a) && ashubh(b)) out.push({ text: "Both sums are inauspicious: happiness from neither the first nor the second wife.", tone: "bad" });
       if (shubh(a) && shubh(b)) {

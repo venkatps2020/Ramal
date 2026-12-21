@@ -7,7 +7,7 @@ export interface DecisionSection {
 }
 export const DECISIONS: DecisionSection[] = [
  {
-  "title": "Summary (2026-12-18)",
+  "title": "Summary (2026-12-21)",
   "head": [
    "Group",
    "Items"
@@ -18,12 +18,12 @@ export const DECISIONS: DecisionSection[] = [
     "Spreadsheet import inside the app (load a new workbook, keep versions, approve changes)"
    ],
    [
-    "Needs a ruling (10)",
-    "1 thief in House 9/10; 2 children rules 15 vs 16; 3 workbook cell P31 Q31; 11 rule 7.2 H1 + H2 or H1 + H12; 12 rule 10.3 H1 + H3 or H1 + H10; 13 rule 5.8 mixed-gender figures; 16 element of each house; 17 Avdah friend / enemy cells; 18 Sopan ladder; 23 element of Tarikh"
+    "Needs a ruling (4)",
+    "1 thief in House 9/10; 3 workbook cell P31 Q31; 13 rule 5.8 mixed-gender figures; 18 Sopan ladder"
    ],
    [
-    "Source gaps (6)",
-    "4 child count for Rahu / Ketu; 5 today's line for Farha; 6 deity for Utpatul Kharij; 7 deity question under House 9; 14 figures a rule does not cover; 15 partial names in the book"
+    "Source gaps (4 + 2 unverified)",
+    "4 child count for Rahu / Ketu; 5 today's line for Farha; 6 deity for Utpatul Kharij; 14 figures a rule does not cover; 24 and 25 Houses Summary extras"
    ],
    [
     "Derived rules to confirm (3)",
@@ -66,32 +66,11 @@ export const DECISIONS: DecisionSection[] = [
     "engines/judgement.ts R26, data/judgement-reference.ts thiefByHouse"
    ],
    [
-    "2",
-    "Judgement items 15 and 16, children",
-    "Item 16 checks \"children promised\" with the notes' rule (5.2.7 Q1: House 5 entering/fixed figure, or Lahyan). Item 15 (\"Will there be a child?\") still uses Ramal-jyotish: House 5 + (H1 + H7) entering/fixed. They can disagree on the same chart. Switch item 15 to the notes' rule?",
-    "Item 15 on Ramal-jyotish; item 16 on the notes.",
-    "engines/judgement.ts R15, R16"
-   ],
-   [
     "3",
     "Workbook cell P31 Q31",
     "The workbook still has the old text (\"...whatever item you trade in [will bring loss].\"). Fix it in the workbook?",
     "The extraction script applies the correction, so the app shows the corrected text.",
     "scripts/data/prastar-corrections.json, sheet \"Prastar 31\", cell C36"
-   ],
-   [
-    "11",
-    "Classical rule 7.2, second marriage (man)",
-    "Both the notes and Final book p. 334 test \"(1) + (2)\" alongside H1 + H7 and H1 + H12. It may be a misprint for (1) + (12).",
-    "Follows the text as printed: H1 + H2.",
-    "data/house-rules.ts 7.2"
-   ],
-   [
-    "12",
-    "Classical rule 10.3, government approval",
-    "Final book p. 342 reads H1 + H3; the notes write \"1st and 3rd [or 10th]\".",
-    "Shows H1 + H3, then H1 + H10 as the alternative.",
-    "data/house-rules.ts 10.3"
    ],
    [
     "13",
@@ -101,32 +80,11 @@ export const DECISIONS: DecisionSection[] = [
     "engines/house-rules.ts CHILD_GENDER"
    ],
    [
-    "16",
-    "Strength: element of each house",
-    "Notes 2.6 / 2.11 make each house the element of its own Sthir figure (Fire 1, 3, 10, 12...). The notes' 2.6.2 example and the Final book p. 316 group houses by trikona (Fire 1, 5, 9, 13...).",
-    "Uses 2.6 / 2.11; shows the other scheme's grade when it differs.",
-    "data/strength-tables.ts"
-   ],
-   [
-    "17",
-    "Strength: Avdah friend / enemy table",
-    "Three cells differ between notes 2.9 and book p. 279 (Friend of 7 and 8, Neutral of 4).",
-    "Uses the notes.",
-    "data/strength-tables.ts AVDAH_RELATION"
-   ],
-   [
     "18",
     "Strength: Sopan Chakra",
     "The notes give the ladder table (2.8) and a description (11.8) but no rule that turns a chart into a reading.",
     "Not computed; the ladder is shown in Reference > Charts & tables.",
     "--"
-   ],
-   [
-    "23",
-    "Element of Tarikh (#16)",
-    "The Final book's Sthir Kundali (p. 97) gives Tarikh the Air element; the notes and the book's own p. 315 put it in Water.",
-    "Uses Water.",
-    "data/figures.ts"
    ]
   ],
   "text": []
@@ -159,22 +117,10 @@ export const DECISIONS: DecisionSection[] = [
     "Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes)."
    ],
    [
-    "7",
-    "Deity (H9.4)",
-    "The question bank puts this under House 9 (\"Planet Lord Lookup\"), but both deity tables read House 5.",
-    "Reads House 5."
-   ],
-   [
     "14",
     "Classical rules: figures not covered",
     "Several rules name no reading for some figures (e.g. 1.1 Jamaat, Ijjatama, Tareekh; 1.3 a repeat in House 7; 7.1 Farha, Tareekh; 7.8 and 9.4 Naki; 10.1 job type for Jamaat, Utpatul Kharij, Naki). Both sources agree.",
     "\"The rule gives no reading\" for that figure."
-   ],
-   [
-    "15",
-    "Classical rules: book prints a partial name",
-    "The book prints \"Nusratul\" without Kharij/Dakhil in 2.8, 7.3 and 9.5, and drops the 7th house in 7.6.",
-    "Follows the notes' reading (Dakhil; 7th)."
    ],
    [
     "24",
@@ -317,6 +263,46 @@ export const DECISIONS: DecisionSection[] = [
     "34",
     "Revision vs book (owner: the book is authentic, 2026-12-21): Houses Summary corrections",
     "House 9: long journeys within the country (foreign travel is House 12); House 10: a son's illness (not a great-grandson), per the book."
+   ],
+   [
+    "35",
+    "Children, items 15 and 16 (was 2)",
+    "Book is authentic: Final book p. 326 reads House 5 directly (Dakhil, Sabit, or Lahyan). Item 15 now uses that rule; the older Ramal-jyotish rule is dropped. 2026-12-21."
+   ],
+   [
+    "36",
+    "Rule 7.2, man's second marriage (was 11)",
+    "Book p. 334 prints \"(1) + (2)\" but its next sentences use H1 + H12 and H1 + H7, so the rule tests H1 + H12 (final figure and H1 + H12 auspicious). 2026-12-21."
+   ],
+   [
+    "37",
+    "Rule 10.3, government approval (was 12)",
+    "Book p. 342: H1 + H3 only. The notes' \"[or 10th]\" alternative is removed. 2026-12-21."
+   ],
+   [
+    "38",
+    "Element of each house (was 16)",
+    "Book p. 316 (houses by trikona: Fire 1, 5, 9, 13; Air 2, 6, 10, 14; Water 3, 7, 11, 15; Earth 4, 8, 12, 16) is used for grading. The notes' 2.6 / 2.11 scheme (element of the house's own figure) is shown as a second reading. 2026-12-21."
+   ],
+   [
+    "39",
+    "Avdah friend / enemy table (was 17)",
+    "Book p. 279 values: Friend of 7 = 00-0, Friend of 8 = --00, Neutral of 4 = -00-. 2026-12-21."
+   ],
+   [
+    "40",
+    "Element of Tariq (was 23)",
+    "Water, per book p. 315, the notes and the Revision. Book p. 97 prints Air and contradicts the book's own p. 315; the three agreeing sources win. 2026-12-21."
+   ],
+   [
+    "41",
+    "Deity question house (was 7)",
+    "House 5, as book p. 330 says. 2026-12-21."
+   ],
+   [
+    "42",
+    "Partial names in the book (was 15)",
+    "The notes spell the full names (Nusratul Dakhil, 7th house); the Revision agrees for 2.8. The notes' reading is followed. 2026-12-21."
    ]
   ],
   "text": []

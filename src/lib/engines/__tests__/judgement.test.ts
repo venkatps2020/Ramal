@@ -331,3 +331,16 @@ describe("groupedJudgementRows", () => {
     }
   });
 });
+
+describe("R15 will there be a child (Final book p. 326, same rule as R16's promise)", () => {
+  it("is Yes exactly when House 5 holds a Dakhil or Sabit figure or Lahyan", () => {
+    const r = JUDGEMENT_RULES.find((x) => x.id === "R15")!;
+    for (let id = 1; id <= 16; id++) {
+      const { chart } = buildPrashnaKundali([id, 2, 3, 4]);
+      const h5 = chart[5];
+      const fig = FIGURES.find((f) => f.pattern.join("") === h5.join(""))!;
+      const promised = fig.nature === "DAKHIL" || fig.nature === "SABIT" || fig.id === 1;
+      expect(r.compute!(chart, {}).answer).toBe(promised ? "Yes" : "No");
+    }
+  });
+});

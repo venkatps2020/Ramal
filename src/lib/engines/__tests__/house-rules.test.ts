@@ -201,3 +201,17 @@ describe("classical rules: worked readings", () => {
       }
   });
 });
+
+describe("book rulings applied 2026-12-21 (the Final book is authentic)", () => {
+  it("10.3 reads H1 + H3 only (book p. 342), with no H1 + H10 alternative", () => {
+    const r = rule("10.3");
+    expect(r.parts).toHaveLength(1);
+    expect(r.formula).toEqual([1, 3]);
+  });
+  it("7.2 for a man tests H1 + H12 (not H1 + H2) alongside the final figure", () => {
+    const { chart } = buildPrashnaKundali([2, 9, 11, 14]);
+    const w = readRule(rule("7.2"), chart, { gender: "MALE" }).working.join(" ");
+    expect(w).toMatch(/H1 \+ H12/);
+    expect(w).not.toMatch(/H1 \+ H2 =/);
+  });
+});

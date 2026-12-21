@@ -7,7 +7,7 @@ import {
   AVDAH_RELATION,
   ELEMENT_RELATION,
   HOUSE_ELEMENT,
-  HOUSE_ELEMENT_BOOK,
+  HOUSE_ELEMENT_NOTES,
   aspectingHouse,
   avdahPosition,
   type Element,
@@ -54,7 +54,7 @@ function placement(chart: PrashnaChart, house: number): StrengthFactor {
   const f = fig(p);
   const el = f.element as Element;
   const a = elementStrength(el, HOUSE_ELEMENT[house]);
-  const b = elementStrength(el, HOUSE_ELEMENT_BOOK[house]);
+  const b = elementStrength(el, HOUSE_ELEMENT_NOTES[house]);
   return {
     key: "element",
     title: `Element strength of the figure in House ${house}`,
@@ -63,10 +63,10 @@ function placement(chart: PrashnaChart, house: number): StrengthFactor {
     lines: [
       a.grade === "Strong" ? "A strong placement gives reliable, positive outcomes." : a.grade === "Weak" ? "A weak placement brings delays, obstacles or undesired results." : "A medium placement: outcomes neither strongly favoured nor blocked.",
       b.grade === a.grade
-        ? `The book's house scheme (p. 316, houses by trikona) gives the same: House ${house} is ${HOUSE_ELEMENT_BOOK[house]}.`
-        : `The book's house scheme (p. 316, houses by trikona) makes House ${house} ${HOUSE_ELEMENT_BOOK[house]}, which would give ${b.grade} (${b.why}).`,
+        ? `The notes' other scheme (2.6, each house takes the element of its own Sthir figure) gives the same: House ${house} is ${HOUSE_ELEMENT_NOTES[house]}.`
+        : `The notes' other scheme (2.6, each house takes the element of its own Sthir figure) makes House ${house} ${HOUSE_ELEMENT_NOTES[house]}, which would give ${b.grade} (${b.why}). The Final book's trikona scheme is used.`,
     ],
-    source: "Notes 2.5, 2.6, 2.6.2, 2.11; Final book p. 316",
+    source: "Final book p. 316 (houses by trikona); notes 2.5, 2.6, 2.6.2, 2.11",
   };
 }
 

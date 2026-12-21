@@ -12,7 +12,7 @@ import { GUIDE } from "@/lib/data/practitioner-guide";
 import { PRASTARS } from "@/lib/data/prastar";
 import { QUICK } from "@/lib/data/quick-methods";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
-import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, HOUSE_ELEMENT_BOOK, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
+import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, HOUSE_ELEMENT_NOTES, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
 import { HOUSE_THEME } from "@/lib/question-index";
 import { VOWEL_LABEL, shodashiQuestions } from "@/lib/engines/quick-methods";
 import { figuresOfPlanet } from "@/lib/remedies";
@@ -212,7 +212,7 @@ export function ChartTables() {
     <div className="space-y-8" data-testid="ref-charts">
       <section className="space-y-2">
         <h3 className="section-title text-lg">Element of each house</h3>
-        <Lead>Notes 2.6 / 2.11 (used by the app) and the book&apos;s trikona scheme (notes 2.6.2 example, Final book p. 316).</Lead>
+        <Lead>The Final book&apos;s trikona scheme (p. 316), which the app uses, and the notes&apos; 2.6 / 2.11 scheme, shown for comparison.</Lead>
         <Scroll>
           <table className="w-full min-w-[640px] text-sm">
             <thead className={thead}>
@@ -227,7 +227,7 @@ export function ChartTables() {
             </thead>
             <tbody>
               <tr className={row}>
-                <td className="px-3 py-2 font-semibold">Notes 2.6</td>
+                <td className="px-3 py-2 font-semibold">Book p. 316 (used)</td>
                 {positions.map((h) => (
                   <td key={h} className="px-3 py-2">
                     {HOUSE_ELEMENT[h]}
@@ -235,10 +235,10 @@ export function ChartTables() {
                 ))}
               </tr>
               <tr className={row}>
-                <td className="px-3 py-2 font-semibold">Book p. 316</td>
+                <td className="px-3 py-2 font-semibold">Notes 2.6</td>
                 {positions.map((h) => (
                   <td key={h} className="px-3 py-2">
-                    {HOUSE_ELEMENT_BOOK[h]}
+                    {HOUSE_ELEMENT_NOTES[h]}
                   </td>
                 ))}
               </tr>

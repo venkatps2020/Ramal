@@ -438,9 +438,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     key: "10.3", house: 10, no: 3, question: "Will I get approval / consent from the government?", formula: [1, 3], book: [342],
     parts: [
       { outcomes: [ok([2, 9, 11, 14, 10], "Approval will be granted very easily."), mid([7, 8], "Approval will come, but only after huge effort and spending a lot of money.")], otherwise: "The work will not succeed, and money will be wasted." },
-      { label: "Read as H1 + H10 (the notes' bracketed alternative)", formula: [1, 10], outcomes: [ok([2, 9, 11, 14, 10], "Approval will be granted very easily."), mid([7, 8], "Approval will come, but only after huge effort and spending a lot of money.")], otherwise: "The work will not succeed, and money will be wasted." },
     ],
-    check: "The book reads H1 + H3. The notes write \"1st and 3rd [or 10th]\"; the app shows H1 + H3 first and H1 + H10 as the alternative.",
+    check: "Final book p. 342 (authority): H1 + H3. The notes add \"[or 10th]\"; not followed (owner ruling 2026-12-21).",
   },
   {
     key: "10.4", house: 10, no: 4, question: "Will I succeed in my ongoing work?", formula: [1, 10], book: [343],
@@ -543,7 +542,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "7.2", house: 7, no: 2, question: "Will my second marriage be successful?", custom: "SECOND_MARRIAGE", book: [334],
-    check: "Same rule. For a man both sources test \"(1) + (2)\" alongside H1 + H7 and H1 + H12; it may be a misprint for (1) + (12), but the app follows the text as printed.",
+    check: "Final book p. 334 prints \"(1) + (2)\" for a man, but its next sentences use H1 + H12 and H1 + H7 only, so (2) is read as a misprint for (12) (owner ruling 2026-12-21).",
   },
   {
     key: "7.3", house: 7, no: 3, question: "Will I be able to marry the person I desire?", formula: [1, 7], book: [334],

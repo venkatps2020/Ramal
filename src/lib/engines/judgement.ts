@@ -523,12 +523,12 @@ export const JUDGEMENT_RULES: JudgementRule[] = [
     questionEn: "Will there be a child?",
     category: "children",
     sourceStatus: "SOURCE_DIRECT",
+    sourceNote:
+      "Owner ruling 2026-12-21 (the Final book is authentic): follows Final book p. 326 and notes 5.2.7 Q1, the same rule as item 16 -- House 5 read directly, Dakhil or Sabit, or Lahyan (Jupiter's figure). The older Ramal-jyotish rule (House 5 + (House 1 + House 7)) is no longer used.",
     compute: (chart) => {
-      const a = chart[5];
-      const b = merge(chart, 1, 7);
-      const result = addFigure(a, b);
-      const pass = isDakhilOrSabit(result);
-      return { answer: pass ? "Yes" : "No", detail: `House 5 merged with (House 1 + House 7): nature ${natureOf(result) ?? "?"}.` };
+      const h5 = sthirFigureFor(chart[5])!;
+      const pass = h5.nature === "DAKHIL" || h5.nature === "SABIT" || h5.id === 1;
+      return { answer: pass ? "Yes" : "No", detail: `House 5 holds ${h5.sourceName} (${h5.nature.toLowerCase()}): children ${pass ? "are" : "are not"} promised (Final book p. 326).` };
     },
   },
   {

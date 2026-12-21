@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { FIGURES } from "@/lib/data/figures";
-import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, HOUSE_ELEMENT_BOOK, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
+import { AVDAH, AVDAH_RELATION, ELEMENT_RELATION, HOUSE_ELEMENT, HOUSE_ELEMENT_NOTES, aspectingHouse, avdahPosition } from "@/lib/data/strength-tables";
 import { buildPrashnaKundali, getFigurePattern } from "@/lib/engines/kundali";
 import { avdahPair, dhuank, elementStrength, strengthReport } from "@/lib/engines/strength";
 import type { PrashnaChart } from "@/lib/types";
@@ -12,10 +12,17 @@ function chartWith(over: Record<number, number>, fill = 4): PrashnaChart {
 }
 
 describe("strength tables match the notes", () => {
-  it("house elements (2.6) are the elements of the houses' own Sthir figures; book scheme is by trikona", () => {
-    for (const f of FIGURES) expect(HOUSE_ELEMENT[f.id], `house ${f.id}`).toBe(f.element);
-    expect([1, 5, 9, 13].map((h) => HOUSE_ELEMENT_BOOK[h])).toEqual(["Fire", "Fire", "Fire", "Fire"]);
-    expect([3, 7, 11, 15].map((h) => HOUSE_ELEMENT_BOOK[h])).toEqual(["Water", "Water", "Water", "Water"]);
+  it("house elements are by trikona (Final book p. 316); the notes' 2.6 scheme is the element of each house's own figure", () => {
+    for (const f of FIGURES) expect(HOUSE_ELEMENT_NOTES[f.id], `house ${f.id}`).toBe(f.element);
+    expect([1, 5, 9, 13].map((h) => HOUSE_ELEMENT[h])).toEqual(["Fire", "Fire", "Fire", "Fire"]);
+    expect([3, 7, 11, 15].map((h) => HOUSE_ELEMENT[h])).toEqual(["Water", "Water", "Water", "Water"]);
+    expect([4, 8, 12, 16].map((h) => HOUSE_ELEMENT[h])).toEqual(["Earth", "Earth", "Earth", "Earth"]);
+    expect([2, 6, 10, 14].map((h) => HOUSE_ELEMENT[h])).toEqual(["Air", "Air", "Air", "Air"]);
+  });
+  it("Avdah friend/enemy cells follow the Final book p. 279 where it differs from the notes", () => {
+    expect(AVDAH_RELATION[7].friend).toBe("00-0");
+    expect(AVDAH_RELATION[8].friend).toBe("--00");
+    expect(AVDAH_RELATION[4].neutral).toBe("-00-");
   });
   it("figure elements are the notes' 2.6.1 groups", () => {
     const by = (e: string) => FIGURES.filter((f) => f.element === e).map((f) => f.id);
@@ -30,8 +37,8 @@ describe("strength tables match the notes", () => {
       expect(ELEMENT_RELATION[r.enemy].enemy).toBe(e);
     }
   });
-  it("the 2.11 master table follows from 2.6: Lahyan friendly 5, 8, 14, 15; enemy 9, 11, 13, 16; neutral 2, 4, 6, 7", () => {
-    const grade = (h: number) => elementStrength("Fire", HOUSE_ELEMENT[h]).grade;
+  it("the notes' 2.11 master table follows from 2.6: Lahyan friendly 5, 8, 14, 15; enemy 9, 11, 13, 16; neutral 2, 4, 6, 7", () => {
+    const grade = (h: number) => elementStrength("Fire", HOUSE_ELEMENT_NOTES[h]).grade;
     expect([5, 8, 14, 15].map(grade)).toEqual(["Strong", "Strong", "Strong", "Strong"]);
     expect([9, 11, 13, 16].map(grade)).toEqual(["Weak", "Weak", "Weak", "Weak"]);
     expect([2, 4, 6, 7].map(grade)).toEqual(["Medium", "Medium", "Medium", "Medium"]);
@@ -56,12 +63,13 @@ describe("strength tables match the notes", () => {
 });
 
 describe("strength report", () => {
-  it("the notes' 2.6 examples: Farha in House 10 is strong, Lahyan in House 9 is weak", () => {
-    const farha = strengthReport(chartWith({ 10: 5 }), 10, getFigurePattern(5)).factors.find((f) => f.key === "element")!;
-    expect(farha.effect).toBe("supports");
-    const lahyan = strengthReport(chartWith({ 9: 1 }), 9, getFigurePattern(1)).factors.find((f) => f.key === "element")!;
-    expect(lahyan.effect).toBe("weakens");
-    expect(lahyan.lines.join(" ")).toMatch(/book's house scheme .* House 9 Fire/);
+  it("book p. 316 example: Lahyan (Fire) is strong in House 5 (a Fire house) and weak in House 3 (Water, its enemy)", () => {
+    const strong = strengthReport(chartWith({ 5: 1 }), 5, getFigurePattern(1)).factors.find((f) => f.key === "element")!;
+    expect(strong.effect).toBe("supports");
+    const weak = strengthReport(chartWith({ 3: 1 }), 3, getFigurePattern(1)).factors.find((f) => f.key === "element")!;
+    expect(weak.effect).toBe("weakens");
+    // the notes' own-figure scheme makes House 3 Fire, so it would grade Lahyan strong there; the app says so
+    expect(weak.lines.join(" ")).toMatch(/notes' other scheme .* House 3 Fire/);
   });
   it("the notes' 2.12.1 example: an inauspicious figure in House 8 afflicts House 2", () => {
     const r = strengthReport(chartWith({ 2: 9, 8: 12 }), 2, getFigurePattern(9));
