@@ -13,7 +13,7 @@ function categoryAnchor(cat: JudgementCategory): string {
   return `judgement-cat-${cat}`;
 }
 
-/** All 42 Judgement Library rules, computed live against one chart and grouped by category. Shared between /judgement and the New Prediction trace. */
+/** All 41 Judgement Library rules, computed live against one chart and grouped by category. Shared between /judgement and the New Prediction trace. */
 export default function JudgementResults({ chart, ctx }: { chart: PrashnaChart; ctx: JudgementContext }) {
   const groups = groupedJudgementRows(chart, ctx);
 

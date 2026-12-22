@@ -131,7 +131,7 @@ export default function NewPredictionPage() {
   // displays or exports "the result" (Judgement Library, the working
   // breakdown, CSV/PDF export) must read from this snapshot, not the live
   // state, or it can silently show a result computed from different inputs
-  // than whatever the form currently displays (e.g. R42 rebuilds its own
+  // than whatever the form currently displays (e.g. a rule that rebuilds its own
   // chart from ctx.motherFigureIds -- if that's live state instead of this
   // snapshot, it can disagree with every other rule in the same report).
   const [calculatedInputs, setCalculatedInputs] = useState<CalculatedInputs | null>(null);
@@ -1080,10 +1080,10 @@ export default function NewPredictionPage() {
                 onClick={() => setJudgementOpen((v) => !v)}
                 className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100 transition hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20 print:hidden"
               >
-                {judgementOpen ? "Hide the extra checks" : "Show 42 extra checks"}
+                {judgementOpen ? "Hide the extra checks" : "Show 41 extra checks"}
               </button>
               <p className="mt-1 text-xs text-black/45 dark:text-white/45 print:hidden">
-                42 ready-made checks for common situations (loans, property, marriage, theft and more), worked out from your same four figures.
+                41 ready-made checks for common situations (loans, property, marriage, theft and more), worked out from your same four figures.
               </p>
               {judgementOpen && (
                 <div className="mt-3">

@@ -1,5 +1,5 @@
 // Judgement rule library: Ramal-jyotish.pdf, "फलादेश" (items 1-15 preamble
-// rules) and "प्रगत रमल" (items 1-42, page-numbered separately in the
+// rules) and "प्रगत रमल" (items 1-41 now; item 42 removed 2026-12-22, page-numbered separately in the
 // source as its own 1-42 sequence -- this file uses that "प्रगत रमल"
 // numbering throughout, cited as itemNo).
 //
@@ -30,7 +30,6 @@ import {
   TROUBLESOME_YEARS_TABLE,
 } from "@/lib/data/judgement-reference";
 import { addFigure, patternsEqual } from "@/lib/engines/figure";
-import { buildPrashnaKundali } from "@/lib/engines/kundali";
 import type { Figure, FigureNature, FigurePattern, PrashnaChart } from "@/lib/types";
 
 // ---------------------------------------------------------------------------
@@ -144,59 +143,6 @@ export function traceConcernOrigin(chart: PrashnaChart): ConcernTrace | null {
     current = next;
   }
   return { originPlace: current, originFigure: sthirFigureFor(chart[current]), path };
-}
-
-// ---------------------------------------------------------------------------
-// Item 42: आनेवाला साल -- iteratively rebuild the chart from its own Places
-// 13/10/11/14 (fed back in as new Mother Figures 1/2/3/4) until Place 1 =
-// Place 13, Place 2 = Place 10, Place 3 = Place 11 and Place 4 = Place 14
-// simultaneously ("Sabit Kundali"). Quality of the coming year depends on
-// which iteration achieves this.
-// ---------------------------------------------------------------------------
-
-function isSabitStable(chart: PrashnaChart): boolean {
-  return (
-    patternsEqual(chart[1], chart[13]) &&
-    patternsEqual(chart[2], chart[10]) &&
-    patternsEqual(chart[3], chart[11]) &&
-    patternsEqual(chart[4], chart[14])
-  );
-}
-
-export interface SabitKundaliResult {
-  iterations: number;
-  stabilized: boolean;
-  quality: string;
-  charts: PrashnaChart[];
-}
-
-export function forecastUpcomingYear(
-  motherFigureIds: [number, number, number, number],
-  maxIterations = 8
-): SabitKundaliResult {
-  let ids = motherFigureIds;
-  const charts: PrashnaChart[] = [];
-  for (let i = 1; i <= maxIterations; i++) {
-    const { chart } = buildPrashnaKundali(ids);
-    charts.push(chart);
-    if (isSabitStable(chart)) {
-      const quality =
-        i <= 2
-          ? "Excellent"
-          : i === 3
-            ? "Good"
-            : i === 4
-              ? "Auspicious"
-              : i === 5
-                ? "Medium"
-                : "Very Difficult";
-      return { iterations: i, stabilized: true, quality, charts };
-    }
-    const nextFigures = [chart[13], chart[10], chart[11], chart[14]].map(sthirFigureFor);
-    if (nextFigures.some((f) => f === null)) break; // structurally unreachable -- every pattern matches a figure
-    ids = nextFigures.map((f) => f!.id) as [number, number, number, number];
-  }
-  return { iterations: maxIterations, stabilized: false, quality: "did not stabilize within iteration cap", charts };
 }
 
 // ---------------------------------------------------------------------------
@@ -930,26 +876,6 @@ export const JUDGEMENT_RULES: JudgementRule[] = [
     compute: (chart) => {
       const result = merge(chart, 1, 11);
       return { answer: isShubh(result) ? "Beneficial" : "Loss-prone", detail: `Merge of House 1 + House 11, auspiciousness ${sthirFigureFor(result)?.auspiciousness ?? "?"}.` };
-    },
-  },
-  {
-    id: "R42",
-    itemNo: 42,
-    questionHi: "आनेवाला साल कैसा रहेगा?",
-    questionEn: "How will the coming year go?",
-    category: "fortune",
-    sourceStatus: "SOURCE_DIRECT",
-    sourceNote:
-      "Iteration/quality semantics confirmed against the source's own worked example (Ramal-jyotish.pdf p.18), now anchored to its actual Kundali #1 draw (2026-08-26, see judgement.test.ts): the diagram-confirmed Mother Figures (Lahyan, Humra, Nusrat-ul-Kharij, Bayaz) reproduce places 1-6 exactly, and running them through this engine's own construction independently lands on iteration 4, quality Auspicious -- matching the source's stated conclusion. Places 7-16 of the hand-drawn diagram could not be independently reconciled (all 8 addFigure relationships failed when checked purely against the owner's own transcription, ruling out isolated typos -- a scan-legibility issue, not an algorithm bug, since kundali.ts is separately oracle-verified across all 1,572,864 cases) -- this is not a cell-by-cell diagram match, but reproducing the final answer from the diagram-confirmed starting figures is a stronger, more direct check than the prose-only citation this replaced.",
-    compute: (_chart, ctx) => {
-      if (!ctx.motherFigureIds) {
-        return { answer: "Needs the original four Mother Figures", detail: "This rule rebuilds the chart iteratively and needs the draw, not just the resulting chart." };
-      }
-      const result = forecastUpcomingYear(ctx.motherFigureIds);
-      return {
-        answer: result.stabilized ? result.quality : "Did not stabilize",
-        detail: `Stabilized ${result.stabilized ? `at iteration ${result.iterations}` : `within ${result.iterations} iterations (cap reached)`}.`,
-      };
     },
   },
 ];

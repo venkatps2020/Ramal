@@ -539,7 +539,7 @@ const DOCUMENTS: Array<[string, string]> = [
   ["Ramal_Jyotish_Sangraha_Pages_1_to_263_English-Final.xlsx", "The 128 Prastars and their 31 answers (24 translation corrections checked on the Hindi pages)."],
   ["Ramal Jyotis Sangraha.pdf", "The Hindi scan used to check the Prastar translations."],
   ["Ramal Calculation.xlsx", "The original calculation workbook: chart construction, timings and the regression oracle."],
-  ["Ramal-jyotish.pdf", "The Judgement Library (42 rules) where the notes do not give the rule."],
+  ["Ramal-jyotish.pdf", "The Judgement Library (41 rules) where the notes do not give the rule."],
   ["Answers to the Vowel Letters - Trifala Ramal.xlsx / .pdf", "The 16-question Ramal Shodashi chart and its vowel answer tables."],
 ];
 export function SourcesTab() {
