@@ -16,6 +16,12 @@ const ok = (n, c, d = "") => { res.push(c); console.log(`${c ? "PASS" : "FAIL"} 
 ok("app window opens", true, win.url());
 await win.getByRole("link", { name: "Ask a Question" }).first().click();
 await win.waitForTimeout(800);
+const skip = win.getByRole("button", { name: "Skip" }); // first-launch welcome tour
+if (await skip.count()) await skip.first().click();
+// The installed app keeps the user's Guided-mode choice; show all steps for the check and put the choice back afterwards.
+const guidedToggle = win.getByRole("button", { name: /^Guided mode: on/ });
+const wasGuided = (await guidedToggle.count()) > 0;
+if (wasGuided) await guidedToggle.click();
 ok("casting method step present", (await lower()).includes("1. casting method"));
 await win.getByRole("button", { name: "Dice marks" }).click();
 ok("dice grid present", (await lower()).includes("one throw gives all four shakals"));
@@ -52,6 +58,7 @@ await win.locator('a[href^="/houses/5"]').first().click();
 await win.waitForTimeout(700);
 ok("house 5 page with its classical rules", (await win.locator('[data-testid^="rule-5."]').count()) === 16);
 if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/ramal-e2e-app.png` });
+if (wasGuided) { await win.goto(new URL("/new-prediction/", win.url()).href); await win.getByRole("button", { name: /^Guided mode: one step/ }).click(); }
 await app.close();
 console.log(`${res.filter(Boolean).length}/${res.length} passed; ${errors.length} errors`);
 errors.forEach((e) => console.log("  " + e));
