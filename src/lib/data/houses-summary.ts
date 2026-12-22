@@ -10,6 +10,7 @@ export interface HouseSummary {
   significations: string[];
   student: string[];
   classical: string[];
+  quick: string[]; // Quick Lookup matrix: key consultation questions (topics)
 }
 export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
  "1": {
@@ -51,7 +52,23 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "How many years is my total lifespan (longevity)?",
    "Will my desired work be fulfilled? (Also cross-checked from the Eleventh House.)"
   ]
- },
+ ,
+  "quick": [
+    "Life condition",
+    "State of mind",
+    "Success",
+    "Personal luck",
+    "Health",
+    "Present difficulties",
+    "Public perception",
+    "New venture",
+    "Confidence",
+    "Life path",
+    "Longevity",
+    "Lucky planet/day",
+    "Difficult years",
+    "Old age"
+ ]},
  "2": {
   "house": 2,
   "heading": "Dhan Sthan (Qabzat-ul-Dakhil)",
@@ -93,7 +110,23 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "If a family currently living together separates, what will be the consequence?",
    "If you possess abundant money, in what manner will it be spent during your life?"
   ]
- },
+ ,
+  "quick": [
+    "Daily monetary gain (share market)",
+    "Money recovery",
+    "Financial condition",
+    "Savings",
+    "Investment profit",
+    "Inheritance",
+    "Debt status",
+    "Major purchase",
+    "Family financial support",
+    "Communication success",
+    "Lawyer quality",
+    "Accepting a legal brief",
+    "Joint family division",
+    "How money will be spent"
+ ]},
  "3": {
   "house": 3,
   "heading": "Sahaj / Parakram Sthan (Qabzat-ul-Kharij)",
@@ -128,7 +161,15 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Will expanding business or opening a branch in a nearby city be profitable?",
    "Is becoming a writer in my destiny?"
   ]
- },
+ ,
+  "quick": [
+    "Affection with siblings",
+    "Neighbor's nature",
+    "Opening a branch/business in a nearby city",
+    "Becoming a writer",
+    "Reply to email/letter",
+    "Truth of rumors"
+ ]},
  "4": {
   "house": 4,
   "heading": "Pitru / Property Sthan (Jamaat)",
@@ -167,7 +208,17 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Is the house in which we currently reside good, or should we change residences?",
    "Should I sell my property, and will there be profit?"
   ]
- },
+ ,
+  "quick": [
+    "Father's happiness",
+    "Owning property",
+    "Profit in buying property",
+    "Water in land/well",
+    "Missing person alive/dead & direction",
+    "Changing current residence",
+    "Selling property",
+    "Underground treasure"
+ ]},
  "5": {
   "house": 5,
   "heading": "Pancham Sthan / Santan & Vidya (Farah)",
@@ -207,7 +258,20 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Which deities should I worship?",
    "Is there sudden monetary gain, and how much money can be won from shares, betting, races, or lottery?"
   ]
- },
+ ,
+  "quick": [
+    "Having children",
+    "Count/gender of children",
+    "Choosing study field",
+    "Exam success",
+    "Occult science benefit",
+    "Truth of news",
+    "Reply to sent email/application",
+    "Old lover's feelings",
+    "Love marriage",
+    "Deity worship",
+    "Lottery/share gains"
+ ]},
  "6": {
   "house": 6,
   "heading": "Ripu / Rog Sthan (Uqla)",
@@ -243,7 +307,16 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Has a conspiracy been hatched against me, and will it be exposed?",
    "If revenge is sought against someone, what will happen (victory or defeat)?"
   ]
- },
+ ,
+  "quick": [
+    "Relief from disease",
+    "Getting/repaying a loan",
+    "Whether to lend money",
+    "Court proceedings",
+    "Finding a good servant/maid",
+    "Exposing a conspiracy",
+    "Outcome of revenge"
+ ]},
  "7": {
   "house": 7,
   "heading": "Partner / Kalatra Sthan (Ankis)",
@@ -278,7 +351,18 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "What is the result of the competition, election, or cricket match?",
    "Does that person still hate me today?"
   ]
- },
+ ,
+  "quick": [
+    "Marriage timing",
+    "Marriage with desired person or foreigner",
+    "Second marriage success",
+    "Marital discord/divorce",
+    "Theft (thief's gender, insider/outsider, recovery)",
+    "Trustworthiness",
+    "Meeting someone",
+    "Competition/election/cricket winner",
+    "Lingering hatred"
+ ]},
  "8": {
   "house": 8,
   "heading": "Mrityu / Ayu Sthan (Humra)",
@@ -311,7 +395,15 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Will I be able to overcome and emerge from crises?",
    "Will ancestral property be received?"
   ]
- },
+ ,
+  "quick": [
+    "Facing and overcoming crises",
+    "Receiving ancestral property",
+    "Spouse's hidden money",
+    "Consequences of bribes",
+    "Success in occult sciences",
+    "Receiving love"
+ ]},
  "9": {
   "house": 9,
   "heading": "Bhagya / Dharma Sthan (Bayaz)",
@@ -349,7 +441,19 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "How is our luck running these days, and which is an auspicious day for important work?",
    "How will today go (checked daily via House 9), and how will the New Year go?"
   ]
- },
+ ,
+  "quick": [
+    "Luck today/this year",
+    "Long journeys within the country",
+    "Pilgrimage (Tirtha Yatra)",
+    "Name/fame",
+    "Higher education",
+    "Writing a book",
+    "Dream meaning",
+    "Ishta Devata",
+    "Missing person alive",
+    "Auspicious day for important work"
+ ]},
  "10": {
   "house": 10,
   "heading": "Karma / Rajya / Matru Sthan (Nusrat-ul-Kharij)",
@@ -387,7 +491,19 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Someone is giving me advice—should I follow it or not?",
    "How will old age pass?"
   ]
- },
+ ,
+  "quick": [
+    "Getting a job & job type",
+    "Prestige/honor",
+    "Government approval",
+    "Work success",
+    "Starting independent business",
+    "Choosing a business",
+    "Transfer",
+    "Entering politics",
+    "Following advice",
+    "Old age"
+ ]},
  "11": {
   "house": 11,
   "heading": "Labha / Ichha Purti Sthan (Nusrat-ul-Dakhil)",
@@ -417,7 +533,15 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Which color is lucky for me?",
    "I am in need of help—will anyone come forward to help me?"
   ]
- },
+ ,
+  "quick": [
+    "Fulfillment of mind's desire",
+    "Progress",
+    "Lucky color",
+    "Receiving needed help",
+    "Genuine friends",
+    "Verifying someone's claimed income"
+ ]},
  "12": {
   "house": 12,
   "heading": "Vyaya / Moksha / Bandhan Sthan (Uqbat-ul-Kharij)",
@@ -452,7 +576,15 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Will there be progress in spirituality?",
    "Will illness trouble me during a long journey?"
   ]
- }
+ ,
+  "quick": [
+    "Prisoner's release",
+    "Foreign travel/settlement",
+    "Freedom from debt and addictions",
+    "Spiritual progress",
+    "Illness during long journey",
+    "Spirit affliction"
+ ]}
 };
 
 /** Houses 13-16 (Houses Summary, "Supporting Witness Houses"). */

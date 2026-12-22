@@ -11,6 +11,7 @@ describe("Houses Summary data", () => {
       expect(FIGURES.find((f) => f.id === h)).toBeDefined();
       expect(s.significations.length).toBeGreaterThan(5);
       expect(s.student.length + s.classical.length).toBeGreaterThan(8);
+      expect(s.quick.length, `house ${h} quick`).toBeGreaterThan(4);
     }
   });
 

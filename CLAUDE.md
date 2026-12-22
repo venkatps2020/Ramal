@@ -1436,7 +1436,7 @@ origin collision entirely rather than requiring a manual service-worker
 unregister every time it recurs.
 
 ### 2026-12-21 update from Houses Summary.docx and Ramal Notes Revision.docx
-- `data/houses-summary.ts` (Houses Summary: classical title, fixed shakal, body part, significations, question banks) shows at the top of `HouseDetailPanel`.
+- `data/houses-summary.ts` (Houses Summary: classical title, fixed shakal, body part, significations, question banks + `quick` = Quick Lookup matrix key questions) shows at the top of `HouseDetailPanel`.
 - Authority for conflicts: the Final Ramal book (pp. 318-326) wins over the Revision. Followed from the Revision only where the book is silent: rules 1.1 (Jamaat, Ijjatama moderate), 2.1, 2.7, 3.4, 4.5 and the House 7 old-age Takrar line. The Revision's differing lists for 1.1 (Utpatul Dakhil happy), 2.6, 4.2, 4.3, 4.4, 4.7 and 4.9 are NOT followed; each rule's `check` text records this.
 - Already matching, unchanged: annual Takrar rule and grading, 16-figure table, lucky planet/day, bindu mod 4, difficult years, other Q1-Q4 rules.
 - Houses Summary check (book pp. 310-313 + notes): `houses-summary.ts` follows the book where it disagreed (House 9 is long journeys *within the country*, foreign travel is House 12; House 10 is a *son's* illness). Two items found in neither source are kept but unverified: House 3 "early/basic primary education", House 6 "digital fraud".

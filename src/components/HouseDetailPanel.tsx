@@ -168,7 +168,7 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
             <h5 className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">Domain significations</h5>
             <ItemList items={summary.significations} tone="direct" />
           </div>
-          {([["Student consultation questions", summary.student], ["Classical and reference prashna questions", summary.classical]] as const).map(([label, items]) => (
+          {([["Student consultation questions", summary.student], ["Classical and reference prashna questions", summary.classical], ["Quick lookup: key consultation questions", summary.quick]] as const).map(([label, items]) => (
             <details key={label}>
               <summary className="cursor-pointer text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                 {label} ({items.length})
