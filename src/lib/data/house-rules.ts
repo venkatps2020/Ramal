@@ -296,7 +296,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "9.8", house: 9, no: 8, question: "How will today go?", formula: [9, 1], book: [341],
-    parts: [{ table: tableOf(DAILY), otherwise: "Neither the notes nor the book gives a line for Farha." }],
+    parts: [{ table: tableOf(DAILY), otherwise: "No line for Jamaat: the children line printed under it is read as Farha's (owner ruling 2026-12-22)." }],
     check: `${SAME} Both lists skip Farha.`,
   },
   {

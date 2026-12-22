@@ -19,7 +19,7 @@ import { patternToFigureId } from "@/lib/engines/casting";
 import { calculateQuestion } from "@/lib/engines/prediction";
 import { prastarForChart } from "@/lib/engines/prastar";
 import { banReasons, banSentence } from "@/lib/engines/ban";
-import { DAILY as DAILY_TODAY, DAILY_FARHA_GAP, DEITY, LUCKY_COLOUR, YEAR_SOURCE, yearReading } from "@/lib/data/book-lookups";
+import { DAILY as DAILY_TODAY, DAILY_JAMAAT_GAP, DEITY, LUCKY_COLOUR, YEAR_SOURCE, yearReading } from "@/lib/data/book-lookups";
 import type { NotesQuestion } from "@/lib/types/notes";
 import type { AgamNirgam, FigurePattern, PrashnaChart } from "@/lib/types";
 
@@ -490,11 +490,11 @@ export function dayAndYearForecast(chart: PrashnaChart): ProcedureResult {
     headline: `Today (cast in the morning): ${day ? day.text : "no reading in the sources for this figure."} New Year (cast on 1 January): ${year.text}`,
     lines: [
       `H9 + H1 = ${labelOf(result)} (${ausp(result)}).`,
-      `Today: ${day ? day.source : DAILY_FARHA_GAP}.`,
+      `Today: ${day ? day.source : DAILY_JAMAAT_GAP}.`,
       `New Year: ${YEAR_SOURCE}. Very good: Lahyan, Kabjatul Dakhil, Farha, Bayaz, Nusratul Kharij, Nusratul Dakhil, Utpatul Dakhil, Tarikh. Average: Jamaat, Ijjatma. Any other figure: not as you wish.`,
     ],
     coverage: "FULL",
-    coverageNote: day ? undefined : DAILY_FARHA_GAP,
+    coverageNote: day ? undefined : DAILY_JAMAAT_GAP,
   };
 }
 

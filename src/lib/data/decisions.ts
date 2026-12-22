@@ -23,7 +23,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Source gaps (re-checked in book and notes 2026-12-22)",
-    "4 child count for Rahu / Ketu and 5 today's line for Farha: gaps in both sources; 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified"
+    "4 child count for Rahu / Ketu: gap in both sources; 5 decided (Jamaat's children line is read as Farha's); 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified"
    ],
    [
     "Derived rules to confirm (3)",
@@ -107,8 +107,8 @@ export const DECISIONS: DecisionSection[] = [
    [
     "5",
     "Today's forecast (H9.9)",
-    "Re-checked 2026-12-22 against book p. 341 and notes 5.3.6 Q8: both list the same 15 figures and omit Farha (#5). Both put \"happiness from children\" on Jamaat, which may belong to Farha (the children figure), but neither says so. Confirmed gap in both.",
-    "Farha: \"no reading in the sources\"; the Jamaat line stays on Jamaat as printed."
+    "DECIDED 2026-12-22 (owner): both sources (notes 5.3.6 Q8, book p. 341) print \"happiness from children\" under Jamaat and have no Farha line; the line is read as Farha's. Jamaat (#4) now has no line of its own.",
+    "Farha: \"Happiness from children; chances of fun and entertainment.\" Jamaat: \"no reading in the sources\" (with a note explaining the ruling)."
    ],
    [
     "6",
