@@ -92,7 +92,7 @@ export default function HousePageView({ house }: { house: number }) {
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-200">House</span>
             <span className="font-display text-4xl font-semibold leading-none">{house}</span>
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-0">
             <p className="text-sm font-semibold text-amber-200" data-testid="house-plain-topic">
               {HOUSE_INTERPRETATIONS.find((h) => h.id === house)?.primaryTheme ?? WITNESS_TOPIC[house]}
             </p>
@@ -110,13 +110,13 @@ export default function HousePageView({ house }: { house: number }) {
               <span className="rounded-full bg-white/15 px-3 py-1">Source: notes {page.section}</span>
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-3 text-indigo-700 shadow-lg">
+          <div className="ml-auto rounded-2xl bg-white p-3 text-indigo-700 shadow-lg sm:ml-0">
             <FigureGlyph pattern={sthir.pattern} />
           </div>
         </div>
       </section>
 
-      <div className="flex flex-wrap gap-2 rounded-2xl bg-white/70 p-1.5 shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
+      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white/70 p-1.5 sm:flex sm:flex-wrap shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
         {tabs.map(([t, label]) => (
           <button
             key={t}
