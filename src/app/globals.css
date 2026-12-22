@@ -87,6 +87,16 @@ button[aria-pressed="true"] {
   @page {
     margin: 1.5cm;
   }
+  /* Paper is narrower than the screen: smaller text, and nothing may be wider than the page or scroll. */
+  html {
+    font-size: 87.5%;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+  [class*="min-w-["] {
+    min-width: 0 !important;
+  }
   body {
     background-image: none !important;
     background: #fff !important;
