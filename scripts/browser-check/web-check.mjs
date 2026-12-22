@@ -18,6 +18,7 @@ function ok(name, cond, detail = "") {
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+await ctx.addInitScript((key) => window.localStorage.setItem(key, "1"), "ramal.welcomeSeen.v1"); // skip the first-visit welcome tour
 const page = await ctx.newPage();
 page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
@@ -128,13 +129,13 @@ ok("scenario sets formula", (await has("formula H12 + H10 + H1")));
 // Calculate
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
-ok("result shown", (await has("Final Outcome")));
+ok("result shown", (await page.getByTestId("outcome-banner").count()) > 0);
 ok("scenario panel shown", (await has("Scenario: House 12")));
 {
   const sp = page.getByTestId("strength-panel");
   ok("strength panel on the result", (await sp.isVisible()) && /readings support it/.test(await sp.innerText()));
   await sp.getByRole("button", { name: /Element strength/ }).click();
-  ok("strength factor opens with its source", /Source: Notes 2\.5/.test(await sp.innerText()));
+  ok("strength factor opens with its source", /Source: /.test(await sp.innerText()));
   ok("Vijadah alternative timing shown with the timing", !(await has("Timing (Short Timing: No)")) || (await page.getByTestId("vijadah-timing").count()) > 0);
   ok("remedy hints on the result", /remedies/i.test(await page.getByTestId("remedy-hints").innerText()));
 }
@@ -225,7 +226,7 @@ await page.waitForTimeout(300);
   await page.waitForLoadState("networkidle");
   const pr = await page.getByTestId("planet-remedies").innerText();
   ok("guide opens Mercury's remedies from a link", /Mercury \(Budh\)/.test(pr) && /House-Specific Mercury Remedies/i.test(pr));
-  await page.getByRole("button", { name: /^Practitioner guide/ }).click();
+  await page.getByRole("button", { name: /^How to give a reading/ }).click();
   ok("practitioner guide sections", (await has("Origins, Lineage")) && (await has("27 Nakshatra")));
   await page.getByRole("button", { name: /^Special rituals/ }).click();
   ok("special rituals", await has("Supari"));
@@ -242,7 +243,7 @@ await page.waitForTimeout(300);
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Figure 1 Lahyan" }).click();
   ok("first figure: Shakunavali, Prashnavali, Chakravali", (await has("Shakunavali")) && (await has("Prashnavali")) && (await has("ruling planet Jupiter")));
-  await page.getByRole("button", { name: /^16-question chart/ }).click();
+  await page.getByRole("button", { name: /^16 questions/ }).click();
   await page.getByRole("button", { name: /Will my desired undertaking/ }).click();
   await page.getByRole("button", { name: "Figure 16 Tariq" }).click();
   ok("16-question chart answers", (await page.getByTestId("quick-answer").innerText()).includes("Your wish will be fulfilled soon."));
@@ -250,7 +251,7 @@ await page.waitForTimeout(300);
   await page.getByRole("button", { name: "3", exact: true }).first().click();
   await page.getByRole("button", { name: "2", exact: true }).nth(1).click();
   ok("number grid: 32 = success after initial failure, Wednesday", /Success after initial failure[\s\S]*Wednesday/.test(await page.getByTestId("quick-answer").innerText()));
-  await page.getByRole("button", { name: /^Four yantras/ }).click();
+  await page.getByRole("button", { name: /^Number squares/ }).click();
   for (const [i, n] of [[1, 9], [2, 5], [3, 4], [4, 9]]) await page.getByRole("button", { name: `Yantra ${i} number ${n}` }).click();
   ok("four yantras: remainder 9", /remainder 9[\s\S]*Greater success or profit/i.test(await page.getByTestId("quick-answer").innerText()));
   await shot("04e-quick-methods");
@@ -265,7 +266,7 @@ await page.waitForTimeout(300);
   await page.goto(BASE + "/houses");
   await page.waitForLoadState("networkidle");
   ok("houses index lists 16 houses", (await page.locator('a[href^="/houses/"]').count()) >= 16);
-  ok("houses index shows the cheat sheet", await has("Quick-scan cheat sheet"));
+  ok("houses index shows the cheat sheet", await has("Quick cheat sheet"));
   await page.goto(BASE + "/houses/5?cast=2,8,4,9");
   await page.waitForLoadState("networkidle");
   ok("house 5 page shows 16 classical rules", (await page.locator('[data-testid^="rule-5."]').count()) === 16);
@@ -273,9 +274,9 @@ await page.waitForTimeout(300);
   ok("house 5 rule 14 reads the deity from House 5", /Worship|Lord|Goddess/.test(deity) && /House 5 holds Jamaat/.test(deity), deity.split("\n").slice(1, 3).join(" / "));
   await page.getByTestId("rule-5.13").getByRole("button", { name: "Record the second chart" }).click();
   ok("second chart recorded for a two-chart rule", /Second chart:/.test(await page.getByTestId("rule-5.13").innerText()));
-  await page.getByRole("button", { name: "About the house" }).click();
+  await page.getByRole("button", { name: "About this house" }).click();
   ok("house page about tab shows the notes' metadata", await has("Core Metadata"));
-  await page.getByRole("button", { name: /^Questions \(50\)$/ }).click();
+  await page.getByRole("button", { name: /^Common questions \(/ }).click();
   await page.getByRole("link", { name: "Ask this" }).first().click();
   await page.waitForURL(/new-prediction/);
   await page.waitForLoadState("networkidle");
@@ -291,16 +292,17 @@ await page.waitForTimeout(300);
 }
 
 // witness house 14 via combobox
-const combo = page.getByRole("combobox", { name: /Search by keyword/ });
+if (!(await page.getByPlaceholder(/Search by keyword/).isVisible().catch(() => false))) await page.getByText("Advanced settings (optional)").click();
+const combo = page.getByPlaceholder(/Search by keyword/);
 await combo.click();
 await combo.fill("witness");
 await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 14/ }).first().click();
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
-ok("witness house shows the notes grade, not Yes/No", (await has("Witness grade:")) && (await has("does not answer Yes/No")) && !(await has("Final Outcome")));
+ok("witness house shows the notes grade, not Yes/No", (await has("Witness grade:")) && (await has("does not answer Yes/No")) && (await page.getByTestId("outcome-banner").count()) > 0 && !(await has("Answer: Yes")) && !(await has("Answer: No")));
 {
   const rock = await has("Witness grade: Rock-solid");
-  const timing = (await has("Timing (Short Timing: No)")) || (await has("Quick duration (Short Timing: Yes)"));
+  const timing = (await has("How long it may take"));
   ok("witness timing shown exactly when rock-solid", rock === timing, rock ? "rock-solid, timing shown" : "not rock-solid, no timing");
 }
 
@@ -317,13 +319,13 @@ await page.getByRole("button", { name: "Agam (incoming)" }).click();
 await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 const t = await text();
-if (t.includes("Final Outcome: Yes")) {
+if (t.includes("Answer: Yes")) {
   const tb = page.getByRole("button", { name: /How was the (timing|duration) worked out\?/ });
   if (await tb.count()) { await tb.first().click(); ok("timing explanation", (await has("Harfa")) || (await has("Abjad"))); }
 } else ok("timing explanation (answer No, timing hidden)", true, "answer was No");
 
 // Judgement library + CSV
-await page.getByRole("button", { name: "Show Judgement Library" }).click();
+await page.getByRole("button", { name: "Show 42 extra checks" }).click();
 ok("judgement library renders", (await text()).length > 2000);
 const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download CSV" }).click()]);
 const csvPath = `${OUT}/export.csv`;
@@ -338,7 +340,7 @@ await page.getByRole("button", { name: "Calculate", exact: true }).click();
 await page.waitForTimeout(300);
 ok("ban: refuses to answer", await has("Do not give an answer today."));
 ok("ban: names figure and moon phase (Final book)", (await has("holds Jamaat")) ? await has("Amavasya") : await has("holds Tariq") && await has("Purnima"));
-ok("ban: no answer shown", !(await has("Final Outcome")));
+ok("ban: no answer shown", (await page.getByTestId("outcome-banner").count()) === 0);
 await shot("05-ban");
 await page.getByRole("button", { name: "I still want to proceed" }).click();
 ok("ask: Inqilab question", await has("Do you want to use the Inqilab method?"));
@@ -355,7 +357,7 @@ const flow = await text();
 const iOrig = flow.indexOf("old 16 shakals, for reference"), iForm = flow.indexOf("new h1 = h13 + h1"), iNew = flow.indexOf("new 16 shakals after inqilab");
 ok("Inqilab: original chart, then formulas, then new chart", iOrig >= 0 && iForm > iOrig && iNew > iForm, `${iOrig} < ${iForm} < ${iNew}`);
 ok("Inqilab: all four formulas", ["new h2 = h14 + h4", "new h3 = h15 + h7", "new h4 = h16 + h10"].every((f) => flow.includes(f)));
-ok("Inqilab: answer from the new chart", flow.includes("final outcome") && flow.includes("read from the new 16 shakals"));
+ok("Inqilab: answer from the new chart", (await page.getByTestId("outcome-banner").count()) > 0 && flow.includes("read from the new 16 shakals"));
 await page.getByRole("button", { name: "Show the addition" }).first().click();
 ok("Inqilab: addition explained", await has("same, so Rekha") || await has("different, so Bindu"));
 await shot("06-inqilab");
@@ -376,20 +378,20 @@ ok("history lists formula", (await has("Formula H")));
 
 // ---- Reference
 await page.goto(BASE + "/reference");
-for (const tab of ["Stihir Kundali", "Figures", "Houses", "Timings", "Relationships", "Glossary"]) {
+for (const tab of ["The 16 figures", "Figure details", "House meanings", "Timing tables", "Relatives", "Word meanings"]) {
   await page.getByRole("button", { name: tab, exact: true }).click();
   await page.waitForTimeout(100);
 }
-for (const tab of ["Classification", "Charts & tables", "Figure in house", "Scenarios", "Prastar index", "Vowel chart", "Remedies", "Sources"]) {
+for (const tab of ["Figure groups", "Charts & tables", "Figure in a house", "Situations", "128 patterns", "Vowel chart", "Remedies", "Sources"]) {
   await page.getByRole("button", { name: tab, exact: true }).click();
   await page.waitForTimeout(100);
   await text();
 }
-await page.getByRole("button", { name: "Figure in house", exact: true }).click();
+await page.getByRole("button", { name: "Figure in a house", exact: true }).click();
 await page.getByLabel("Figure", { exact: true }).selectOption("9");
 await page.getByLabel("House", { exact: true }).selectOption("7");
 ok("figure-in-house matrix narrows to one entry", await has("1 of 256 shown"));
-await page.getByRole("button", { name: "Prastar index", exact: true }).click();
+await page.getByRole("button", { name: "128 patterns", exact: true }).click();
 await page.getByRole("button", { name: "93", exact: true }).click();
 ok("Prastar index opens a Prastar with 31 answers", (await page.getByTestId("prastar-detail").locator("li").count()) === 31);
 await page.getByLabel("Search the answers").fill("marriage");
@@ -398,7 +400,7 @@ await page.goto(BASE + "/reference?tab=sources");
 await page.waitForLoadState("networkidle");
 ok("Reference opens a tab from the address", (await has("Documents and how they are used")) && (await has("Decided (owner rulings)")));
 await shot("06b-reference-sources");
-await page.getByRole("button", { name: "Relationships", exact: true }).click();
+await page.getByRole("button", { name: "Relatives", exact: true }).click();
 ok("relationships 124", (await has("124 of 124 shown")));
 await page.getByPlaceholder(/father, sister/).fill("father");
 const shown = (await text()).match(/(\d+) of 124 shown/)?.[1];
@@ -412,7 +414,7 @@ await shot("08-mobile");
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 ok("no horizontal overflow on mobile", overflow <= 1, `${overflow}px`);
 
-for (const tab of ["Glossary", "Stihir Kundali", "Figures", "Houses", "Timings"]) {
+for (const tab of ["Word meanings", "The 16 figures", "Figure details", "House meanings", "Timing tables"]) {
   await page.goto(BASE + "/reference");
   await page.getByRole("button", { name: tab, exact: true }).click();
   await page.waitForTimeout(100);

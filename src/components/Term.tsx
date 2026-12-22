@@ -71,8 +71,8 @@ export default function Term({ name, children }: { name: string; children?: Reac
       <span
         role="tooltip"
         id={id}
-        className={`pointer-events-none absolute left-0 top-full z-40 mt-1 w-64 rounded-lg bg-slate-900 px-3 py-2 text-left text-xs font-normal normal-case leading-snug tracking-normal text-white shadow-xl transition print:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
+        className={`pointer-events-none absolute left-0 top-full z-40 mt-1 w-64 max-w-[calc(100vw-2rem)] rounded-lg bg-slate-900 px-3 py-2 text-left text-xs font-normal normal-case leading-snug tracking-normal text-white shadow-xl transition print:hidden ${
+          open ? "block" : "hidden"
         }`}
       >
         {meaning}
