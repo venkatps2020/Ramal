@@ -20,14 +20,19 @@ const skip = win.getByRole("button", { name: "Skip" }); // first-launch welcome 
 if (await skip.count()) await skip.first().click();
 // The installed app keeps the user's Guided-mode choice; show all steps for the check and put the choice back afterwards.
 const guidedToggle = win.getByRole("button", { name: /^Guided mode: on/ });
-const wasGuided = (await guidedToggle.count()) > 0;
-if (wasGuided) await guidedToggle.click();
+let wasGuided = false;
+const showAllSteps = async () => { // the stored choice loads after first paint, so check again whenever the question box is missing
+  await win.waitForTimeout(300);
+  if ((await guidedToggle.count()) > 0) { wasGuided = true; await guidedToggle.click(); await win.waitForTimeout(300); }
+};
+await showAllSteps();
 ok("casting method step present", (await lower()).includes("1. casting method"));
 await win.getByRole("button", { name: "Dice marks" }).click();
 ok("dice grid present", (await lower()).includes("one throw gives all four shakals"));
 await win.getByRole("button", { name: "16 cards" }).click();
 const sels = (i) => win.getByLabel(`Card ${i + 1}`, { exact: true });
 for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
+await showAllSteps();
 await win.getByPlaceholder(/job abroad/).fill("job abroad");
 await win.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
 await win.getByRole("button", { name: "Calculate", exact: true }).click();

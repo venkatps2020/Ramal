@@ -325,7 +325,7 @@ if (t.includes("Answer: Yes")) {
 } else ok("timing explanation (answer No, timing hidden)", true, "answer was No");
 
 // Judgement library + CSV
-await page.getByRole("button", { name: "Show 42 extra checks" }).click();
+await page.getByRole("button", { name: "Show 41 extra checks" }).click();
 ok("judgement library renders", (await text()).length > 2000);
 const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download CSV" }).click()]);
 const csvPath = `${OUT}/export.csv`;
