@@ -14,7 +14,7 @@ const res = [];
 const ok = (n, c, d = "") => { res.push(c); console.log(`${c ? "PASS" : "FAIL"}  ${n}${d ? "  -- " + d : ""}`); };
 
 ok("app window opens", true, win.url());
-await win.getByRole("link", { name: "New Prediction" }).first().click();
+await win.getByRole("link", { name: "Ask a Question" }).first().click();
 await win.waitForTimeout(800);
 ok("casting method step present", (await lower()).includes("1. casting method"));
 await win.getByRole("button", { name: "Dice marks" }).click();
@@ -39,8 +39,9 @@ await win.getByRole("button", { name: "I still want to proceed" }).click();
 await win.getByRole("button", { name: "Yes, use Inqilab" }).click();
 await win.waitForTimeout(400);
 const q = await lower();
+if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/inqilab-app.png`, fullPage: true });
 ok("Inqilab shows original, formulas, new chart, answer",
-  q.indexOf("original 16 shakals") >= 0 && q.indexOf("new h1 = h13 + h1") > q.indexOf("original 16 shakals") &&
+  q.indexOf("old 16 shakals, for reference") >= 0 && q.indexOf("new h1 = h13 + h1") > q.indexOf("old 16 shakals, for reference") &&
   q.indexOf("new 16 shakals after inqilab") > q.indexOf("new h4 = h16 + h10") && q.includes("final outcome"));
 await win.getByRole("link", { name: "Reference" }).first().click();
 await win.waitForTimeout(500);

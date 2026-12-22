@@ -351,7 +351,7 @@ await page.getByRole("button", { name: "I still want to proceed" }).click();
 await page.getByRole("button", { name: "Yes, use Inqilab" }).click();
 await page.waitForTimeout(300);
 const flow = await text();
-const iOrig = flow.indexOf("original 16 shakals"), iForm = flow.indexOf("new h1 = h13 + h1"), iNew = flow.indexOf("new 16 shakals after inqilab");
+const iOrig = flow.indexOf("old 16 shakals, for reference"), iForm = flow.indexOf("new h1 = h13 + h1"), iNew = flow.indexOf("new 16 shakals after inqilab");
 ok("Inqilab: original chart, then formulas, then new chart", iOrig >= 0 && iForm > iOrig && iNew > iForm, `${iOrig} < ${iForm} < ${iNew}`);
 ok("Inqilab: all four formulas", ["new h2 = h14 + h4", "new h3 = h15 + h7", "new h4 = h16 + h10"].every((f) => flow.includes(f)));
 ok("Inqilab: answer from the new chart", flow.includes("final outcome") && flow.includes("read from the new 16 shakals"));
