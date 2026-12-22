@@ -1,4 +1,5 @@
 "use client";
+import { QUESTION_COUNT } from "@/lib/data/all-questions";
 import { useMemo, useRef, useState } from "react";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
 import { HOUSE_THEME, INDEX, KIND_LABEL, LIFE_AREAS, search, searchArea, stem, type EntryKind, type IndexEntry, type SearchHit } from "@/lib/question-index";
@@ -88,7 +89,7 @@ function setupFromHistory(h: HistoryEntry): QuestionSetup | null {
 }
 
 /**
- * "What do you want to ask?": one search over the 800 questions, 102 scenarios, 31 classic topics, 124 relatives and
+ * "What do you want to ask?": one search over the standard questions, 102 scenarios, 31 classic topics, 124 relatives and
  * 16 houses, plus browsing by life area or by house, and the recently asked questions.
  */
 export default function QuestionPicker({ onPick, history = [], compact = false }: { onPick: (setup: QuestionSetup) => void; history?: HistoryEntry[]; compact?: boolean }) {
@@ -189,7 +190,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
           )}
         </div>
         <p className="mt-1 text-xs text-black/45 dark:text-white/45">
-          Searches the notes&apos; 800 questions, 102 scenarios, 31 classic topics and 124 relatives. Everyday words work too (wife, abroad, sick).
+          Searches {QUESTION_COUNT} standard questions, 102 scenarios, 31 classic topics and 124 relatives. Everyday words work too (wife, abroad, sick).
           Use the arrow keys and Enter to choose.
         </p>
       </div>

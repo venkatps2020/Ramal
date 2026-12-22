@@ -22,8 +22,8 @@ export const DECISIONS: DecisionSection[] = [
     "1 thief in House 9/10; 3 workbook cell P31 Q31; 13 rule 5.8 mixed-gender figures; 18 Sopan ladder"
    ],
    [
-    "Source gaps (4 + 2 unverified)",
-    "4 child count for Rahu / Ketu; 5 today's line for Farha; 6 deity for Utpatul Kharij; 14 figures a rule does not cover; 24 and 25 Houses Summary extras"
+    "Source gaps (re-checked in book and notes 2026-12-22)",
+    "4 child count for Rahu / Ketu and 5 today's line for Farha: gaps in both sources; 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified"
    ],
    [
     "Derived rules to confirm (3)",
@@ -101,20 +101,20 @@ export const DECISIONS: DecisionSection[] = [
    [
     "4",
     "Item 16, number of children",
-    "No count for the Rahu figure (Utpatul Kharij #12) or the Ketu figure (Kabjatul Kharij #3) in the notes or the Final book.",
+    "Re-checked 2026-12-22 against book p. 327 and notes Q11: both give counts for Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2 only. Neither has Rahu (Utpatul Kharij #12) or Ketu (Kabjatul Kharij #3). Confirmed gap in both.",
     "\"No count in the sources\"."
    ],
    [
     "5",
     "Today's forecast (H9.9)",
-    "Neither the notes (5.3.6 Q8) nor Final book p. 341 has a day line for Farha (#5). The Jamaat line (\"happiness from children\") may belong to Farha.",
+    "Re-checked 2026-12-22 against book p. 341 and notes 5.3.6 Q8: both list the same 15 figures and omit Farha (#5). Both put \"happiness from children\" on Jamaat, which may belong to Farha (the children figure), but neither says so. Confirmed gap in both.",
     "Farha: \"no reading in the sources\"; the Jamaat line stays on Jamaat as printed."
    ],
    [
     "6",
     "Deity (H9.4)",
-    "The notes skip Utpatul Kharij. The book's line in that position (p. 330) names Hanumanji but is labelled Utpatul Dakhil.",
-    "Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes)."
+    "Re-checked 2026-12-22 against book pp. 330-331 and notes Q14. Notes: no Utpatul Kharij line; Utpatul Dakhil = Devi (or Hanuman). Book: the list runs in figure order, and the first line printed \"Utpatul Dakhil\" (Hanuman) sits between Nusrat Dakhil (#11) and Naki (#13), i.e. in Utpatul Kharij's place (#12); the second \"Utpatul Dakhil\" (Devi) comes after Naki, in #14's place. Both sources agree with the app by position. Likely a printing slip in the book.",
+    "Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes + book). Treat as resolved unless you want it printed differently."
    ],
    [
     "14",
@@ -125,14 +125,14 @@ export const DECISIONS: DecisionSection[] = [
    [
     "24",
     "Houses Summary: House 3 \"early/basic primary education\"",
-    "Not in the Final book (pp. 310-313) or the notes; the notes put basic studies under House 5.",
-    "Shown as in the Houses Summary; unverified."
+    "Re-checked 2026-12-22: SUPPORTED. The Final book House 3 page lists \"Early Education, Schooling\" and notes table 3.2 lists \"Early schooling (Grades 1-7)\" under House 3. Basic studies / fundamentals are also under House 5 in both. (Earlier check looked only at book pp. 310-313.)",
+    "Shown as in the Houses Summary; now verified."
    ],
    [
     "25",
     "Houses Summary: House 6 \"digital fraud\"",
-    "Not in the Final book or the notes.",
-    "Shown as in the Houses Summary; unverified."
+    "Re-checked 2026-12-22: PARTLY SUPPORTED. Book House 6 page lists \"Black Magic, Sorcery, Deceit, Fraud (in terms of money)\" and notes 3.2 lists \"Deceit & financial fraud\". The word \"digital\" is the Summary's modern wording; the sources say money fraud.",
+    "Shown as in the Houses Summary; money fraud verified, \"digital\" is a modern gloss."
    ]
   ],
   "text": []
@@ -282,7 +282,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "38",
     "Element of each house (was 16)",
-    "Book p. 316 (houses by trikona: Fire 1, 5, 9, 13; Air 2, 6, 10, 14; Water 3, 7, 11, 15; Earth 4, 8, 12, 16) is used for grading. The notes' 2.6 / 2.11 scheme (element of the house's own figure) is shown as a second reading. 2026-12-21."
+    "Book p. 316 (houses by trikona: Fire 1, 5, 9, 13; Air 2, 6, 10, 14; Water 3, 7, 11, 15; Earth 4, 8, 12, 16) is used for grading. The notes' 2.6 / 2.11 scheme is no longer used or shown (owner, 2026-12-21: figures and elements cite only the book). 2026-12-21."
    ],
    [
     "39",
@@ -292,7 +292,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "40",
     "Element of Tariq (was 23)",
-    "Water, as the owner confirmed for the Sthir Kundali (book p. 315, the notes and the Revision). Supersedes the interim Air ruling from book p. 97. 2026-12-21."
+    "**Water** -- owner ruling 2026-12-21: Tariq is Water in the Sthir Kundali (book p. 315, notes, Revision). Supersedes the interim Air ruling based on book p. 97 and Ramal-jyotish p. 4."
    ],
    [
     "41",

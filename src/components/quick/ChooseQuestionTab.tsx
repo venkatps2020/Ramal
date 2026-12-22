@@ -1,4 +1,5 @@
 "use client";
+import { QUESTION_COUNT } from "@/lib/data/all-questions";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import Explain from "@/components/Explain";
@@ -18,7 +19,7 @@ const tone = (r: PredictionResult) =>
     ? r.witnessGrade === "ROCK_SOLID" ? "from-emerald-500 to-teal-600" : "from-amber-500 to-orange-500"
     : r.status === "YES" ? "from-emerald-500 to-teal-600" : "from-rose-500 to-pink-600";
 
-/** Choose the question (800 questions, 102 scenarios, 124 relationships, keyword search), cast, get a quick answer. */
+/** Choose the question (the standard questions, 102 scenarios, 124 relationships, keyword search), cast, get a quick answer. */
 export default function ChooseQuestionTab() {
   const [setup, setSetup] = useState<QuestionSetup | null>(null);
   const [ids, setIds] = useState<FourIds | null>(null);
@@ -39,7 +40,7 @@ export default function ChooseQuestionTab() {
     <section className="card space-y-4">
       <div>
         <p className="field-label">1. Choose the question</p>
-        <p className="mt-0.5 text-xs text-black/55 dark:text-white/55">Pick from 800 standard questions, 102 scenarios and 124 relationships, or search by keyword.</p>
+        <p className="mt-0.5 text-xs text-black/55 dark:text-white/55">Pick from {QUESTION_COUNT} standard questions, 102 scenarios and 124 relationships, or search by keyword.</p>
       </div>
       {setup && (
         <SelectedQuestion label={setup.label} questionKey={setup.questionKey} scenarioIndex={setup.scenarioIndex} house={setup.house} type={setup.type} formulaHouses={setup.formulaHouses} onClear={() => { setSetup(null); }} />

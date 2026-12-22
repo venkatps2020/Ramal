@@ -1,4 +1,5 @@
 "use client";
+import { QUESTION_COUNT } from "@/lib/data/all-questions";
 import { useEffect, useState } from "react";
 import Explain from "@/components/Explain";
 import FigurePicker from "@/components/FigurePicker";
@@ -16,7 +17,7 @@ const TABS: Array<[Tab, string, string]> = [
   ["shodashi", "16 questions", "Pick one of 16 common questions, draw a figure"],
   ["answers31", "31 classic questions", "Answers to 31 set questions for your four figures"],
   ["annual", "Year ahead", "How will the coming year go for you?"],
-  ["choose", "Find your question", "Search 800 questions, scenarios and relationships"],
+  ["choose", "Find your question", `Search ${QUESTION_COUNT} questions, scenarios and relationships`],
   ["grid", "Number grid", "Choose two numbers from 1 to 5"],
   ["yantra", "Number squares", "Choose one number in each of four squares"],
 ];

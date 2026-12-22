@@ -6,3 +6,5 @@ import { EXTRA_QUESTIONS } from "@/lib/data/extra-questions";
 import { DUPLICATE_OF } from "@/lib/data/duplicate-questions";
 import type { NotesQuestion } from "@/lib/types/notes";
 export const ALL_QUESTIONS: NotesQuestion[] = [...NOTES_QUESTIONS, ...EXTRA_QUESTIONS].filter((q) => !DUPLICATE_OF[`${q.house}.${q.no}`]);
+/** Number of standard questions the app offers (shown in search hints). */
+export const QUESTION_COUNT = ALL_QUESTIONS.length;
