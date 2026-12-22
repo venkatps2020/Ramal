@@ -50,7 +50,7 @@ export const TROUBLESOME_YEARS_TABLE: Record<number, number[]> = {
 
 /**
  * Item 16 (number of children), keyed by planetary lord (matches Figure.lord). Notes 5.2.7 Q2 = Final Ramal book
- * p. 327 (the book's "31" for the Moon is a misprint of "3।"). Neither source lists Rahu or Ketu.
+ * p. 327 (the book's "31" for the Moon is a misprint of "3।"). Neither source lists Rahu or Ketu: by owner ruling (2026-12-22) Rahu = 8 and Ketu = 9.
  */
 export const CHILDREN_COUNT_BY_LORD: Record<string, number> = {
   Sun: 2,
@@ -60,6 +60,8 @@ export const CHILDREN_COUNT_BY_LORD: Record<string, number> = {
   Saturn: 1,
   Jupiter: 3,
   Mars: 2,
+  Rahu: 8, // owner ruling 2026-12-22 (not in the notes or the book)
+  Ketu: 9, // owner ruling 2026-12-22 (not in the notes or the book)
 };
 /** Item 26 (thief insider or outsider), by the house that holds the result. Notes House 7 Q11 = Final book p. 336. */
 const THIEF_BY_HOUSE: Record<number, string> = {

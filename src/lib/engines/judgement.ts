@@ -539,7 +539,7 @@ export const JUDGEMENT_RULES: JudgementRule[] = [
     category: "children",
     sourceStatus: "SOURCE_DIRECT",
     sourceNote:
-      "Notes 5.2.7 Q2 and Final Ramal book p. 327 (same rule): (House 1 + House 7) + House 5, then the planet of the result: Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2. Use it only when children are promised (notes 5.2.7 Q1: an entering or fixed figure, or Lahyan, in House 5). Neither source gives a count for the Rahu figure (Utpatul Kharij) or the Ketu figure (Kabjatul Kharij). Replaces the Ramal-jyotish p. 15 trace-to-origin method and its owner-supplied Mars value (owner ruling 2026-12-18: the notes override).",
+      "Notes 5.2.7 Q2 and Final Ramal book p. 327 (same rule): (House 1 + House 7) + House 5, then the planet of the result: Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2 (Rahu 8 and Ketu 9 by owner ruling 2026-12-22). Use it only when children are promised (notes 5.2.7 Q1: an entering or fixed figure, or Lahyan, in House 5). Neither source gives a count for the Rahu figure (Utpatul Kharij) or the Ketu figure (Kabjatul Kharij). Replaces the Ramal-jyotish p. 15 trace-to-origin method and its owner-supplied Mars value (owner ruling 2026-12-18: the notes override).",
     compute: (chart) => {
       const result = addFigure(merge(chart, 1, 7), chart[5]);
       const fig = sthirFigureFor(result)!;
@@ -549,8 +549,8 @@ export const JUDGEMENT_RULES: JudgementRule[] = [
       const promise = `House 5 holds ${h5.sourceName} (${h5.nature.toLowerCase()}): children ${promised ? "are" : "are not"} promised (notes 5.2.7 Q1).`;
       const working = `(House 1 + House 7) + House 5 = ${fig.sourceName}, planet ${fig.lord}.`;
       if (!promised) return { answer: "No children indicated", detail: `${promise} The count is used only when children are promised. ${working}` };
-      if (count === undefined) return { answer: "No count in the sources", detail: `${promise} ${working} The notes and the Final book give no count for ${fig.lord}.` };
-      return { answer: `${count}`, detail: `${promise} ${working} ${fig.lord} = ${count}.` };
+      if (count === undefined) return { answer: "No count in the sources", detail: `${promise} ${working} No count is set for ${fig.lord}.` };
+      return { answer: `${count}`, detail: `${promise} ${working} ${fig.lord} = ${count}${fig.lord === "Rahu" || fig.lord === "Ketu" ? " (owner ruling 2026-12-22; the notes and the Final book give no count for Rahu or Ketu)" : ""}.` };
     },
   },
   {

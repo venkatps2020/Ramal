@@ -10,7 +10,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 |---|---|
 | Not yet built | Spreadsheet import inside the app (load a new workbook, keep versions, approve changes) |
 | Needs a ruling (4) | 1 thief in House 9/10; 3 workbook cell P31 Q31; 13 rule 5.8 mixed-gender figures; 18 Sopan ladder |
-| Source gaps (re-checked in book and notes 2026-12-22) | 4 child count for Rahu / Ketu: gap in both sources; 5 decided (Jamaat's children line is read as Farha's); 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified |
+| Source gaps (re-checked in book and notes 2026-12-22) | 4 decided (Rahu 8, Ketu 9); 5 decided (Jamaat's children line is read as Farha's); 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified |
 | Derived rules to confirm (3) | 8 comparing options; 9 DOB tie-break; 10 bracketing step |
 
 ## Not yet built
@@ -32,7 +32,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
-| 4 | Item 16, number of children | Re-checked 2026-12-22 against book p. 327 and notes Q11: both give counts for Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2 only. Neither has Rahu (Utpatul Kharij #12) or Ketu (Kabjatul Kharij #3). Confirmed gap in both. | "No count in the sources". |
+| 4 | Item 16, number of children | DECIDED 2026-12-22 (owner): the Rahu figure (Utpatul Kharij #12) = 8 children and the Ketu figure (Kabjatul Kharij #3) = 9. The notes (Q11) and book p. 327 give counts for the seven planets only. | Counts 8 and 9, with a note that they come from the owner, not the sources. |
 | 5 | Today's forecast (H9.9) | DECIDED 2026-12-22 (owner): both sources (notes 5.3.6 Q8, book p. 341) print "happiness from children" under Jamaat and have no Farha line; the line is read as Farha's. Jamaat (#4) now has no line of its own. | Farha: "Happiness from children; chances of fun and entertainment." Jamaat: "no reading in the sources" (with a note explaining the ruling). |
 | 6 | Deity (H9.4) | Re-checked 2026-12-22 against book pp. 330-331 and notes Q14. Notes: no Utpatul Kharij line; Utpatul Dakhil = Devi (or Hanuman). Book: the list runs in figure order, and the first line printed "Utpatul Dakhil" (Hanuman) sits between Nusrat Dakhil (#11) and Naki (#13), i.e. in Utpatul Kharij's place (#12); the second "Utpatul Dakhil" (Devi) comes after Naki, in #14's place. Both sources agree with the app by position. Likely a printing slip in the book. | Utpatul Kharij = Hanuman (book, by position); Utpatul Dakhil = Devi or Hanuman (notes + book). Treat as resolved unless you want it printed differently. |
 | 14 | Classical rules: figures not covered | Several rules name no reading for some figures (e.g. 1.1 Jamaat, Ijjatama, Tareekh; 1.3 a repeat in House 7; 7.1 Farha, Tareekh; 7.8 and 9.4 Naki; 10.1 job type for Jamaat, Utpatul Kharij, Naki). Both sources agree. | "The rule gives no reading" for that figure. |

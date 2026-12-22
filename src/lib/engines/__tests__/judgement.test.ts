@@ -107,7 +107,7 @@ describe("R27 thief appearance (abjad lookup)", () => {
 
 describe("R16 number of children (notes 5.2.7 Q2 = Final book p. 327)", () => {
   const rule = () => JUDGEMENT_RULES.find((r) => r.id === "R16")!;
-  const counts: Record<string, string> = { Sun: "2", Venus: "3", Mercury: "2", Moon: "3", Saturn: "1", Jupiter: "3", Mars: "2" };
+  const counts: Record<string, string> = { Sun: "2", Venus: "3", Mercury: "2", Moon: "3", Saturn: "1", Jupiter: "3", Mars: "2", Rahu: "8", Ketu: "9" };
   const seen = new Set<string>();
   it("reads (H1 + H7) + H5 and the planet's count, only when House 5 promises children", () => {
     for (let a = 1; a <= 16; a++)
@@ -122,7 +122,8 @@ describe("R16 number of children (notes 5.2.7 Q2 = Final book p. 327)", () => {
           expect(out.answer).toBe(want);
           seen.add(want);
         }
-    expect(seen.has("No count in the sources")).toBe(true);
+    expect(seen.has("8")).toBe(true);
+    expect(seen.has("9")).toBe(true);
     expect(seen.has("No children indicated")).toBe(true);
   });
 });

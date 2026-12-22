@@ -23,7 +23,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Source gaps (re-checked in book and notes 2026-12-22)",
-    "4 child count for Rahu / Ketu: gap in both sources; 5 decided (Jamaat's children line is read as Farha's); 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified"
+    "4 decided (Rahu 8, Ketu 9); 5 decided (Jamaat's children line is read as Farha's); 6 deity for Utpatul Kharij: resolved by position, both agree; 14 figures a rule does not cover; 24 verified in book and notes, 25 money fraud verified"
    ],
    [
     "Derived rules to confirm (3)",
@@ -101,8 +101,8 @@ export const DECISIONS: DecisionSection[] = [
    [
     "4",
     "Item 16, number of children",
-    "Re-checked 2026-12-22 against book p. 327 and notes Q11: both give counts for Sun 2, Venus 3, Mercury 2, Moon 3, Saturn 1, Jupiter 3, Mars 2 only. Neither has Rahu (Utpatul Kharij #12) or Ketu (Kabjatul Kharij #3). Confirmed gap in both.",
-    "\"No count in the sources\"."
+    "DECIDED 2026-12-22 (owner): the Rahu figure (Utpatul Kharij #12) = 8 children and the Ketu figure (Kabjatul Kharij #3) = 9. The notes (Q11) and book p. 327 give counts for the seven planets only.",
+    "Counts 8 and 9, with a note that they come from the owner, not the sources."
    ],
    [
     "5",
