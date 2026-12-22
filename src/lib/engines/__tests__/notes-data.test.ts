@@ -92,3 +92,22 @@ describe("notes-audited figure data", () => {
     for (const f of FIGURES) expect(fam(f.pattern)).toBe(f.nature);
   });
 });
+
+import { EXTRA_QUESTIONS } from "@/lib/data/extra-questions";
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+describe("Extra (added) questions", () => {
+  it("are numbered from 51, unique per house, and flagged as extra", () => {
+    const seen = new Set<string>();
+    for (const q of EXTRA_QUESTIONS) {
+      expect(q.no).toBeGreaterThan(50);
+      expect(q.extra).toBe(true);
+      expect(q.house).toBeGreaterThanOrEqual(1);
+      expect(q.house).toBeLessThanOrEqual(12);
+      const k = `${q.house}.${q.no}`;
+      expect(seen.has(k)).toBe(false);
+      seen.add(k);
+    }
+    for (let h = 1; h <= 12; h++) expect(EXTRA_QUESTIONS.some((q) => q.house === h), `house ${h}`).toBe(true);
+    expect(ALL_QUESTIONS.length).toBe(800 + EXTRA_QUESTIONS.length);
+  });
+});

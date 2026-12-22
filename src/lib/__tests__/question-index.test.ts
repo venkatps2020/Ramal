@@ -4,7 +4,7 @@ import { INDEX, LIFE_AREAS, queryGroups, search, searchArea, stem } from "@/lib/
 describe("question index", () => {
   it("indexes every source once", () => {
     const by = (k: string) => INDEX.filter((e) => e.kind === k).length;
-    expect(by("QUESTION")).toBe(800);
+    expect(by("QUESTION")).toBe(826); // 800 notes + 26 added (extra-questions.ts)
     expect(by("SCENARIO")).toBe(102);
     expect(by("RELATIVE")).toBe(124);
     expect(by("HOUSE")).toBe(16);

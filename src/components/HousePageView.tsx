@@ -7,7 +7,7 @@ import PageBlocks from "@/components/PageBlocks";
 import { FIGURES } from "@/lib/data/figures";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
-import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import type { ClassicalRule } from "@/lib/data/house-rules";
@@ -54,7 +54,7 @@ export default function HousePageView({ house }: { house: number }) {
   const sthir = FIGURES.find((f) => f.id === house)!;
   const tri = trikonaOf(house);
   const rules = rulesForHouse(house);
-  const questions = NOTES_QUESTIONS.filter((q) => q.house === house);
+  const questions = ALL_QUESTIONS.filter((q) => q.house === house);
   const scenarios = NOTES_SCENARIOS.map((s, i) => ({ s, i })).filter(({ s }) => s.house === house);
   const relations = NOTES_RELATIONSHIPS.filter((r) => r.targetHouse === house);
   const castParam = ids.join(",");
@@ -192,7 +192,7 @@ export default function HousePageView({ house }: { house: number }) {
               <li key={q.no} className="flex flex-wrap items-start gap-3 py-2.5">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200">{q.no}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">{q.topic}</p>
+                  <p className="text-sm font-semibold">{q.topic}{q.extra && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-amber-800 dark:bg-amber-400/20 dark:text-amber-200">Added, not from the book</span>}</p>
                   <p className="text-sm text-black/65 dark:text-white/65">{q.question}</p>
                   <p className="mt-0.5 text-xs text-indigo-700/80 dark:text-indigo-300/80">
                     {q.rule}

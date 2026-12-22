@@ -1487,3 +1487,7 @@ unregister every time it recurs.
   - **Remedies first** when the answer is No or the deciding figure is inauspicious (the block moves up under the banner; otherwise it stays after Strength).
   - **Compare two readings** (`components/CompareReadings.tsx`, inside Saved readings, needs two saved): recalculates both from their saved inputs and shows cast, house, deciding figure, answer, how firm and expected time side by side.
   - **Copy summary** (`lib/share-text.ts`): plain-text summary to the clipboard. Tests in `lib/__tests__/plain-timing.test.ts`.
+
+### 2026-12-22 added questions
+- `data/extra-questions.ts` (26, numbered 51+ in houses 1-12, `extra: true`, hand-authored from Houses Summary / Quick Lookup gaps; NOT from the book or notes). `data/all-questions.ts` = 800 notes + extras; UI reads `ALL_QUESTIONS`. House pages label them "Added, not from the book". `notes-questions.ts` stays generated and untouched.
+- Misfit-question review: the notes' own 3.2 house table backs the "odd" questions (H1 govt cases / brother's acquaintances / children's news; H3 temple work, exams, streams; H4 minor politics, happiness; H5 unknown DOB; H10 weather) so none were moved.

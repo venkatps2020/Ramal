@@ -19,6 +19,8 @@ export interface NotesQuestion {
   dualType: boolean;
   /** Present when the rule needs a guided procedure beyond the standard add/direct read. */
   note: string | null;
+  /** True for questions added beyond the book and notes (extra-questions.ts). */
+  extra?: boolean;
 }
 
 export interface ScenarioFormula {
