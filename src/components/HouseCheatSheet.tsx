@@ -1,14 +1,64 @@
+"use client";
+
+import { useState } from "react";
 import { CHEAT_SHEET } from "@/lib/data/house-pages";
+import { HOUSE_FAMILIES, HOUSE_RECALL, type HouseRecall } from "@/lib/data/cheat-sheet-recall";
 import { plainCheatRows } from "@/lib/plain-wording";
 
 const table = CHEAT_SHEET.find((b) => b.kind === "table");
 const ROWS = table && table.kind === "table" ? plainCheatRows(table.rows).slice(1) : [];
 
-/** One-page quick reference for all 16 houses: figure, what it covers, body part, planet, confirming house.
- *  Same data as the Life Areas cheat sheet, trimmed to the columns needed at a glance. */
-export default function HouseCheatSheet() {
+const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
+
+function HouseCard({ r, hidden, onReveal }: { r: HouseRecall; hidden: boolean; onReveal: () => void }) {
+  const row = ROWS.find((x) => Number(x[0]) === r.house) ?? [];
+  const witness = r.house > 12;
   return (
-    <details open className="group space-y-2" data-testid="house-cheat-sheet">
+    <div className={`rounded-xl p-3 ring-1 ring-black/10 dark:ring-white/15 ${witness ? "bg-emerald-50/60 dark:bg-emerald-400/5" : ""}`}>
+      <p className="text-xs text-black/55 dark:text-white/55">
+        House {r.house} &middot; {(row[1] ?? "").replace(/\s*\(.*\)/, "")}
+        {" "}&middot; {row[4]}
+      </p>
+      <p className="mt-1 text-base font-bold text-indigo-700 dark:text-indigo-300">{r.hook}</p>
+      {hidden ? (
+        <button type="button" onClick={onReveal} className={`mt-2 ${chip}`}>
+          Say the topics, then tap to check
+        </button>
+      ) : (
+        <>
+          <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
+            {r.topics.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+            Body: {r.body}
+            {!witness && <> &middot; Confirmed by House {HOUSE_FAMILIES.find((f) => f.houses.includes(r.house))?.witness}</>}
+          </p>
+          {r.dontMix && <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">Don&apos;t mix up: {r.dontMix}</p>}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** One-page quick reference for all 16 houses, built to be memorised: a hook word, topics, and a self-test. */
+export default function HouseCheatSheet() {
+  const [byNumber, setByNumber] = useState(false);
+  const [test, setTest] = useState(false);
+  const [revealed, setRevealed] = useState<number[]>([]);
+
+  const cards = (houses: number[]) => (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {houses.map((h) => (
+        <HouseCard key={h} r={HOUSE_RECALL[h - 1]} hidden={test && !revealed.includes(h)} onReveal={() => setRevealed((v) => [...v, h])} />
+      ))}
+    </div>
+  );
+  const toggle = (on: boolean) => `${chip} ${on ? "bg-indigo-600 text-white" : ""}`;
+
+  return (
+    <details open className="group space-y-3" data-testid="house-cheat-sheet">
       <summary className="section-title cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
         <span className="mr-2 inline-block text-indigo-600 transition-transform group-open:rotate-90 dark:text-indigo-300" aria-hidden>
           &#9656;
@@ -17,35 +67,33 @@ export default function HouseCheatSheet() {
         <span className="ml-2 text-xs font-normal text-black/50 dark:text-white/50 group-open:hidden">(tap to show)</span>
         <span className="ml-2 hidden text-xs font-normal text-black/50 dark:text-white/50 group-open:inline">(tap to hide)</span>
       </summary>
-      <p className="mt-2 max-w-prose text-sm text-black/60 dark:text-white/60">
-        Houses 1-12 are the areas of life. Houses 13-16 are witness houses: they confirm the others instead of answering a topic of their own.
-      </p>
-      <div className="overflow-x-auto rounded-xl ring-1 ring-black/5 dark:ring-white/10">
-        <table className="w-full min-w-[44rem] text-left text-sm">
-          <thead className="bg-indigo-50/80 text-xs uppercase tracking-wide text-indigo-900 dark:bg-indigo-400/10 dark:text-indigo-100">
-            <tr>
-              <th className="px-3 py-2">House</th>
-              <th className="px-3 py-2">Figure</th>
-              <th className="px-3 py-2">What it covers</th>
-              <th className="px-3 py-2">Body part</th>
-              <th className="px-3 py-2">Planet</th>
-              <th className="px-3 py-2">Confirmed by</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-black/5 dark:divide-white/10">
-            {ROWS.map((r) => (
-              <tr key={r[0]} className={Number(r[0]) > 12 ? "bg-emerald-50/50 dark:bg-emerald-400/5" : ""}>
-                <td className="px-3 py-2 font-semibold">{r[0]}</td>
-                <td className="px-3 py-2">{r[1].replace(/\s*\(.*\)/, "")}</td>
-                <td className="px-3 py-2">{r[5]}</td>
-                <td className="px-3 py-2">{r[6]}</td>
-                <td className="px-3 py-2">{r[4]}</td>
-                <td className="px-3 py-2">{r[7]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <ul className="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm text-black/70 dark:text-white/70">
+        <li>Houses 1-12 are areas of life. Houses 13-16 are witnesses that confirm them.</li>
+        <li>Four families, stepping by 4: 1-5-9, 2-6-10, 3-7-11, 4-8-12. Each has its own witness (13, 14, 15, 16).</li>
+        <li>Body: mostly runs from head (1) down to feet (12). Two break the order: feet also at 5, eyes at 9.</li>
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={toggle(!byNumber)} aria-pressed={!byNumber} onClick={() => setByNumber(false)}>
+          By family
+        </button>
+        <button type="button" className={toggle(byNumber)} aria-pressed={byNumber} onClick={() => setByNumber(true)}>
+          By number
+        </button>
+        <button type="button" className={toggle(test)} aria-pressed={test} onClick={() => { setTest(!test); setRevealed([]); }}>
+          Test myself
+        </button>
       </div>
+      {byNumber
+        ? cards(HOUSE_RECALL.map((r) => r.house))
+        : HOUSE_FAMILIES.map((f) => (
+            <section key={f.name} className="space-y-2">
+              <h3 className="text-sm font-semibold">
+                {f.name} family: {f.idea}
+                <span className="font-normal text-black/55 dark:text-white/55"> (Houses {f.houses.join(", ")}, checked by {f.witness})</span>
+              </h3>
+              {cards([...f.houses, f.witness])}
+            </section>
+          ))}
     </details>
   );
 }

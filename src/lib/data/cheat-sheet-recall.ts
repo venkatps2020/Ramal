@@ -1,0 +1,45 @@
+// Memory aids for the 16-house cheat sheet. Topics are condensed from "Houses Summary.docx" (houses 1-12)
+// and the notes' section 3.5 (houses 13-16). The hooks and group names are study aids, not book text.
+
+export interface HouseRecall {
+  house: number;
+  /** A few words to remember the house by. */
+  hook: string;
+  topics: string[];
+  body: string;
+  /** The house it is easily confused with. */
+  dontMix?: string;
+}
+
+export interface HouseFamily {
+  name: string;
+  idea: string;
+  houses: number[];
+  witness: number;
+}
+
+export const HOUSE_FAMILIES: HouseFamily[] = [
+  { name: "Dharma", idea: "Me, my children, my luck", houses: [1, 5, 9], witness: 13 },
+  { name: "Artha", idea: "Money, struggle, work", houses: [2, 6, 10], witness: 14 },
+  { name: "Kama", idea: "Effort, partner, gains", houses: [3, 7, 11], witness: 15 },
+  { name: "Moksha", idea: "Home, hidden things, letting go", houses: [4, 8, 12], witness: 16 },
+];
+
+export const HOUSE_RECALL: HouseRecall[] = [
+  { house: 1, hook: "ME", body: "Head, face, brain", topics: ["The person asking", "Health and lifespan", "State of mind", "Success and luck now", "Starting something new", "Honour and reputation", "Government cases"] },
+  { house: 2, hook: "MY MONEY", body: "Throat, speech", topics: ["Wealth and savings", "Business profit", "Loan coming back", "Inheritance share", "Food and medicine", "Family and small children", "Pending marriage talks"], dontMix: "Money you have is 2; new gains and wishes are 11; spending is 12." },
+  { house: 3, hook: "MY EFFORT", body: "Shoulders, arms", topics: ["Younger siblings", "Courage and effort", "Short journeys", "Neighbours", "Letters, email, messages", "Truth of rumours", "Writing", "Staff, exams, dreams"], dontMix: "Younger siblings are 3; elder siblings are 11." },
+  { house: 4, hook: "MY HOME", body: "Heart, lungs, liver", topics: ["Father", "House, land, property", "Vehicles", "Buried treasure, water in land", "Crops and trees", "Lost or missing item", "Changing residence", "Place of death"], dontMix: "Father is 4; mother is 10." },
+  { house: 5, hook: "MY CHILD, LOVE, STUDY", body: "Back, feet", topics: ["Children", "Education and exams", "Romance and affairs", "Lottery, shares, gambling", "Election results, exit polls", "Truth of news", "Date of birth", "Rain forecast", "Past-life karma"], dontMix: "Love and secret affairs are 5; marriage is 7." },
+  { house: 6, hook: "MY ENEMY AND ILLNESS", body: "Stomach, intestines", topics: ["Disease and recovery", "Open and hidden enemies", "Court cases", "Loans and lending", "Servants, runaway animals", "Black magic, poison", "Paternal uncle", "Injury, childbirth trouble, fraud"], dontMix: "Court case is 6; who finally wins is 7." },
+  { house: 7, hook: "THE OTHER PERSON", body: "Bladder, sexual organs, waist", topics: ["Spouse and marriage", "Divorce, second marriage", "Business partner", "Quarrels and challenges", "Sports, cricket, elections", "Theft and the thief", "Known love affair", "Meeting someone"], dontMix: "Known affairs are 7; secret ones are 5 and 8." },
+  { house: 8, hook: "DANGER AND HIDDEN", body: "Back, genitals, anal area (piles)", topics: ["Death and its cause", "Severe crisis", "Spouse's money", "Inheritance, sudden money", "Debts", "Bribes", "Spying, secret enemies", "Occult knowledge (Ramal, Tantra)"] },
+  { house: 9, hook: "MY LUCK", body: "Thighs, eyes", topics: ["Fortune and religion", "Long journeys in the country", "Pilgrimage", "Higher education", "Name and fame", "Dream meaning, Ishta Devata", "Spouse's brothers and sisters", "Writing a book", "Distant relatives"], dontMix: "Journey inside the country is 9; abroad is 12." },
+  { house: 10, hook: "MY WORK AND MOTHER", body: "Knees", topics: ["Job, career, business", "Mother", "Guru and boss", "Government orders", "Politics", "Promotion and transfer", "Prestige", "Inquiry against you"], dontMix: "Mother is 10; father is 4." },
+  { house: 11, hook: "MY GAINS AND WISHES", body: "Bones, calves, ankles", topics: ["Profit and income", "Will my wish come true?", "Friends", "Elder siblings", "Daughter-in-law, son-in-law", "Whose advice to follow", "Lucky colour", "Checking claimed income"], dontMix: "If no house fits a wish, use 11." },
+  { house: 12, hook: "LOSS AND FAR AWAY", body: "Feet, soles", topics: ["Expenses and losses", "Foreign travel and settling", "Hospital, old disease returning", "Jail and release", "Addictions, freedom from debt", "Spirit affliction", "Spiritual liberation", "Cattle and large animals", "Root cause"], dontMix: "Short trip 3, long trip 9, foreign 12." },
+  { house: 13, hook: "CHECKS 1-5-9", body: "Parts of 1, 5, 9", topics: ["First witness", "Confirms self, children and luck", "Read on its own, not added to House 1"] },
+  { house: 14, hook: "CHECKS 2-6-10", body: "Parts of 2, 6, 10", topics: ["Second witness (the mirror)", "Confirms money, enemies and work", "Read on its own, not added to House 1"] },
+  { house: 15, hook: "THE JUDGE", body: "Parts of 3, 7, 11", topics: ["Third witness (the scales)", "Confirms effort, partner and gains", "Filters timing", "Read on its own"] },
+  { house: 16, hook: "FINAL OUTCOME", body: "Parts of 4, 8, 12", topics: ["Fourth witness", "Confirms home, crisis and loss", "The future and peace of mind", "Read on its own, not added to House 1"] },
+];
