@@ -7,8 +7,7 @@ import PageBlocks from "@/components/PageBlocks";
 import { FIGURES } from "@/lib/data/figures";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
-import { ALL_QUESTIONS, HIDDEN_DUPLICATES } from "@/lib/data/all-questions";
-import { DUPLICATE_OF } from "@/lib/data/duplicate-questions";
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import type { ClassicalRule } from "@/lib/data/house-rules";
@@ -56,7 +55,6 @@ export default function HousePageView({ house }: { house: number }) {
   const tri = trikonaOf(house);
   const rules = rulesForHouse(house);
   const questions = ALL_QUESTIONS.filter((q) => q.house === house);
-  const hiddenDuplicates = HIDDEN_DUPLICATES.filter((q) => q.house === house);
   const scenarios = NOTES_SCENARIOS.map((s, i) => ({ s, i })).filter(({ s }) => s.house === house);
   const relations = NOTES_RELATIONSHIPS.filter((r) => r.targetHouse === house);
   const castParam = ids.join(",");
@@ -207,19 +205,6 @@ export default function HousePageView({ house }: { house: number }) {
               </li>
             ))}
           </ol>
-          {hiddenDuplicates.length > 0 && (
-            <details className="mt-3">
-              <summary className="cursor-pointer text-xs font-semibold text-indigo-700 dark:text-indigo-300">Hidden duplicates ({hiddenDuplicates.length})</summary>
-              <ul className="mt-2 space-y-1 text-xs text-black/60 dark:text-white/60">
-                {hiddenDuplicates.map((q) => (
-                  <li key={q.no}>
-                    #{q.no} {q.topic} <span className="text-black/40 dark:text-white/40">(same as #{DUPLICATE_OF[`${q.house}.${q.no}`].split(".")[1]})</span>{" "}
-                    <Link href={`/new-prediction?q=${q.house}.${q.no}&cast=${castParam}`} className="font-semibold text-indigo-600 hover:underline dark:text-indigo-300">Ask this</Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
         </section>
       )}
 

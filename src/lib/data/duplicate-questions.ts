@@ -1,7 +1,7 @@
-// Questions treated as duplicates of an earlier question in the same house (same topic, reworded). NOTHING is deleted:
-// every entry stays in notes-questions.ts and still opens by its key (saved readings, links). The UI lists, searches and
-// indexes only ALL_QUESTIONS (duplicates left out); each house page shows them under "Hidden duplicates".
-// Key = hidden question "house.no"; value = the question kept in its place. To restore one, delete its line here.
+// Questions REMOVED from the app as reworded repeats of an earlier question in the same house (same topic).
+// Applied by all-questions.ts. notes-questions.ts is generated and still contains them; this list is the single place
+// that says which were dropped. Key = removed "house.no"; value = the question kept in its place.
+// To bring one back, delete its line here.
 export const DUPLICATE_OF: Record<string, string> = {
   "1.42": "1.1",
   "2.47": "2.4",

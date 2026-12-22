@@ -94,7 +94,7 @@ describe("notes-audited figure data", () => {
 });
 
 import { EXTRA_QUESTIONS } from "@/lib/data/extra-questions";
-import { ALL_QUESTIONS, ALL_QUESTIONS_FULL } from "@/lib/data/all-questions";
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { DUPLICATE_OF } from "@/lib/data/duplicate-questions";
 describe("Extra (added) questions", () => {
   it("are numbered from 51, unique per house, and flagged as extra", () => {
@@ -109,16 +109,16 @@ describe("Extra (added) questions", () => {
       seen.add(k);
     }
     for (let h = 1; h <= 12; h++) expect(EXTRA_QUESTIONS.some((q) => q.house === h), `house ${h}`).toBe(true);
-    expect(ALL_QUESTIONS_FULL.length).toBe(800 + EXTRA_QUESTIONS.length);
-    expect(ALL_QUESTIONS.length).toBe(ALL_QUESTIONS_FULL.length - Object.keys(DUPLICATE_OF).length);
+    expect(ALL_QUESTIONS.length).toBe(800 + EXTRA_QUESTIONS.length - Object.keys(DUPLICATE_OF).length);
   });
-  it("duplicates point at a kept question in the same house and nothing is deleted", () => {
-    const keys = new Set(ALL_QUESTIONS_FULL.map((q) => `${q.house}.${q.no}`));
-    for (const [dup, kept] of Object.entries(DUPLICATE_OF)) {
+  it("removed duplicates point at a kept question in the same house", () => {
+    const keys = new Set(NOTES_QUESTIONS.map((q) => `${q.house}.${q.no}`));
+    const kept = new Set(ALL_QUESTIONS.map((q) => `${q.house}.${q.no}`));
+    for (const [dup, k2] of Object.entries(DUPLICATE_OF)) {
       expect(keys.has(dup), dup).toBe(true);
-      expect(keys.has(kept), kept).toBe(true);
-      expect(DUPLICATE_OF[kept], `${kept} is itself hidden`).toBeUndefined();
-      expect(dup.split(".")[0]).toBe(kept.split(".")[0]);
+      expect(kept.has(k2), k2).toBe(true);expect(kept.has(dup), dup).toBe(false);
+      
+      expect(dup.split(".")[0]).toBe(k2.split(".")[0]);
     }
   });
 });

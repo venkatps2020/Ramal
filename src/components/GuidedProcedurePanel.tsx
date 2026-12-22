@@ -1,4 +1,4 @@
-import { ALL_QUESTIONS_FULL } from "@/lib/data/all-questions";
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { runProcedure } from "@/lib/engines/procedures";
 import Explain from "@/components/Explain";
 import ProcedureSessionTool from "@/components/ProcedureSessionTool";
@@ -12,7 +12,7 @@ export const COVERAGE_LABEL = {
 /** Result of the notes' guided procedure for the picked question (5-step check, technique tables, house counts, ...). */
 export default function GuidedProcedurePanel({ questionKey, chart }: { questionKey: string; chart: PrashnaChart }) {
   const [house, no] = questionKey.split(".").map(Number);
-  const q = ALL_QUESTIONS_FULL.find((x) => x.house === house && x.no === no);
+  const q = ALL_QUESTIONS.find((x) => x.house === house && x.no === no);
   const r = q ? runProcedure(q, chart) : null;
   if (!q || !r) return null;
   return (
