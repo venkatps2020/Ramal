@@ -145,7 +145,7 @@ describe("new UI renders", () => {
     expect(charts).toContain("New H1 = H13 + H1");
     expect(charts).toContain("New H4 = H16 + H10");
     expect(charts).toContain("New 16 Shakals after Inqilab");
-    expect(charts.indexOf("New 16 Shakals after Inqilab")).toBeLessThan(charts.indexOf("Old 16 Shakals, for reference"));
+    expect(charts.indexOf("Old 16 Shakals, for reference")).toBeLessThan(charts.indexOf("New 16 Shakals after Inqilab"));
     const abandoned = renderToStaticMarkup(
       <InqilabCharts result={runPrediction({ draw: { figureIds: [4, 4, 4, 4] }, questionHouse: 7, questionType: "AGAM", inqilab: true })} />
     );
