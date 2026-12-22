@@ -6,7 +6,8 @@ const require = createRequire(new URL("../../package.json", import.meta.url));
 const { chromium } = require("playwright");
 
 const BASE = "http://localhost:3001";
-const OUT = "/tmp/ramal-e2e/shots";
+const ROOT = process.env.E2E_DIR || "/tmp/ramal-e2e";
+const OUT = `${ROOT}/shots`;
 fs.mkdirSync(OUT, { recursive: true });
 const results = [];
 const errors = [];
@@ -419,7 +420,7 @@ for (const tab of ["Glossary", "Stihir Kundali", "Figures", "Houses", "Timings"]
 }
 ok("no Hindi (Devanagari) on any screen visited", hindiSeen.size === 0, [...hindiSeen].slice(0, 3).join(" || "));
 await browser.close();
-fs.mkdirSync("/tmp/ramal-e2e", { recursive: true });
-fs.writeFileSync("/tmp/ramal-e2e/report.json", JSON.stringify({ results, errors }, null, 1));
+fs.mkdirSync(ROOT, { recursive: true });
+fs.writeFileSync(`${ROOT}/report.json`, JSON.stringify({ results, errors }, null, 1));
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} passed; ${errors.length} browser errors`);
 for (const e of errors) console.log("  " + e);

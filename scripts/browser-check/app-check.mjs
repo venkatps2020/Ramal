@@ -27,7 +27,7 @@ await win.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).firs
 await win.getByRole("button", { name: "Calculate", exact: true }).click();
 await win.waitForTimeout(500);
 const t = await lower();
-ok("result calculates", t.includes("final outcome"));
+ok("result calculates", (await win.locator('[data-testid="outcome-banner"]').count()) > 0);
 ok("scenario formula applied", t.includes("house 10:") && t.includes("house 12:"));
 ok("prastar panel", t.includes("prastar answers"));
 // Amavasya/Purnima ban and Inqilab inside the app
@@ -39,20 +39,19 @@ await win.getByRole("button", { name: "I still want to proceed" }).click();
 await win.getByRole("button", { name: "Yes, use Inqilab" }).click();
 await win.waitForTimeout(400);
 const q = await lower();
-if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/inqilab-app.png`, fullPage: true });
 ok("Inqilab shows original, formulas, new chart, answer",
   q.indexOf("old 16 shakals, for reference") >= 0 && q.indexOf("new h1 = h13 + h1") > q.indexOf("old 16 shakals, for reference") &&
-  q.indexOf("new 16 shakals after inqilab") > q.indexOf("new h4 = h16 + h10") && q.includes("final outcome"));
-await win.getByRole("link", { name: "Reference" }).first().click();
+  q.indexOf("new 16 shakals after inqilab") > q.indexOf("new h4 = h16 + h10") && (await win.locator('[data-testid="outcome-banner"]').count()) > 0);
+await win.goto(new URL("/reference/", win.url()).href);
 await win.waitForTimeout(500);
-await win.getByRole("button", { name: "Relationships", exact: true }).click();
+await win.getByRole("button", { name: "Relatives", exact: true }).click();
 ok("relationships tab", (await lower()).includes("124 of 124 shown"));
-await win.getByRole("link", { name: "Houses" }).first().click();
+await win.getByRole("link", { name: "Life Areas" }).first().click();
 await win.waitForTimeout(500);
 await win.locator('a[href^="/houses/5"]').first().click();
 await win.waitForTimeout(700);
 ok("house 5 page with its classical rules", (await win.locator('[data-testid^="rule-5."]').count()) === 16);
-await win.screenshot({ path: "/tmp/ramal-e2e-app.png" });
+if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/ramal-e2e-app.png` });
 await app.close();
 console.log(`${res.filter(Boolean).length}/${res.length} passed; ${errors.length} errors`);
 errors.forEach((e) => console.log("  " + e));
