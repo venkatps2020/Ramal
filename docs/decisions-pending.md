@@ -1,7 +1,7 @@
 # Decisions pending (owner)
 
 Open questions where the sources are silent, disagree, or need an owner ruling. Until decided, the app does what the
-"Current behaviour" column says. Last updated 2026-12-21 (after the Ramal Notes Revision and Houses Summary checks). The app shows this list in Reference > Sources; after editing, run
+"Current behaviour" column says. Last updated 2026-12-22 (after the source-gap re-check, questions review and owner rulings 43-46). The app shows this list in Reference > Sources; after editing, run
 `python3 scripts/extract-decisions.py` to refresh it.
 
 ## Summary (2026-12-21)
@@ -84,3 +84,7 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 40 | Element of Tariq (was 23) | **Water** -- owner ruling 2026-12-21: Tariq is Water in the Sthir Kundali (book p. 315, notes, Revision). Supersedes the interim Air ruling based on book p. 97 and Ramal-jyotish p. 4. |
 | 41 | Deity question house (was 7) | House 5, as book p. 330 says. 2026-12-21. |
 | 42 | Partial names in the book (was 15) | The notes spell the full names (Nusratul Dakhil, 7th house); the Revision agrees for 2.8. The notes' reading is followed. 2026-12-21. |
+| 43 | Item 16, children of the Rahu and Ketu figures (was 4) | **8** for the Rahu figure (Utpatul Kharij #12) and **9** for the Ketu figure (Kabjatul Kharij #3) -- owner ruling 2026-12-22. Not in the notes or the book. |
+| 44 | Today's forecast, Farha (was 5) | Jamaat's "happiness from children" line (printed under Jamaat in notes 5.3.6 Q8 and book p. 341) is read as Farha's -- owner ruling 2026-12-22. Jamaat then has no line of its own. |
+| 45 | Judgement item 42, coming year | Removed from the app (owner, 2026-12-22): the Quick Answers "Year Ahead" option covers it. The Judgement Library has 41 rules. |
+| 46 | Questions added and removed (2026-12-22) | 26 labelled extra questions added (`extra-questions.ts`, not from the book or notes); 50 reworded repeats removed from the app (`duplicate-questions.ts`; the generated notes data is untouched). Houses Summary Quick Lookup questions added to each house panel. |
