@@ -104,7 +104,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     parts: [{ outcomes: [ok([1, 2, 5, 9, 10, 11, 14, 16], "Health will remain very good."), mid([4], "Health will be average.")], otherwise: "Health will not be as good as you wish." }],
     check: SAME,
   },
-  { key: "1.3", house: 1, no: 3, question: "How will the final phase (old age) of my life be?", custom: "TAKRAR_H1", book: [318, 319], check: `${SAME} Neither source gives a reading for a repeat in House 7.` },
+  { key: "1.3", house: 1, no: 3, question: "How will the final phase (old age) of my life be?", custom: "TAKRAR_H1", book: [318, 319], check: `${SAME} Neither source gives a reading for a repeat in House 7; that line is a gap-fill from Ramal Notes Revision.` },
   { key: "1.4", house: 1, no: 4, question: "Which planet and which day of the week are lucky for me?", custom: "LINES_MOD7", book: [319], check: "Same rule. The book prints the remainder for Venus as 3 (a second 3); the notes give 5, which completes the 0-6 sequence." },
   {
     key: "1.5", house: 1, no: 5, question: "How many years will I live (what is my lifespan)?", formula: [1, 4], book: [319],
@@ -268,8 +268,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
       14: "Diamond (Heera).",
       15: "Emerald (Panna).",
       16: "Pearl (Moti).",
-    }, otherwise: "Neither the notes nor the book gives a gemstone for Naki." }],
-    check: "Same table. Both skip Naki. The book lists Utpatul Kharij twice (Pukhraj, then Gomed); the notes give both.",
+    }, otherwise: "Red Coral (Moonga). Derived from Naki's ruling planet, Mars; not printed for Naki in the book or notes." }],
+    check: "Same table. Both skip Naki; the app derives it from the ruling planet (owner, 2026-12-22). The book lists Utpatul Kharij twice (Pukhraj, then Gomed); the notes give both.",
   },
   {
     key: "9.5", house: 9, no: 5, question: "Will I go on a pilgrimage?", formula: [1, 9], book: [340],

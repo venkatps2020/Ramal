@@ -19,9 +19,20 @@ export function motherIds(chart: PrashnaChart): FourIds {
 /** Records the further casts a guided procedure needs (one per option or per step) and shows the running result. */
 export default function ProcedureSessionTool({ session, chart }: { session: ProcedureSession; chart: PrashnaChart }) {
   const first = motherIds(chart);
-  if (session.kind === "COMPARE") return <ComparisonTool house={session.house} formula={session.formula} first={first} />;
-  if (session.kind === "BRACKET") return <BracketTool first={first} />;
-  return <DobTool first={first} />;
+  return (
+    <>
+      <p className="mt-3 text-xs font-medium text-amber-700 dark:text-amber-400">
+        App heuristic, confirmed by the owner: not a verbatim book rule.
+      </p>
+      {session.kind === "COMPARE" ? (
+        <ComparisonTool house={session.house} formula={session.formula} first={first} />
+      ) : session.kind === "BRACKET" ? (
+        <BracketTool first={first} />
+      ) : (
+        <DobTool first={first} />
+      )}
+    </>
+  );
 }
 
 // ---------------------------------------------------------------------------- comparison

@@ -18,21 +18,17 @@ await win.getByRole("link", { name: "Ask a Question" }).first().click();
 await win.waitForTimeout(800);
 const skip = win.getByRole("button", { name: "Skip" }); // first-launch welcome tour
 if (await skip.count()) await skip.first().click();
-// The installed app keeps the user's Guided-mode choice; show all steps for the check and put the choice back afterwards.
-const guidedToggle = win.getByRole("button", { name: /^Guided mode: on/ });
-let wasGuided = false;
-const showAllSteps = async () => { // the stored choice loads after first paint, so check again whenever the question box is missing
-  await win.waitForTimeout(300);
-  if ((await guidedToggle.count()) > 0) { wasGuided = true; await guidedToggle.click(); await win.waitForTimeout(300); }
-};
-await showAllSteps();
+// The installed app keeps the user's Guided-mode choice; turn it off for the check and put it back afterwards.
+const guidedChoice = await win.evaluate(() => localStorage.getItem("ramal.guided.v1"));
+await win.evaluate(() => localStorage.setItem("ramal.guided.v1", "0"));
+await win.reload();
+await win.waitForTimeout(800);
 ok("casting method step present", (await lower()).includes("1. casting method"));
 await win.getByRole("button", { name: "Dice marks" }).click();
 ok("dice grid present", (await lower()).includes("one throw gives all four shakals"));
 await win.getByRole("button", { name: "16 cards" }).click();
 const sels = (i) => win.getByLabel(`Card ${i + 1}`, { exact: true });
 for (const [i, v] of [[0, "2"], [1, "8"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
-await showAllSteps();
 await win.getByPlaceholder(/job abroad/).fill("job abroad");
 await win.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
 await win.getByRole("button", { name: "Calculate", exact: true }).click();
@@ -63,7 +59,7 @@ await win.locator('a[href^="/houses/5"]').first().click();
 await win.waitForTimeout(700);
 ok("house 5 page with its classical rules", (await win.locator('[data-testid^="rule-5."]').count()) === 16);
 if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/ramal-e2e-app.png` });
-if (wasGuided) { await win.goto(new URL("/new-prediction/", win.url()).href); await win.getByRole("button", { name: /^Guided mode: one step/ }).click(); }
+if (guidedChoice !== null) await win.evaluate((v) => localStorage.setItem("ramal.guided.v1", v), guidedChoice);
 await app.close();
 console.log(`${res.filter(Boolean).length}/${res.length} passed; ${errors.length} errors`);
 errors.forEach((e) => console.log("  " + e));

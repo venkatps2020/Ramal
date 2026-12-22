@@ -98,7 +98,7 @@ const TAKRAR_TEXT: Record<number, string> = {
   4: "You will face trouble due to loss of property or real estate.",
   5: "You will experience sorrow from your children.",
   6: "Illnesses will trouble you.",
-  7: "Friction or health trouble involving your spouse or partner (Ramal Notes Revision; the book gives no reading for House 7).",
+  7: "Friction or health trouble involving your spouse or partner (gap-fill from Ramal Notes Revision; the book gives no reading for House 7).",
   8: "Sorrow due to lack of money will persist.",
   9: "You will face trouble because of living in a foreign or distant land.",
   10: "You will face trouble from the government or authorities.",
@@ -247,7 +247,9 @@ const CUSTOM: Record<string, Custom> = {
           ? { text: "A feminine figure: a daughter will be born.", tone: "info" }
           : g === "Neuter" || g === "Neutral"
             ? { text: "A neuter figure: say a daughter, or an intersex child, may be born.", tone: "info" }
-            : { text: `A mixed-gender figure (${g}): the notes' rule covers only masculine, feminine and neuter figures. Its leaning suggests ${g.endsWith("Male") ? "a son" : "a daughter"}.`, tone: "info" };
+            : g === "Neutral/Female"
+              ? { text: "A neuter figure leaning female (Napunsak-Stri): a daughter. Derived from the figure's gender tag (book p. 97) and confirmed by the owner.", tone: "info" }
+              : { text: "A mixed figure (Napunsak-Purush): neuter, leaning male, so it suggests a son. Derived from the figure's gender tag (book p. 97); not a definite reading.", tone: "info" };
     return { working: [`(H1 + H7) + H5 = ${figLabel(id)}; gender ${g}.`], lines: [line] };
   },
   CHILDREN: (chart) => {
