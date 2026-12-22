@@ -1494,3 +1494,10 @@ unregister every time it recurs.
 - 2026-12-22 (witness houses 13-16 checked: only 14.46 was a repeat; 13.31 and 16.31 are the same consultant-earnings procedure listed in both, kept) duplicates REMOVED from the app: `data/duplicate-questions.ts` lists 50 reworded repeats (removed key -> kept question), filtered out in `all-questions.ts` (`ALL_QUESTIONS`); numbers keep gaps. Generated `notes-questions.ts` still holds all 800 (do not hand-edit). Book check: Final book pp. 21-60 house topic lists back the notes house table; the book lists topics, not questions.
 - 2026-12-22: Judgement item 42 (R42, "How will the coming year go?", the Sabit Kundali iteration) REMOVED from the app by owner ruling; the Quick Answers "Year Ahead" option covers it. The library now has 41 rules (itemNo 1-41); labels say "41 extra checks". Older sections above that describe R42 / `forecastUpcomingYear` are history.
 - 2026-12-22 owner's completed questionnaire: no rulings remain open (only the Dhruvank key). 5.8 Neutral/Female figures read "daughter" (Neutral/Male stay mixed); 9.4 Naki = Red Coral (derived from Mars); multi-cast tools carry an "App heuristic" label. See `docs/decisions-pending.md`.
+
+### 2026-12-22 phone and print fixes
+- **Header** (`Navbar.tsx`): sticky only when the window is at least 640 px wide and 600 px tall; below 600 px tall it is compact (no brand mark or subtitle, smaller links), so a phone in landscape is not covered.
+- **Print** (`globals.css` `@media print`): root font 87.5%, `.overflow-x-auto` visible and `min-w-[...]` removed, so the 16-place chart and tables fit A4.
+- **House page on phones** (`HousePageView.tsx`): the title text takes its own full-width row in the header band; the tabs sit two by two below `sm`.
+- **Installed-app check** (`scripts/browser-check/app-check.mjs`): sets Guided mode off for the run and restores the owner's choice.
+- Owner screen checks E1-E4 and E6 passed. Open: S1 (House 13/16 repeated question), E5 (real readings), Dhruvank key, optional workbook cell P31 Q31.

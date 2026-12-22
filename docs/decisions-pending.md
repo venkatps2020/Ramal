@@ -9,7 +9,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | Group | Items |
 |---|---|
 | Not planned | Spreadsheet import inside the app (owner, 2026-12-22: leave it) |
-| Needs a ruling | None |
+| Needs a ruling | None on rules; S1 (one repeated question) |
 | Source gaps | 14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now derived) |
 | Waiting on a source | Dhruvank numeric codes |
 
@@ -18,6 +18,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
 | D1 | Dhruvank numeric codes (such as "2,5,2") | No decoding key yet. | Not parsed or used. |
+| S1 | Consultant Earnings Potential (#31) in Houses 13 and 16 | Owner to decide whether to keep both. | Listed in both houses. |
 
 ## Latest answers (2026-12-22)
 
@@ -35,6 +36,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | S3 | 50 removed repeat questions | None to restore. |
 | S4 | Inqilab in the quick "Find your question" tab | Keep as is: it points to the full reading. |
 | S5 | Spreadsheet import inside the app | Leave it; not to be built. Workbooks are re-extracted by script. |
+| 40 (re-confirmed) | Element of Tariq | Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element. |
 
 ## Sources not used (by ruling: the notes override)
 

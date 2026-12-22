@@ -19,7 +19,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Needs a ruling",
-    "None"
+    "None on rules; S1 (one repeated question)"
    ],
    [
     "Source gaps",
@@ -46,6 +46,12 @@ export const DECISIONS: DecisionSection[] = [
     "Dhruvank numeric codes (such as \"2,5,2\")",
     "No decoding key yet.",
     "Not parsed or used."
+   ],
+   [
+    "S1",
+    "Consultant Earnings Potential (#31) in Houses 13 and 16",
+    "Owner to decide whether to keep both.",
+    "Listed in both houses."
    ]
   ],
   "text": []
@@ -117,6 +123,11 @@ export const DECISIONS: DecisionSection[] = [
     "S5",
     "Spreadsheet import inside the app",
     "Leave it; not to be built. Workbooks are re-extracted by script."
+   ],
+   [
+    "40 (re-confirmed)",
+    "Element of Tariq",
+    "Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element."
    ]
   ],
   "text": []
