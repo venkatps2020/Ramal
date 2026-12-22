@@ -1463,7 +1463,7 @@ unregister every time it recurs.
 - **House pages** (`HousePageView.tsx`): plain topic above the technical title; tabs "Readings for your chart / About this house / Common questions / Situations & relatives"; "Confirmed by House N".
 - **Version check**: footer shows `Version 1.0` (since 2026-12-21; `package.json` is 1.0.0; bump both by hand) and a hidden `ramal-build:<hash>` marker (`scripts/build-id.mjs`, set via `NEXT_PUBLIC_BUILD_ID` in `next.config.ts`). `npm run check:installed` greps /Applications/Ramal.app for the current hash and says OK or STALE.
 - **Remedies**: a planet's own description line ("Rahu governs ...") is lifted out of the habit bullets into "What this planet stands for" (`liftPlanetSummary`).
-- **Not done (needs the owner)**: in-app workbook import with versions/approval (would need a parser dependency plus a mapping for every sheet; the Python extraction scripts are the working path), and Judgement item 42 places 7-16 (needs a clearer scan or a retranscription of Page 18).
+- **Not done (needs the owner)**: in-app workbook import with versions/approval (would need a parser dependency plus a mapping for every sheet; the Python extraction scripts are the working path), Judgement item 42 places 7-16 is dropped (owner, 2026-12-22: the separate Year Ahead option covers the coming year).
 
 ### 2026-12-21 book rulings applied (owner: "the Final book is authentic")
 - Element of each house = trikona scheme (book p. 316): `HOUSE_ELEMENT`. Later the same day the notes' own-figure scheme (`HOUSE_ELEMENT_NOTES`) and its second-reading line / Reference row were removed: figures and elements cite only the Final book (p. 97 figures, p. 316 elements).
