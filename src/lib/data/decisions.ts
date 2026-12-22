@@ -14,8 +14,8 @@ export const DECISIONS: DecisionSection[] = [
   ],
   "rows": [
    [
-    "Not yet built",
-    "Spreadsheet import inside the app (load a new workbook, keep versions, approve changes)"
+    "Not planned",
+    "Spreadsheet import inside the app (owner, 2026-12-22: leave it)"
    ],
    [
     "Needs a ruling",
@@ -28,22 +28,6 @@ export const DECISIONS: DecisionSection[] = [
    [
     "Waiting on a source",
     "Dhruvank numeric codes"
-   ]
-  ],
-  "text": []
- },
- {
-  "title": "Not yet built",
-  "head": [
-   "Item",
-   "What it would do",
-   "Current state"
-  ],
-  "rows": [
-   [
-    "Spreadsheet import",
-    "Load a new or corrected workbook inside the app, keep versions, and approve changes before they go live (spec section 18).",
-    "Data is extracted once by scripts (scripts/extract-*.py) and built into the app; re-run the script and rebuild after a workbook changes."
    ]
   ],
   "text": []
@@ -113,6 +97,26 @@ export const DECISIONS: DecisionSection[] = [
     "14e",
     "Rule 1.3, repeat in House 7",
     "The Revision gap-fill covers it and is labelled a gap-fill."
+   ],
+   [
+    "S2",
+    "26 added questions",
+    "Keep."
+   ],
+   [
+    "S3",
+    "50 removed repeat questions",
+    "None to restore."
+   ],
+   [
+    "S4",
+    "Inqilab in the quick \"Find your question\" tab",
+    "Keep as is: it points to the full reading."
+   ],
+   [
+    "S5",
+    "Spreadsheet import inside the app",
+    "Leave it; not to be built. Workbooks are re-extracted by script."
    ]
   ],
   "text": []
