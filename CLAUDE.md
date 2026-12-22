@@ -193,7 +193,7 @@ Reference: new "Relationships" tab (124 rows, search + target-house filter).
 ### Amavasya / Purnima ban and Inqilab flow (New Prediction)
 `components/InqilabFlow.tsx`. A chart with four identical symbols in Place 1 or 15 is refused: "Do not give an
 answer today", naming the place, the figure and the moon phase. "I still want to proceed" -> "Do you want to use the
-Inqilab method?" -> "No, postpone" or "Yes, use Inqilab". After Inqilab the page shows the original 16 Shakals, four
+Inqilab method?" -> "No, postpone" or "Yes, use Inqilab". After Inqilab the page shows (formulas, then new 16 Shakals beside the old 16 kept for reference, 2026-12-22), four
 cards "New H1 = H13 + H1" ... "New H4 = H16 + H10" (each with its tier-by-tier addition), then the new 16 Shakals
 below, and the answer read from the new chart. If the ban repeats (e.g. draw 4,4,4,4) the reading is abandoned
 (notes 2.4). The notice resets on every Calculate.

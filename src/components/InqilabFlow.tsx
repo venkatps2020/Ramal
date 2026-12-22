@@ -79,14 +79,6 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-          Original 16 Shakals (not read: {banReasons(original).map((r) => `${r.moonPhase}, Place ${r.place}`).join("; ")})
-        </h3>
-        <div className="mt-2">
-          <PrashnaKundaliChart chart={original} />
-        </div>
-      </div>
-      <div>
         <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Inqilab: new Mother Figures H1 to H4</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {result.inqilabSteps.map((s) => (
@@ -113,12 +105,22 @@ export function InqilabCharts({ result }: { result: PredictionResult }) {
           ))}
         </div>
       </div>
-      <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-          New 16 Shakals after Inqilab (built from the new H1 to H4)
-        </h3>
-        <div className="mt-2">
-          <PrashnaKundaliChart chart={result.chart} />
+      <div className="grid gap-5 xl:grid-cols-2">
+        <div className="min-w-0">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+            New 16 Shakals after Inqilab (read for the answer)
+          </h3>
+          <div className="mt-2 overflow-x-auto">
+            <PrashnaKundaliChart chart={result.chart} />
+          </div>
+        </div>
+        <div className="min-w-0 opacity-90" data-testid="inqilab-old-chart">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-black/55 dark:text-white/55">
+            Old 16 Shakals, for reference (not read: {banReasons(original).map((r) => `${r.moonPhase}, Place ${r.place}`).join("; ")})
+          </h3>
+          <div className="mt-2 overflow-x-auto">
+            <PrashnaKundaliChart chart={original} />
+          </div>
         </div>
       </div>
       {stillBlocked && (

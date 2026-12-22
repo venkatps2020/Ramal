@@ -903,7 +903,7 @@ export default function NewPredictionPage() {
               )}
               {result.inqilabApplied && (
                 <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  Read from the new 16 Shakals after Inqilab (new H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10).
+                  Read from the new 16 Shakals after Inqilab; the old 16 stay on screen for reference (new H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10).
                 </p>
               )}
               <div className="mt-1 flex items-center gap-3">

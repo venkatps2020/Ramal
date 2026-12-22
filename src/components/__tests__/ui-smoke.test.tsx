@@ -141,11 +141,11 @@ describe("new UI renders", () => {
     expect(notice).toContain("I still want to proceed");
     const recast = runPrediction({ draw: { figureIds: [1, 1, 4, 9] }, questionHouse: 7, questionType: "AGAM", inqilab: true });
     const charts = renderToStaticMarkup(<InqilabCharts result={recast} />);
-    expect(charts).toContain("Original 16 Shakals");
+    expect(charts).toContain("Old 16 Shakals, for reference");
     expect(charts).toContain("New H1 = H13 + H1");
     expect(charts).toContain("New H4 = H16 + H10");
     expect(charts).toContain("New 16 Shakals after Inqilab");
-    expect(charts.indexOf("Original 16 Shakals")).toBeLessThan(charts.indexOf("New 16 Shakals after Inqilab"));
+    expect(charts.indexOf("New 16 Shakals after Inqilab")).toBeLessThan(charts.indexOf("Old 16 Shakals, for reference"));
     const abandoned = renderToStaticMarkup(
       <InqilabCharts result={runPrediction({ draw: { figureIds: [4, 4, 4, 4] }, questionHouse: 7, questionType: "AGAM", inqilab: true })} />
     );
