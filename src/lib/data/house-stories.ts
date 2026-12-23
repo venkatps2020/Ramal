@@ -4,26 +4,44 @@
 export interface CardStory {
   picture: string;
   line: string;
+  /** The longer scene shown on the card: every topic of the house in one picture. */
+  tale: string;
 }
 
-/** One picture and one sentence per house, in house order 1-16. */
+/** One picture, one sentence and one longer tale per house, in house order 1-16. */
 export const CARD_STORIES: CardStory[] = [
-  { picture: "🪞", line: "I look in the mirror and ask: how are my *head*, my *health* and my *honour*?" },
-  { picture: "💰", line: "I open my *money* box, then *eat* and *talk* with my *family*." },
-  { picture: "✉️", line: "I *shoulder* my bag and *walk* to my *younger brother* with a *letter*." },
-  { picture: "🏠", line: "*Father* sits in our *house*; the *land*, the *car* and a *buried pot* are his corner." },
-  { picture: "🪁", line: "My *child* flies a kite after the *exam*, while two *lovers* whisper behind the school." },
-  { picture: "🤒", line: "I fall *sick*, an *enemy* takes me to *court*, and *uncle* *lends* me money." },
-  { picture: "💍", line: "My *spouse* stands across from me like a rival captain in a *match*." },
-  { picture: "🔒", line: "A locked trunk holds a *death* paper, *hidden money* and a *spy's* note." },
-  { picture: "🛕", line: "I ride a *long road* to the *temple*, carrying a *book* and a *dream*." },
-  { picture: "💼", line: "*Mother* packs my lunch as I go to meet the *boss* for *promotion*." },
-  { picture: "🎁", line: "My *elder sister* and *friends* share my *profit*, and my *wish* comes true." },
-  { picture: "✈️", line: "My wallet *empties* as the *plane* leaves, past the *hospital* and the *jail*." },
-  { picture: "👁️", line: "The first witness watches *me*, my *child* and my *luck*." },
-  { picture: "🪙", line: "The second witness counts my *money*, my *enemies* and my *work*." },
-  { picture: "⚖️", line: "The *judge* holds the scales over *effort*, *partner* and *gains*." },
-  { picture: "🏁", line: "The *finish* flag: how *home*, *crisis* and *loss* finally end." },
+  { picture: "🪞", line: "I look in the mirror and ask: how are my *head*, my *health* and my *honour*?",
+    tale: "Ravi wakes to find a mirror as tall as a door, and his own reflection shouting \"It's all about *me*!\" His *head* has swollen like a pumpkin, his *face* is green and his *brain* is buzzing with bees: that is his *state of mind*. A doctor measures his *health* with a ribbon marked *how long he will live*. A crow drops a *lucky* coin and cries \"*Success*! Make a *new start* today!\" Ravi puts on a crown of *honour*, and a policeman at once hands him a *government case* for wearing it." },
+  { picture: "💰", line: "I open my *money* box, then *eat* and *talk* with my *family*.",
+    tale: "Ravi opens his *money box* and it burps gold coins down his *throat*, so every time he *speaks* a coin falls out. His *savings* roll under the bed and his *shop profit* jumps into the cooking pot. The man who took a *loan* climbs through the window: will the money *come back*? Grandfather's *inheritance* share arrives wrapped in a banana leaf. The whole *family* sits down to *food*, the *small children* swallow *medicine* like sweets, and aunty keeps asking whether the *marriage talks* are finished yet." },
+  { picture: "✉️", line: "I *shoulder* my bag and *walk* to my *younger brother* with a *letter*.",
+    tale: "Ravi heaves a giant sack of *letters* onto his *shoulder*, flexes his *arms* and roars with *courage*. He sets off on a *short journey* to his *younger brother*, who is perched in a tree *writing* an *email* with a quill. Three *neighbours* pop up like puppets, each shouting a wilder *rumour*: is it *true*? A *messenger* pigeon lands on his nose with a *message*. His *staff* are asleep in a cart, muttering about an *exam* they see in their *dreams*. It takes all his *effort* not to drop the sack." },
+  { picture: "🏠", line: "*Father* sits in our *house*; the *land*, the *car* and a *buried pot* are his corner.",
+    tale: "*Father* sits on the roof of the *family house*, hugging the *property* papers to his *chest*. His *heart* drums, his *lungs* puff like bellows and his *liver* grumbles. A *car* is parked in the middle of the *land*, a *tree* grows out of its window and *crops* sprout from the seats. Digging for *water*, Ravi strikes a *buried treasure* pot. Inside is the key that went *missing* last year. \"Time to *change residence*!\" says Father, \"but I will stay here till my last breath, in the *place of my death*.\"" },
+  { picture: "🪁", line: "My *child* flies a kite after the *exam*, while two *lovers* whisper behind the school.",
+    tale: "Ravi's *child* cartwheels in on its *back*, *feet* in the air, waving an *exam result* like a flag. Behind the school two *lovers* giggle over a secret *romance*. A *lottery* ticket, a fistful of *shares* and a pair of *gambling* dice rain from the sky, followed by real *rain*. The TV wears a turban and yells *exit polls*: is the *news* *true*? A granny reads the baby's *date of birth* and whispers, \"This one is carrying sweets and debts from a *past life*.\"" },
+  { picture: "🤒", line: "I fall *sick*, an *enemy* takes me to *court*, and *uncle* *lends* me money.",
+    tale: "Ravi's *stomach* roars like a lion and his *intestines* tie themselves in knots: a *disease*! Will he *recover*? While he groans, an *open enemy* bangs a *court case* on the door and a *hidden enemy* slips *black magic* and *poison* into the soup. The *servant* escapes riding a *runaway goat*. In strolls *father's brother*, offering a *loan* in one hand and a *fraud* paper in the other. Outside, someone limps with an *injury*, and the midwife runs past shouting about *childbirth trouble*." },
+  { picture: "💍", line: "My *spouse* stands across from me like a rival captain in a *match*.",
+    tale: "Across the table sits *the other person*: Ravi's *spouse*, holding a cricket bat, *waist* tied with a golden belt. They have a *quarrel* so loud that a *divorce* lawyer and a *second marriage* broker both climb in the window. The *business partner* walks in to play a *cricket match* while the neighbourhood holds an *election* for umpire. A *thief* with a bursting *bladder* runs off with the *sexual* health book from the shelf and the wedding gold. Everyone *knows* about his *love affair*. Ravi shouts, \"*Meet* me at the stadium and face my *challenge*!\"" },
+  { picture: "🔒", line: "A locked trunk holds a *death* paper, *hidden money* and a *spy's* note.",
+    tale: "Ravi creeps into a black cellar and sits on a nail: oh, his *back*, his *genitals*, his *anal area*, the *piles*! A coffin creaks open: *death*, and a skeleton explains its *cause*. This is a *severe crisis*. Bats fly out holding *debt* notes. Under the coffin lies his *spouse's money* and a bag of *sudden money* from an *inheritance*. A *spy* with a *secret enemy's* face slides him a *bribe*, while an old hermit reads *Ramal* and *Tantra* by a single candle." },
+  { picture: "🛕", line: "I ride a *long road* to the *temple*, carrying a *book* and a *dream*.",
+    tale: "A star lands on Ravi's lap: his *luck* has arrived! He slaps his *thighs*, his *eyes* sparkle, and he rides an elephant on a *long journey* across the country on *pilgrimage* to a golden temple of *religion*. In a *dream* his *Ishta Devata* hands him a degree for *higher education* and a pen for *writing a book*. Crowds chant his *name and fame*. Waiting at the temple steps are his *spouse's brothers and sisters* and a busload of *distant relatives* nobody can name." },
+  { picture: "💼", line: "*Mother* packs my lunch as I go to meet the *boss* for *promotion*.",
+    tale: "Ravi crawls into the *office* on his *knees*. In the *boss's* chair sits his *mother*, wearing his *guru's* beard and stamping *government orders* with a ladle. \"*Promotion*!\" she cries, and his chair shoots up to the ceiling. \"*Transfer*!\" and it flies out of the window. Down below, *politics* wallahs wave flags about his *career*, a clerk opens an *inquiry* against him, and Ravi clutches his *prestige* and his *business* card as he falls." },
+  { picture: "🎁", line: "My *elder sister* and *friends* share my *profit*, and my *wish* comes true.",
+    tale: "Ravi's *elder sister* rides in on a mountain of *profit*, pouring *income* from a bucket. His *friends* dance so hard their *bones* rattle, their *calves* cramp and their *ankles* click. The *daughter-in-law* and *son-in-law* carry a lamp; Ravi rubs it and asks, \"Will my *wish* come true?\" A genie in a shirt of his *lucky colour* pops out. Ten people shout advice: *whose advice* should he follow? Then an auditor arrives to *check the income* everyone claims." },
+  { picture: "✈️", line: "My wallet *empties* as the *plane* leaves, past the *hospital* and the *jail*.",
+    tale: "Ravi's pockets have holes: coins pour out as *expenses* and *losses* until he stands on the bare *soles* of his *feet*. He boards a plane to *settle abroad*, but it lands on a *hospital* roof, where his *old disease* waves from a bed. Next door is a *jail*; a *cow* and a *buffalo* hold the key for his *release*. A *ghost* sits on his suitcase, his *addictions* rattle inside it, and his *debts* finally fly away. A sage digs to the *root cause* and Ravi floats off to *liberation*." },
+  { picture: "👁️", line: "The first witness watches *me*, my *child* and my *luck*.",
+    tale: "The *first witness* is an old watchman with three lanterns. The first shines on *you* (House 1), the second on your *children* (House 5), the third on your *luck* (House 9). He borrows the *head* of 1, the *back and feet* of 5 and the *thighs and eyes* of 9 to look. \"I *confirm* what I see,\" he says, \"but I *stand on my own*. Never add me to House 1!\"" },
+  { picture: "🪙", line: "The second witness counts my *money*, my *enemies* and my *work*.",
+    tale: "The *second witness* is a talking *mirror* on a three-legged stool. One leg is *money* (House 2), one is *enemies* (House 6), one is *work* (House 10). It wears the *throat* of 2, the *stomach* of 6 and the *knees* of 10. \"I reflect them back and *confirm* them,\" says the mirror, \"and you must *read me on my own*, never added to House 1.\"" },
+  { picture: "⚖️", line: "The *judge* holds the scales over *effort*, *partner* and *gains*.",
+    tale: "The *third witness* is a *Judge* holding enormous *scales* with his *arms*, a belt round his *waist* and bells on his *ankles*. On the pans sit your *effort* (House 3), your *partner* (House 7) and your *gains* (House 11). He bangs his hammer and *filters the timing* through a kitchen sieve: \"Not today, not tomorrow!\" Then he says, \"*Read me on my own*.\"" },
+  { picture: "🏁", line: "The *finish* flag: how *home*, *crisis* and *loss* finally end.",
+    tale: "The *fourth witness* stands at the finish line waving the last flag. In it are stitched your *home* (House 4), your *crisis* (House 8) and your *loss* (House 12), with a *heart*, a sore *back* and two tired *feet*. You ask, \"How does it all end? What is the *future*?\" The witness hands you a soft pillow of *peace of mind* and says, \"I *confirm* all three, but *read me alone*, not added to House 1.\"" },
 ];
 
 export interface Scene {
@@ -41,6 +59,11 @@ export interface Story {
 const scene = (picture: string, label: string, text: string): Scene => ({ picture, label, text });
 
 export const STORIES: Story[] = [
+  {
+    title: "The big tales: one wild scene for each house",
+    how: "Read one slowly and see it like a film. The sillier the picture, the longer it stays.",
+    scenes: CARD_STORIES.map((c, i) => scene(c.picture, `House ${i + 1}`, c.tale)),
+  },
   {
     title: "Story 1: Ravi's long day (Houses 1 to 12 in order)",
     how: "Picture yourself as Ravi and replay the day with your eyes closed.",

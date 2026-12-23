@@ -68,7 +68,7 @@ function HouseCard({ r, hidden, onReveal, word, onWord }: CardProps) {
         </button>
       ) : (
         <>
-          <p className="mt-2 text-sm italic"><Underlined text={story.line} /></p>
+          <p className="mt-2 text-sm leading-relaxed"><Underlined text={story.tale} /></p>
           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
             {r.topics.map((t) => (
               <li key={t}>{t}</li>
