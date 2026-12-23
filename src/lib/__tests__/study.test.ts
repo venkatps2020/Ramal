@@ -36,4 +36,11 @@ describe("real questions", () => {
     for (const q of REAL_QUESTIONS) expect(q.text).not.toMatch(/house/i);
     expect(makeRealQuestion().house).toBeLessThanOrEqual(12);
   });
+  it("describes each answer by the question's own subject", () => {
+    expect(REAL_QUESTIONS.find((q) => q.key === "5.29")!.subject).toBe("Rainfall & Water Body Replenishment Forecast");
+    for (const q of REAL_QUESTIONS) {
+      expect(q.subject, q.key).not.toBe("");
+      expect(q.subject, q.key).not.toMatch(/\bH\d|\d(st|nd|rd|th)\b/);
+    }
+  });
 });

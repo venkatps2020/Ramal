@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+import { recordResults } from "@/lib/progress";
 import { makeHouseQuiz } from "@/lib/house-quiz";
 import { load, save, updateMissed, HOUSES_MISSED_KEY, MY_WORDS_KEY, type MissedList } from "@/lib/study-store";
 
@@ -35,6 +36,7 @@ export default function HouseQuizPanel() {
   const submit = () => {
     const results = quiz.houses.map((h) => ({ key: String(h), text: answer(h).text, right: picks[h] === answer(h).letter }));
     remember(updateMissed(missed, results));
+    recordResults(quiz.houses.map((h) => ({ house: h, right: picks[h] === answer(h).letter })));
     setDone(true);
   };
   const forget = () => {

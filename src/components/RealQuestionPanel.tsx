@@ -2,60 +2,121 @@
 
 import { useState } from "react";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
-import { makeRealQuestion, REAL_MISSED_KEY } from "@/lib/study";
+import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
+import { makeRealQuestion, REAL_MISSED_KEY, type RealQuestion } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
+const ROUND = 10;
 
-/** A question as a client would ask it: pick the house, then check it against the app. */
+/** What a wrongly chosen house is really for. */
+const uses = (house: number) => HOUSE_RECALL[house - 1].topics.slice(0, 3).join(", ").toLowerCase();
+
+/** Rounds of ten questions as a client would ask them: pick the house, then review the mistakes. */
 export default function RealQuestionPanel() {
   const [missed, setMissed] = useState(() => load<MissedList>(REAL_MISSED_KEY));
+  const [weak, setWeak] = useState(() => weakHouses(load<Progress>(PROGRESS_KEY)));
+  const [focus, setFocus] = useState(false);
   const [question, setQuestion] = useState(() => makeRealQuestion(Math.random, Object.keys(missed)));
   const [pick, setPick] = useState<number | null>(null);
-  const [tally, setTally] = useState({ right: 0, asked: 0 });
+  const [answers, setAnswers] = useState<{ question: RealQuestion; pick: number }[]>([]);
+  const [finished, setFinished] = useState(false);
+
+  const wrong = answers.filter((a) => a.pick !== a.question.house);
+  const draw = (asked: string[], focused: boolean) =>
+    makeRealQuestion(Math.random, Object.keys(missed), asked, focused ? weak : undefined);
 
   const choose = (house: number) => {
     setPick(house);
+    setAnswers((a) => [...a, { question, pick: house }]);
     const right = house === question.house;
-    setTally((t) => ({ right: t.right + (right ? 1 : 0), asked: t.asked + 1 }));
     const list = updateMissed(missed, [{ key: question.key, text: question.text, right }]);
     save(REAL_MISSED_KEY, list);
     setMissed(list);
+    recordResults([{ house: question.house, right }]);
+    setWeak(weakHouses(load<Progress>(PROGRESS_KEY)));
   };
   const next = () => {
-    setQuestion(makeRealQuestion(Math.random, Object.keys(missed), question.key));
+    if (answers.length >= ROUND) return setFinished(true);
+    setQuestion(draw(answers.map((a) => a.question.key), focus));
     setPick(null);
+  };
+  const restart = (focused: boolean) => {
+    setFocus(focused);
+    setAnswers([]);
+    setFinished(false);
+    setPick(null);
+    setQuestion(draw([], focused));
   };
 
   return (
     <div className="space-y-3" data-testid="real-questions">
-      <p className="text-sm text-black/70 dark:text-white/70">Which house would you read for this question?</p>
-      <p className="rounded-xl p-3 text-base font-semibold ring-1 ring-black/10 dark:ring-white/15">{question.text}</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose the house">
-        {HOUSE_RECALL.slice(0, 12).map((r) => (
-          <button
-            key={r.house}
-            type="button"
-            disabled={pick !== null}
-            aria-pressed={pick === r.house}
-            className={`${chip} ${pick === r.house ? "bg-indigo-600 text-white" : ""}`}
-            onClick={() => choose(r.house)}
-          >
-            {r.house}
-          </button>
-        ))}
-      </div>
-      {pick !== null && (
-        <p className="text-base font-bold" role="status">
-          {pick === question.house ? "\u2713 Correct." : "\u2717 Not this one."} The app files it under House {question.house}: {HOUSE_RECALL[question.house - 1].hook}.
-        </p>
+      {weak.length > 0 && (
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={focus} onChange={(e) => restart(e.target.checked)} />
+          Only my weak houses ({weak.length}). Changing this starts a new round.
+        </label>
       )}
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={chip} onClick={next}>
-          Next question
-        </button>
-        {tally.asked > 0 && <span className="text-xs text-black/55 dark:text-white/55">{tally.right} right out of {tally.asked} this time</span>}
-      </div>
+      {finished ? (
+        <div className="space-y-3">
+          <p className="text-base font-bold" role="status">
+            Round finished: {answers.length - wrong.length} out of {answers.length}.
+          </p>
+          {wrong.length > 0 && (
+            <ul className="space-y-2 text-sm">
+              {wrong.map((a) => (
+                <li key={a.question.key} className="rounded-xl p-3 ring-1 ring-black/10 dark:ring-white/15">
+                  <p className="font-semibold">{a.question.text}</p>
+                  <p>
+                    House {a.question.house}: {a.question.subject}. You chose {a.pick}.
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => restart(focus)}>
+            New round
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="text-sm text-black/70 dark:text-white/70">
+            Question {answers.length + (pick === null ? 1 : 0)} of {ROUND}. Which house would you read for it?
+          </p>
+          <p className="rounded-xl p-3 text-base font-semibold ring-1 ring-black/10 dark:ring-white/15">{question.text}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Choose the house">
+            {HOUSE_RECALL.slice(0, 12).map((r) => (
+              <button
+                key={r.house}
+                type="button"
+                disabled={pick !== null}
+                aria-pressed={pick === r.house}
+                className={`${chip} ${pick === r.house ? "bg-indigo-600 text-white" : ""}`}
+                onClick={() => choose(r.house)}
+              >
+                {r.house}
+              </button>
+            ))}
+          </div>
+          {pick !== null && (
+            <div role="status">
+              <p className="text-base font-bold">
+                {pick === question.house ? "\u2713 Correct." : "\u2717 Not this one."} House {question.house}: {question.subject}.
+              </p>
+              {pick !== question.house && (
+                <p className="mt-1 text-sm text-black/60 dark:text-white/60">
+                  You chose House {pick}, which is for {uses(pick)}.
+                </p>
+              )}
+            </div>
+          )}
+          {pick !== null && (
+            <button type="button" className={chip} onClick={next}>
+              {answers.length >= ROUND ? "See my score" : "Next question"}
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }

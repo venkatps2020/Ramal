@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { recordResults } from "@/lib/progress";
 import { makeReverseRound, REVERSE_MISSED_KEY } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
 
@@ -18,6 +19,7 @@ export default function ReverseQuizPanel() {
     const list = updateMissed(missed, [{ key: String(round.house), text: "", right: correct }]);
     save(REVERSE_MISSED_KEY, list);
     setMissed(list);
+    recordResults([{ house: round.house, right: correct }]);
     setDone(true);
   };
   const next = () => {

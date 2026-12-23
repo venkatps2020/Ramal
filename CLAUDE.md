@@ -1405,7 +1405,7 @@ genuinely working, not just serving a static HTML shell).
 npm run dev      # Dev server at http://localhost:3001
 npm run build    # Production build
 npm run start    # Serve production build (also port 3001)
-npm test         # Run all 348 Vitest tests
+npm test         # Run all 352 Vitest tests
 npm run check:browser    # Playwright check of the web build on :3001 (87 checks; start `npx next start -p 3001` after the build)
 npm run check:app        # Playwright check of the installed Ramal.app (10 checks)
 npm run test:watch
@@ -1480,6 +1480,7 @@ unregister every time it recurs.
 - **Memory stories** (2026-12-23): `lib/data/house-stories.ts` gives each cheat sheet card an emoji picture and a story line (hidden with the topics in "Test myself"; the picture stays as a cue), and a "Stories" button (`MemoryStories.tsx`) with eight stories. `*word*` in the data is shown underlined (`Underlined.tsx`). Study aids, not book text.
 - **Study memory** (2026-12-23, `lib/study-store.ts`, per device): both quizzes bring missed questions back (same wording, "Missed before" label) until answered right twice (`ramal.missedPairs.v1`, `ramal.missedHouses.v1`); each cheat sheet card has a "My word" box (`ramal.myWords.v1`), shown in "Test myself" too.
 - **More study modes** (2026-12-23, `lib/study.ts`): cheat sheet buttons are in two rows. Daily five (five pairs questions, day streak `ramal.dailyFive.v1`; home page `DailyCard` links with `?study=daily`), Reverse quiz (tick a house's topics; look-alike topic families are never used as wrong choices), Real questions (question bank, Houses 1-12, wording that names a house filtered out), Print sheet (one page; `[data-print-sheet]` portal + print rules), and a Listen button on each story (browser speech synthesis).
+- **Practice progress** (2026-12-23, `lib/progress.ts`, `ramal.progress.v1`): every practice mode records right/asked per house; "My progress" (`ProgressPanel.tsx`) shows them, weak = 3+ tries under 70%; its "Clear all practice" button empties scores, the four missed lists and the streak (not "My word"). Real questions now run in rounds of 10 with a mistake review, an "Only my weak houses" tick box, and the question's own subject in the answer (plus what a wrongly chosen house is for).
 - **Larger text and pages.** `html { font-size: 125% }` in `globals.css` (rem-based sizes all scale); page width `max-w-6xl` (layout, footer, navbar); the 10/11 px labels are `text-xs`. Navbar is taller (`py-6`, brand mark 52 px, title `text-2xl`, links `text-base`).
 - **Popups never linger.** Word help (`Term.tsx`, `GlobalTermHelp.tsx`) shows only on hover or click/tap and closes itself (see Word help above). The welcome tour is unchanged (first launch only).
 - **Tariq (#16) element = Water** (decision 40, owner ruling 2026-12-21: Tariq is Water in the Sthir Kundali). `figures.ts` is Water; every element has four figures again (Fire 1,3,10,12; Air 5,8,14,15; Water 9,11,13,16; Earth 2,4,6,7). The interim Air override in `scripts/extract-notes.py` is removed. The Ramal Pravesh p. 23 JPEG differs on Ankeesh, Bayaz and Tariq auspiciousness and Humra's gender; those were not changed.

@@ -71,15 +71,24 @@ export interface RealQuestion {
   key: string;
   text: string;
   house: number;
+  /** What the question is about, shown with the answer. */
+  subject: string;
 }
 
 /** Questions from the app's question bank for Houses 1-12 whose wording does not give the house away. */
 export const REAL_QUESTIONS: RealQuestion[] = ALL_QUESTIONS.filter((q) => q.house <= 12)
-  .map((q) => ({ key: `${q.house}.${q.no}`, house: q.house, text: q.question.replace(/\s*[\[(][^\])]*[\])]/g, "").trim() }))
+  .map((q) => ({
+    key: `${q.house}.${q.no}`,
+    house: q.house,
+    // Titles sometimes carry a calculation note in brackets, such as "(10th + 2nd = 11th)".
+    subject: q.topic.replace(/\s*\([^)]*(\bH\d|\d(st|nd|rd|th)\b)[^)]*\)/g, "").trim(),
+    text: q.question.replace(/\s*[\[(][^\])]*[\])]/g, "").trim(),
+  }))
   .filter((q) => !/house|\bH\d|\bcard\b|\d(st|nd|rd|th)\b/i.test(q.text));
 
-export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], avoid?: string): RealQuestion {
-  const rest = REAL_QUESTIONS.filter((q) => q.key !== avoid);
+/** A question not yet asked this round, from the chosen houses if any are given. */
+export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], asked: string[] = [], houses?: number[]): RealQuestion {
+  const rest = REAL_QUESTIONS.filter((q) => !asked.includes(q.key) && (!houses?.length || houses.includes(q.house)));
   const again = rest.filter((q) => missed.includes(q.key));
   // Every other turn or so brings a missed one back.
   const pool = again.length && random() < 0.5 ? again : rest;

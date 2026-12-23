@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { recordResults } from "@/lib/progress";
 import { makePairsQuiz } from "@/lib/pairs-quiz";
 import { load, save, updateMissed, PAIRS_MISSED_KEY, type MissedList } from "@/lib/study-store";
 
@@ -23,6 +24,7 @@ export default function PairsQuizPanel({ count, onDone }: { count?: number; onDo
   };
   const submit = () => {
     remember(updateMissed(missed, questions.map((q, i) => ({ key: q.text, text: q.text, right: picks[i] === q.answer }))));
+    recordResults(questions.map((q, i) => ({ house: q.answer, right: picks[i] === q.answer })));
     setDone(true);
     onDone?.();
   };

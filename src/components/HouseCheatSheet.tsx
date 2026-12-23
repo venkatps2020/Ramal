@@ -13,6 +13,7 @@ import DailyFivePanel from "@/components/DailyFivePanel";
 import ReverseQuizPanel from "@/components/ReverseQuizPanel";
 import RealQuestionPanel from "@/components/RealQuestionPanel";
 import PrintSheet from "@/components/PrintSheet";
+import ProgressPanel from "@/components/ProgressPanel";
 import MemoryStories from "@/components/MemoryStories";
 import { CARD_STORIES } from "@/lib/data/house-stories";
 
@@ -20,7 +21,7 @@ const table = CHEAT_SHEET.find((b) => b.kind === "table");
 const ROWS = table && table.kind === "table" ? plainCheatRows(table.rows).slice(1) : [];
 
 const LEARN = [["stories", "Stories"], ["mix", "Don't mix up"], ["print", "Print sheet"]] as const;
-const PRACTISE = [["daily", "Daily five"], ["quiz", "Quiz"], ["pairs", "Pairs quiz"], ["reverse", "Reverse quiz"], ["real", "Real questions"]] as const;
+const PRACTISE = [["daily", "Daily five"], ["quiz", "Quiz"], ["pairs", "Pairs quiz"], ["reverse", "Reverse quiz"], ["real", "Real questions"], ["progress", "My progress"]] as const;
 type Mode = (typeof LEARN | typeof PRACTISE)[number][0];
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
@@ -173,6 +174,8 @@ export default function HouseCheatSheet() {
         <ReverseQuizPanel />
       ) : other === "real" ? (
         <RealQuestionPanel />
+      ) : other === "progress" ? (
+        <ProgressPanel />
       ) : byNumber
         ? cards(HOUSE_RECALL.map((r) => r.house))
         : HOUSE_FAMILIES.map((f) => (
