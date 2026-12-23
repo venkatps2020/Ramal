@@ -1,21 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CHEAT_SHEET } from "@/lib/data/house-pages";
 import { HOUSE_FAMILIES, HOUSE_RECALL, type HouseRecall } from "@/lib/data/cheat-sheet-recall";
 import { plainCheatRows } from "@/lib/plain-wording";
 import HouseQuizPanel from "@/components/HouseQuizPanel";
 import PairsQuizPanel from "@/components/PairsQuizPanel";
 import DontMixUp from "@/components/DontMixUp";
+import Underlined from "@/components/Underlined";
+import { load, save, MY_WORDS_KEY } from "@/lib/study-store";
+import DailyFivePanel from "@/components/DailyFivePanel";
+import ReverseQuizPanel from "@/components/ReverseQuizPanel";
+import RealQuestionPanel from "@/components/RealQuestionPanel";
+import PrintSheet from "@/components/PrintSheet";
 import MemoryStories from "@/components/MemoryStories";
 import { CARD_STORIES } from "@/lib/data/house-stories";
 
 const table = CHEAT_SHEET.find((b) => b.kind === "table");
 const ROWS = table && table.kind === "table" ? plainCheatRows(table.rows).slice(1) : [];
 
+const LEARN = [["stories", "Stories"], ["mix", "Don't mix up"], ["print", "Print sheet"]] as const;
+const PRACTISE = [["daily", "Daily five"], ["quiz", "Quiz"], ["pairs", "Pairs quiz"], ["reverse", "Reverse quiz"], ["real", "Real questions"]] as const;
+type Mode = (typeof LEARN | typeof PRACTISE)[number][0];
+
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
 
-function HouseCard({ r, hidden, onReveal }: { r: HouseRecall; hidden: boolean; onReveal: () => void }) {
+interface CardProps {
+  r: HouseRecall;
+  hidden: boolean;
+  onReveal: () => void;
+  word: string;
+  onWord: (word: string) => void;
+}
+
+function HouseCard({ r, hidden, onReveal, word, onWord }: CardProps) {
   const row = ROWS.find((x) => Number(x[0]) === r.house) ?? [];
   const witness = r.house > 12;
   const story = CARD_STORIES[r.house - 1];
@@ -31,13 +49,25 @@ function HouseCard({ r, hidden, onReveal }: { r: HouseRecall; hidden: boolean; o
         </span>
         {r.hook}
       </p>
+      <label className="mt-1 flex items-center gap-2 text-xs text-black/55 dark:text-white/55">
+        My word
+        <input
+          type="text"
+          value={word}
+          maxLength={40}
+          placeholder="type your own"
+          aria-label={`My word for House ${r.house}`}
+          onChange={(e) => onWord(e.target.value)}
+          className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-1 text-sm font-semibold text-black ring-1 ring-black/15 dark:text-white dark:ring-white/20"
+        />
+      </label>
       {hidden ? (
         <button type="button" onClick={onReveal} className={`mt-2 ${chip}`}>
           Say the topics, then tap to check
         </button>
       ) : (
         <>
-          <p className="mt-2 text-sm italic">{story.line}</p>
+          <p className="mt-2 text-sm italic"><Underlined text={story.line} /></p>
           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
             {r.topics.map((t) => (
               <li key={t}>{t}</li>
@@ -59,19 +89,43 @@ export default function HouseCheatSheet() {
   const [byNumber, setByNumber] = useState(false);
   const [test, setTest] = useState(false);
   const [revealed, setRevealed] = useState<number[]>([]);
-  const [other, setOther] = useState<"stories" | "mix" | "quiz" | "pairs" | null>(null);
+  const [other, setOther] = useState<Mode | null>(null);
+
+  const [words, setWords] = useState<Record<number, string>>({});
+  // Read after mounting: the server-rendered page has no saved words.
+  useEffect(() => setWords(load<Record<number, string>>(MY_WORDS_KEY)), []);
+  const setWord = (house: number, word: string) =>
+    setWords((old) => {
+      const next = { ...old, [house]: word };
+      save(MY_WORDS_KEY, next);
+      return next;
+    });
+
+  const root = useRef<HTMLDetailsElement>(null);
+  // The home page's "Daily five" card links here with ?study=daily.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("study") !== "daily") return;
+    setOther("daily");
+    root.current?.scrollIntoView();
+  }, []);
+  const modeButtons = (modes: typeof LEARN | typeof PRACTISE) =>
+    modes.map(([key, label]) => (
+      <button key={key} type="button" className={toggle(other === key)} aria-pressed={other === key} onClick={() => setOther(other === key ? null : key)}>
+        {label}
+      </button>
+    ));
 
   const cards = (houses: number[]) => (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {houses.map((h) => (
-        <HouseCard key={h} r={HOUSE_RECALL[h - 1]} hidden={test && !revealed.includes(h)} onReveal={() => setRevealed((v) => [...v, h])} />
+        <HouseCard key={h} r={HOUSE_RECALL[h - 1]} hidden={test && !revealed.includes(h)} onReveal={() => setRevealed((v) => [...v, h])} word={words[h] ?? ""} onWord={(w) => setWord(h, w)} />
       ))}
     </div>
   );
   const toggle = (on: boolean) => `${chip} ${on ? "bg-indigo-600 text-white" : ""}`;
 
   return (
-    <details open className="group space-y-3" data-testid="house-cheat-sheet">
+    <details open ref={root} className="group space-y-3" data-testid="house-cheat-sheet">
       <summary className="section-title cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
         <span className="mr-2 inline-block text-indigo-600 transition-transform group-open:rotate-90 dark:text-indigo-300" aria-hidden>
           &#9656;
@@ -97,20 +151,28 @@ export default function HouseCheatSheet() {
         <button type="button" className={toggle(!other && test)} aria-pressed={!other && test} onClick={() => { setTest(other !== null || !test); setOther(null); setRevealed([]); }}>
           Test myself
         </button>
-        {([["stories", "Stories"], ["mix", "Don't mix up"], ["quiz", "Quiz"], ["pairs", "Pairs quiz"]] as const).map(([key, label]) => (
-          <button key={key} type="button" className={toggle(other === key)} aria-pressed={other === key} onClick={() => setOther(other === key ? null : key)}>
-            {label}
-          </button>
-        ))}
+        {modeButtons(LEARN)}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold">Practise:</span>
+        {modeButtons(PRACTISE)}
       </div>
       {other === "stories" ? (
         <MemoryStories />
       ) : other === "mix" ? (
         <DontMixUp />
+      ) : other === "print" ? (
+        <PrintSheet words={words} />
+      ) : other === "daily" ? (
+        <DailyFivePanel />
       ) : other === "quiz" ? (
         <HouseQuizPanel />
       ) : other === "pairs" ? (
         <PairsQuizPanel />
+      ) : other === "reverse" ? (
+        <ReverseQuizPanel />
+      ) : other === "real" ? (
+        <RealQuestionPanel />
       ) : byNumber
         ? cards(HOUSE_RECALL.map((r) => r.house))
         : HOUSE_FAMILIES.map((f) => (

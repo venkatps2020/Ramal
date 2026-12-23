@@ -1,0 +1,39 @@
+import { describe, it, expect } from "vitest";
+import { currentStreak, finishDay, makeReverseRound, makeRealQuestion, REAL_QUESTIONS } from "@/lib/study";
+import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+
+describe("daily five streak", () => {
+  const day = (d: number) => new Date(2026, 11, d);
+  it("grows on consecutive days, once a day, and restarts after a gap", () => {
+    const one = finishDay({}, day(30));
+    expect(finishDay(one, day(30)).streak).toBe(1);
+    const two = finishDay(one, day(31));
+    expect(two.streak).toBe(2);
+    expect(finishDay(two, new Date(2027, 0, 1)).streak).toBe(3);
+    expect(finishDay(two, new Date(2027, 0, 5)).streak).toBe(1);
+    expect(currentStreak(two, new Date(2027, 0, 1))).toEqual({ streak: 2, doneToday: false });
+    expect(currentStreak(two, new Date(2027, 0, 2)).streak).toBe(0);
+  });
+});
+
+describe("reverse quiz", () => {
+  it("offers eight different topics, marked right only when they belong to the house", () => {
+    for (let i = 0; i < 200; i++) {
+      const r = makeReverseRound();
+      expect(new Set(r.options.map((o) => o.text)).size).toBe(8);
+      for (const o of r.options) expect(HOUSE_RECALL[r.house - 1].topics.includes(o.text)).toBe(o.right);
+    }
+  });
+  it("brings a missed house back, but not twice running", () => {
+    expect(makeReverseRound(Math.random, [6]).house).toBe(6);
+    expect(makeReverseRound(Math.random, [6], 6).house).not.toBe(6);
+  });
+});
+
+describe("real questions", () => {
+  it("never names the house in the wording", () => {
+    expect(REAL_QUESTIONS.length).toBeGreaterThan(400);
+    for (const q of REAL_QUESTIONS) expect(q.text).not.toMatch(/house/i);
+    expect(makeRealQuestion().house).toBeLessThanOrEqual(12);
+  });
+});

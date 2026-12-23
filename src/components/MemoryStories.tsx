@@ -1,3 +1,5 @@
+import ListenButton from "@/components/ListenButton";
+import Underlined from "@/components/Underlined";
 import { STORIES } from "@/lib/data/house-stories";
 
 export default function MemoryStories() {
@@ -7,6 +9,9 @@ export default function MemoryStories() {
         <details key={s.title} open={i === 0} className="rounded-xl p-3 ring-1 ring-black/10 dark:ring-white/15">
           <summary className="cursor-pointer text-sm font-semibold">{s.title}</summary>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">{s.how}</p>
+          <div className="mt-2">
+            <ListenButton lines={s.scenes.map((c) => `${c.label}. ${c.text}`)} />
+          </div>
           <ul className="mt-2 max-w-prose space-y-2 text-sm">
             {s.scenes.map((c) => (
               <li key={c.label} className="flex gap-3">
@@ -14,7 +19,7 @@ export default function MemoryStories() {
                   {c.picture}
                 </span>
                 <span>
-                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">{c.label}.</span> {c.text}
+                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">{c.label}.</span> <Underlined text={c.text} />
                 </span>
               </li>
             ))}

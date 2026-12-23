@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DailyCard from "@/components/DailyCard";
 
 const STEPS = [
   { n: 1, title: "Draw four figures", text: "Think of your question and draw four figures with cards, dice or numbers. Or let the app draw them for you.", tone: "from-amber-400 to-orange-500" },
@@ -42,6 +43,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <DailyCard />
 
       <section>
         <h2 className="section-title">What would you like to do?</h2>

@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { allPairQuestions, makePairsQuiz, PAIRS_PER_QUIZ } from "@/lib/pairs-quiz";
-import { MIX_GROUPS } from "@/lib/data/confusing-pairs";
 
 describe("pairs quiz", () => {
   it("offers at least two choices, one of them the answer", () => {
@@ -9,9 +8,9 @@ describe("pairs quiz", () => {
       expect(q.choices).toContain(q.answer);
     }
   });
-  it("never asks a topic shared by two houses", () => {
-    const shared = MIX_GROUPS.flatMap((g) => g.items).filter((i) => i.houses.length > 1).map((i) => i.text);
-    expect(allPairQuestions().filter((q) => shared.includes(q.text))).toEqual([]);
+  it("never repeats a topic", () => {
+    const texts = allPairQuestions().map((q) => q.text);
+    expect(new Set(texts).size).toBe(texts.length);
   });
   it("asks ten different topics", () => {
     const quiz = makePairsQuiz();

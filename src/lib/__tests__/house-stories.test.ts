@@ -6,6 +6,13 @@ describe("memory stories", () => {
     expect(CARD_STORIES).toHaveLength(16);
   });
   it("walks all twelve houses in each full story", () => {
-    for (const s of STORIES.slice(0, 3)) expect(s.scenes).toHaveLength(12);
+    for (const s of STORIES.filter((s) => !s.title.includes("families"))) expect(s.scenes, s.title).toHaveLength(12);
+  });
+  it("pairs every underline marker", () => {
+    const texts = [...CARD_STORIES.map((c) => c.line), ...STORIES.flatMap((s) => s.scenes.map((c) => c.text))];
+    for (const t of texts) {
+      expect(t.split("*").length % 2, t).toBe(1);
+      expect(t).toContain("*");
+    }
   });
 });

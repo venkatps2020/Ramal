@@ -140,3 +140,11 @@ Extend the Reference page (today: Sthir Kundali, Figures, Houses, Timings, Relat
 Phase 3 first: it reuses the most existing data, and its Classical Prashna Samooh rules are the largest body of
 source rules not yet computed. Phase 7 can be built alongside it, since most tabs are views of data already in the
 app. Phases 4, 5 and 6 each need fresh extraction from the notes and owner rulings on conflicts.
+
+## Added after Phase 7: learning the houses (2026-12-23)
+On Reference > House meanings, in the cheat sheet. Study aids only; no rule or calculation changed.
+- Learn: card pictures and story lines, eight stories with underlined key words and read-aloud, "Don't mix up"
+  groups, a one-page print sheet, and the reader's own word for each house.
+- Practise: Daily five (with a streak, also linked from the home page), match-the-following quiz, Pairs quiz,
+  Reverse quiz and Real questions. Missed questions come back.
+- Saved on each device only (not shared between the Mac app and the iPad site).

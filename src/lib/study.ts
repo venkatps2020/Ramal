@@ -1,0 +1,87 @@
+// Study modes built on the cheat sheet: the daily-five streak, the reverse quiz and practice on real questions.
+
+import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+import { shuffle } from "@/lib/house-quiz";
+
+export const DAILY_KEY = "ramal.dailyFive.v1";
+export const REVERSE_MISSED_KEY = "ramal.missedReverse.v1";
+export const REAL_MISSED_KEY = "ramal.missedReal.v1";
+
+export interface Streak {
+  last?: string;
+  streak?: number;
+}
+
+/** The local calendar date as yyyy-mm-dd. */
+export function dayKey(d: Date): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+const dayBefore = (d: Date) => dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+
+export function finishDay(s: Streak, today: Date): Required<Streak> {
+  const key = dayKey(today);
+  if (s.last === key) return { last: key, streak: s.streak ?? 1 };
+  return { last: key, streak: s.last === dayBefore(today) ? (s.streak ?? 0) + 1 : 1 };
+}
+
+/** The streak to show: it lapses once a whole day has been skipped. */
+export function currentStreak(s: Streak, today: Date): { streak: number; doneToday: boolean } {
+  const doneToday = s.last === dayKey(today);
+  return { streak: doneToday || s.last === dayBefore(today) ? (s.streak ?? 0) : 0, doneToday };
+}
+
+// Topics of one family are too close to use as "wrong" choices for each other (dreams sit in 3 and 9, and so on).
+const FAMILIES = [
+  /debt|loan|lending/i, /inherit/i, /dream/i, /exam|education|study|writing/i, /journey|travel|far/i,
+  /marriage|affair|love|romance|meeting/i, /money|wealth|gain|profit|income|savings/i, /death|crisis|lifespan/i,
+  /disease|hospital|health|injury/i, /child|daughter|son-in-law/i, /enem|quarrel|spying|secret|black magic|fraud|spirit/i,
+  /court|government|case|inquiry|jail/i, /election/i, /theft|thief|lost|missing|runaway|treasure/i,
+  /prestige|honour|reputation|fame/i, /luck|success|fortune|wish/i, /sibling|brother|uncle|relative|family/i,
+  /news|rumour|letter|message/i,
+];
+
+const tooClose = (a: string, b: string) => FAMILIES.some((f) => f.test(a) && f.test(b));
+
+export interface ReverseRound {
+  house: number;
+  options: { text: string; right: boolean }[];
+}
+
+/** One house and eight topics: three or four belong to it, the rest do not. Missed houses come first. */
+export function makeReverseRound(random: () => number = Math.random, missed: number[] = [], avoid?: number): ReverseRound {
+  const areas = HOUSE_RECALL.filter((r) => r.house <= 12);
+  const pool = areas.filter((r) => r.house !== avoid && (missed.length === 0 || missed.includes(r.house)));
+  const target = shuffle(pool.length ? pool : areas.filter((r) => r.house !== avoid), random)[0];
+  const right = shuffle(target.topics, random).slice(0, random() < 0.5 ? 3 : 4);
+  const others = areas
+    .filter((r) => r.house !== target.house)
+    .flatMap((r) => r.topics)
+    .filter((t) => !target.topics.some((own) => tooClose(own, t)));
+  const wrong = shuffle(others, random).slice(0, 8 - right.length);
+  return {
+    house: target.house,
+    options: shuffle([...right.map((text) => ({ text, right: true })), ...wrong.map((text) => ({ text, right: false }))], random),
+  };
+}
+
+export interface RealQuestion {
+  key: string;
+  text: string;
+  house: number;
+}
+
+/** Questions from the app's question bank for Houses 1-12 whose wording does not give the house away. */
+export const REAL_QUESTIONS: RealQuestion[] = ALL_QUESTIONS.filter((q) => q.house <= 12)
+  .map((q) => ({ key: `${q.house}.${q.no}`, house: q.house, text: q.question.replace(/\s*[\[(][^\])]*[\])]/g, "").trim() }))
+  .filter((q) => !/house|\bH\d|\bcard\b|\d(st|nd|rd|th)\b/i.test(q.text));
+
+export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], avoid?: string): RealQuestion {
+  const rest = REAL_QUESTIONS.filter((q) => q.key !== avoid);
+  const again = rest.filter((q) => missed.includes(q.key));
+  // Every other turn or so brings a missed one back.
+  const pool = again.length && random() < 0.5 ? again : rest;
+  return pool[Math.floor(random() * pool.length)];
+}

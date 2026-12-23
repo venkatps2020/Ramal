@@ -104,6 +104,13 @@ button[aria-pressed="true"] {
   .card {
     box-shadow: none !important;
   }
+  /* "Print sheet": only the one-page house summary, black on white in either theme. */
+  body:has(> [data-print-sheet]) > :not([data-print-sheet]) {
+    display: none !important;
+  }
+  body:has(> [data-print-sheet]) {
+    color: #000 !important;
+  }
 }
 
 /* Ramal words with a plain-English meaning (see GlobalTermHelp): dotted underline, no DOM changes */
