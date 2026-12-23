@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CHEAT_SHEET } from "@/lib/data/house-pages";
 import { HOUSE_FAMILIES, HOUSE_RECALL, type HouseRecall } from "@/lib/data/cheat-sheet-recall";
 import { plainCheatRows } from "@/lib/plain-wording";
+import HouseQuizPanel from "@/components/HouseQuizPanel";
 
 const table = CHEAT_SHEET.find((b) => b.kind === "table");
 const ROWS = table && table.kind === "table" ? plainCheatRows(table.rows).slice(1) : [];
@@ -47,6 +48,7 @@ export default function HouseCheatSheet() {
   const [byNumber, setByNumber] = useState(false);
   const [test, setTest] = useState(false);
   const [revealed, setRevealed] = useState<number[]>([]);
+  const [quiz, setQuiz] = useState(false);
 
   const cards = (houses: number[]) => (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -67,23 +69,30 @@ export default function HouseCheatSheet() {
         <span className="ml-2 text-xs font-normal text-black/50 dark:text-white/50 group-open:hidden">(tap to show)</span>
         <span className="ml-2 hidden text-xs font-normal text-black/50 dark:text-white/50 group-open:inline">(tap to hide)</span>
       </summary>
+      {!quiz && (
       <ul className="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm text-black/70 dark:text-white/70">
         <li>Houses 1-12 are areas of life. Houses 13-16 are witnesses that confirm them.</li>
         <li>Four families, stepping by 4: 1-5-9, 2-6-10, 3-7-11, 4-8-12. Each has its own witness (13, 14, 15, 16).</li>
         <li>Body: mostly runs from head (1) down to feet (12). Two break the order: feet also at 5, eyes at 9.</li>
       </ul>
+      )}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={toggle(!byNumber)} aria-pressed={!byNumber} onClick={() => setByNumber(false)}>
+        <button type="button" className={toggle(!quiz && !byNumber)} aria-pressed={!quiz && !byNumber} onClick={() => { setQuiz(false); setByNumber(false); }}>
           By family
         </button>
-        <button type="button" className={toggle(byNumber)} aria-pressed={byNumber} onClick={() => setByNumber(true)}>
+        <button type="button" className={toggle(!quiz && byNumber)} aria-pressed={!quiz && byNumber} onClick={() => { setQuiz(false); setByNumber(true); }}>
           By number
         </button>
-        <button type="button" className={toggle(test)} aria-pressed={test} onClick={() => { setTest(!test); setRevealed([]); }}>
+        <button type="button" className={toggle(!quiz && test)} aria-pressed={!quiz && test} onClick={() => { setTest(quiz || !test); setQuiz(false); setRevealed([]); }}>
           Test myself
         </button>
+        <button type="button" className={toggle(quiz)} aria-pressed={quiz} onClick={() => setQuiz(!quiz)}>
+          Quiz
+        </button>
       </div>
-      {byNumber
+      {quiz ? (
+        <HouseQuizPanel />
+      ) : byNumber
         ? cards(HOUSE_RECALL.map((r) => r.house))
         : HOUSE_FAMILIES.map((f) => (
             <section key={f.name} className="space-y-2">
