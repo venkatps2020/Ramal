@@ -143,7 +143,8 @@ app. Phases 4, 5 and 6 each need fresh extraction from the notes and owner rulin
 
 ## Added after Phase 7: learning the houses (2026-12-23)
 On Reference > House meanings, in the cheat sheet. Study aids only; no rule or calculation changed.
-- Learn: card pictures and story lines, eight stories with underlined key words and read-aloud, "Don't mix up"
+- Learn: card pictures and full item lists, nine story sets with underlined key words and read-aloud (the first is a
+  two-paragraph tale per house, led by its planet), "Don't mix up"
   groups, a one-page print sheet, and the reader's own word for each house.
 - Practise: Daily five (with a streak, also linked from the home page), match-the-following quiz, Pairs quiz,
   Reverse quiz and Real questions. Missed questions come back.

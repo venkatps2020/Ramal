@@ -7,7 +7,6 @@ import { plainCheatRows } from "@/lib/plain-wording";
 import HouseQuizPanel from "@/components/HouseQuizPanel";
 import PairsQuizPanel from "@/components/PairsQuizPanel";
 import DontMixUp from "@/components/DontMixUp";
-import Underlined from "@/components/Underlined";
 import { load, save, MY_WORDS_KEY } from "@/lib/study-store";
 import DailyFivePanel from "@/components/DailyFivePanel";
 import ReverseQuizPanel from "@/components/ReverseQuizPanel";
@@ -68,9 +67,8 @@ function HouseCard({ r, hidden, onReveal, word, onWord }: CardProps) {
         </button>
       ) : (
         <>
-          <p className="mt-2 text-sm leading-relaxed"><Underlined text={story.tale} /></p>
           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm">
-            {r.topics.map((t) => (
+            {[...r.topics, ...(r.more ?? [])].map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
