@@ -53,7 +53,7 @@ export default function FigureDetailPanel({ figureId }: { figureId: number }) {
         <Field label="Gender" value={figure.gender} />
         <Field label="Direction" value={figure.direction} />
         <Field label="Element" value={figure.element} />
-        <Field label="Timings Number" value={figure.timingNumber} />
+        <Field label="Timings table block" value={figure.timingNumber} />
       </div>
 
       <div className="p-4">

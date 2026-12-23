@@ -188,7 +188,7 @@ export function explainTiming(t: TimingResult, resultFigure: FigurePattern): str
   const f = fig(t.sthirHouseId);
   const block = TIMING_BLOCKS.find((b) => b.timingNumber === t.timingNumber)!;
   const lines = [
-    `The result ${figureText(resultFigure)} is Sthir Kundali figure #${f.id}, so its own Harfa (timing) table is used (Timings Number ${t.timingNumber}, ${block.shakalName}).`,
+    `The result ${figureText(resultFigure)} is Sthir Kundali figure #${f.id}, so its own Harfa (timing) table is used (Timings table block ${t.timingNumber}, ${block.shakalName}).`,
     "Every place of this chart that holds the same figure is looked up in that table.",
   ];
   if (t.noPlaceMatch) {

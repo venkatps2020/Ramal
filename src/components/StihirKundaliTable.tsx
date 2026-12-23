@@ -51,10 +51,25 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
       </button>
       {open && (
       <>
-      <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-black/60 dark:text-white/60">
-        <li><span className="font-semibold">Rank</span>: 1 is the most auspicious of all 16 figures. Figures at the same level share a rank.</li>
-        <li><span className="font-semibold">Notes rank</span>: the Rank printed in the notes&apos; Sthir Kundali table (section 2.1). It orders figures inside their own group, outgoing (Nirgam) or incoming (Agam). Jamaat and Utpatul Dakhil are both 4th; the course&apos;s handwritten Shakal Ranking sheet agrees, so this is deliberate.</li>
-        <li><span className="font-semibold">Timing #</span> is not a rank: it is only the number of the figure&apos;s block in the timing tables.</li>
+      <h3 className="mt-3 text-xs font-semibold">What each column means</h3>
+      <ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-black/60 dark:text-white/60">
+        <li><span className="font-semibold">#</span>: The figure&apos;s number, 1 to 16. It is also its fixed house in the Sthir Kundali (places 13 to 16 are the witnesses).</li>
+        <li><span className="font-semibold">Figure</span>: The drawing of the figure, four rows from top to bottom.</li>
+        <li><span className="font-semibold">Name</span>: The figure&apos;s name.</li>
+        <li><span className="font-semibold">English gloss</span>: What the name means, mostly a best guess (see the note above).</li>
+        <li><span className="font-semibold">Pattern</span>: The same drawing typed out, top row first: 0 is a dot (Bindu) and - is a line (Rekha).</li>
+        <li><span className="font-semibold">Lord</span>: The ruling planet. Used for answers such as the weekday, and for remedies.</li>
+        <li><span className="font-semibold">Type</span>: AGAM is incoming: something arrives. NIRGAM is outgoing: something leaves.</li>
+        <li><span className="font-semibold">Nature</span>: DAKHIL entering, KHARIJ exiting, SABIT fixed (stays as it is), MUNQALIB changeable. DAKHIL and SABIT are AGAM; KHARIJ and MUNQALIB are NIRGAM.</li>
+        <li><span className="font-semibold">Auspiciousness</span>: How good or bad the figure is, in words.</li>
+        <li><span className="font-semibold">Rank</span>: Auspiciousness as a number across all 16 figures: 1 is the best. Figures at the same level share a rank.</li>
+        <li><span className="font-semibold">Notes rank</span>: The Rank printed in the notes (section 2.1): 1 to 8 within the AGAM group and within the NIRGAM group. It does not say good or bad. Jamaat and Utpatul Dakhil are both 4th, as in the course&apos;s handwritten Shakal Ranking sheet.</li>
+        <li><span className="font-semibold">Gender</span>: Male or female figure. Used where a question asks about a man or a woman.</li>
+        <li><span className="font-semibold">Direction</span>: The compass direction of the figure. Used for questions about where something or someone is.</li>
+        <li><span className="font-semibold">Element</span>: Fire, Air, Water or Earth. Used in judging the figure&apos;s strength.</li>
+        <li><span className="font-semibold">Raashi</span>: The zodiac sign linked to the figure.</li>
+        <li><span className="font-semibold">Timings table block</span>: Which of the 16 blocks in the Timings table to read when this figure is the answer. In that block, take the rows for the places where the figure appears in your Prashna Kundali. It is not a duration or a rank.</li>
+        {chart && <li><span className="font-semibold">Places</span>: where this figure appears in your current Prashna Kundali.</li>}
       </ul>
       <p className="mt-2 text-xs">
         <button type="button" onClick={() => setByRank((v) => !v)} className="font-semibold text-indigo-700 underline dark:text-indigo-300">
@@ -80,7 +95,7 @@ export default function StihirKundaliTable({ chart }: { chart?: PrashnaChart | n
               <th className="px-3 py-2">Direction</th>
               <th className="px-3 py-2">Element</th>
               <th className="px-3 py-2">Raashi</th>
-              <th className="px-3 py-2">Timing #</th>
+              <th className="px-3 py-2" title="The block of the Timings table to read when this figure is the answer; not a duration or a rank">Timings table block</th>
               {chart && <th className="px-3 py-2">Places</th>}
             </tr>
           </thead>

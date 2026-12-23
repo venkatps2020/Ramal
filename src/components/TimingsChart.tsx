@@ -12,14 +12,14 @@ export default function TimingsChart() {
     <div className="space-y-6">
       <p className="max-w-prose text-sm text-black/60 dark:text-white/60">
         The 16 Timings blocks used by the Timing lookup: each block belongs to one Sthir figure
-        (by its Timings Number) and lists Days/Months/Years for every one of the 16 possible
+        (by the block number shown as &quot;Timings table block&quot; in the Sthir Kundali) and lists Days/Months/Years for every one of the 16 possible
         Prashna Kundali places the result figure could be found at.
       </p>
 
       <Explain
         lines={[
           "Find the result figure of the question (the answer figure).",
-          "Pick the block whose Timings Number belongs to that figure.",
+          "Pick the block given for that figure in the Timings table block column of the Sthir Kundali.",
           "Find the Prashna Kundali place(s) where the same figure sits; that row gives the time in Years, Months and Days.",
           "If the figure sits in no place of the chart, the quick duration is used instead.",
         ]}
@@ -43,7 +43,7 @@ export default function TimingsChart() {
                 className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/5"
               >
                 <span>
-                  <span className="font-medium">{block.timingNumber}. {block.shakalName}</span>{" "}
+                  <span className="font-medium">Block {block.timingNumber}. {block.shakalName}</span>{" "}
                   <span className="text-black/60 dark:text-white/60">
                     &middot; original house {block.originalHouse}
                   </span>
