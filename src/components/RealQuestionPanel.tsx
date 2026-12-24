@@ -6,6 +6,7 @@ import { HOUSE_SUMMARY } from "@/lib/data/houses-summary";
 import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
 import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion, REAL_SEEN_KEY } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
+import { shuffle } from "@/lib/house-quiz";
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
 const ROUND = 5;
@@ -38,44 +39,44 @@ function AboutHouse({ house }: { house: number }) {
   );
 }
 
-/** Five questions at a time, as a client would ask them, from all houses, any two, or the weak ones. */
+/** Five questions at a time, as a client would ask them, from all houses, the ticked ones, or the weak ones. */
 export default function RealQuestionPanel() {
   const [missed, setMissed] = useState(() => load<MissedList>(REAL_MISSED_KEY));
   const [weak, setWeak] = useState(() => weakHouses(load<Progress>(PROGRESS_KEY)));
-  const [mode, setMode] = useState<"all" | "two" | "weak">("all");
-  const [two, setTwo] = useState<number[]>([]);
+  const [mode, setMode] = useState<"all" | "ticked" | "weak">("all");
+  const [ticked, setTicked] = useState<number[]>([]);
 
-  const draw = (houses?: number[]) => {
+  const draw = (houses?: number[], inTurn = false) => {
+    // Ticked houses are taken in turn, in a fresh order, so that as many as possible are asked.
+    const order = inTurn && houses ? shuffle(houses, Math.random) : undefined;
     const round: RealQuestion[] = [];
     while (round.length < ROUND) {
-      // With two houses, take them in turn so that both are always asked.
-      const from = houses?.length === 2 ? [houses[round.length % 2]] : houses;
+      const from = order ? [order[round.length % order.length]] : houses;
       round.push(makeRealQuestion(Math.random, Object.keys(missed), round.map((q) => q.key), from, loadSeen()));
     }
-    return houses?.length === 2 ? round.sort(() => Math.random() - 0.5) : round;
+    return order ? shuffle(round, Math.random) : round;
   };
   const [questions, setQuestions] = useState(() => draw());
   const [picks, setPicks] = useState<Record<string, number>>({});
 
-  const start = (houses?: number[]) => {
-    setQuestions(draw(houses));
+  const start = (houses?: number[], inTurn?: boolean) => {
+    setQuestions(draw(houses, inTurn));
     setPicks({});
   };
-  const chosen = mode === "two" ? two : mode === "weak" ? weak : undefined;
-  const choices = mode === "two" ? two : HOUSES;
-  const waiting = mode === "two" && two.length < 2;
+  const chosen = mode === "ticked" ? ticked : mode === "weak" ? weak : undefined;
+  const choices = mode === "ticked" ? ticked : HOUSES;
+  const waiting = mode === "ticked" && ticked.length < 2;
 
-  const selectMode = (next: "all" | "two" | "weak") => {
+  const selectMode = (next: "all" | "ticked" | "weak") => {
     setMode(next);
     if (next === "all") start();
     if (next === "weak") start(weak);
-    if (next === "two" && two.length === 2) start(two);
+    if (next === "ticked" && ticked.length >= 2) start(ticked, true);
   };
   const toggleHouse = (house: number) => {
-    // A third choice replaces the earlier of the two.
-    const next = two.includes(house) ? two.filter((h) => h !== house) : [...two, house].slice(-2);
-    setTwo(next);
-    if (next.length === 2) start([...next].sort((a, b) => a - b));
+    const next = ticked.includes(house) ? ticked.filter((h) => h !== house) : [...ticked, house].sort((a, b) => a - b);
+    setTicked(next);
+    if (next.length >= 2) start(next, true);
   };
   const choose = (question: RealQuestion, house: number) => {
     setPicks((p) => ({ ...p, [question.key]: house }));
@@ -90,7 +91,7 @@ export default function RealQuestionPanel() {
 
   const answered = questions.filter((q) => picks[q.key] !== undefined);
   const score = answered.filter((q) => isRightHouse(q, picks[q.key])).length;
-  const modes = [["all", "All houses"], ["two", "Two houses"], ...(weak.length ? [["weak", `My weak houses (${weak.length})`]] : [])] as ["all" | "two" | "weak", string][];
+  const modes = [["all", "All houses"], ["ticked", "Chosen houses"], ...(weak.length ? [["weak", `My weak houses (${weak.length})`]] : [])] as ["all" | "ticked" | "weak", string][];
 
   return (
     <div className="space-y-3" data-testid="real-questions">
@@ -102,18 +103,23 @@ export default function RealQuestionPanel() {
           </button>
         ))}
       </div>
-      {mode === "two" && (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Pick two houses">
-          <span className="text-sm">Pick two:</span>
+      {mode === "ticked" && (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Tick the houses">
+          <span className="text-sm">Tick two or more:</span>
           {HOUSES.map((h) => (
-            <button key={h} type="button" aria-pressed={two.includes(h)} className={`${chip} ${two.includes(h) ? "bg-indigo-600 text-white" : ""}`} onClick={() => toggleHouse(h)}>
-              {h}
+            <button key={h} type="button" aria-pressed={ticked.includes(h)} className={`${chip} ${ticked.includes(h) ? "bg-indigo-600 text-white" : ""}`} onClick={() => toggleHouse(h)}>
+              {ticked.includes(h) ? `\u2713 ${h}` : h}
             </button>
           ))}
+          {ticked.length > 0 && (
+            <button type="button" className={`${chip} underline`} onClick={() => setTicked([])}>
+              Clear
+            </button>
+          )}
         </div>
       )}
       {waiting ? (
-        <p className="text-sm text-black/70 dark:text-white/70">Pick {two.length === 1 ? "one more house" : "two houses"} to see the questions.</p>
+        <p className="text-sm text-black/70 dark:text-white/70">Tick {ticked.length === 1 ? "one more house" : "two or more houses"} to see the questions.</p>
       ) : (
         <>
           <p className="text-sm text-black/70 dark:text-white/70">Which house would you read for each question?</p>
@@ -127,9 +133,9 @@ export default function RealQuestionPanel() {
                     {i + 1}. {question.text}
                   </p>
                   <div className="flex flex-wrap gap-2" role="group" aria-label={`Choose the house for question ${i + 1}`}>
-                    {(mode === "two" ? [...choices].sort((a, b) => a - b) : choices).map((h) => (
+                    {choices.map((h) => (
                       <button key={h} type="button" disabled={pick !== undefined} aria-pressed={pick === h} className={`${chip} ${pick === h ? "bg-indigo-600 text-white" : ""}`} onClick={() => choose(question, h)}>
-                        {mode === "two" ? `House ${h}` : h}
+                        {mode === "ticked" ? `House ${h}` : h}
                       </button>
                     ))}
                   </div>
@@ -156,7 +162,7 @@ export default function RealQuestionPanel() {
               You got {score} out of {questions.length}.
             </p>
           )}
-          <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => start(chosen && [...chosen].sort((a, b) => a - b))}>
+          <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => start(chosen, mode === "ticked")}>
             Next 5 questions
           </button>
         </>

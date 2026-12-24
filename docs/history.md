@@ -1555,3 +1555,8 @@ unregister every time it recurs.
   conduct. The House 3 significations line is reworded by `REWORDED` in `scripts/extract-house-pages.py`.
 - Study aids: `EDUCATION_NOTE` (`data/cheat-sheet-recall.ts`, shown on Houses 3, 5, 9) and the "Education" group in
   `data/confusing-pairs.ts`.
+
+## Real-question practice: any number of ticked houses (2026-12-24)
+
+Owner asked for "Two houses" to take as many houses as are ticked. It is now "Chosen houses" (two or more, taken in
+turn; with more than five ticked, each round samples five of them).
