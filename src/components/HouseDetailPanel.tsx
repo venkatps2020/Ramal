@@ -5,6 +5,7 @@ import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { SPECIAL_DERIVED_CATEGORY, normalizeSpecialDerivedItem } from "@/lib/data/special-derived-categories";
 import { QUESTION_USE_CATEGORY } from "@/lib/data/question-use-categories";
 import { HOUSE_SUMMARY } from "@/lib/data/houses-summary";
+import { EDUCATION_HOUSES, EDUCATION_NOTE } from "@/lib/data/cheat-sheet-recall";
 import { QUESTION_MASTER } from "@/lib/data/questions";
 import type { HouseInterpretation } from "@/lib/types";
 
@@ -145,6 +146,11 @@ export default function HouseDetailPanel({ houseId }: { houseId: number }) {
           House {house.id} &middot; {house.figureName}
         </p>
         <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>
+        {EDUCATION_HOUSES.includes(house.id) && (
+          <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300" data-testid="education-note">
+            Study aid: {EDUCATION_NOTE}
+          </p>
+        )}
       </div>
 
       {summary && (

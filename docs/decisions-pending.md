@@ -38,6 +38,10 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | S5 | Spreadsheet import inside the app | Leave it; not to be built. Workbooks are re-extracted by script. |
 | 40 (re-confirmed) | Element of Tariq | Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element. |
 
+Education houses (2026-12-24, Final book wins): school studies, effort and conduct are House 3; stream or field,
+exam results and degree are House 5; professional degree is House 9. Notes questions 3.7, 3.8, 3.43 and 9.52 (stream, exam,
+higher study) are asked in House 5; 15.8 now asks about effort and conduct.
+
 ## Sources not used (by ruling: the notes override)
 
 - Ramal-jyotish p. 17: today's forecast from H1 + H11 (auspicious = gain). The notes' H9 + H1 table is used.

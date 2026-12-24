@@ -6,7 +6,27 @@ import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { EXTRA_QUESTIONS } from "@/lib/data/extra-questions";
 import { DUPLICATE_OF } from "@/lib/data/duplicate-questions";
 import type { NotesQuestion } from "@/lib/types/notes";
-export const ALL_QUESTIONS: NotesQuestion[] = [...NOTES_QUESTIONS, ...EXTRA_QUESTIONS].filter((q) => !DUPLICATE_OF[`${q.house}.${q.no}`]);
+// Owner ruling 2026-12-24 (Final book wins): stream, exam result and higher-study questions are read in House 5.
+// Key = old "house.no"; value = the new number in House 5.
+const MOVED_TO_HOUSE_5: Record<string, number> = { "3.7": 101, "3.8": 102, "3.43": 103, "9.52": 104 };
+
+const MOVED_KEYS = Object.fromEntries(Object.values(MOVED_TO_HOUSE_5).map((no) => [`5.${no}`, true]));
+
+function place(q: NotesQuestion): NotesQuestion {
+  // The House 15 witness for House 3 now backs effort and conduct, not exam results (House 5, witness 13.6).
+  if (q.house === 15 && q.no === 8)
+    return { ...q, topic: "Confirming House 3 Effort & Conduct", question: "Does House 15 back the student's effort and conduct seen in House 3?" };
+  const no = MOVED_TO_HOUSE_5[`${q.house}.${q.no}`];
+  // House 5 is read directly, without adding House 1.
+  const direct = q.method === "ADD_H1" ? { method: "DIRECT" as const, rule: "Aagam [Direct H5: Line = Yes]" } : null;
+  return no ? { ...q, house: 5, no, rule: q.rule.replace(/H[39]\b/g, "H5"), question: q.question.replace(/\[Direct H3\]/, "[Direct H5]"), note: q.note?.replace(/H[39]\b/g, "H5") ?? null, ...direct } : q;
+}
+
+export const ALL_QUESTIONS: NotesQuestion[] = [...NOTES_QUESTIONS, ...EXTRA_QUESTIONS]
+  .filter((q) => !DUPLICATE_OF[`${q.house}.${q.no}`])
+  .map(place)
+  // Moved questions go last, so each house still numbers 1, 2, 3... in list order.
+  .sort((a, b) => Number(`${a.house}.${a.no}` in MOVED_KEYS) - Number(`${b.house}.${b.no}` in MOVED_KEYS));
 /** Number of standard questions the app offers (shown in search hints). */
 export const QUESTION_COUNT = ALL_QUESTIONS.length;
 const DISPLAY_NO = new Map<string, number>();

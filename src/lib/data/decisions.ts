@@ -107,12 +107,12 @@ export const DECISIONS: DecisionSection[] = [
    [
     "S2",
     "26 added questions",
-    "Keep."
+    "Keep. Later (2026-12-24) five removed as repeats: 21 remain (rows 47-48)."
    ],
    [
     "S3",
     "50 removed repeat questions",
-    "None to restore."
+    "None to restore. 10 more removed 2026-12-24: 60 in all (row 48)."
    ],
    [
     "S4",
@@ -130,7 +130,11 @@ export const DECISIONS: DecisionSection[] = [
     "Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element."
    ]
   ],
-  "text": []
+  "text": [
+   "Education houses (2026-12-24, Final book wins): school studies, effort and conduct are House 3; stream or field,",
+   "exam results and degree are House 5; professional degree is House 9. Notes questions 3.7, 3.8, 3.43 and 9.52 (stream, exam,",
+   "higher study) are asked in House 5; 15.8 now asks about effort and conduct."
+  ]
  },
  {
   "title": "Sources not used (by ruling: the notes override)",
@@ -292,6 +296,21 @@ export const DECISIONS: DecisionSection[] = [
     "46",
     "Questions added and removed (2026-12-22)",
     "26 labelled extra questions added (extra-questions.ts, not from the book or notes); 50 reworded repeats removed from the app (duplicate-questions.ts; the generated notes data is untouched). Houses Summary Quick Lookup questions added to each house panel."
+   ],
+   [
+    "47",
+    "Extra questions tidied (2026-12-24)",
+    "Added House 2 Q51 (inheritance / family cash share) removed as a repeat of 2.8, so 25 extras remain. 6.51 and 12.53 reworded so that Yes means safe, matching their rule. Cheat sheet House 2 now says \"Share in family settlement\", not \"Inheritance share\"."
+   ],
+   [
+    "48",
+    "Second tidy of repeats (2026-12-24, owner approved)",
+    "Removed: extras 1.51, 1.52, 4.52, 11.52; notes repeats 3.42, 4.45, 5.48, 6.47, 8.44, 9.50, 10.45, 11.49, 12.41, 12.48. 21 extras remain (none in House 1); 60 notes repeats listed in duplicate-questions.ts."
+   ],
+   [
+    "49",
+    "Question numbers on screen (2026-12-24, owner: no gaps)",
+    "Screens show a continuous 1, 2, 3... per house (displayNo). The internal house.no is unchanged (links, saved readings, removed list)."
    ]
   ],
   "text": []

@@ -3,6 +3,7 @@ import HouseSheet from "@/components/HouseSheet";
 import ListenButton from "@/components/ListenButton";
 import Underlined from "@/components/Underlined";
 import { CARD_STORIES } from "@/lib/data/house-stories";
+import { EDUCATION_HOUSES, EDUCATION_NOTE } from "@/lib/data/cheat-sheet-recall";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import FigureGlyph from "@/components/FigureGlyph";
@@ -40,6 +41,11 @@ function HouseStory({ house }: { house: number }) {
   return (
     <section className="card space-y-3" data-testid="house-story">
       <p className="max-w-prose text-sm font-semibold">{about}</p>
+      {EDUCATION_HOUSES.includes(house) && (
+        <p className="max-w-prose text-xs font-medium text-amber-700 dark:text-amber-300" data-testid="education-note">
+          Study aid: {EDUCATION_NOTE}
+        </p>
+      )}
       <details>
         <summary className="cursor-pointer text-sm font-semibold text-indigo-700 dark:text-indigo-300">
           <span aria-hidden>{picture} </span>Story for House {house}
