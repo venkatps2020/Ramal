@@ -1541,3 +1541,5 @@ unregister every time it recurs.
 - Cheat sheet House 2: "Inheritance share" became "Share in family settlement" (other elders' inheritance is House 8).
 - Question numbers on screen run 1, 2, 3... per house (`displayNo` in `all-questions.ts`); the internal `house.no`
   keeps its gaps so links, saved readings and the removed list stay valid. A test checks there are no gaps.
+- Real questions (2026-12-24, owner): five on screen at a time instead of rounds of ten one by one, answers shown under
+  each; choose all houses, any two of Houses 1-12 (answer buttons are then those two), or the weak houses.

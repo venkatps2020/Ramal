@@ -8,7 +8,8 @@ import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion, REA
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
-const ROUND = 10;
+const ROUND = 5;
+const HOUSES = HOUSE_RECALL.slice(0, 12).map((r) => r.house);
 const loadSeen = () => load<{ keys?: string[] }>(REAL_SEEN_KEY).keys ?? [];
 
 /** What a wrongly chosen house is really for. */
@@ -37,23 +38,47 @@ function AboutHouse({ house }: { house: number }) {
   );
 }
 
-/** Rounds of ten questions as a client would ask them: pick the house, then review every answer. */
+/** Five questions at a time, as a client would ask them, from all houses, any two, or the weak ones. */
 export default function RealQuestionPanel() {
   const [missed, setMissed] = useState(() => load<MissedList>(REAL_MISSED_KEY));
   const [weak, setWeak] = useState(() => weakHouses(load<Progress>(PROGRESS_KEY)));
-  const [focus, setFocus] = useState(false);
-  const [question, setQuestion] = useState(() => makeRealQuestion(Math.random, Object.keys(missed), [], undefined, loadSeen()));
-  const [pick, setPick] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<{ question: RealQuestion; pick: number }[]>([]);
-  const [finished, setFinished] = useState(false);
+  const [mode, setMode] = useState<"all" | "two" | "weak">("all");
+  const [two, setTwo] = useState<number[]>([]);
 
-  const wrong = answers.filter((a) => !isRightHouse(a.question, a.pick));
-  const draw = (asked: string[], focused: boolean) =>
-    makeRealQuestion(Math.random, Object.keys(missed), asked, focused ? weak : undefined, loadSeen());
+  const draw = (houses?: number[]) => {
+    const round: RealQuestion[] = [];
+    while (round.length < ROUND) {
+      // With two houses, take them in turn so that both are always asked.
+      const from = houses?.length === 2 ? [houses[round.length % 2]] : houses;
+      round.push(makeRealQuestion(Math.random, Object.keys(missed), round.map((q) => q.key), from, loadSeen()));
+    }
+    return houses?.length === 2 ? round.sort(() => Math.random() - 0.5) : round;
+  };
+  const [questions, setQuestions] = useState(() => draw());
+  const [picks, setPicks] = useState<Record<string, number>>({});
 
-  const choose = (house: number) => {
-    setPick(house);
-    setAnswers((a) => [...a, { question, pick: house }]);
+  const start = (houses?: number[]) => {
+    setQuestions(draw(houses));
+    setPicks({});
+  };
+  const chosen = mode === "two" ? two : mode === "weak" ? weak : undefined;
+  const choices = mode === "two" ? two : HOUSES;
+  const waiting = mode === "two" && two.length < 2;
+
+  const selectMode = (next: "all" | "two" | "weak") => {
+    setMode(next);
+    if (next === "all") start();
+    if (next === "weak") start(weak);
+    if (next === "two" && two.length === 2) start(two);
+  };
+  const toggleHouse = (house: number) => {
+    // A third choice replaces the earlier of the two.
+    const next = two.includes(house) ? two.filter((h) => h !== house) : [...two, house].slice(-2);
+    setTwo(next);
+    if (next.length === 2) start([...next].sort((a, b) => a - b));
+  };
+  const choose = (question: RealQuestion, house: number) => {
+    setPicks((p) => ({ ...p, [question.key]: house }));
     const right = isRightHouse(question, house);
     const list = updateMissed(missed, [{ key: question.key, text: question.text, right }]);
     save(REAL_MISSED_KEY, list);
@@ -62,92 +87,78 @@ export default function RealQuestionPanel() {
     recordResults([{ house: question.house, right }]);
     setWeak(weakHouses(load<Progress>(PROGRESS_KEY)));
   };
-  const next = () => {
-    if (answers.length >= ROUND) return setFinished(true);
-    setQuestion(draw(answers.map((a) => a.question.key), focus));
-    setPick(null);
-  };
-  const restart = (focused: boolean) => {
-    setFocus(focused);
-    setAnswers([]);
-    setFinished(false);
-    setPick(null);
-    setQuestion(draw([], focused));
-  };
+
+  const answered = questions.filter((q) => picks[q.key] !== undefined);
+  const score = answered.filter((q) => isRightHouse(q, picks[q.key])).length;
+  const modes = [["all", "All houses"], ["two", "Two houses"], ...(weak.length ? [["weak", `My weak houses (${weak.length})`]] : [])] as ["all" | "two" | "weak", string][];
 
   return (
     <div className="space-y-3" data-testid="real-questions">
-      {weak.length > 0 && (
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={focus} onChange={(e) => restart(e.target.checked)} />
-          Only my weak houses ({weak.length}). Changing this starts a new round.
-        </label>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Which houses">
+        <span className="text-sm font-semibold">Questions from:</span>
+        {modes.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={mode === id} className={`${chip} ${mode === id ? "bg-indigo-600 text-white" : ""}`} onClick={() => selectMode(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {mode === "two" && (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Pick two houses">
+          <span className="text-sm">Pick two:</span>
+          {HOUSES.map((h) => (
+            <button key={h} type="button" aria-pressed={two.includes(h)} className={`${chip} ${two.includes(h) ? "bg-indigo-600 text-white" : ""}`} onClick={() => toggleHouse(h)}>
+              {h}
+            </button>
+          ))}
+        </div>
       )}
-      {finished ? (
-        <div className="space-y-3">
-          <p className="text-base font-bold" role="status">
-            Round finished: {answers.length - wrong.length} out of {answers.length}.
-          </p>
-          <ol className="space-y-2 text-sm">
-            {answers.map((a, i) => {
-              const right = isRightHouse(a.question, a.pick);
+      {waiting ? (
+        <p className="text-sm text-black/70 dark:text-white/70">Pick {two.length === 1 ? "one more house" : "two houses"} to see the questions.</p>
+      ) : (
+        <>
+          <p className="text-sm text-black/70 dark:text-white/70">Which house would you read for each question?</p>
+          <ol className="space-y-3">
+            {questions.map((question, i) => {
+              const pick = picks[question.key] as number | undefined;
+              const right = pick !== undefined && isRightHouse(question, pick);
               return (
-                <li key={a.question.key} className={`rounded-xl p-3 ring-1 ${right ? "ring-emerald-600/40" : "ring-red-600/40"}`}>
-                  <p className={`font-bold ${right ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
-                    {i + 1}. {right ? "\u2713 Correct" : "\u2717 Incorrect"}
+                <li key={question.key} className={`space-y-2 rounded-xl p-3 ring-1 ${pick === undefined ? "ring-black/10 dark:ring-white/15" : right ? "ring-emerald-600/40" : "ring-red-600/40"}`}>
+                  <p className="text-base font-semibold">
+                    {i + 1}. {question.text}
                   </p>
-                  <p className="font-semibold">{a.question.text}</p>
-                  <p>
-                    House {a.question.house}: {a.question.subject}. You chose {a.pick}.
-                  </p>
-                  <AboutHouse house={a.question.house} />
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={`Choose the house for question ${i + 1}`}>
+                    {(mode === "two" ? [...choices].sort((a, b) => a - b) : choices).map((h) => (
+                      <button key={h} type="button" disabled={pick !== undefined} aria-pressed={pick === h} className={`${chip} ${pick === h ? "bg-indigo-600 text-white" : ""}`} onClick={() => choose(question, h)}>
+                        {mode === "two" ? `House ${h}` : h}
+                      </button>
+                    ))}
+                  </div>
+                  {pick !== undefined && (
+                    <div role="status">
+                      <p className={`text-base font-bold ${right ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
+                        {right ? "\u2713 Correct." : "\u2717 Not this one."} House {question.house}: {question.subject}.
+                        {question.also && ` Also accepted: House ${question.also.join(", ")}.`}
+                      </p>
+                      {!right && (
+                        <p className="mt-1 text-sm text-black/60 dark:text-white/60">
+                          You chose House {pick}, which is for {uses(pick)}.
+                        </p>
+                      )}
+                      <AboutHouse house={question.house} />
+                    </div>
+                  )}
                 </li>
               );
             })}
           </ol>
-          <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => restart(focus)}>
-            New round
+          {answered.length === questions.length && (
+            <p className="text-base font-bold" role="status">
+              You got {score} out of {questions.length}.
+            </p>
+          )}
+          <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => start(chosen && [...chosen].sort((a, b) => a - b))}>
+            Next 5 questions
           </button>
-        </div>
-      ) : (
-        <>
-          <p className="text-sm text-black/70 dark:text-white/70">
-            Question {answers.length + (pick === null ? 1 : 0)} of {ROUND}. Which house would you read for it?
-          </p>
-          <p className="rounded-xl p-3 text-base font-semibold ring-1 ring-black/10 dark:ring-white/15">{question.text}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Choose the house">
-            {HOUSE_RECALL.slice(0, 12).map((r) => (
-              <button
-                key={r.house}
-                type="button"
-                disabled={pick !== null}
-                aria-pressed={pick === r.house}
-                className={`${chip} ${pick === r.house ? "bg-indigo-600 text-white" : ""}`}
-                onClick={() => choose(r.house)}
-              >
-                {r.house}
-              </button>
-            ))}
-          </div>
-          {pick !== null && (
-            <div role="status">
-              <p className="text-base font-bold">
-                {isRightHouse(question, pick) ? "\u2713 Correct." : "\u2717 Not this one."} House {question.house}: {question.subject}.
-                {question.also && ` Also accepted: House ${question.also.join(", ")}.`}
-              </p>
-              {!isRightHouse(question, pick) && (
-                <p className="mt-1 text-sm text-black/60 dark:text-white/60">
-                  You chose House {pick}, which is for {uses(pick)}.
-                </p>
-              )}
-              <AboutHouse key={question.key} house={question.house} />
-            </div>
-          )}
-          {pick !== null && (
-            <button type="button" className={chip} onClick={next}>
-              {answers.length >= ROUND ? "See my score" : "Next question"}
-            </button>
-          )}
         </>
       )}
     </div>
