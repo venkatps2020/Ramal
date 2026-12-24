@@ -56,6 +56,7 @@ to `glossary.ts` by position.
 - House tales follow one person (Ramesh Sharma) through a year. The planet appears only in the heading, never in the
   tale. A tale uses only its own house's topic words (no "abroad" outside House 12); witness tales 13-16 are the
   exception. Leave out suicide, virginity and explicit sexual items.
+- A new `localStorage` key holding user data must be added to `BACKUP_KEYS` and merged in `lib/backup.ts`.
 - Keep both `suppressHydrationWarning` attributes in `layout.tsx` (`<html>` theme script, `<body>` extensions).
 - UI classes: `card`, `card-accent`, `step-badge`, `section-title`, `field-label`, `btn-primary`, `btn-secondary`
   (`globals.css`). Check 390 px width and print.

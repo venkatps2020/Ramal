@@ -1516,3 +1516,4 @@ unregister every time it recurs.
 - Owner screen checks E1-E4 and E6 passed. Open: S1 (House 13/16 repeated question), E5 (real readings), Dhruvank key, optional workbook cell P31 Q31.
 - **Big tales redrafted** (2026-12-24, owner): one person (Ramesh Sharma) through a year; planet shown only in the heading; each tale keeps to its own house's words. Replaces the planet-led tales above.
 - **House gaps, stories, practice, printing** (2026-12-24, owner): missing Houses Summary topics added to card lists and tales (nothing removed); house pages show the introduction, tale and a printable page; "Real questions" also draws from `summary-questions.ts`, with `also` houses (our judgement) accepted; Print sheet offers one page per house (16 A4 pages, checked).
+- **Backup and restore** (2026-12-24, owner): home page card; `lib/backup.ts`. Restore merges and never deletes. Any new stored key that holds user data must be added to `BACKUP_KEYS` and merged there.

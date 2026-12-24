@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BackupPanel from "@/components/BackupPanel";
 import DailyCard from "@/components/DailyCard";
 
 const STEPS = [
@@ -73,6 +74,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <BackupPanel />
     </div>
   );
 }
