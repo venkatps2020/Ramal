@@ -1514,3 +1514,4 @@ unregister every time it recurs.
 - **House page on phones** (`HousePageView.tsx`): the title text takes its own full-width row in the header band; the tabs sit two by two below `sm`.
 - **Installed-app check** (`scripts/browser-check/app-check.mjs`): sets Guided mode off for the run and restores the owner's choice.
 - Owner screen checks E1-E4 and E6 passed. Open: S1 (House 13/16 repeated question), E5 (real readings), Dhruvank key, optional workbook cell P31 Q31.
+- **Big tales redrafted** (2026-12-24, owner): one person (Ramesh Sharma) through a year; planet shown only in the heading; each tale keeps to its own house's words. Replaces the planet-led tales above.

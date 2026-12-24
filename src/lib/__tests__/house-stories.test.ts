@@ -8,9 +8,11 @@ describe("memory stories", () => {
   it("has a second paragraph for houses 1-12 only", () => {
     expect(CARD_STORIES.map((c) => Boolean(c.more))).toEqual(CARD_STORIES.map((_, i) => i < 12));
   });
-  it("names each house's ruling planet in its tale", () => {
-    const names = ["Guru", "Surya", "Ketu", "Budh", "Shukra", "Shani", "Shani", "Mangal", "Chandra", "Surya", "Guru", "Rahu", "Mangal", "Shukra", "Budh", "Chandra"];
-    CARD_STORIES.forEach((c, i) => expect(c.tale, `House ${i + 1}`).toContain(names[i]));
+  it("shows the planet in the heading, never inside the tale", () => {
+    CARD_STORIES.forEach((c, i) => {
+      expect(c.planet, `House ${i + 1}`).toBeTruthy();
+      expect(`${c.tale} ${c.more ?? ""}`).not.toMatch(/\b(Guru \(|Surya|Ketu|Budh|Shukra|Shani|Mangal|Chandra|Rahu)\b/);
+    });
   });
   it("walks all twelve houses in each full story", () => {
     for (const s of STORIES.filter((s) => !s.title.includes("families") && !s.title.includes("big tales"))) expect(s.scenes, s.title).toHaveLength(12);

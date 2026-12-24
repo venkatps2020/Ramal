@@ -53,7 +53,9 @@ to `glossary.ts` by position.
 - Memory stories: underline (`*word*`) **only** words naming a topic or body part of that scene's house.
 - Study aids (hooks, stories, quizzes, added questions) are not book text; added questions stay labelled.
 - House cards list items only, no story text. `more` items are for cards only; quizzes use `topics`.
-- House tales use one name per planet (Guru, Surya, Shani etc.) and leave out suicide, virginity and explicit sexual items.
+- House tales follow one person (Ramesh Sharma) through a year. The planet appears only in the heading, never in the
+  tale. A tale uses only its own house's topic words (no "abroad" outside House 12); witness tales 13-16 are the
+  exception. Leave out suicide, virginity and explicit sexual items.
 - Keep both `suppressHydrationWarning` attributes in `layout.tsx` (`<html>` theme script, `<body>` extensions).
 - UI classes: `card`, `card-accent`, `step-badge`, `section-title`, `field-label`, `btn-primary`, `btn-secondary`
   (`globals.css`). Check 390 px width and print.
