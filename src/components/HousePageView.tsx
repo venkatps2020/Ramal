@@ -11,7 +11,7 @@ import PageBlocks from "@/components/PageBlocks";
 import { FIGURES } from "@/lib/data/figures";
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
 import { CLASSICAL_RULE_TEXT, HOUSE_PAGES } from "@/lib/data/house-pages";
-import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { ALL_QUESTIONS, displayNo } from "@/lib/data/all-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import type { ClassicalRule } from "@/lib/data/house-rules";
@@ -227,7 +227,7 @@ export default function HousePageView({ house }: { house: number }) {
           <ol className="mt-3 divide-y divide-black/5 dark:divide-white/10">
             {questions.map((q) => (
               <li key={q.no} className="flex flex-wrap items-start gap-3 py-2.5">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200">{q.no}</span>
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200">{displayNo(q)}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{q.topic}{q.extra && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-amber-800 dark:bg-amber-400/20 dark:text-amber-200">Added, not from the book</span>}</p>
                   <p className="text-sm text-black/65 dark:text-white/65">{q.question}</p>

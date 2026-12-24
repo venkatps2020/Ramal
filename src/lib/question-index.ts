@@ -2,7 +2,7 @@
 // classic Sangraha topics, the 124 relatives and the 16 houses. Forgiving on purpose: words are stemmed, everyday words
 // map to the notes' vocabulary (wife -> spouse, abroad -> foreign...), and partial matches are shown after full ones.
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
-import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { NOTES_WITNESS_HOUSES } from "@/lib/data/notes-witness-houses";
@@ -136,7 +136,7 @@ export const INDEX: IndexEntry[] = [
       q.question,
       q.house,
       q.note !== null,
-      { label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${q.no}` },
+      { label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${displayNo(q)}` },
       q.rule
     )
   ),

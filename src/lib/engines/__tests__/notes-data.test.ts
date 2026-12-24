@@ -122,3 +122,13 @@ describe("Extra (added) questions", () => {
     }
   });
 });
+
+import { displayNo } from "@/lib/data/all-questions";
+describe("on-screen question numbers", () => {
+  it("run 1, 2, 3... with no gaps in every house", () => {
+    for (let h = 1; h <= 16; h++) {
+      const shown = ALL_QUESTIONS.filter((q) => q.house === h).map(displayNo);
+      expect(shown, `house ${h}`).toEqual(shown.map((_, i) => i + 1));
+    }
+  });
+});

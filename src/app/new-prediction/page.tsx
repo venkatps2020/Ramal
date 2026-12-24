@@ -27,7 +27,7 @@ import WitnessHousePanel from "@/components/WitnessHousePanel";
 import { isWitnessHouse } from "@/lib/witness-houses";
 import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/lib/question-search";
-import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
 import Link from "next/link";
 import HistorySummary from "@/components/HistorySummary";
@@ -193,7 +193,7 @@ export default function NewPredictionPage() {
     const qk = params.get("q");
     const q = qk ? ALL_QUESTIONS.find((x) => `${x.house}.${x.no}` === qk) : undefined;
     if (q)
-      applySetup({ label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${q.no}` });
+      applySetup({ label: q.topic, house: q.house, type: q.type, method: q.method, formulaHouses: null, topicNo: null, questionKey: `${q.house}.${q.no}`, scenarioIndex: null, source: `House ${q.house} question ${displayNo(q)}` });
     const tk = Number(params.get("t"));
     if (tk >= 1 && tk <= 31) {
       const ts = setupForTopic(tk);

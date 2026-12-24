@@ -1,4 +1,4 @@
-import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { runProcedure } from "@/lib/engines/procedures";
 import Explain from "@/components/Explain";
 import ProcedureSessionTool from "@/components/ProcedureSessionTool";
@@ -26,7 +26,7 @@ export default function GuidedProcedurePanel({ questionKey, chart }: { questionK
       </ul>
       <Explain
         lines={[
-          `Question ${q.house}.${q.no}: ${q.topic}.`,
+          `Question ${q.house}.${displayNo(q)}: ${q.topic}.`,
           `Notes rule: ${q.rule}`,
           q.method === "DIRECT" ? `House ${q.house} is read directly (no House 1 added).` : `House ${q.house} is added to House 1 tier by tier (same symbols give Rekha, different give Bindu).`,
           ...(q.note ? [`Procedure: ${q.note}`] : []),

@@ -1,6 +1,6 @@
 // Keyword search over the notes' 800 standardized questions (Ch 5-9) and 102 scenarios (section 3.4).
 // Pure ranking, no fuzzy matching: every query word must appear somewhere in the entry.
-import { ALL_QUESTIONS } from "@/lib/data/all-questions";
+import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { SANGRAHA_TOPIC_SETUP } from "@/lib/data/sangraha-topic-map";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
@@ -79,7 +79,7 @@ const ENTRIES: Entry[] = [
       topicNo: null,
       questionKey: `${q.house}.${q.no}`,
       scenarioIndex: null,
-      source: `House ${q.house} question ${q.no}`,
+      source: `House ${q.house} question ${displayNo(q)}`,
     } satisfies QuestionSetup,
   })),
   ...NOTES_SCENARIOS.map((s, i) => ({
