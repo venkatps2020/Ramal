@@ -89,10 +89,27 @@ BANNER = re.compile(r"^RAMAL SHASTRA — ILLUSTRATED|^Figure \d+\.\d+:")
 dropped = 0
 
 
+# Owner rulings that reword a notes line (the Final book wins): notes wording -> app wording.
+REWORDED = {
+    "early school education (Grades 1\u20137); student behavior/streams (Grades 8\u201312 & college) & exam performance.":
+        "early education and schooling; student effort, attendance and conduct. Stream choice and exam results are read in House 5.",
+}
+reworded = set()
+
+
+def reword(b):
+    if b["kind"] == "p":
+        for old, new in REWORDED.items():
+            if old in b["text"]:
+                reworded.add(old)
+                b = {**b, "text": b["text"].replace(old, new)}
+    return b
+
+
 def clean(blocks):
     global dropped
     out = []
-    for b in blocks:
+    for b in map(reword, blocks):
         if b["kind"] in ("p", "box"):
             t = flat(b)
             if BANNER.search(t) or re.match(r"^SECTION \d", t):
@@ -197,6 +214,7 @@ cheat = clean(BLOCKS[s35 + 1 : s4])
 if dropped:
     print(f"ERROR: {dropped} blocks contained Devanagari", file=sys.stderr)
     sys.exit(1)
+assert reworded == set(REWORDED), "a reworded notes line was not found"
 assert len(rule_text) == 101, len(rule_text)
 for h in range(13, 17):
     assert pages[h]["subsections"][0]["blocks"], f"no 9.3 profile for {h}"

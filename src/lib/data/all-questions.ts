@@ -6,9 +6,9 @@ import { NOTES_QUESTIONS } from "@/lib/data/notes-questions";
 import { EXTRA_QUESTIONS } from "@/lib/data/extra-questions";
 import { DUPLICATE_OF } from "@/lib/data/duplicate-questions";
 import type { NotesQuestion } from "@/lib/types/notes";
-// Owner ruling 2026-12-24 (Final book wins): stream, exam result and higher-study questions are read in House 5.
+// Owner ruling 2026-12-24 (Final book wins): stream and exam result questions are read in House 5.
 // Key = old "house.no"; value = the new number in House 5.
-const MOVED_TO_HOUSE_5: Record<string, number> = { "3.7": 101, "3.8": 102, "3.43": 103, "9.52": 104 };
+const MOVED_TO_HOUSE_5: Record<string, number> = { "3.7": 101, "3.8": 102, "3.43": 103 };
 
 const MOVED_KEYS = Object.fromEntries(Object.values(MOVED_TO_HOUSE_5).map((no) => [`5.${no}`, true]));
 
@@ -17,9 +17,7 @@ function place(q: NotesQuestion): NotesQuestion {
   if (q.house === 15 && q.no === 8)
     return { ...q, topic: "Confirming House 3 Effort & Conduct", question: "Does House 15 back the student's effort and conduct seen in House 3?" };
   const no = MOVED_TO_HOUSE_5[`${q.house}.${q.no}`];
-  // House 5 is read directly, without adding House 1.
-  const direct = q.method === "ADD_H1" ? { method: "DIRECT" as const, rule: "Aagam [Direct H5: Line = Yes]" } : null;
-  return no ? { ...q, house: 5, no, rule: q.rule.replace(/H[39]\b/g, "H5"), question: q.question.replace(/\[Direct H3\]/, "[Direct H5]"), note: q.note?.replace(/H[39]\b/g, "H5") ?? null, ...direct } : q;
+  return no ? { ...q, house: 5, no, rule: q.rule.replace(/H3\b/g, "H5"), question: q.question.replace(/\[Direct H3\]/, "[Direct H5]"), note: q.note?.replace(/H3\b/g, "H5") ?? null } : q;
 }
 
 export const ALL_QUESTIONS: NotesQuestion[] = [...NOTES_QUESTIONS, ...EXTRA_QUESTIONS]

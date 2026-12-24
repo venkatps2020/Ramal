@@ -58,13 +58,14 @@ export const MIX_GROUPS: MixGroup[] = [
   },
   {
     name: "Education",
-    tip: "School 3, stream, results and degree 5, professional degree 9.",
+    tip: "School 3; stream, results and post-graduate chances 5; higher studies and professions 9.",
     items: [
       item("School studies and early schooling", 3),
       item("A student's effort, attendance and conduct", 3),
       item("Which stream or field to study", 5),
       item("Exam results, school or college", 5),
-      item("Degree and post-graduation", 5),
+      item("Post-graduate opportunities", 5),
+      item("Higher studies and learning", 9),
       item("Professional degree: doctor, lawyer, architect", 9),
     ],
   },

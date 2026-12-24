@@ -1158,7 +1158,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
      },
      {
       "kind": "p",
-      "text": "1. Efforts, Short Travel & Education: Personal efforts & hard work (Parishram); short-distance journeys (Chhoti Yatra); early school education (Grades 1–7); student behavior/streams (Grades 8–12 & college) & exam performance."
+      "text": "1. Efforts, Short Travel & Education: Personal efforts & hard work (Parishram); short-distance journeys (Chhoti Yatra); early education and schooling; student effort, attendance and conduct. Stream choice and exam results are read in House 5."
      },
      {
       "kind": "p",
