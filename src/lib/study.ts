@@ -2,6 +2,7 @@
 
 import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+import { SUMMARY_QUESTIONS } from "@/lib/data/summary-questions";
 import { shuffle } from "@/lib/house-quiz";
 
 export const DAILY_KEY = "ramal.dailyFive.v1";
@@ -73,18 +74,37 @@ export interface RealQuestion {
   house: number;
   /** What the question is about, shown with the answer. */
   subject: string;
+  /** Other houses that are also a right answer. */
+  also?: number[];
 }
 
-/** Questions from the app's question bank for Houses 1-12 whose wording does not give the house away. */
-export const REAL_QUESTIONS: RealQuestion[] = ALL_QUESTIONS.filter((q) => q.house <= 12)
+export const isRightHouse = (q: RealQuestion, pick: number) => q.house === pick || !!q.also?.includes(pick);
+
+/** Lines that name the house, or are headings rather than questions, are left out of practice. */
+const GIVEAWAY = /house|\bH\d|\bcard\b|\d(st|nd|rd|th)\b|^(matters|questions related)/i;
+const plain = (s: string) => s.replace(/\s*[\[(][^\])]*[\])]/g, "").trim();
+
+/** Questions from the app's question bank and the Houses Summary for Houses 1-12 whose wording does not give the house away. */
+const BANK: RealQuestion[] = ALL_QUESTIONS.filter((q) => q.house <= 12)
   .map((q) => ({
     key: `${q.house}.${q.no}`,
     house: q.house,
     // Titles sometimes carry a calculation note in brackets, such as "(10th + 2nd = 11th)".
     subject: q.topic.replace(/\s*\([^)]*(\bH\d|\d(st|nd|rd|th)\b)[^)]*\)/g, "").trim(),
-    text: q.question.replace(/\s*[\[(][^\])]*[\])]/g, "").trim(),
+    text: plain(q.question),
   }))
-  .filter((q) => !/house|\bH\d|\bcard\b|\d(st|nd|rd|th)\b/i.test(q.text));
+  .filter((q) => !GIVEAWAY.test(q.text));
+
+export const REAL_QUESTIONS: RealQuestion[] = [
+  ...BANK,
+  ...SUMMARY_QUESTIONS.map((q, i) => ({
+    key: `s.${i}`,
+    house: q.house,
+    also: q.also,
+    subject: HOUSE_RECALL[q.house - 1].hook.toLowerCase(),
+    text: plain(q.text),
+  })).filter((q) => !GIVEAWAY.test(q.text)),
+];
 
 /** A question not yet asked this round, from the chosen houses if any are given. */
 export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], asked: string[] = [], houses?: number[]): RealQuestion {

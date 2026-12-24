@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { createPortal } from "react-dom";
+import HouseSheet from "@/components/HouseSheet";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
 import { CARD_STORIES } from "@/lib/data/house-stories";
 
@@ -34,11 +36,25 @@ function Sheet({ words }: { words: Record<number, string> }) {
 
 /** A one-page summary: shown on screen, and printed on its own (see the print rules in globals.css). */
 export default function PrintSheet({ words }: { words: Record<number, string> }) {
+  const [perHouse, setPerHouse] = useState(false);
+  const toggle = (
+    <button type="button" className="btn-secondary" onClick={() => setPerHouse((v) => !v)}>
+      {perHouse ? "Back to the one-page summary" : "One page per house"}
+    </button>
+  );
+  if (perHouse)
+    return (
+      <div className="space-y-3">
+        {toggle}
+        <HouseSheet houses={HOUSE_RECALL.map((r) => r.house)} />
+      </div>
+    );
   return (
     <div className="space-y-3" data-testid="print-sheet">
       <button type="button" className="btn-primary" onClick={() => window.print()}>
         Print this sheet
-      </button>
+      </button>{" "}
+      {toggle}
       <div className="overflow-x-auto">
         <Sheet words={words} />
       </div>

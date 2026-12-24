@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
 import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
-import { makeRealQuestion, REAL_MISSED_KEY, type RealQuestion } from "@/lib/study";
+import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
@@ -22,14 +22,14 @@ export default function RealQuestionPanel() {
   const [answers, setAnswers] = useState<{ question: RealQuestion; pick: number }[]>([]);
   const [finished, setFinished] = useState(false);
 
-  const wrong = answers.filter((a) => a.pick !== a.question.house);
+  const wrong = answers.filter((a) => !isRightHouse(a.question, a.pick));
   const draw = (asked: string[], focused: boolean) =>
     makeRealQuestion(Math.random, Object.keys(missed), asked, focused ? weak : undefined);
 
   const choose = (house: number) => {
     setPick(house);
     setAnswers((a) => [...a, { question, pick: house }]);
-    const right = house === question.house;
+    const right = isRightHouse(question, house);
     const list = updateMissed(missed, [{ key: question.key, text: question.text, right }]);
     save(REAL_MISSED_KEY, list);
     setMissed(list);
@@ -101,9 +101,10 @@ export default function RealQuestionPanel() {
           {pick !== null && (
             <div role="status">
               <p className="text-base font-bold">
-                {pick === question.house ? "\u2713 Correct." : "\u2717 Not this one."} House {question.house}: {question.subject}.
+                {isRightHouse(question, pick) ? "\u2713 Correct." : "\u2717 Not this one."} House {question.house}: {question.subject}.
+                {question.also && ` Also accepted: House ${question.also.join(", ")}.`}
               </p>
-              {pick !== question.house && (
+              {!isRightHouse(question, pick) && (
                 <p className="mt-1 text-sm text-black/60 dark:text-white/60">
                   You chose House {pick}, which is for {uses(pick)}.
                 </p>

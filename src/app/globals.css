@@ -111,6 +111,9 @@ button[aria-pressed="true"] {
   body:has(> [data-print-sheet]) {
     color: #000 !important;
   }
+  .house-sheet + .house-sheet {
+    break-before: page;
+  }
 }
 
 /* Ramal words with a plain-English meaning (see GlobalTermHelp): dotted underline, no DOM changes */

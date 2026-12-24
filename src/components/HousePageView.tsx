@@ -1,4 +1,8 @@
 "use client";
+import HouseSheet from "@/components/HouseSheet";
+import ListenButton from "@/components/ListenButton";
+import Underlined from "@/components/Underlined";
+import { CARD_STORIES } from "@/lib/data/house-stories";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import FigureGlyph from "@/components/FigureGlyph";
@@ -28,6 +32,37 @@ function parseCast(s: string | null): FourIds | null {
   if (!s) return null;
   const n = s.split(",").map(Number);
   return n.length === 4 && n.every((x) => Number.isInteger(x) && x >= 1 && x <= 16) ? (n as FourIds) : null;
+}
+
+function HouseStory({ house }: { house: number }) {
+  const [printing, setPrinting] = useState(false);
+  const { about, tale, more, picture } = CARD_STORIES[house - 1];
+  return (
+    <section className="card space-y-3" data-testid="house-story">
+      <p className="max-w-prose text-sm font-semibold">{about}</p>
+      <details>
+        <summary className="cursor-pointer text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+          <span aria-hidden>{picture} </span>Story for House {house}
+        </summary>
+        <div className="mt-3 max-w-prose space-y-2 text-sm">
+          <ListenButton lines={[about, tale, more ?? ""]} />
+          <p>
+            <Underlined text={tale} />
+          </p>
+          {more && (
+            <p>
+              <Underlined text={more} />
+            </p>
+          )}
+          <p className="text-xs text-black/55 dark:text-white/55">A memory aid, not text from the book.</p>
+        </div>
+      </details>
+      <button type="button" className="btn-secondary" aria-expanded={printing} onClick={() => setPrinting((v) => !v)}>
+        {printing ? "Close the printable page" : "Printable page"}
+      </button>
+      {printing && <HouseSheet houses={[house]} />}
+    </section>
+  );
 }
 
 type Tab = "rules" | "about" | "questions" | "links";
@@ -115,6 +150,8 @@ export default function HousePageView({ house }: { house: number }) {
           </div>
         </div>
       </section>
+
+      <HouseStory key={house} house={house} />
 
       <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white/70 p-1.5 sm:flex sm:flex-wrap shadow-sm ring-1 ring-black/5 dark:bg-white/5 dark:ring-white/10">
         {tabs.map(([t, label]) => (
