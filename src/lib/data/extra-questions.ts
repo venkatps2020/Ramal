@@ -4,42 +4,6 @@
 import type { NotesQuestion } from "@/lib/types/notes";
 export const EXTRA_QUESTIONS: NotesQuestion[] = [
  {
-  "house": 1,
-  "no": 51,
-  "topic": "Reason Behind Present Life Difficulties",
-  "question": "Is there an identifiable cause behind the difficulties arising in my life at present, and will it ease soon?",
-  "rule": "Aagam (Line = Yes)",
-  "type": "AGAM",
-  "method": "ADD_H1",
-  "dualType": false,
-  "note": null,
-  "extra": true
- },
- {
-  "house": 1,
-  "no": 52,
-  "topic": "Improvement in Present State of Mind",
-  "question": "Will my present state of mind and inner restlessness improve in the coming weeks?",
-  "rule": "Aagam (Line = Improves)",
-  "type": "AGAM",
-  "method": "ADD_H1",
-  "dualType": false,
-  "note": null,
-  "extra": true
- },
- {
-  "house": 2,
-  "no": 51,
-  "topic": "Inheritance or Family Cash Share",
-  "question": "Will I receive an inheritance or a share of family cash and wealth?",
-  "rule": "Aagam (Line = Yes)",
-  "type": "AGAM",
-  "method": "ADD_H1",
-  "dualType": false,
-  "note": null,
-  "extra": true
- },
- {
   "house": 2,
   "no": 52,
   "topic": "Timing of a Major Purchase",
@@ -88,18 +52,6 @@ export const EXTRA_QUESTIONS: NotesQuestion[] = [
   "extra": true
  },
  {
-  "house": 4,
-  "no": 52,
-  "topic": "Timing of a Vehicle Purchase",
-  "question": "Is this the right time to buy a vehicle?",
-  "rule": "Aagam (Line = Yes)",
-  "type": "AGAM",
-  "method": "ADD_H1",
-  "dualType": false,
-  "note": null,
-  "extra": true
- },
- {
   "house": 5,
   "no": 51,
   "topic": "Success in an Entrance Examination",
@@ -127,7 +79,7 @@ export const EXTRA_QUESTIONS: NotesQuestion[] = [
   "house": 6,
   "no": 51,
   "topic": "Protection from Digital or Online Fraud",
-  "question": "Will I fall victim to digital, online or card fraud in the coming period?",
+  "question": "Will I stay safe from digital, online or card fraud in the coming period?",
   "rule": "Aagam (Line = Safe)",
   "type": "AGAM",
   "method": "ADD_H1",
@@ -268,18 +220,6 @@ export const EXTRA_QUESTIONS: NotesQuestion[] = [
   "extra": true
  },
  {
-  "house": 11,
-  "no": 52,
-  "topic": "Repayment of a Friend's Loan",
-  "question": "Will the loan I gave to a friend be repaid?",
-  "rule": "Aagam (Line = Repaid)",
-  "type": "AGAM",
-  "method": "ADD_H1",
-  "dualType": false,
-  "note": null,
-  "extra": true
- },
- {
   "house": 12,
   "no": 51,
   "topic": "Travelling Abroad for Medical Treatment",
@@ -307,7 +247,7 @@ export const EXTRA_QUESTIONS: NotesQuestion[] = [
   "house": 12,
   "no": 53,
   "topic": "Warning Signs of Self-Harm (reference only)",
-  "question": "Is there a danger of self-harm in this situation? If this is a real concern, please contact a doctor, counsellor or helpline right away.",
+  "question": "Is the person safe from self-harm in this situation? If there is any real concern, contact a doctor, counsellor or helpline right away, whatever this reading says.",
   "rule": "Aagam (Line = Safe)",
   "type": "AGAM",
   "method": "ADD_H1",

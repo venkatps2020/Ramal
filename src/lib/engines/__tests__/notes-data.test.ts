@@ -108,7 +108,7 @@ describe("Extra (added) questions", () => {
       expect(seen.has(k)).toBe(false);
       seen.add(k);
     }
-    for (let h = 1; h <= 12; h++) expect(EXTRA_QUESTIONS.some((q) => q.house === h), `house ${h}`).toBe(true);
+    for (let h = 2; h <= 12; h++) expect(EXTRA_QUESTIONS.some((q) => q.house === h), `house ${h}`).toBe(true);
     expect(ALL_QUESTIONS.length).toBe(800 + EXTRA_QUESTIONS.length - Object.keys(DUPLICATE_OF).length);
   });
   it("removed duplicates point at a kept question in the same house", () => {
