@@ -1534,3 +1534,10 @@ unregister every time it recurs.
   joined the pool, and the round summary lists all ten answers.
 - Real questions: each answer, during the round and in the summary, now shows the right house's name, body part,
   topics and (folded) significations.
+- Repeats tidy (2026-12-24, owner): added questions 1.51, 1.52, 2.51, 4.52 and 11.52 deleted from `extra-questions.ts`
+  (21 remain, none in House 1); ten more notes repeats listed in `duplicate-questions.ts` (60 in all). The app offers
+  761 standard questions. 6.51 and 12.53 reworded: they asked about the bad outcome while their rule reads a Line as
+  safe, so "Yes" meant the opposite. When adding a question, "Yes" must match what its rule calls a Line.
+- Cheat sheet House 2: "Inheritance share" became "Share in family settlement" (other elders' inheritance is House 8).
+- Question numbers on screen run 1, 2, 3... per house (`displayNo` in `all-questions.ts`); the internal `house.no`
+  keeps its gaps so links, saved readings and the removed list stay valid. A test checks there are no gaps.

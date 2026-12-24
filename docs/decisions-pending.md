@@ -32,8 +32,8 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 14 | Figures a rule does not cover (1.1, 7.1, 7.8, 10.1) | Shown as no reading. |
 | 14c | Rule 9.4, Naki gemstone | Red Coral, derived from the ruling planet (Mars) and labelled so. |
 | 14e | Rule 1.3, repeat in House 7 | The Revision gap-fill covers it and is labelled a gap-fill. |
-| S2 | 26 added questions | Keep. |
-| S3 | 50 removed repeat questions | None to restore. |
+| S2 | 26 added questions | Keep. Later (2026-12-24) five removed as repeats: 21 remain (rows 47-48). |
+| S3 | 50 removed repeat questions | None to restore. 10 more removed 2026-12-24: 60 in all (row 48). |
 | S4 | Inqilab in the quick "Find your question" tab | Keep as is: it points to the full reading. |
 | S5 | Spreadsheet import inside the app | Leave it; not to be built. Workbooks are re-extracted by script. |
 | 40 (re-confirmed) | Element of Tariq | Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element. |
