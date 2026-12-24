@@ -5,13 +5,13 @@ import type { HistoryEntry } from "@/lib/history";
 import type { Progress } from "@/lib/progress";
 import { PROGRESS_KEY } from "@/lib/progress";
 import { MAX_SAVED, SAVED_KEY, type SavedReading } from "@/lib/saved-readings";
-import { DAILY_KEY, REAL_MISSED_KEY, REVERSE_MISSED_KEY, type Streak } from "@/lib/study";
+import { DAILY_KEY, REAL_MISSED_KEY, REAL_SEEN_KEY, REVERSE_MISSED_KEY, type Streak } from "@/lib/study";
 import { HOUSES_MISSED_KEY, MY_WORDS_KEY, PAIRS_MISSED_KEY, type MissedList } from "@/lib/study-store";
 
 const HISTORY_KEY = "ramal.predictionHistory.v1";
 const MAX_HISTORY = 10;
 const MISSED_KEYS = [PAIRS_MISSED_KEY, HOUSES_MISSED_KEY, REVERSE_MISSED_KEY, REAL_MISSED_KEY];
-export const BACKUP_KEYS = [SAVED_KEY, HISTORY_KEY, MY_WORDS_KEY, PROGRESS_KEY, ...MISSED_KEYS, DAILY_KEY];
+export const BACKUP_KEYS = [SAVED_KEY, HISTORY_KEY, MY_WORDS_KEY, PROGRESS_KEY, ...MISSED_KEYS, DAILY_KEY, REAL_SEEN_KEY];
 
 export interface Backup {
   app: "ramal";
@@ -98,6 +98,11 @@ export function restoreBackup(store: Store, backup: Backup): Restored {
     }
     put(key, missed);
   }
+
+  // Practice questions already asked: both lists together, the ones here counted as the more recent.
+  const keys = (v: unknown) => (isObject(v) ? list(v.keys).filter((k): k is string => typeof k === "string") : []);
+  const mine = keys(here(REAL_SEEN_KEY));
+  put(REAL_SEEN_KEY, { keys: [...new Set(keys(data[REAL_SEEN_KEY]).filter((k) => !mine.includes(k))), ...mine] });
 
   const streak = data[DAILY_KEY];
   if (isObject(streak) && typeof streak.last === "string" && count(streak.streak) && streak.last > ((here(DAILY_KEY) as Streak | undefined)?.last ?? ""))

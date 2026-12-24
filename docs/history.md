@@ -1517,3 +1517,18 @@ unregister every time it recurs.
 - **Big tales redrafted** (2026-12-24, owner): one person (Ramesh Sharma) through a year; planet shown only in the heading; each tale keeps to its own house's words. Replaces the planet-led tales above.
 - **House gaps, stories, practice, printing** (2026-12-24, owner): missing Houses Summary topics added to card lists and tales (nothing removed); house pages show the introduction, tale and a printable page; "Real questions" also draws from `summary-questions.ts`, with `also` houses (our judgement) accepted; Print sheet offers one page per house (16 A4 pages, checked).
 - **Backup and restore** (2026-12-24, owner): home page card; `lib/backup.ts`. Restore merges and never deletes. Any new stored key that holds user data must be added to `BACKUP_KEYS` and merged there.
+
+- **Story 2 rewritten, Stories 3-8 removed** (2026-12-24, owner: the big tales are hard to remember because the flow
+  is weak; keep them, and replace Stories 2-8). `STORIES` is now big tales, Story 1 and Story 2 (head to feet). Each
+  Story 2 scene has a short story from the Houses Summary significations, condensed student and classical questions,
+  and the Quick Look-up words read directly from `houses-summary.ts`. The last line of a scene links to the next house.
+- Story 2 made more descriptive the same day (owner liked it): one day, sunrise to midnight, a place per house, and a
+  "Say to remember" line. Story text now also covers the significations the first draft left out.
+- Same day: Story 2's question and look-up lines regrouped into three baskets per house (`house-baskets.ts`); a test
+  checks that no quick look-up word is lost.
+- Same day: owner removed Story 1 (Ravi). `STORIES` is the big tales and "Meera's day, head to feet" (the former Story 2).
+- House meanings search (2026-12-24, owner): each matching house now lists every line that contains the word, grouped
+  by source and highlighted, with the full details opening under that house.
+- Real questions (2026-12-24, owner: repeats between rounds; show right and wrong answers): answered keys are kept in
+  `ramal.seenReal.v1` (backed up), at most one missed question returns per round, the notes' single-house scenarios
+  joined the pool, and the round summary lists all ten answers.

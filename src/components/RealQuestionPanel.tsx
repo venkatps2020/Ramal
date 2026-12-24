@@ -3,28 +3,29 @@
 import { useState } from "react";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
 import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
-import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion } from "@/lib/study";
+import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion, REAL_SEEN_KEY } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
 
 const chip = "rounded-full px-3 py-1 text-sm ring-1 ring-black/10 dark:ring-white/15";
 const ROUND = 10;
+const loadSeen = () => load<{ keys?: string[] }>(REAL_SEEN_KEY).keys ?? [];
 
 /** What a wrongly chosen house is really for. */
 const uses = (house: number) => HOUSE_RECALL[house - 1].topics.slice(0, 3).join(", ").toLowerCase();
 
-/** Rounds of ten questions as a client would ask them: pick the house, then review the mistakes. */
+/** Rounds of ten questions as a client would ask them: pick the house, then review every answer. */
 export default function RealQuestionPanel() {
   const [missed, setMissed] = useState(() => load<MissedList>(REAL_MISSED_KEY));
   const [weak, setWeak] = useState(() => weakHouses(load<Progress>(PROGRESS_KEY)));
   const [focus, setFocus] = useState(false);
-  const [question, setQuestion] = useState(() => makeRealQuestion(Math.random, Object.keys(missed)));
+  const [question, setQuestion] = useState(() => makeRealQuestion(Math.random, Object.keys(missed), [], undefined, loadSeen()));
   const [pick, setPick] = useState<number | null>(null);
   const [answers, setAnswers] = useState<{ question: RealQuestion; pick: number }[]>([]);
   const [finished, setFinished] = useState(false);
 
   const wrong = answers.filter((a) => !isRightHouse(a.question, a.pick));
   const draw = (asked: string[], focused: boolean) =>
-    makeRealQuestion(Math.random, Object.keys(missed), asked, focused ? weak : undefined);
+    makeRealQuestion(Math.random, Object.keys(missed), asked, focused ? weak : undefined, loadSeen());
 
   const choose = (house: number) => {
     setPick(house);
@@ -33,6 +34,7 @@ export default function RealQuestionPanel() {
     const list = updateMissed(missed, [{ key: question.key, text: question.text, right }]);
     save(REAL_MISSED_KEY, list);
     setMissed(list);
+    save(REAL_SEEN_KEY, { keys: [...loadSeen().filter((k) => k !== question.key), question.key] });
     recordResults([{ house: question.house, right }]);
     setWeak(weakHouses(load<Progress>(PROGRESS_KEY)));
   };
@@ -62,18 +64,22 @@ export default function RealQuestionPanel() {
           <p className="text-base font-bold" role="status">
             Round finished: {answers.length - wrong.length} out of {answers.length}.
           </p>
-          {wrong.length > 0 && (
-            <ul className="space-y-2 text-sm">
-              {wrong.map((a) => (
-                <li key={a.question.key} className="rounded-xl p-3 ring-1 ring-black/10 dark:ring-white/15">
+          <ol className="space-y-2 text-sm">
+            {answers.map((a, i) => {
+              const right = isRightHouse(a.question, a.pick);
+              return (
+                <li key={a.question.key} className={`rounded-xl p-3 ring-1 ${right ? "ring-emerald-600/40" : "ring-red-600/40"}`}>
+                  <p className={`font-bold ${right ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}>
+                    {i + 1}. {right ? "\u2713 Correct" : "\u2717 Incorrect"}
+                  </p>
                   <p className="font-semibold">{a.question.text}</p>
                   <p>
                     House {a.question.house}: {a.question.subject}. You chose {a.pick}.
                   </p>
                 </li>
-              ))}
-            </ul>
-          )}
+              );
+            })}
+          </ol>
           <button type="button" className={`${chip} bg-indigo-600 text-white`} onClick={() => restart(focus)}>
             New round
           </button>

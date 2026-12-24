@@ -5,6 +5,15 @@ import { searchHouseMeanings } from "@/lib/house-meaning-search";
 import HouseDetailPanel from "@/components/HouseDetailPanel";
 import HouseCheatSheet from "@/components/HouseCheatSheet";
 
+function Highlight({ text, term }: { text: string; term: string }) {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return (
+    <>
+      {text.split(new RegExp(`(${escaped})`, "gi")).map((part, i) => (i % 2 ? <mark key={i} className="rounded bg-amber-200 text-black">{part}</mark> : part))}
+    </>
+  );
+}
+
 /** Browsable grid of all 12 houses; click one for its full HouseDetailPanel breakdown. */
 export default function HouseExplorer() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -28,7 +37,7 @@ export default function HouseExplorer() {
       />
       {searching ? (
         <p className="text-sm text-black/60 dark:text-white/60" role="status">
-          {results.length === 0 ? "No house matches that word. Try a shorter or simpler word." : `${results.length} house(s) match, best first. Pick one to see its details.`}
+          {results.length === 0 ? "No house matches that word. Try a shorter or simpler word." : `${results.length} house(s) match, best first. The matching lines are listed below each house.`}
         </p>
       ) : (
         <>
@@ -40,32 +49,50 @@ export default function HouseExplorer() {
         </>
       )}
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
-        {results.map(({ house, snippet }) => (
-          <button
-            key={house.id}
-            type="button"
-            onClick={() => setSelected((prev) => (prev === house.id ? null : house.id))}
-            className={`rounded-lg border p-3 text-left transition ${
-              selected === house.id
-                ? "border-[#4f46e5] bg-[#4f46e5]/10 dark:border-[#a5b4fc] dark:bg-[#a5b4fc]/10"
-                : "border-black/10 hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
-            }`}
-          >
-            <p className="text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
-              House {house.id} &middot; {house.figureName}
-            </p>
-            <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>
-            {searching && snippet && (
-              <p className="mt-1 text-xs text-black/55 dark:text-white/55">
-                {snippet}
+      <div className={searching ? "space-y-3" : "grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3"}>
+        {results.map(({ house, matches }) => {
+          const open = selected === house.id;
+          const tile = (
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setSelected(open ? null : house.id)}
+              className={`w-full rounded-lg border p-3 text-left transition ${
+                open
+                  ? "border-[#4f46e5] bg-[#4f46e5]/10 dark:border-[#a5b4fc] dark:bg-[#a5b4fc]/10"
+                  : "border-black/10 hover:border-[#4f46e5]/40 dark:border-white/10 dark:hover:border-[#a5b4fc]/40"
+              }`}
+            >
+              <p className="text-xs uppercase tracking-wide text-black/40 dark:text-white/40">
+                House {house.id} &middot; {house.figureName}
               </p>
-            )}
-          </button>
-        ))}
+              <p className="mt-0.5 text-sm font-semibold text-black/85 dark:text-white/85">{house.primaryTheme}</p>
+              {searching && <p className="mt-1 text-xs text-indigo-700 dark:text-indigo-300">{open ? "Hide full details" : "Show full details"}</p>}
+            </button>
+          );
+          if (!searching) return <div key={house.id}>{tile}</div>;
+          return (
+            <div key={house.id} className="space-y-2">
+              {tile}
+              {matches.map((g) => (
+                <div key={g.label} className="px-3 text-sm">
+                  <p className="field-label">{g.label}</p>
+                  <ul className="list-disc space-y-0.5 pl-5">
+                    {g.lines.map((line) => (
+                      <li key={line}>
+                        <Highlight text={line} term={query.trim()} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {open && <HouseDetailPanel houseId={house.id} />}
+            </div>
+          );
+        })}
       </div>
 
-      {selected !== null && <HouseDetailPanel houseId={selected} />}
+      {!searching && selected !== null && <HouseDetailPanel houseId={selected} />}
     </div>
   );
 }

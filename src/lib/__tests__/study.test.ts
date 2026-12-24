@@ -36,6 +36,12 @@ describe("real questions", () => {
     for (const q of REAL_QUESTIONS) expect(q.text).not.toMatch(/house/i);
     expect(makeRealQuestion().house).toBeLessThanOrEqual(12);
   });
+  it("does not repeat a question until the others have been asked", () => {
+    const seen: string[] = [];
+    for (let i = 0; i < REAL_QUESTIONS.length; i++) seen.push(makeRealQuestion(Math.random, [], [], undefined, seen).key);
+    expect(new Set(seen).size).toBe(REAL_QUESTIONS.length);
+    expect(new Set(REAL_QUESTIONS.map((q) => q.key)).size).toBe(REAL_QUESTIONS.length);
+  });
   it("describes each answer by the question's own subject", () => {
     expect(REAL_QUESTIONS.find((q) => q.key === "5.29")!.subject).toBe("Rainfall & Water Body Replenishment Forecast");
     for (const q of REAL_QUESTIONS) {

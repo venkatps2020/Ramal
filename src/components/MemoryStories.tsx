@@ -10,7 +10,7 @@ export default function MemoryStories() {
           <summary className="cursor-pointer text-sm font-semibold">{s.title}</summary>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">{s.how}</p>
           <div className="mt-2">
-            <ListenButton lines={s.scenes.map((c) => `${c.label}. ${c.about ?? ""} ${c.text} ${c.more ?? ""}`)} />
+            <ListenButton lines={s.scenes.map((c) => `${c.label}. ${c.about ?? ""} ${c.text} ${c.more ?? ""} ${c.parts?.map((x) => `${x.label}. ${x.text}`).join(" ") ?? ""}`.replaceAll("*", ""))} />
           </div>
           <ul className="mt-2 max-w-prose space-y-2 text-sm">
             {s.scenes.map((c) => (
@@ -27,6 +27,12 @@ export default function MemoryStories() {
                       <Underlined text={c.more} />
                     </span>
                   )}
+                  {c.parts?.map((x) => (
+                    <span key={x.label} className="mt-2 block whitespace-pre-line">
+                      <span className="block font-semibold">{x.label}</span>
+                      <Underlined text={x.text} />
+                    </span>
+                  ))}
                 </span>
               </li>
             ))}

@@ -1,5 +1,6 @@
 // Study modes built on the cheat sheet: the daily-five streak, the reverse quiz and practice on real questions.
 
+import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
 import { SUMMARY_QUESTIONS } from "@/lib/data/summary-questions";
@@ -8,6 +9,8 @@ import { shuffle } from "@/lib/house-quiz";
 export const DAILY_KEY = "ramal.dailyFive.v1";
 export const REVERSE_MISSED_KEY = "ramal.missedReverse.v1";
 export const REAL_MISSED_KEY = "ramal.missedReal.v1";
+/** Practice questions already answered, so that later rounds bring new ones. */
+export const REAL_SEEN_KEY = "ramal.seenReal.v1";
 
 export interface Streak {
   last?: string;
@@ -95,6 +98,14 @@ const BANK: RealQuestion[] = ALL_QUESTIONS.filter((q) => q.house <= 12)
   }))
   .filter((q) => !GIVEAWAY.test(q.text));
 
+/** Scenarios that the other question banks also place under a second house. */
+const SCENARIO_ALSO: [string, number[]][] = [
+  ["deposits and investments", [2]],
+  ["Higher education", [9]],
+  ["Marrying a foreign national", [7]],
+  ["job abroad", [10]],
+];
+
 export const REAL_QUESTIONS: RealQuestion[] = [
   ...BANK,
   ...SUMMARY_QUESTIONS.map((q, i) => ({
@@ -104,13 +115,31 @@ export const REAL_QUESTIONS: RealQuestion[] = [
     subject: HOUSE_RECALL[q.house - 1].hook.toLowerCase(),
     text: plain(q.text),
   })).filter((q) => !GIVEAWAY.test(q.text)),
+  // The notes' scenarios are topics rather than questions. Those that lean on a second house are left out.
+  ...NOTES_SCENARIOS.map((c, i) => ({
+    key: `c.${i}`,
+    house: c.house,
+    subject: HOUSE_RECALL[c.house - 1]?.hook.toLowerCase() ?? "",
+    text: plain(c.scenario),
+    full: c.scenario,
+  }))
+    .filter((q) => q.house <= 12 && !GIVEAWAY.test(q.text) && !/\bH\d|combined|compare/i.test(q.full))
+    .map(({ full, ...q }) => ({ ...q, also: SCENARIO_ALSO.find(([words]) => full.includes(words))?.[1], text: `A client asks about: ${q.text}.` })),
 ];
 
-/** A question not yet asked this round, from the chosen houses if any are given. */
-export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], asked: string[] = [], houses?: number[]): RealQuestion {
+/** Questions answered this recently are not brought back, even if they were missed. */
+const RECENT = 30;
+
+/**
+ * A question not yet asked this round, from the chosen houses if any are given. Questions answered in earlier rounds
+ * wait until every other one has had its turn, except that one missed question may come back in each round.
+ */
+export function makeRealQuestion(random: () => number = Math.random, missed: string[] = [], asked: string[] = [], houses?: number[], seen: string[] = []): RealQuestion {
   const rest = REAL_QUESTIONS.filter((q) => !asked.includes(q.key) && (!houses?.length || houses.includes(q.house)));
-  const again = rest.filter((q) => missed.includes(q.key));
-  // Every other turn or so brings a missed one back.
-  const pool = again.length && random() < 0.5 ? again : rest;
+  const done = new Set(seen);
+  const fresh = rest.filter((q) => !done.has(q.key));
+  const recent = new Set(seen.slice(-RECENT));
+  const again = asked.some((k) => missed.includes(k)) ? [] : rest.filter((q) => missed.includes(q.key) && !recent.has(q.key));
+  const pool = again.length && random() < 0.2 ? again : fresh.length ? fresh : rest;
   return pool[Math.floor(random() * pool.length)];
 }
