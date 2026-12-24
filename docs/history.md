@@ -1532,3 +1532,5 @@ unregister every time it recurs.
 - Real questions (2026-12-24, owner: repeats between rounds; show right and wrong answers): answered keys are kept in
   `ramal.seenReal.v1` (backed up), at most one missed question returns per round, the notes' single-house scenarios
   joined the pool, and the round summary lists all ten answers.
+- Real questions: each answer, during the round and in the summary, now shows the right house's name, body part,
+  topics and (folded) significations.

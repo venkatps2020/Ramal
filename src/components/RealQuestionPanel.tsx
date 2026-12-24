@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+import { HOUSE_SUMMARY } from "@/lib/data/houses-summary";
 import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
 import { isRightHouse, makeRealQuestion, REAL_MISSED_KEY, type RealQuestion, REAL_SEEN_KEY } from "@/lib/study";
 import { load, save, updateMissed, type MissedList } from "@/lib/study-store";
@@ -12,6 +13,29 @@ const loadSeen = () => load<{ keys?: string[] }>(REAL_SEEN_KEY).keys ?? [];
 
 /** What a wrongly chosen house is really for. */
 const uses = (house: number) => HOUSE_RECALL[house - 1].topics.slice(0, 3).join(", ").toLowerCase();
+
+/** More about the right house, shown with each answer. */
+function AboutHouse({ house }: { house: number }) {
+  const summary = HOUSE_SUMMARY[house];
+  return (
+    <div className="mt-2 space-y-1 text-sm">
+      <p>
+        <span className="font-semibold">{summary.classicalName}.</span> Body part: {summary.bodyPart}.
+      </p>
+      <p>
+        <span className="font-semibold">Covers:</span> {HOUSE_RECALL[house - 1].topics.join(", ")}.
+      </p>
+      <details>
+        <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">More about House {house}</summary>
+        <ul className="mt-1 list-disc space-y-0.5 pl-5">
+          {summary.significations.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  );
+}
 
 /** Rounds of ten questions as a client would ask them: pick the house, then review every answer. */
 export default function RealQuestionPanel() {
@@ -76,6 +100,7 @@ export default function RealQuestionPanel() {
                   <p>
                     House {a.question.house}: {a.question.subject}. You chose {a.pick}.
                   </p>
+                  <AboutHouse house={a.question.house} />
                 </li>
               );
             })}
@@ -115,6 +140,7 @@ export default function RealQuestionPanel() {
                   You chose House {pick}, which is for {uses(pick)}.
                 </p>
               )}
+              <AboutHouse key={question.key} house={question.house} />
             </div>
           )}
           {pick !== null && (
