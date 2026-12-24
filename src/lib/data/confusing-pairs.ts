@@ -64,7 +64,7 @@ export const MIX_GROUPS: MixGroup[] = [
       item("A student's effort, attendance and conduct", 3),
       item("Which stream or field to study", 5),
       item("Exam results, school or college", 5),
-      item("Post-graduate opportunities", 5),
+      item("University admission and post-graduation", 5),
       item("Higher studies and learning", 9),
       item("Professional degree: doctor, lawyer, architect", 9),
     ],
@@ -73,7 +73,7 @@ export const MIX_GROUPS: MixGroup[] = [
     name: "Exams and tests",
     tip: "Ask what kind of test it is.",
     items: [
-      item("A driving or practical skill test", 3, "A routine test of my own effort."),
+      item("A driving, skill or certification test", 3, "A routine test of my own effort."),
       item("Competitive exam or interview", 6, "You are beating rivals, so it is the house of enemies."),
       item("Government job exam", 10, "It is about the career it leads to."),
     ],

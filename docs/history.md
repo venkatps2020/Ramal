@@ -1543,3 +1543,15 @@ unregister every time it recurs.
   keeps its gaps so links, saved readings and the removed list stay valid. A test checks there are no gaps.
 - Real questions (2026-12-24, owner): five on screen at a time instead of rounds of ten one by one, answers shown under
   each; choose all houses, any two of Houses 1-12 (answer buttons are then those two), or the weak houses.
+
+### 2026-12-24 education houses (3, 5, 9)
+- Owner: "go by Final book ruling". Book pp. 30 (House 3: schooling), 38 and 327-328 (House 5: basic studies, field
+  choice, exam, post-graduate opportunity), 55 (House 9: higher studies, professions). The book does not mention
+  student conduct or attendance; keeping those in House 3 comes from the notes.
+- Split: schooling, effort, conduct, skill/certification/driving tests = 3; stream or field, exam results, university
+  admission and post-graduation = 5; higher studies and professional degrees = 9. Putting admission in 5 follows the
+  notes' question 5.5; the book itself only asks about post-graduate opportunity there.
+- Notes questions 3.7, 3.8, 3.43 are moved to House 5 in `data/all-questions.ts`; 15.8 is reworded to effort and
+  conduct. The House 3 significations line is reworded by `REWORDED` in `scripts/extract-house-pages.py`.
+- Study aids: `EDUCATION_NOTE` (`data/cheat-sheet-recall.ts`, shown on Houses 3, 5, 9) and the "Education" group in
+  `data/confusing-pairs.ts`.

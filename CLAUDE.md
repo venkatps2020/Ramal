@@ -14,6 +14,8 @@ rule that future work must follow. Code comments that cite a CLAUDE.md section n
   contradict themselves, the reading another notes section corroborates wins.
 - Later ruling (2026-12-21): "the Final book is authentic". It was applied to house elements (p. 316), figures
   (p. 97), Avdah cells, rules 7.2 and 10.3, Judgement item 15, and it wins over the Revision document.
+- Education (2026-12-24): schooling, conduct and skill tests = House 3; stream, exam results, admission and
+  post-graduation = 5; higher studies and professional degrees = 9. Keep questions and cheat sheet to this.
 - Do not invent rules or readings. Where no source covers a case, say so on screen.
 - Owner rulings, gaps and derived rules: `docs/decisions-pending.md`. Keep it current; after editing it run
   `python3 scripts/extract-decisions.py`.

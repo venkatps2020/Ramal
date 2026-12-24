@@ -132,7 +132,7 @@ export const DECISIONS: DecisionSection[] = [
   ],
   "text": [
    "Education houses (2026-12-24, Final book wins; book pp. 30, 38, 55, 327-328): schooling, effort and conduct are",
-   "House 3; stream or field, exam results and post-graduate opportunities are House 5; higher studies and professional",
+   "House 3; stream or field, exam results and university admission and post-graduation are House 5; higher studies and professional",
    "degrees are House 9. Notes questions 3.7, 3.8 and 3.43 (stream, exam) are asked in House 5; 15.8 now asks about",
    "effort and conduct; the House 3 significations line is reworded in scripts/extract-house-pages.py."
   ]
