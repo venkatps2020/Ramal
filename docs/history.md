@@ -1596,7 +1596,7 @@ areas, one or more chosen houses, the cheat sheet collapsed by default, and a fu
 - House page: "At a glance" box first; readings are closed until tapped, all open when arriving with `?cast=`; on
   phones the banner is smaller and hides its detail chips.
 - Links both ways: cheat sheet cards open the house; "Practise House N" starts Real questions with that house and its
-  two look-alikes (`lib/look-alikes.ts`), via `?tab=houses&study=real&house=N`.
+  two hand-chosen look-alikes (`lib/look-alikes.ts`), via `?tab=houses&study=real&house=N`.
 
 ## Life Areas: family view, search, sticky tabs (2026-12-25)
 
