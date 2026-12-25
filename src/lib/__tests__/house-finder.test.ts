@@ -21,6 +21,7 @@ describe("house finder", () => {
   });
   it("picks the group that separates two houses only when it fits the question", () => {
     expect(mixGroupFor("They have seen us for the marriage match and delayed replying", 2, 7)?.name).toBe("Marriage alliance");
-    expect(mixGroupFor("Will it rain?", 5, 10)).toBeUndefined();
+    expect(mixGroupFor("Will it rain?", 5, 10)?.name).toBe("Rain and crops");
+    expect(mixGroupFor("Will my knee heal?", 5, 10)).toBeUndefined();
   });
 });

@@ -31,6 +31,13 @@ describe("reverse quiz", () => {
 });
 
 describe("real questions", () => {
+  it("accepts House 3 or 6 for hiring staff, and only for that", () => {
+    const either = REAL_QUESTIONS.filter((q) => (q.house === 3 && q.also?.includes(6)) || (q.house === 6 && q.also?.includes(3)));
+    expect(either.map((q) => q.key)).toEqual(expect.arrayContaining(["3.5", "3.26", "3.38", "3.44"]));
+    expect(either.some((q) => q.house === 6)).toBe(true);
+    for (const q of either) expect(q.text).not.toMatch(/abscond|runaway|ran away|left without|theft/i);
+  });
+
   it("never names the house in the wording", () => {
     expect(REAL_QUESTIONS.length).toBeGreaterThan(400);
     for (const q of REAL_QUESTIONS) expect(q.text).not.toMatch(/house/i);

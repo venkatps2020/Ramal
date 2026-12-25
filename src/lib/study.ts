@@ -146,7 +146,18 @@ function whyFor(q: RealQuestion): string {
   return generic ? `The source question list places this wording in House ${q.house}.` : `The question list places "${q.subject}" in House ${q.house}.`;
 }
 
-export const REAL_QUESTIONS: RealQuestion[] = [...SOURCED.map((q) => ({ ...q, why: whyFor(q) })), ...AREA_QUESTIONS];
+// Hiring and trusting staff: the sources place it in both Houses 3 and 6 (the book's servant question adds Houses 1 and
+// 6, its House 3 list also names staff), so either is accepted. Runaways and theft stay with their own house.
+const STAFF = /servant|maid|live-in helper|domestic worker|new driver, cook/i;
+const NOT_HIRING = /abscond|runaway|ran away|left without|steal|stole|theft/i;
+const STAFF_WHY = "Both answers count here: staff are listed under House 3 and under House 6, and the book reads the good servant question from House 6 with House 1.";
+
+function eitherStaffHouse(q: RealQuestion): RealQuestion {
+  if ((q.house !== 3 && q.house !== 6) || !STAFF.test(q.text) || NOT_HIRING.test(q.text)) return q;
+  return { ...q, also: [q.house === 3 ? 6 : 3], why: STAFF_WHY };
+}
+
+export const REAL_QUESTIONS: RealQuestion[] = [...SOURCED.map((q) => ({ ...q, why: whyFor(q) })), ...AREA_QUESTIONS].map(eitherStaffHouse);
 
 /** Questions answered this recently are not brought back, even if they were missed. */
 const RECENT = 30;

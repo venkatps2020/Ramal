@@ -191,11 +191,13 @@ export const MIX_GROUPS: MixGroup[] = [
   },
   {
     name: "Court",
-    tip: "The case runs in 6; the winner shows in 7.",
-    how: "One case can need two readings. How the hearings go is 6. Who comes out the winner is 7.",
+    tip: "Lawyer 2, the case 6, the winner 7, bail 12.",
+    how: "One case can need two readings. How the hearings go is 6. Who comes out the winner is 7. Whether your own lawyer is able and loyal is 2. Release on bail or parole is 12.",
     items: [
       item("A court case and its proceedings", 6, "How the hearings and process go.", "Will the case drag on?"),
       item("Who finally wins", 7, "The final winner.", "Will I win in the end?"),
+      item("Is my lawyer able and loyal?", 2, "The advocate, not the case itself.", "Is the advocate I hired serious about my case?"),
+      item("Bail or parole for a detained person", 12, "Release from custody.", "Will the bail application be approved?"),
     ],
   },
   {
@@ -335,6 +337,54 @@ export const MIX_GROUPS: MixGroup[] = [
       item("Feet and soles", 12, "The lowest part.", "Will the heel pain clear?"),
     ],
   },
+  {
+    name: "Rain and crops",
+    tip: "Harvest 4, rainfall 5, weather on an event day 10.",
+    how: "Ask what the weather is wanted for. A crop, its yield or damage to it is 4. Whether enough rain will fall is 5. The weather for a function or outing is 10. The quick check for a visitor, will it rain today, is 2.",
+    items: [
+      item("Harvest, and damage to standing crops", 4, "The land and what grows on it.", "Will our crop survive the unseasonal rain?"),
+      item("Enough rain to fill lakes and reservoirs", 5, "A rainfall forecast.", "Will the monsoon fill our lake this year?"),
+      item("Weather for an outdoor event", 10, "The surroundings on the day.", "Will it stay dry for our function?"),
+      item("Quick check: will it rain locally today?", 2, "Asked along with whether the visitor has eaten.", "Is it going to rain here today?"),
+    ],
+  },
+  {
+    name: "Medicine and surgery",
+    tip: "Medicine 2, operate now 8, eye surgery 9, choice of hospital 12.",
+    how: "Ask what is to be decided. Whether a medicine suits you is 2. Going ahead with an operation now, or a wrong diagnosis, is 8. Eye surgery is 9 and knee surgery is 10. Which hospital to choose is 12.",
+    items: [
+      item("Does this medicine suit me?", 2, "The medicine or treatment being taken.", "Are these tablets right for me?"),
+      item("Should the surgery be done now?", 8, "The decision to operate and its risk.", "Is it wise to operate this month?"),
+      item("Is the diagnosis wrong?", 8, "A second opinion on a serious finding.", "Could the report be mistaken?"),
+      item("Date and result of an eye operation", 9, "The eyes belong here.", "Is Friday good for my cataract operation?"),
+      item("Knee replacement or knee operation", 10, "The knees belong here.", "Will I walk without pain after the knee operation?"),
+      item("Is this the right hospital?", 12, "Hospitals and admission.", "Should I be treated at this hospital?"),
+    ],
+  },
+  {
+    name: "Papers and approvals",
+    tip: "Local paper 3, property papers 4, marriage papers 7, government order 10.",
+    how: "Ask what the paper is for. Routine local paperwork or an agreement signed near home is 3. Title and registry of property are 4. A marriage registration or a commercial contract is 7. A government order or a trade licence is 10. Residency abroad is 12.",
+    items: [
+      item("Routine local paperwork, an affidavit or local agreement", 3, "Everyday papers close to home.", "Will the municipal office clear my form?"),
+      item("Property title, mutation and registry", 4, "Papers that go with land or a house.", "Will the flat be registered in my name?"),
+      item("Marriage registration", 7, "Papers that go with a marriage.", "Will our marriage be registered without objection?"),
+      item("Terms of a commercial contract", 7, "The bargain with the other party.", "Will the contract terms go in my favour?"),
+      item("Government order, sanction or trade licence", 10, "Given by an authority.", "Will my trade permit be granted?"),
+      item("Permanent residency or a permit to work abroad", 12, "Another country means 12.", "Will my residency application be approved?"),
+    ],
+  },
+  {
+    name: "Honour and reputation",
+    tip: "Respect to me 1, family name 2, lasting fame 9, public standing 10.",
+    how: "Ask whose name is at stake and in what setting. Respect or insult to yourself in a matter is 1. The good name of the family is 2. Fame for righteous conduct is 9. Standing in work and public life is 10.",
+    items: [
+      item("Will I be respected or humiliated in this matter?", 1, "The person asking.", "Will they treat me with respect at the meeting?"),
+      item("The family's good name", 2, "Family values and lineage.", "Will our family name stay clean?"),
+      item("Lasting fame for good conduct", 9, "Goes with dharma and fortune.", "Will my charitable work be remembered?"),
+      item("Professional and public reputation", 10, "Standing that comes from work or office.", "Will my standing at work survive this?"),
+    ],
+  },
 ];
 
 /** Sub-headings for the groups. Both the headings and the groups under them are shown in alphabetical order. */
@@ -343,11 +393,11 @@ const HEADINGS: Record<string, string[]> = {
   "Education and writing": ["Education", "Exams and tests", "Writing"],
   "Faith, dreams and luck": ["Dreams", "Faith and unseen matters", "Lucky and auspicious"],
   "Family and children": ["Birth and young children", "Brothers and sisters", "Children", "Father and head of the family", "Parents and uncle"],
-  "Health and life": ["Health", "Lifespan and death", "Parts of the body"],
+  "Health and life": ["Health", "Lifespan and death", "Medicine and surgery", "Parts of the body"],
   "Love and marriage": ["Love and marriage", "Marriage alliance"],
   "Money and property": ["Debts and loans", "Money", "Property and inheritance", "Sudden and chance money"],
   "Travel and missing things": ["Journeys and moving", "Missing and stolen"],
-  "Work, people and daily life": ["Animals", "Business and work", "Friends and people around you", "News and messages"],
+  "Work, people and daily life": ["Animals", "Business and work", "Friends and people around you", "Honour and reputation", "News and messages", "Papers and approvals", "Rain and crops"],
 };
 
 const byName = (a: string, b: string) => a.localeCompare(b);

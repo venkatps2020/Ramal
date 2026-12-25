@@ -1632,3 +1632,7 @@ leave them out. These cases keep showing the partial result with its note.
 Owner asked for related groups under sub-headings in alphabetical order: nine headings (`MIX_SECTIONS` in
 `data/confusing-pairs.ts`), headings and groups both A-Z; items inside a group keep their order. A new group must be
 listed under a heading (a test checks this).
+- Don't mix up (2026-12-25, owner): four groups added from the real questions (Rain and crops, Medicine and surgery, Papers and
+  approvals, Honour and reputation) and two Court items (lawyer 2, bail 12).
+- Staff hiring (2026-12-25, owner): book p. 30 lists staff under House 3, p. 43 under House 6, p. 333 reads the good
+  servant question from 1 + 6. Real questions accepts 3 or 6; calculation rules and "Don't mix up" (6) are unchanged.
