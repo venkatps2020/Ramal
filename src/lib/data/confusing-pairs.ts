@@ -336,3 +336,22 @@ export const MIX_GROUPS: MixGroup[] = [
     ],
   },
 ];
+
+/** Sub-headings for the groups. Both the headings and the groups under them are shown in alphabetical order. */
+const HEADINGS: Record<string, string[]> = {
+  "Disputes and contests": ["Court", "Enemies and contests"],
+  "Education and writing": ["Education", "Exams and tests", "Writing"],
+  "Faith, dreams and luck": ["Dreams", "Faith and unseen matters", "Lucky and auspicious"],
+  "Family and children": ["Birth and young children", "Brothers and sisters", "Children", "Father and head of the family", "Parents and uncle"],
+  "Health and life": ["Health", "Lifespan and death", "Parts of the body"],
+  "Love and marriage": ["Love and marriage", "Marriage alliance"],
+  "Money and property": ["Debts and loans", "Money", "Property and inheritance", "Sudden and chance money"],
+  "Travel and missing things": ["Journeys and moving", "Missing and stolen"],
+  "Work, people and daily life": ["Animals", "Business and work", "Friends and people around you", "News and messages"],
+};
+
+const byName = (a: string, b: string) => a.localeCompare(b);
+
+export const MIX_SECTIONS: { heading: string; groups: MixGroup[] }[] = Object.keys(HEADINGS)
+  .sort(byName)
+  .map((heading) => ({ heading, groups: [...HEADINGS[heading]].sort(byName).map((name) => MIX_GROUPS.find((g) => g.name === name)!) }));

@@ -1626,3 +1626,9 @@ The three matching entries in `scripts/data/prastar-corrections.json` were updat
 An external audit suggested verdicts the sources do not give: consultant earnings Yes at 3 or more of 5; government
 gains with 1 of 2 auspicious read as mixed; two figures with one moderate read as delayed success or obstacle. Owner:
 leave them out. These cases keep showing the partial result with its note.
+
+## "Don't mix up" under sub-headings (2026-12-25)
+
+Owner asked for related groups under sub-headings in alphabetical order: nine headings (`MIX_SECTIONS` in
+`data/confusing-pairs.ts`), headings and groups both A-Z; items inside a group keep their order. A new group must be
+listed under a heading (a test checks this).

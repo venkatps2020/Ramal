@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MIX_GROUPS, type MixGroup } from "@/lib/data/confusing-pairs";
+import { MIX_SECTIONS, type MixGroup } from "@/lib/data/confusing-pairs";
 
 /** How to decide within one group, and its items. */
 export function MixGroupBody({ group }: { group: MixGroup }) {
@@ -43,7 +43,8 @@ const textOf = (g: MixGroup) => [g.name, g.tip, g.how, ...g.items.flatMap((i) =>
 export default function DontMixUp() {
   const [query, setQuery] = useState("");
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = MIX_GROUPS.filter((g) => terms.every((t) => textOf(g).includes(t)));
+  const sections = MIX_SECTIONS.map((s) => ({ ...s, groups: s.groups.filter((g) => terms.every((t) => textOf(g).includes(t))) })).filter((s) => s.groups.length > 0);
+  const shown = sections.flatMap((s) => s.groups);
   return (
     <div className="space-y-3" data-testid="dont-mix-up">
       <p className="text-sm text-black/70 dark:text-white/70">
@@ -62,12 +63,17 @@ export default function DontMixUp() {
           {shown.length === 0 ? "No group has that word. Try a shorter or simpler word." : `${shown.length} group(s) match.`}
         </p>
       )}
-      <div className="grid items-start gap-3 md:grid-cols-2">
-        {shown.map((g) => (
-          // Re-made when a search starts or ends, so that matches open and clearing closes them again.
-          <MixGroupCard key={`${g.name}-${terms.length > 0}`} group={g} open={terms.length > 0 && shown.length <= 4} />
-        ))}
-      </div>
+      {sections.map((s) => (
+        <section key={s.heading} className="space-y-2">
+          <h3 className="border-b border-black/10 pb-1 text-base font-bold text-indigo-700 dark:border-white/15 dark:text-indigo-300">{s.heading}</h3>
+          <div className="grid items-start gap-3 md:grid-cols-2">
+            {s.groups.map((g) => (
+              // Re-made when a search starts or ends, so that matches open and clearing closes them again.
+              <MixGroupCard key={`${g.name}-${terms.length > 0}`} group={g} open={terms.length > 0 && shown.length <= 4} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
