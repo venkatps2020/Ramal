@@ -1609,3 +1609,14 @@ areas, one or more chosen houses, the cheat sheet collapsed by default, and a fu
 Owner ruled: 11.5 runs the five-house count (H1, 5, 11, 13, 16) and is reworded to cover credibility and long-term
 success; 13.31 and 16.31 are removed through `data/duplicate-questions.ts`. 11.5 had been a plain Yes/No although its
 wording named the five houses. The notes give no cut-off for the count, so no verdict is shown.
+
+## Workbook cell P31 Q31 corrected (2026-12-25)
+
+Owner asked for it: sheet "Prastar 31 (Pages 68-69)", C36 now holds the confirmed text. Only the shared string was
+changed; a backup copy of the workbook sits beside it. The entry in `scripts/data/prastar-corrections.json` stays, so
+extraction still works from either copy.
+
+Three more cells were then matched to `docs/prastar-corrections-for-workbook.csv` at the owner's request: Prastar 46
+C33 (full stop), 52 C14 ("respect"), 59 C33 (semicolon). Every row of that list now matches the workbook.
+The three matching entries in `scripts/data/prastar-corrections.json` were updated to the same wording and
+`prastar.ts` regenerated, so the app and the workbook read alike.

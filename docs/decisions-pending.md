@@ -24,7 +24,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | # | Topic | Ruling |
 |---|---|---|
 | 1 | Thief insider/outsider, result in House 9 or 10 | Keep: read the next house holding the figure, else "No reading in the sources". |
-| 3 | Workbook cell P31 Q31 | Confirmed text: "Except for a red-colored item, and whatever item you trade in." The app already shows it. |
+| 3 | Workbook cell P31 Q31 | Confirmed text: "Except for a red-colored item, and whatever item you trade in." The app already shows it; the workbook was corrected 2026-12-25. |
 | 13 | Rule 5.8, mixed-gender figures | Ukla, Ankish, Nusratul Kharij, Tariq (Neutral/Female) = daughter; Bayaz, Ijjatma (Neutral/Male) stay mixed, leaning son. Derived from the gender tags, book p. 97. |
 | 18 | Sopan Chakra | Reference table only; nothing is computed. |
 | 8-10 | Comparing options, DOB tie-break, bracketing step | Confirmed as app heuristics and labelled so. |

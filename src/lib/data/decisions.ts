@@ -66,7 +66,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "3",
     "Workbook cell P31 Q31",
-    "Confirmed text: \"Except for a red-colored item, and whatever item you trade in.\" The app already shows it."
+    "Confirmed text: \"Except for a red-colored item, and whatever item you trade in.\" The app already shows it; the workbook was corrected 2026-12-25."
    ],
    [
     "13",

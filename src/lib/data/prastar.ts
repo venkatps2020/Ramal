@@ -1974,7 +1974,7 @@ export const PRASTARS: Prastar[] = [
    "Is happy and cheerful; the querent will receive benefit.",
    "Timely rainfall, abundant fruit, cheap prices of food grains; happiness and prosperity will prevail among mankind.",
    "Fortune is strong; you will feel happiness.",
-   "Is powerful and courageous; you will suffer distress—do not maintain friendly relations with them",
+   "Is powerful and courageous; you will suffer distress—do not maintain friendly relations with them.",
    "Improvement will occur soon; otherwise, a delay of 4 months—it appears the prisoner is a woman.",
    "If lost, they will be found soon; do not panic, have patience.",
    "In the business of buying and selling, profit will occur according to wishes."
@@ -2213,7 +2213,7 @@ export const PRASTARS: Prastar[] = [
    "Are full of wealth and grain; profit will reach you, yet there is delay.",
    "Will remain inhabited and flourishing, and whatever barren/uninhabited place there is will also remain inhabited.",
    "Will pass happily, you will earn immense wealth, provided you are saved from illness at ages 19, 29, and 39.",
-   "Sons will attain honor and prestige, you will gain fame, and there will be profit.",
+   "Sons will attain honor and respect, you will gain fame, and there will be profit.",
    "Your attention is toward them too; perhaps may meet on Sunday, otherwise meeting will be seen on the way after some time.",
    "Inauspicious and dreadful news will be heard.",
    "Tuberculosis/wasting, bile disorder, or diarrhea will occur; distress until Sunday, followed by recovery.",
@@ -2533,7 +2533,7 @@ export const PRASTARS: Prastar[] = [
    "Perplexed and troubled; there will be no benefit.",
    "Will remain average, some loss to grain from calamity, severe heat will occur.",
    "The hope you hold will be fulfilled with difficulty.",
-   "Enemies will be defeated and humiliated—not only this, they will be ruined.",
+   "Enemies will be defeated and humiliated; not only this, they will be ruined.",
    "15 days, otherwise fortune will become wealthy after 77 days.",
    "Not only sick, rather they will die; no profit from buying and selling; lost ones will be found with difficulty.",
    "Matter will not go well, and after profit you will suffer loss."
