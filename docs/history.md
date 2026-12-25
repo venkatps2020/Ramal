@@ -1573,3 +1573,33 @@ areas, one or more chosen houses, the cheat sheet collapsed by default, and a fu
 - "Chosen houses" now takes one or more. With one ticked, all 12 answer buttons stay, so the answer is not given away.
 - Both cheat sheets (Reference and the Houses page) start collapsed; `?study=daily` still opens it.
 - "Don't mix up": each group has a "how to decide" paragraph; each item has a note and an example question.
+
+## Study aids: "Which house?" finder, searchable "Don't mix up" (2026-12-25)
+
+- `lib/house-finder.ts`: word matching over the real questions, cheat sheet topics and "Don't mix up" items. It
+  suggests up to three houses and does not interpret the question; a new synonym goes in `SAME`.
+- "Don't mix up" groups (now 28, including "Marriage alliance") start closed and can be searched.
+- A wrong answer in Real questions shows the group that holds both houses and shares a word with the question; if
+  none does, nothing extra is shown.
+
+## Study aids: "My mistakes", Learn/Practise tabs, renamed summary table (2026-12-25)
+
+- "My mistakes" (`lib/mistakes.ts`) lists saved misses from Real questions and the Pairs quiz only.
+- The cheat sheet's buttons sit under two tabs, Learn and Practise.
+- The Houses page's table is now "House summary table", so only Reference has a "Quick cheat sheet".
+- Added questions are keyed by house and wording, so editing `life-areas.ts` does not move saved misses.
+
+## Life Areas made shorter (2026-12-25)
+
+- Index cards show number, figure, hook and four topics; the finder sits above them. Traditional names are on the
+  house page.
+- House page: "At a glance" box first; readings are closed until tapped, all open when arriving with `?cast=`; on
+  phones the banner is smaller and hides its detail chips.
+- Links both ways: cheat sheet cards open the house; "Practise House N" starts Real questions with that house and its
+  two look-alikes (`lib/look-alikes.ts`), via `?tab=houses&study=real&house=N`.
+
+## Life Areas: family view, search, sticky tabs (2026-12-25)
+
+- Index: houses grouped in four families with their witness, or by number (`HouseGrid.tsx`).
+- House page: opens on "About this house" (readings tab when arriving with `?cast=`); search box on readings and
+  questions; the tab bar with previous/next arrows stays in view, below the page header where that is sticky.

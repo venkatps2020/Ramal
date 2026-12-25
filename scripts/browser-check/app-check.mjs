@@ -57,6 +57,7 @@ await win.getByRole("link", { name: "Life Areas" }).first().click();
 await win.waitForTimeout(500);
 await win.locator('a[href^="/houses/5"]').first().click();
 await win.waitForTimeout(700);
+await win.getByRole("button", { name: /^Readings for your chart/ }).click();
 ok("house 5 page with its classical rules", (await win.locator('[data-testid^="rule-5."]').count()) === 16);
 if (process.env.SHOT_DIR) await win.screenshot({ path: `${process.env.SHOT_DIR}/ramal-e2e-app.png` });
 if (guidedChoice !== null) await win.evaluate((v) => localStorage.setItem("ramal.guided.v1", v), guidedChoice);

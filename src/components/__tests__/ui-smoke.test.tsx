@@ -85,7 +85,8 @@ describe("new UI renders", () => {
     for (let h = 1; h <= 16; h++) expect(idx).toContain(`href="/houses/${h}"`);
     const h5 = renderToStaticMarkup(<HousePageView house={5} />);
     expect(h5).toContain("Readings for your chart (16)");
-    expect(h5).toContain('data-testid="rule-5.14"');
+    expect(h5).toContain("About this house");
+    expect(h5).toContain('data-testid="at-a-glance"');
     const h13 = renderToStaticMarkup(<HousePageView house={13} />);
     expect(h13).toContain("About this house");
     expect(h13).not.toContain("Readings for your chart");

@@ -133,8 +133,8 @@ const SOURCED: RealQuestion[] = [
 ];
 
 /** Practice questions written from each house's life areas. They carry their own area's comment. */
-const AREA_QUESTIONS: RealQuestion[] = LIFE_AREAS.flatMap((a, i) =>
-  a.questions.map((text, j) => ({ key: `a.${i}.${j}`, house: a.house, subject: HOUSE_RECALL[a.house - 1].hook.toLowerCase(), text, added: true, why: a.why }))
+const AREA_QUESTIONS: RealQuestion[] = LIFE_AREAS.flatMap((a) =>
+  a.questions.map((text) => ({ key: `a.${a.house}.${text}`, house: a.house, subject: HOUSE_RECALL[a.house - 1].hook.toLowerCase(), text, added: true, why: a.why }))
 );
 
 /** Why this question is read in its house: the first life area whose words appear in its title, then in its wording. */

@@ -266,7 +266,7 @@ await page.waitForTimeout(300);
   await page.goto(BASE + "/houses");
   await page.waitForLoadState("networkidle");
   ok("houses index lists 16 houses", (await page.locator('a[href^="/houses/"]').count()) >= 16);
-  ok("houses index shows the cheat sheet", await has("Quick cheat sheet"));
+  ok("houses index shows the summary table", await has("House summary table"));
   await page.goto(BASE + "/houses/5?cast=2,8,4,9");
   await page.waitForLoadState("networkidle");
   ok("house 5 page shows 16 classical rules", (await page.locator('[data-testid^="rule-5."]').count()) === 16);

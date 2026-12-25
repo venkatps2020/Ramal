@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { MixGroupCard } from "@/components/DontMixUp";
+import { mixGroupFor } from "@/lib/house-finder";
+import { lookAlikes } from "@/lib/look-alikes";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
 import { HOUSE_SUMMARY } from "@/lib/data/houses-summary";
 import { PROGRESS_KEY, recordResults, weakHouses, type Progress } from "@/lib/progress";
@@ -34,11 +37,13 @@ function AboutHouse({ house }: { house: number }) {
 }
 
 /** Five questions at a time, as a client would ask them, from all houses, the ticked ones, or the weak ones. */
-export default function RealQuestionPanel() {
+export default function RealQuestionPanel({ house }: { house?: number }) {
+  // Coming from a house page: that house and the ones it is most often confused with.
+  const preset = house ? [house, ...lookAlikes(house)].sort((a, b) => a - b) : [];
   const [missed, setMissed] = useState(() => load<MissedList>(REAL_MISSED_KEY));
   const [weak, setWeak] = useState(() => weakHouses(load<Progress>(PROGRESS_KEY)));
-  const [mode, setMode] = useState<"all" | "ticked" | "weak">("all");
-  const [ticked, setTicked] = useState<number[]>([]);
+  const [mode, setMode] = useState<"all" | "ticked" | "weak">(preset.length ? "ticked" : "all");
+  const [ticked, setTicked] = useState<number[]>(preset);
 
   const draw = (houses?: number[], inTurn = false) => {
     // Ticked houses are taken in turn, in a fresh order, so that as many as possible are asked.
@@ -50,7 +55,7 @@ export default function RealQuestionPanel() {
     }
     return order ? shuffle(round, Math.random) : round;
   };
-  const [questions, setQuestions] = useState(() => draw());
+  const [questions, setQuestions] = useState(() => (preset.length ? draw(preset, true) : draw()));
   const [picks, setPicks] = useState<Record<string, number>>({});
 
   const start = (houses?: number[], inTurn?: boolean) => {
@@ -122,6 +127,7 @@ export default function RealQuestionPanel() {
             {questions.map((question, i) => {
               const pick = picks[question.key] as number | undefined;
               const right = pick !== undefined && isRightHouse(question, pick);
+              const mix = pick === undefined || right ? undefined : mixGroupFor(question.text, question.house, pick);
               return (
                 <li key={question.key} className={`space-y-2 rounded-xl p-3 ring-1 ${pick === undefined ? "ring-black/10 dark:ring-white/15" : right ? "ring-emerald-600/40" : "ring-red-600/40"}`}>
                   <p className="text-base font-semibold">
@@ -144,6 +150,12 @@ export default function RealQuestionPanel() {
                         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
                           You chose House {pick}, which is for {uses(pick)}.
                         </p>
+                      )}
+                      {mix && (
+                        <div className="mt-2">
+                          <p className="text-sm font-semibold">Don&apos;t mix up:</p>
+                          <MixGroupCard group={mix} open />
+                        </div>
                       )}
                       <p className="mt-1 text-sm">
                         <span className="font-semibold">Why:</span> {question.why}

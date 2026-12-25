@@ -56,6 +56,8 @@ to `glossary.ts` by position.
 - Study aids (hooks, stories, quizzes, added questions) are not book text; added questions stay labelled.
 - Every real question shows a comment about that question (`data/life-areas.ts`). Added questions must not contain
   "house" or otherwise give the answer away; after adding one, check which area's comment it gets.
+- "Which house?" (`lib/house-finder.ts`) only matches words and must not claim to interpret. "Don't mix up" item
+  texts stay unique (saved Pairs quiz misses are keyed by them).
 - House cards list items only, no story text. `more` items are for cards only; quizzes use `topics`.
 - House tales follow one person (Ramesh Sharma) through a year. The planet appears only in the heading, never in the
   tale. A tale uses only its own house's topic words (no "abroad" outside House 12); witness tales 13-16 are the
