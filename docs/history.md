@@ -1636,3 +1636,9 @@ listed under a heading (a test checks this).
   approvals, Honour and reputation) and two Court items (lawyer 2, bail 12).
 - Staff hiring (2026-12-25, owner): book p. 30 lists staff under House 3, p. 43 under House 6, p. 333 reads the good
   servant question from 1 + 6. Real questions accepts 3 or 6; calculation rules and "Don't mix up" (6) are unchanged.
+
+## 2026-12-25: hand-chosen look-alike houses
+
+The "Practise House N against ..." pair was counted from the mix-up groups, so ties were decided by house number
+(House 1 gave 2 and 9). Owner asked for better look-alikes, for all houses: the pairs for Houses 1-12 are now set
+by hand in `src/lib/look-alikes.ts`.
