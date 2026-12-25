@@ -3,6 +3,7 @@
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
 import { ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { HOUSE_RECALL } from "@/lib/data/cheat-sheet-recall";
+import { LIFE_AREAS } from "@/lib/data/life-areas";
 import { SUMMARY_QUESTIONS } from "@/lib/data/summary-questions";
 import { shuffle } from "@/lib/house-quiz";
 
@@ -79,6 +80,10 @@ export interface RealQuestion {
   subject: string;
   /** Other houses that are also a right answer. */
   also?: number[];
+  /** A study question written from the house's life areas, not from the book. */
+  added?: boolean;
+  /** The comment shown after answering, about this question. */
+  why?: string;
 }
 
 export const isRightHouse = (q: RealQuestion, pick: number) => q.house === pick || !!q.also?.includes(pick);
@@ -106,7 +111,7 @@ const SCENARIO_ALSO: [string, number[]][] = [
   ["job abroad", [10]],
 ];
 
-export const REAL_QUESTIONS: RealQuestion[] = [
+const SOURCED: RealQuestion[] = [
   ...BANK,
   ...SUMMARY_QUESTIONS.map((q, i) => ({
     key: `s.${i}`,
@@ -126,6 +131,22 @@ export const REAL_QUESTIONS: RealQuestion[] = [
     .filter((q) => q.house <= 12 && !GIVEAWAY.test(q.text) && !/\bH\d|combined|compare/i.test(q.full))
     .map(({ full, ...q }) => ({ ...q, also: SCENARIO_ALSO.find(([words]) => full.includes(words))?.[1], text: `A client asks about: ${q.text}.` })),
 ];
+
+/** Practice questions written from each house's life areas. They carry their own area's comment. */
+const AREA_QUESTIONS: RealQuestion[] = LIFE_AREAS.flatMap((a, i) =>
+  a.questions.map((text, j) => ({ key: `a.${i}.${j}`, house: a.house, subject: HOUSE_RECALL[a.house - 1].hook.toLowerCase(), text, added: true, why: a.why }))
+);
+
+/** Why this question is read in its house: the first life area whose words appear in its title, then in its wording. */
+function whyFor(q: RealQuestion): string {
+  const areas = LIFE_AREAS.filter((a) => a.house === q.house);
+  const generic = q.subject === HOUSE_RECALL[q.house - 1].hook.toLowerCase();
+  const found = (!generic && areas.find((a) => a.match.test(q.subject))) || areas.find((a) => a.match.test(q.text.replace("A client asks about:", "")));
+  if (found) return found.why;
+  return generic ? `The source question list places this wording in House ${q.house}.` : `The question list places "${q.subject}" in House ${q.house}.`;
+}
+
+export const REAL_QUESTIONS: RealQuestion[] = [...SOURCED.map((q) => ({ ...q, why: whyFor(q) })), ...AREA_QUESTIONS];
 
 /** Questions answered this recently are not brought back, even if they were missed. */
 const RECENT = 30;

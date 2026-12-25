@@ -105,6 +105,7 @@ export default function HouseCheatSheet() {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("study") !== "daily") return;
     setOther("daily");
+    if (root.current) root.current.open = true;
     root.current?.scrollIntoView();
   }, []);
   const modeButtons = (modes: typeof LEARN | typeof PRACTISE) =>
@@ -124,7 +125,7 @@ export default function HouseCheatSheet() {
   const toggle = (on: boolean) => `${chip} ${on ? "bg-indigo-600 text-white" : ""}`;
 
   return (
-    <details open ref={root} className="group space-y-3" data-testid="house-cheat-sheet">
+    <details ref={root} className="group space-y-3" data-testid="house-cheat-sheet">
       <summary className="section-title cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
         <span className="mr-2 inline-block text-indigo-600 transition-transform group-open:rotate-90 dark:text-indigo-300" aria-hidden>
           &#9656;

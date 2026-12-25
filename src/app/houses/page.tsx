@@ -57,12 +57,12 @@ export default function HousesIndex() {
           );
         })}
       </div>
-      <section className="card">
-        <h2 className="section-title">Quick cheat sheet: which house for which topic</h2>
+      <details className="card">
+        <summary className="section-title cursor-pointer">Quick cheat sheet: which house for which topic (tap to show or hide)</summary>
         <div className="mt-3">
           <PageBlocks blocks={CHEAT_BLOCKS} />
         </div>
-      </section>
+      </details>
     </div>
   );
 }

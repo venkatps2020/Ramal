@@ -54,6 +54,8 @@ to `glossary.ts` by position.
 - Sthir Kundali table: keep the "What each column means" list in step with the columns.
 - Memory stories: underline (`*word*`) **only** words naming a topic or body part of that scene's house.
 - Study aids (hooks, stories, quizzes, added questions) are not book text; added questions stay labelled.
+- Every real question shows a comment about that question (`data/life-areas.ts`). Added questions must not contain
+  "house" or otherwise give the answer away; after adding one, check which area's comment it gets.
 - House cards list items only, no story text. `more` items are for cards only; quizzes use `topics`.
 - House tales follow one person (Ramesh Sharma) through a year. The planet appears only in the heading, never in the
   tale. A tale uses only its own house's topic words (no "abroad" outside House 12); witness tales 13-16 are the

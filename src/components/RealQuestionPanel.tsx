@@ -16,17 +16,11 @@ const loadSeen = () => load<{ keys?: string[] }>(REAL_SEEN_KEY).keys ?? [];
 /** What a wrongly chosen house is really for. */
 const uses = (house: number) => HOUSE_RECALL[house - 1].topics.slice(0, 3).join(", ").toLowerCase();
 
-/** More about the right house, shown with each answer. */
+/** The full list for the right house, closed until asked for. */
 function AboutHouse({ house }: { house: number }) {
   const summary = HOUSE_SUMMARY[house];
   return (
-    <div className="mt-2 space-y-1 text-sm">
-      <p>
-        <span className="font-semibold">{summary.classicalName}.</span> Body part: {summary.bodyPart}.
-      </p>
-      <p>
-        <span className="font-semibold">Covers:</span> {HOUSE_RECALL[house - 1].topics.join(", ")}.
-      </p>
+    <div className="mt-2 text-sm">
       <details>
         <summary className="cursor-pointer text-indigo-700 dark:text-indigo-300">More about House {house}</summary>
         <ul className="mt-1 list-disc space-y-0.5 pl-5">
@@ -64,19 +58,20 @@ export default function RealQuestionPanel() {
     setPicks({});
   };
   const chosen = mode === "ticked" ? ticked : mode === "weak" ? weak : undefined;
-  const choices = mode === "ticked" ? ticked : HOUSES;
-  const waiting = mode === "ticked" && ticked.length < 2;
+  // With a single house ticked every house is offered, otherwise the answer would be given away.
+  const choices = mode === "ticked" && ticked.length > 1 ? ticked : HOUSES;
+  const waiting = mode === "ticked" && ticked.length < 1;
 
   const selectMode = (next: "all" | "ticked" | "weak") => {
     setMode(next);
     if (next === "all") start();
     if (next === "weak") start(weak);
-    if (next === "ticked" && ticked.length >= 2) start(ticked, true);
+    if (next === "ticked" && ticked.length >= 1) start(ticked, true);
   };
   const toggleHouse = (house: number) => {
     const next = ticked.includes(house) ? ticked.filter((h) => h !== house) : [...ticked, house].sort((a, b) => a - b);
     setTicked(next);
-    if (next.length >= 2) start(next, true);
+    if (next.length >= 1) start(next, true);
   };
   const choose = (question: RealQuestion, house: number) => {
     setPicks((p) => ({ ...p, [question.key]: house }));
@@ -105,7 +100,7 @@ export default function RealQuestionPanel() {
       </div>
       {mode === "ticked" && (
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Tick the houses">
-          <span className="text-sm">Tick two or more:</span>
+          <span className="text-sm">Tick one or more:</span>
           {HOUSES.map((h) => (
             <button key={h} type="button" aria-pressed={ticked.includes(h)} className={`${chip} ${ticked.includes(h) ? "bg-indigo-600 text-white" : ""}`} onClick={() => toggleHouse(h)}>
               {ticked.includes(h) ? `\u2713 ${h}` : h}
@@ -119,7 +114,7 @@ export default function RealQuestionPanel() {
         </div>
       )}
       {waiting ? (
-        <p className="text-sm text-black/70 dark:text-white/70">Tick {ticked.length === 1 ? "one more house" : "two or more houses"} to see the questions.</p>
+        <p className="text-sm text-black/70 dark:text-white/70">Tick one or more houses to see the questions.</p>
       ) : (
         <>
           <p className="text-sm text-black/70 dark:text-white/70">Which house would you read for each question?</p>
@@ -135,7 +130,7 @@ export default function RealQuestionPanel() {
                   <div className="flex flex-wrap gap-2" role="group" aria-label={`Choose the house for question ${i + 1}`}>
                     {choices.map((h) => (
                       <button key={h} type="button" disabled={pick !== undefined} aria-pressed={pick === h} className={`${chip} ${pick === h ? "bg-indigo-600 text-white" : ""}`} onClick={() => choose(question, h)}>
-                        {mode === "ticked" ? `House ${h}` : h}
+                        {mode === "ticked" && ticked.length > 1 ? `House ${h}` : h}
                       </button>
                     ))}
                   </div>
@@ -150,6 +145,10 @@ export default function RealQuestionPanel() {
                           You chose House {pick}, which is for {uses(pick)}.
                         </p>
                       )}
+                      <p className="mt-1 text-sm">
+                        <span className="font-semibold">Why:</span> {question.why}
+                        {question.added && <span className="text-black/50 dark:text-white/50"> (Added study question.)</span>}
+                      </p>
                       <AboutHouse house={question.house} />
                     </div>
                   )}

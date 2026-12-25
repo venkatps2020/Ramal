@@ -49,4 +49,9 @@ describe("real questions", () => {
       expect(q.subject, q.key).not.toMatch(/\bH\d|\d(st|nd|rd|th)\b/);
     }
   });
+  it("comments on each question, and adds practice questions for every house", () => {
+    for (const q of REAL_QUESTIONS) expect(q.why, q.key).toBeTruthy();
+    for (let h = 1; h <= 12; h++) expect(REAL_QUESTIONS.filter((q) => q.added && q.house === h).length, `House ${h}`).toBeGreaterThanOrEqual(8);
+    expect(REAL_QUESTIONS.find((q) => q.key === "5.29")!.why).toContain("rain");
+  });
 });

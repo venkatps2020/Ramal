@@ -1560,3 +1560,16 @@ unregister every time it recurs.
 
 Owner asked for "Two houses" to take as many houses as are ticked. It is now "Chosen houses" (two or more, taken in
 turn; with more than five ticked, each round samples five of them).
+
+## Study aids: question comments, more questions, fuller "Don't mix up" (2026-12-25)
+
+Owner asked for answer comments about the question rather than the house, more real questions from each house's life
+areas, one or more chosen houses, the cheat sheet collapsed by default, and a fuller "Don't mix up".
+
+- `data/life-areas.ts`: areas for Houses 1-12, each with a title/wording pattern, a "Why" comment and added practice
+  questions (141 in all, shown as "Added study question"). The first matching area of the house wins, so order matters;
+  short words need `\b` ("ill" matched "will", "rain" matched "brain"). Comments and questions are not book text.
+  Some comments only say the question list places the topic there, where no clearer reason was available.
+- "Chosen houses" now takes one or more. With one ticked, all 12 answer buttons stay, so the answer is not given away.
+- Both cheat sheets (Reference and the Houses page) start collapsed; `?study=daily` still opens it.
+- "Don't mix up": each group has a "how to decide" paragraph; each item has a note and an example question.
