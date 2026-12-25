@@ -102,5 +102,5 @@ npm run check:installed   # expect OK
 
 ## Open items
 
-S1 (House 13/16 repeated question), E5 (real readings), Dhruvank key, optional workbook cell P31 Q31.
+E5 (real readings), Dhruvank key, optional workbook cell P31 Q31.
 Not built: in-app workbook import. Roadmap: `docs/roadmap-phases-3-7.md`.

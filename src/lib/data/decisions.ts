@@ -19,7 +19,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Needs a ruling",
-    "None on rules; S1 (one repeated question)"
+    "None"
    ],
    [
     "Source gaps",
@@ -46,12 +46,6 @@ export const DECISIONS: DecisionSection[] = [
     "Dhruvank numeric codes (such as \"2,5,2\")",
     "No decoding key yet.",
     "Not parsed or used."
-   ],
-   [
-    "S1",
-    "Consultant Earnings Potential (#31) in Houses 13 and 16",
-    "Owner to decide whether to keep both.",
-    "Listed in both houses."
    ]
   ],
   "text": []

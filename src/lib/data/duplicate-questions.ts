@@ -1,7 +1,7 @@
 // Questions REMOVED from the app as reworded repeats of an earlier question in the same house (same topic).
 // Applied by all-questions.ts. notes-questions.ts is generated and still contains them; this list is the single place
 // that says which were dropped. Key = removed "house.no"; value = the question kept in its place.
-// To bring one back, delete its line here.
+// To bring one back, delete its line here. 13.31 and 16.31 are the exception to "same house": see their comment.
 export const DUPLICATE_OF: Record<string, string> = {
   "1.42": "1.1",
   "2.47": "2.4",
@@ -63,4 +63,7 @@ export const DUPLICATE_OF: Record<string, string> = {
   "11.49": "11.13",
   "12.41": "12.1",
   "12.48": "12.9",
+  // Owner ruling 2026-12-25: the two witness-house copies of the consultant count give way to 11.5.
+  "13.31": "11.5",
+  "16.31": "11.5",
 };

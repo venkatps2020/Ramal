@@ -1603,3 +1603,9 @@ areas, one or more chosen houses, the cheat sheet collapsed by default, and a fu
 - Index: houses grouped in four families with their witness, or by number (`HouseGrid.tsx`).
 - House page: opens on "About this house" (readings tab when arriving with `?cast=`); search box on readings and
   questions; the tab bar with previous/next arrows stays in view, below the page header where that is sticky.
+
+## S1 settled: consultant earnings (2026-12-25)
+
+Owner ruled: 11.5 runs the five-house count (H1, 5, 11, 13, 16) and is reworded to cover credibility and long-term
+success; 13.31 and 16.31 are removed through `data/duplicate-questions.ts`. 11.5 had been a plain Yes/No although its
+wording named the five houses. The notes give no cut-off for the count, so no verdict is shown.

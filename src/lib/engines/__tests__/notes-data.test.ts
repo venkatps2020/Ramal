@@ -118,7 +118,8 @@ describe("Extra (added) questions", () => {
       expect(keys.has(dup), dup).toBe(true);
       expect(kept.has(k2), k2).toBe(true);expect(kept.has(dup), dup).toBe(false);
       
-      expect(dup.split(".")[0]).toBe(k2.split(".")[0]);
+      // Owner ruling 2026-12-25: the witness-house copies of the consultant count are kept as 11.5 only.
+      if (dup !== "13.31" && dup !== "16.31") expect(dup.split(".")[0]).toBe(k2.split(".")[0]);
     }
   });
 });

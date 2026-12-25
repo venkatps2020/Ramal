@@ -16,6 +16,14 @@ function place(q: NotesQuestion): NotesQuestion {
   // The House 15 witness for House 3 now backs effort and conduct, not exam results (House 5, witness 13.6).
   if (q.house === 15 && q.no === 8)
     return { ...q, topic: "Confirming House 3 Effort & Conduct", question: "Does House 15 back the student's effort and conduct seen in House 3?" };
+  // Owner ruling 2026-12-25: the five-house consultant count (H1, 5, 11, 13, 16) is asked in House 11 only.
+  if (q.house === 11 && q.no === 5)
+    return {
+      ...q,
+      rule: "South Indian 5-House",
+      note: "South Indian 5-House",
+      question: "Will my practice as an independent consultant, astrologer or advisor gain credibility and flourish financially over the long term? [Direct H1, 5, 11, 13, 16]",
+    };
   const no = MOVED_TO_HOUSE_5[`${q.house}.${q.no}`];
   return no ? { ...q, house: 5, no, rule: q.rule.replace(/H3\b/g, "H5"), question: q.question.replace(/\[Direct H3\]/, "[Direct H5]"), note: q.note?.replace(/H3\b/g, "H5") ?? null } : q;
 }
