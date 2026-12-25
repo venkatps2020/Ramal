@@ -1620,3 +1620,9 @@ Three more cells were then matched to `docs/prastar-corrections-for-workbook.csv
 C33 (full stop), 52 C14 ("respect"), 59 C33 (semicolon). Every row of that list now matches the workbook.
 The three matching entries in `scripts/data/prastar-corrections.json` were updated to the same wording and
 `prastar.ts` regenerated, so the app and the workbook read alike.
+
+## Audit suggestions declined (2026-12-25)
+
+An external audit suggested verdicts the sources do not give: consultant earnings Yes at 3 or more of 5; government
+gains with 1 of 2 auspicious read as mixed; two figures with one moderate read as delayed success or obstacle. Owner:
+leave them out. These cases keep showing the partial result with its note.
