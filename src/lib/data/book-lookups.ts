@@ -60,19 +60,19 @@ export const DEITY: Record<number, LookupEntry> = {
       "Final Ramal book p. 330. The notes skip Utpatul Kharij; the book's line in the Utpatul Kharij position (between Nusratul Dakhil and Naki) names Hanumanji, though it is printed with the label Utpatul Dakhil",
   },
   13: { text: "Lord Ganesha", source: NOTES_DEITY },
-  14: { text: "the Goddess (Devi), or Lord Hanuman", source: `${NOTES_DEITY} (Final book p. 331 gives Devi alone)` },
+  14: { text: "the Goddess (Devi)", source: "Final Ramal book p. 331" },
   15: { text: "Lord Vishnu", source: NOTES_DEITY },
   16: { text: "Lord Shivashankar (Shiva)", source: NOTES_DEITY },
 };
 
 const NOTES_DAY = "Notes 5.3.6, House 9 Q8 (same list in Final book p. 341)";
 
-/** How today will go: H9 + H1 (notes 5.3.6 Q8 "How will today go?"). Both sources print the children line under Jamaat; by owner ruling (2026-12-22) it is read as Farha (#5), so Jamaat (#4) has no line. */
+/** How today will go: H9 + H1 (Final book p. 341). The book gives no line for Farha (#5). */
 export const DAILY: Record<number, LookupEntry> = {
   1: { text: "Investing money somewhere will be profitable.", source: NOTES_DAY },
   2: { text: "The day will be great; there will be financial gain.", source: NOTES_DAY },
   3: { text: "A bad day; misunderstandings and quarrels with relatives.", source: NOTES_DAY },
-  5: { text: "Happiness from children; chances of fun and entertainment.", source: `${NOTES_DAY}; printed under Jamaat in both sources, read as Farha by owner ruling 2026-12-22` },
+  4: { text: "Happiness from children; chances of fun and entertainment.", source: NOTES_DAY },
   6: { text: "There will be minor irritation, but it is an excellent day for business.", source: NOTES_DAY },
   7: { text: "You will face some struggle, but you will enjoy marital happiness.", source: NOTES_DAY },
   8: { text: "A troublesome, distressing day.", source: NOTES_DAY },
@@ -85,8 +85,7 @@ export const DAILY: Record<number, LookupEntry> = {
   15: { text: "Nothing will change; neither gain nor loss.", source: NOTES_DAY },
   16: { text: "A mentally joyful and happy day.", source: NOTES_DAY },
 };
-export const DAILY_JAMAAT_GAP =
-  "The notes (5.3.6 Q8) and the Final book (p. 341) print one line for Jamaat (\"happiness from children\"); by owner ruling (2026-12-22) that line is read as Farha's, so Jamaat has no line of its own.";
+export const DAILY_FARHA_GAP = "The Final book (p. 341) gives no line for Farha in this list.";
 
 /** New Year: H1 + H9 (notes 5.3.6 Q9 "How will the New Year go?", same rule in Final book p. 341). */
 export const YEAR_GOOD = [1, 2, 5, 9, 10, 11, 14, 16];

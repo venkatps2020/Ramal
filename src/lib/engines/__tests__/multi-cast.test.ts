@@ -31,14 +31,14 @@ const YES = h5(true);
 const NO = h5(false);
 
 describe("lookup tables (notes Prashna Samooh rules, Final book gaps)", () => {
-  it("colour, deity, day: every figure has an entry except Jamaat's day (its line is read as Farha's)", () => {
+  it("colour, deity, day: every figure has an entry except Farha's day (the book gives none)", () => {
     for (let id = 1; id <= 16; id++) {
       expect(LUCKY_COLOUR[id].text).toBeTruthy();
       expect(DEITY[id].text).toBeTruthy();
-      if (id !== 4) expect(DAILY[id].text).toBeTruthy();
+      if (id !== 5) expect(DAILY[id].text).toBeTruthy();
     }
-    expect(DAILY[4]).toBeUndefined();
-    expect(DAILY[5].text).toMatch(/children/);
+    expect(DAILY[5]).toBeUndefined();
+    expect(DAILY[4].text).toMatch(/children/);
     expect(YEAR_GOOD.length + YEAR_AVERAGE.length).toBe(10);
   });
   it("lucky colour reads House 11; Ijjatma and Tarikh come from the Final book", () => {
@@ -61,20 +61,20 @@ describe("lookup tables (notes Prashna Samooh rules, Final book gaps)", () => {
     if (DAILY[id]) expect(r.headline).toContain(DAILY[id].text);
     expect(r.headline).toMatch(YEAR_GOOD.includes(id) ? /very well/ : YEAR_AVERAGE.includes(id) ? /average/ : /not go as you wish/);
   });
-  it("Farha in H9 + H1 reads the children line (owner ruling 2026-12-22); Jamaat reports the gap", () => {
+  it("Jamaat in H9 + H1 reads the children line (book p. 341); Farha reports the gap", () => {
     const castFor = (target: number) => {
       let c: PrashnaChart | null = null;
       for (let a = 1; a <= 16 && !c; a++)
         for (let b = 1; b <= 16 && !c; b++) if (patternToFigureId(addFigure(getFigurePattern(a), getFigurePattern(b))) === target) c = chartWith({ 9: a, 1: b });
       return c!;
     };
-    const farha = runProcedure(q(9, 9), castFor(5))!;
-    expect(farha.headline).toMatch(/Happiness from children/);
-    expect(farha.headline).toMatch(/very well/);
-    expect(farha.coverageNote).toBeUndefined();
     const jamaat = runProcedure(q(9, 9), castFor(4))!;
-    expect(jamaat.headline).toMatch(/no reading in the sources/);
-    expect(jamaat.coverageNote).toMatch(/Jamaat/);
+    expect(jamaat.headline).toMatch(/Happiness from children/);
+    expect(jamaat.coverageNote).toBeUndefined();
+    const farha = runProcedure(q(9, 9), castFor(5))!;
+    expect(farha.headline).toMatch(/no reading in the sources/);
+    expect(farha.headline).toMatch(/very well/);
+    expect(farha.coverageNote).toMatch(/Farha/);
   });
 });
 

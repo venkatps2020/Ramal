@@ -23,7 +23,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Source gaps",
-    "14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now derived)"
+    "14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now read from the book)"
    ],
    [
     "Waiting on a source",
@@ -91,12 +91,12 @@ export const DECISIONS: DecisionSection[] = [
    [
     "14c",
     "Rule 9.4, Naki gemstone",
-    "Red Coral, derived from the ruling planet (Mars) and labelled so."
+    "Gomed, the book's line in Naki's position (owner, 2026-12-26; replaces the derived Red Coral)."
    ],
    [
     "14e",
     "Rule 1.3, repeat in House 7",
-    "The Revision gap-fill covers it and is labelled a gap-fill."
+    "No reading: the book gives none for House 7 (owner, 2026-12-26; the Revision gap-fill is removed)."
    ],
    [
     "S2",
@@ -215,7 +215,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "31",
     "Revision vs book (owner: the book is authentic, 2026-12-21): 4.5 missing person",
-    "Book: low chance of being alive for Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki (Revision: three figures; not followed). The Revision's \"alive and returns\" line for Dakhil/Bayaj agrees with book 4.6 and is added."
+    "Book: low chance of being alive for Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki (Revision: three figures; not followed). The Revision's \\\"alive and returns\\\" line is removed (2026-12-26)."
    ],
    [
     "32",
@@ -279,8 +279,8 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "44",
-    "Today's forecast, Farha (was 5)",
-    "Jamaat's \"happiness from children\" line (printed under Jamaat in notes 5.3.6 Q8 and book p. 341) is read as Farha's -- owner ruling 2026-12-22. Jamaat then has no line of its own."
+    "Today's forecast, Jamaat and Farha (was 5)",
+    "As printed on book p. 341: the \"happiness from children\" line is Jamaat's and Farha has none (owner, 2026-12-26; replaces the 2026-12-22 ruling)."
    ],
    [
     "45",
@@ -306,6 +306,11 @@ export const DECISIONS: DecisionSection[] = [
     "49",
     "Question numbers on screen (2026-12-24, owner: no gaps)",
     "Screens show a continuous 1, 2, 3... per house (displayNo). The internal house.no is unchanged (links, saved readings, removed list)."
+   ],
+   [
+    "50",
+    "Book questions, pp. 318-349 (2026-12-26, owner)",
+    "The 101 classical questions follow the Final book exactly, with no gap-fills from the notes or Revision, and are answered in Ask a Question. A figure the book does not name gets no answer. Obvious misprints stay corrected (1.4 Venus 5, 5.2 Moon 3, 7.2 H1 + H12, 7.6 7th house)."
    ]
   ],
   "text": []

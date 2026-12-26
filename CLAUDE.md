@@ -18,6 +18,9 @@ rule that future work must follow. Code comments that cite a CLAUDE.md section n
   post-graduation = 5; higher studies and professional degrees = 9. Keep questions and cheat sheet to this.
 - Hiring and trusting staff (2026-12-25): the sources give both House 3 and House 6 (book pp. 30, 43, 333). Real
   questions accepts either; calculation rules are unchanged. Runaways and theft keep their own house.
+- Book questions (owner, 2026-12-26): the 101 rules of book pp. 318-349 (`data/house-rules.ts`) follow the Final book
+  exactly, with no gap-fills from the notes or Revision. In Ask a Question a book question (`book:house.no`) shows only
+  the book's answer, never the general Yes/No beside it.
 - Do not invent rules or readings. Where no source covers a case, say so on screen.
 - Owner rulings, gaps and derived rules: `docs/decisions-pending.md`. Keep it current; after editing it run
   `python3 scripts/extract-decisions.py`.

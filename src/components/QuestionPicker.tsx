@@ -1,5 +1,8 @@
 "use client";
 import { QUESTION_COUNT } from "@/lib/data/all-questions";
+import { CLASSICAL_RULES } from "@/lib/data/house-rules";
+import { rulesForHouse } from "@/lib/engines/house-rules";
+import { bookRule, bookSetup } from "@/lib/book-questions";
 import { useMemo, useRef, useState } from "react";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
 import { HOUSE_THEME, INDEX, KIND_LABEL, LIFE_AREAS, search, searchArea, stem, type EntryKind, type IndexEntry, type SearchHit } from "@/lib/question-index";
@@ -7,6 +10,7 @@ import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/li
 import type { HistoryEntry } from "@/lib/history";
 
 const KIND_STYLE: Record<EntryKind, string> = {
+  BOOK: "bg-sky-100 text-sky-900 dark:bg-sky-400/20 dark:text-sky-200",
   QUESTION: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200",
   SCENARIO: "bg-violet-100 text-violet-800 dark:bg-violet-400/20 dark:text-violet-200",
   TOPIC: "bg-amber-100 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200",
@@ -48,7 +52,7 @@ function Badges({ e }: { e: IndexEntry }) {
       <span className={`rounded-full px-2 py-0.5 ${KIND_STYLE[e.kind]}`}>{KIND_LABEL[e.kind]}</span>
       <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">House {s.house}</span>
       {s.formulaHouses && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.formulaHouses.map((h) => `H${h}`).join(" + ")}</span>}
-      <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>
+      {e.kind !== "BOOK" && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>}
       {e.guided && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-fuchsia-800 dark:bg-fuchsia-400/20 dark:text-fuchsia-200">Guided procedure</span>}
     </span>
   );
@@ -190,7 +194,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
           )}
         </div>
         <p className="mt-1 text-xs text-black/45 dark:text-white/45">
-          Searches {QUESTION_COUNT} standard questions, 102 scenarios, 31 classic topics and 124 relatives. Everyday words work too (wife, abroad, sick).
+          Searches the book&apos;s {CLASSICAL_RULES.length} questions, {QUESTION_COUNT} standard questions, 102 scenarios, 31 classic topics and 124 relatives. Everyday words work too (wife, abroad, sick).
           Use the arrow keys and Enter to choose.
         </p>
       </div>
@@ -283,6 +287,32 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
                 </button>
               ))}
             </div>
+          </div>
+          <div>
+            <label className="field-label" htmlFor="book-select">
+              Or one of the book&apos;s {CLASSICAL_RULES.length} questions
+            </label>
+            <select
+              id="book-select"
+              defaultValue=""
+              onChange={(e) => {
+                const rule = bookRule(e.target.value);
+                if (rule) pick(bookSetup(rule));
+                e.target.value = "";
+              }}
+              className="mt-1.5 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-white/5"
+            >
+              <option value="">Choose a question...</option>
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
+                <optgroup key={h} label={`House ${h}: ${HOUSE_THEME[h]}`}>
+                  {rulesForHouse(h).map((r) => (
+                    <option key={r.key} value={bookSetup(r).questionKey!}>
+                      {r.no}. {r.question}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
           </div>
           <div>
             <label className="field-label" htmlFor="topic-select">

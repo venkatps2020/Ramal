@@ -2,6 +2,8 @@
 // classic Sangraha topics, the 124 relatives and the 16 houses. Forgiving on purpose: words are stemmed, everyday words
 // map to the notes' vocabulary (wife -> spouse, abroad -> foreign...), and partial matches are shown after full ones.
 import { HOUSE_INTERPRETATIONS } from "@/lib/data/houses";
+import { CLASSICAL_RULES } from "@/lib/data/house-rules";
+import { bookSetup } from "@/lib/book-questions";
 import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { NOTES_RELATIONSHIPS } from "@/lib/data/notes-relationships";
 import { NOTES_SCENARIOS } from "@/lib/data/notes-scenarios";
@@ -9,8 +11,9 @@ import { NOTES_WITNESS_HOUSES } from "@/lib/data/notes-witness-houses";
 import { SANGRAHA_QUESTIONS } from "@/lib/data/sangraha-questions";
 import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/lib/question-search";
 
-export type EntryKind = "QUESTION" | "SCENARIO" | "TOPIC" | "RELATIVE" | "HOUSE";
+export type EntryKind = "BOOK" | "QUESTION" | "SCENARIO" | "TOPIC" | "RELATIVE" | "HOUSE";
 export const KIND_LABEL: Record<EntryKind, string> = {
+  BOOK: "Book question",
   QUESTION: "Question",
   SCENARIO: "Scenario",
   TOPIC: "Classic topic",
@@ -128,6 +131,10 @@ function entry(id: string, kind: EntryKind, title: string, detail: string, house
 }
 
 export const INDEX: IndexEntry[] = [
+  // The book's own questions (Final book pp. 318-349): answered by the book's rule, not the general Yes/No.
+  ...CLASSICAL_RULES.map((r) =>
+    entry(`qbook:${r.key}`, "BOOK", r.question, `Answered as in the Final book, p. ${r.book.join(", ")}.`, r.house, false, bookSetup(r))
+  ),
   ...ALL_QUESTIONS.map((q) =>
     entry(
       `q${q.house}.${q.no}`,
@@ -185,7 +192,9 @@ export interface SearchHit {
   /** Query words that found nothing in this entry. */
   missing: string[];
 }
-const KIND_ORDER: Record<EntryKind, number> = { QUESTION: 0, SCENARIO: 1, TOPIC: 2, RELATIVE: 3, HOUSE: 4 };
+const KIND_ORDER: Record<EntryKind, number> = { BOOK: -1, QUESTION: 0, SCENARIO: 1, TOPIC: 2, RELATIVE: 3, HOUSE: 4 };
+
+const plain = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Ranked hits: entries matching every query word first, then the closest partial matches. */
 export function search(query: string, opts: { kinds?: EntryKind[]; house?: number | null; limit?: number } = {}): SearchHit[] {
@@ -208,6 +217,8 @@ export function search(query: string, opts: { kinds?: EntryKind[]; house?: numbe
       } else missing.push(g.word);
     }
     if (matched === 0) continue;
+    // the question typed word for word comes first
+    if (plain(e.title) === plain(query)) score += 100;
     hits.push({ entry: e, matched, of: groups.length, score, missing });
   }
   const witness = (e: IndexEntry) => (e.house >= 13 ? 1 : 0); // witness-house checks after the topic-house question
@@ -242,6 +253,6 @@ export function searchArea(areaId: string): SearchHit[] {
   const area = LIFE_AREAS.find((a) => a.id === areaId);
   if (!area) return [];
   const out = new Map<string, SearchHit>();
-  for (const w of area.words.split(" ")) for (const h of search(w, { kinds: ["QUESTION", "SCENARIO"], limit: 400 })) if (!out.has(h.entry.id)) out.set(h.entry.id, { ...h, matched: 1, of: 1, missing: [] });
+  for (const w of area.words.split(" ")) for (const h of search(w, { kinds: ["BOOK", "QUESTION", "SCENARIO"], limit: 400 })) if (!out.has(h.entry.id)) out.set(h.entry.id, { ...h, matched: 1, of: 1, missing: [] });
   return [...out.values()].sort((a, b) => b.score - a.score || a.entry.house - b.entry.house || KIND_ORDER[a.entry.kind] - KIND_ORDER[b.entry.kind]);
 }

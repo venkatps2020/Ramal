@@ -1642,3 +1642,17 @@ listed under a heading (a test checks this).
 The "Practise House N against ..." pair was counted from the mix-up groups, so ties were decided by house number
 (House 1 gave 2 and 9). Owner asked for better look-alikes, for all houses: the pairs for Houses 1-12 are now set
 by hand in `src/lib/look-alikes.ts`.
+
+## 2026-12-26: book pages 311-349, exactly as in the Final book
+
+Owner asked for the pages to be part of prediction "exactly as in book". All 101 questions on pp. 318-349 were re-read
+on the page images against `data/house-rules.ts`.
+
+- Gap-fills removed: 1.1, 2.1, 2.7 (unnamed figures), 1.3 House 7, 4.5 "will return safely", 9.7 Saturday remark.
+- Book followed where it differed: 5.8 neuter figures, 9.4 Naki (Gomed) and Utpatul Kharij (Pukhraj), 9.8 Jamaat line,
+  10.1 medicine under Jamaat, 11.4 helper, 5.14 Utpatul Dakhil deity, 2.9 Ukla loan, 5.4 "advertising" (printed word
+  is unclear: earlier read as insurance).
+- Display fault fixed: 5.7, 5.10, 7.5 said a figure was not named beside an answer for it.
+- The 101 questions are in Ask a Question (search, browse, list); `BookReport` shows the book's answer and the chart.
+- p. 315 element traits added to Reference (one unclear phrase under Earth left out). House meanings pp. 311-314 were
+  not re-checked line by line.

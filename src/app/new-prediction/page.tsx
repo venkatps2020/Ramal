@@ -29,6 +29,9 @@ import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/lib/question-search";
 import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
+import BookReport from "@/components/BookReport";
+import { bookRule } from "@/lib/book-questions";
+import { readRule } from "@/lib/engines/house-rules";
 import Link from "next/link";
 import HistorySummary from "@/components/HistorySummary";
 import SavedReadings from "@/components/SavedReadings";
@@ -400,6 +403,13 @@ export default function NewPredictionPage() {
     );
   }
 
+  // A question taken from the book is answered by the book's rule alone: the general Yes/No is not shown beside it.
+  const pickedRule = bookRule(calculatedInputs?.questionKey);
+  const bookAnswer =
+    pickedRule && result?.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR"
+      ? readRule(pickedRule, result.chart, { gender: calculatedInputs!.gender }).lines[0]?.text ?? "See the reading"
+      : null;
+
   const strengthCounts =
     result && calculatedInputs && result.chart && result.resultFigure && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR"
       ? strengthReport(result.chart, calculatedInputs.questionHouse, result.resultFigure)
@@ -674,7 +684,7 @@ export default function NewPredictionPage() {
           </div>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-              Gender (used by one rule in the extra checks)
+              Gender (for second marriage and one extra check)
             </label>
             <div className="mt-1 flex gap-2">
               {(["FEMALE", "MALE"] as const).map((g) => (
@@ -744,7 +754,22 @@ export default function NewPredictionPage() {
         </div>
       )}
 
-      {result && (
+      {result && pickedRule && (
+        <section ref={reportRef} id="report" className="card scroll-mt-24">
+          <BookReport
+            key={runId}
+            rule={pickedRule}
+            result={result}
+            figureIds={calculatedInputs!.figureIds}
+            gender={calculatedInputs!.gender}
+            onInqilab={() => calculate({ inqilab: true })}
+            onPrint={exportPdf}
+            onAskAnother={askAnother}
+          />
+        </section>
+      )}
+
+      {result && !pickedRule && (
         <section ref={reportRef} id="report" className="card scroll-mt-24 space-y-6">
           <div className="hidden print:block">
             <h2 className="font-display text-lg font-semibold">Ramal Prediction Report</h2>
@@ -1113,7 +1138,7 @@ export default function NewPredictionPage() {
                 questionLabel: calculatedInputs.questionLabel,
                 shortTiming: calculatedInputs.shortTiming,
                 gender: calculatedInputs.gender,
-                answer: result.witnessGrade ? WITNESS_GRADE_LABEL[result.witnessGrade] : STATUS_LABEL[result.status],
+                answer: bookAnswer ?? (result.witnessGrade ? WITNESS_GRADE_LABEL[result.witnessGrade] : STATUS_LABEL[result.status]),
               }
             : null
         }

@@ -10,7 +10,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 |---|---|
 | Not planned | Spreadsheet import inside the app (owner, 2026-12-22: leave it) |
 | Needs a ruling | None |
-| Source gaps | 14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now derived) |
+| Source gaps | 14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now read from the book) |
 | Waiting on a source | Dhruvank numeric codes |
 
 ## Still open
@@ -29,8 +29,8 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 18 | Sopan Chakra | Reference table only; nothing is computed. |
 | 8-10 | Comparing options, DOB tie-break, bracketing step | Confirmed as app heuristics and labelled so. |
 | 14 | Figures a rule does not cover (1.1, 7.1, 7.8, 10.1) | Shown as no reading. |
-| 14c | Rule 9.4, Naki gemstone | Red Coral, derived from the ruling planet (Mars) and labelled so. |
-| 14e | Rule 1.3, repeat in House 7 | The Revision gap-fill covers it and is labelled a gap-fill. |
+| 14c | Rule 9.4, Naki gemstone | Gomed, the book's line in Naki's position (owner, 2026-12-26; replaces the derived Red Coral). |
+| 14e | Rule 1.3, repeat in House 7 | No reading: the book gives none for House 7 (owner, 2026-12-26; the Revision gap-fill is removed). |
 | S2 | 26 added questions | Keep. Later (2026-12-24) five removed as repeats: 21 remain (rows 47-48). |
 | S3 | 50 removed repeat questions | None to restore. 10 more removed 2026-12-24: 60 in all (row 48). |
 | S4 | Inqilab in the quick "Find your question" tab | Keep as is: it points to the full reading. |
@@ -67,7 +67,7 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 28 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.2 property in destiny | Book: any Dakhil or Sabit figure (Revision: shubh only; not followed). |
 | 29 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.3 buying a house | Book: average profit for the three Dakhil figures; Ankish, Kharij, Munqalib mean loss (Revision: certain profit, moderate for others; not followed). |
 | 30 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.4 water in a well | Book: not lasting for Ankish, Kabjatul Kharij, Ukla, Utpatul Kharij, Nusratul Dakhil (Revision lists Nusratul Kharij; not followed). |
-| 31 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.5 missing person | Book: low chance of being alive for Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki (Revision: three figures; not followed). The Revision's "alive and returns" line for Dakhil/Bayaj agrees with book 4.6 and is added. |
+| 31 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.5 missing person | Book: low chance of being alive for Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki (Revision: three figures; not followed). The Revision's \"alive and returns\" line is removed (2026-12-26). |
 | 32 | Revision vs book (owner: the book is authentic, 2026-12-21): 4.7 current house, 4.9 buried treasure | Book lists (4.7: nine figures; 4.9: any Sabit or Dakhil) are kept; the Revision's narrower lists are not followed. |
 | 33 | Revision vs book (owner: the book is authentic, 2026-12-21): Gap-fills taken from the Revision | 2.1 and 2.7 (Jamaat, Ijjatama as delayed gain; loss for inauspicious figures in 2.7), 3.4 (lasting vs short-lived writer split), 1.3 (a repeat of House 1 in House 7 = spouse trouble). |
 | 34 | Revision vs book (owner: the book is authentic, 2026-12-21): Houses Summary corrections | House 9: long journeys within the country (foreign travel is House 12); House 10: a son's illness (not a great-grandson), per the book. |
@@ -80,9 +80,10 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 41 | Deity question house (was 7) | House 5, as book p. 330 says. 2026-12-21. |
 | 42 | Partial names in the book (was 15) | The notes spell the full names (Nusratul Dakhil, 7th house); the Revision agrees for 2.8. The notes' reading is followed. 2026-12-21. |
 | 43 | Item 16, children of the Rahu and Ketu figures (was 4) | **8** for the Rahu figure (Utpatul Kharij #12) and **9** for the Ketu figure (Kabjatul Kharij #3) -- owner ruling 2026-12-22. Not in the notes or the book. |
-| 44 | Today's forecast, Farha (was 5) | Jamaat's "happiness from children" line (printed under Jamaat in notes 5.3.6 Q8 and book p. 341) is read as Farha's -- owner ruling 2026-12-22. Jamaat then has no line of its own. |
+| 44 | Today's forecast, Jamaat and Farha (was 5) | As printed on book p. 341: the "happiness from children" line is Jamaat's and Farha has none (owner, 2026-12-26; replaces the 2026-12-22 ruling). |
 | 45 | Judgement item 42, coming year | Removed from the app (owner, 2026-12-22): the Quick Answers "Year Ahead" option covers it. The Judgement Library has 41 rules. |
 | 46 | Questions added and removed (2026-12-22) | 26 labelled extra questions added (`extra-questions.ts`, not from the book or notes); 50 reworded repeats removed from the app (`duplicate-questions.ts`; the generated notes data is untouched). Houses Summary Quick Lookup questions added to each house panel. |
 | 47 | Extra questions tidied (2026-12-24) | Added House 2 Q51 (inheritance / family cash share) removed as a repeat of 2.8, so 25 extras remain. 6.51 and 12.53 reworded so that Yes means safe, matching their rule. Cheat sheet House 2 now says "Share in family settlement", not "Inheritance share". |
 | 48 | Second tidy of repeats (2026-12-24, owner approved) | Removed: extras 1.51, 1.52, 4.52, 11.52; notes repeats 3.42, 4.45, 5.48, 6.47, 8.44, 9.50, 10.45, 11.49, 12.41, 12.48. 21 extras remain (none in House 1); 60 notes repeats listed in `duplicate-questions.ts`. |
 | 49 | Question numbers on screen (2026-12-24, owner: no gaps) | Screens show a continuous 1, 2, 3... per house (`displayNo`). The internal `house.no` is unchanged (links, saved readings, removed list). |
+| 50 | Book questions, pp. 318-349 (2026-12-26, owner) | The 101 classical questions follow the Final book exactly, with no gap-fills from the notes or Revision, and are answered in Ask a Question. A figure the book does not name gets no answer. Obvious misprints stay corrected (1.4 Venus 5, 5.2 Moon 3, 7.2 H1 + H12, 7.6 7th house). |

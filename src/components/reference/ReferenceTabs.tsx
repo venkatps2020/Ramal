@@ -205,6 +205,13 @@ export function ClassificationTables() {
 }
 
 // ---------------------------------------------------------------------------- charts & tables
+/** Final book p. 315: element, age, colour and build, nature, gender, direction, figures. */
+const ELEMENT_TRAITS = [
+  ["Fire", "Youth", "Yellow; tall", "Knowledgeable; angry as well as cheerful", "Male", "East", "Lahyan, Kabjatul Kharij, Nusratul Kharij, Utpatul Kharij"],
+  ["Air", "Young adult", "Reddish; tall, somewhat heavy", "Restless yet calm, talkative, an average worker", "Male", "West", "Farha, Humra, Utpatul Dakhil, Ijjatama"],
+  ["Water", "Mature", "Very fair and beautiful; average height", "-", "Female", "North", "Bayaj, Nusratul Dakhil, Naki, Tareekh"],
+  ["Earth", "Old age", "Dark; heavy-set", "Dull-witted, spoils work, solitary", "Female", "South", "Kabjatul Dakhil, Jamaat, Ukla, Ankish"],
+];
 export function ChartTables() {
   const positions = Array.from({ length: 16 }, (_, i) => i + 1);
   const posPattern = (pos: number) => FIGURES.find((f) => avdahPosition(f.pattern) === pos)!;
@@ -234,6 +241,34 @@ export function ChartTables() {
                   </td>
                 ))}
               </tr>
+            </tbody>
+          </table>
+        </Scroll>
+      </section>
+      <section className="space-y-2">
+        <h3 className="section-title text-lg">What each element describes</h3>
+        <Lead>From the Final book, p. 315.</Lead>
+        <Scroll>
+          <table className="w-full min-w-[640px] text-sm" data-testid="element-traits">
+            <thead className={thead}>
+              <tr>
+                {["Element", "Age", "Colour and build", "Nature", "Gender", "Direction", "Figures"].map((h) => (
+                  <th key={h} className={th}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ELEMENT_TRAITS.map((r) => (
+                <tr key={r[0]} className={row}>
+                  {r.map((c, i) => (
+                    <td key={i} className="px-3 py-2">
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </Scroll>

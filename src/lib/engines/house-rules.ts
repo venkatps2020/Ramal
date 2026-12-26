@@ -1,6 +1,6 @@
 // Classical Prashna Samooh rules (Phase 3): the short Q&A rules at the end of each house section of the notes
-// (x.y.6 / x.y.7), computed on a chart. Rule data: data/house-rules.ts. The notes' wording is the authority; each rule
-// was also read against the Final Ramal book pp. 318-349 and the differences are recorded on the rule (`check`).
+// (x.y.6 / x.y.7), computed on a chart. Rule data: data/house-rules.ts, which follows the Final Ramal book
+// pp. 318-349 exactly (owner ruling 2026-12-26).
 import { FIGURES } from "@/lib/data/figures";
 import { GRADE_ORDER, SUPERIORITY_RANK } from "@/lib/data/book-lookups";
 import { NOTES_MATRIX } from "@/lib/data/notes-matrix";
@@ -61,7 +61,7 @@ function workingLine(f: Formula, chart: PrashnaChart, prefix = ""): string {
   return `${prefix}${what} ${figLabel(id)}: ${f1.auspiciousness}, ${f1.nature.toLowerCase()}.`;
 }
 
-const NOT_LISTED = "This figure is not among those the notes list for this rule, so the rule gives no reading.";
+const NOT_LISTED = "The book does not name this figure for this question, so it gives no answer.";
 
 function readPart(rule: ClassicalRule, part: RulePart, chart: PrashnaChart): { working: string; lines: ReadingLine[] } {
   const formula = part.formula ?? rule.formula!;
@@ -98,7 +98,6 @@ const TAKRAR_TEXT: Record<number, string> = {
   4: "You will face trouble due to loss of property or real estate.",
   5: "You will experience sorrow from your children.",
   6: "Illnesses will trouble you.",
-  7: "Friction or health trouble involving your spouse or partner (gap-fill from Ramal Notes Revision; the book gives no reading for House 7).",
   8: "Sorrow due to lack of money will persist.",
   9: "You will face trouble because of living in a foreign or distant land.",
   10: "You will face trouble from the government or authorities.",
@@ -116,7 +115,7 @@ const CUSTOM: Record<string, Custom> = {
     const lines: ReadingLine[] = [];
     const late = where.filter((h) => h >= 13);
     for (const h of where.filter((x) => x < 13))
-      lines.push(TAKRAR_TEXT[h] ? { text: `Repeats in House ${h}: ${TAKRAR_TEXT[h]}`, tone: "bad" } : { text: `Repeats in House ${h}: the notes and the Final book give no reading for House ${h}.`, tone: "info" });
+      lines.push(TAKRAR_TEXT[h] ? { text: `Repeats in House ${h}: ${TAKRAR_TEXT[h]}`, tone: "bad" } : { text: `Repeats in House ${h}: the book gives no reading for House ${h}.`, tone: "info" });
     if (late.length) lines.push({ text: `Repeats in House ${late.join(", ")}: death will occur naturally, due to old age.`, tone: "mid" });
     return { working, lines };
   },
@@ -240,16 +239,13 @@ const CUSTOM: Record<string, Custom> = {
   CHILD_GENDER: (chart) => {
     const id = idOf(evalFormula([[1, 7], 5], chart));
     const g = fig(id).gender;
+    // Book p. 329: masculine = son, feminine = daughter, neuter (of either leaning) = daughter or kinnar.
     const line: ReadingLine =
       g === "Male"
         ? { text: "A masculine figure: a son will be born.", tone: "info" }
         : g === "Female"
           ? { text: "A feminine figure: a daughter will be born.", tone: "info" }
-          : g === "Neuter" || g === "Neutral"
-            ? { text: "A neuter figure: say a daughter, or an intersex child, may be born.", tone: "info" }
-            : g === "Neutral/Female"
-              ? { text: "A neuter figure leaning female (Napunsak-Stri): a daughter. Derived from the figure's gender tag (book p. 97) and confirmed by the owner.", tone: "info" }
-              : { text: "A mixed figure (Napunsak-Purush): neuter, leaning male, so it suggests a son. Derived from the figure's gender tag (book p. 97); not a definite reading.", tone: "info" };
+          : { text: "A neuter figure: a daughter or a kinnar (intersex child) may be born.", tone: "info" };
     return { working: [`(H1 + H7) + H5 = ${figLabel(id)}; gender ${g}.`], lines: [line] };
   },
   CHILDREN: (chart) => {
@@ -276,6 +272,7 @@ export function readRule(rule: ClassicalRule, chart: PrashnaChart, opts: ReadOpt
   }
   const working: string[] = [];
   const lines: ReadingLine[] = [];
+  const perPart: Array<{ cast: number; formula: string; lines: ReadingLine[] }> = [];
   let needsSecondCast = false;
   for (const part of rule.parts!) {
     const c = part.cast === 2 ? opts.second : chart;
@@ -285,7 +282,12 @@ export function readRule(rule: ClassicalRule, chart: PrashnaChart, opts: ReadOpt
     }
     const r = readPart(rule, part, c);
     working.push(part.cast === 2 ? `Second chart: ${r.working}` : r.working);
-    lines.push(...r.lines);
+    perPart.push({ cast: part.cast ?? 1, formula: String(part.formula ?? rule.formula), lines: r.lines });
+  }
+  // Two parts that read the same figure: "not named" from one must not sit beside an answer from the other.
+  for (const p of perPart) {
+    const answered = perPart.some((o) => o !== p && o.cast === p.cast && o.formula === p.formula && o.lines.some((l) => l.text !== NOT_LISTED));
+    lines.push(...p.lines.filter((l) => !(answered && l.text === NOT_LISTED)));
   }
   return { key: rule.key, working, lines, needsSecondCast };
 }

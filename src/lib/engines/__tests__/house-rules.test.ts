@@ -2,7 +2,9 @@ import { describe, it, expect } from "vitest";
 import { CLASSICAL_RULES, type Sel } from "@/lib/data/house-rules";
 import { CLASSICAL_RULE_TEXT } from "@/lib/data/house-pages";
 import { buildPrashnaKundali, getFigurePattern } from "@/lib/engines/kundali";
-import { matches, readRule } from "@/lib/engines/house-rules";
+import { evalFormula, matches, readRule } from "@/lib/engines/house-rules";
+import { bookRule, bookSetup } from "@/lib/book-questions";
+import { search } from "@/lib/question-index";
 import type { PrashnaChart } from "@/lib/types";
 
 const NAMES: Array<[number, RegExp]> = [
@@ -40,23 +42,23 @@ function chartWith(over: Record<number, number>, fill = 2): PrashnaChart {
 const rule = (key: string) => CLASSICAL_RULES.find((r) => r.key === key)!;
 const first = (key: string, c: PrashnaChart, opts = {}) => readRule(rule(key), c, opts).lines[0]?.text ?? "";
 
-const REVISED = ["1.1", "2.1", "2.7", "3.4", "4.5"]; // gap-fills only; where the Final book disagrees with the Revision the book wins
+// Rules whose figure lists differ from the notes because the book does (tested in the next block).
+const BOOK_DIFFERS = ["1.1", "2.1", "2.7", "4.5", "11.4"];
 const sample = (key: string, id: number) => {
   const r = rule(key);
   return r.parts![0].outcomes!.find((o) => matches(o.when, id))?.text ?? r.parts![0].otherwise ?? "";
 };
-describe("Ramal Notes Revision gap-fills (book wins on conflicts)", () => {
-  it("1.1: Utpatul Dakhil stays moderate (book); Jamaat and Ijjatama moderate (Revision)", () => {
+const answersFor = (key: string, id: number) => rule(key).parts![0].outcomes!.some((o) => matches(o.when, id));
+describe("the Final book, pp. 318-349, with no gap-fills (owner ruling 2026-12-26)", () => {
+  it("1.1, 2.1, 2.7: figures the book does not name get no reading", () => {
     for (const i of [2, 9, 11]) expect(sample("1.1", i)).toMatch(/happy\./);
-    for (const i of [1, 4, 5, 10, 14, 15]) expect(sample("1.1", i)).toMatch(/moderately/);
+    for (const i of [1, 5, 10, 14]) expect(sample("1.1", i)).toMatch(/moderately/);
     for (const i of [3, 6, 7, 8, 12, 13]) expect(sample("1.1", i)).toMatch(/painful/);
+    for (const i of [4, 15, 16]) expect(answersFor("1.1", i)).toBe(false);
+    for (const key of ["2.1", "2.7"]) for (const i of [4, 15]) expect(answersFor(key, i)).toBe(false);
+    expect(answersFor("2.7", 7)).toBe(false);
   });
-  it("2.1 / 2.7: Jamaat and Ijjatama join Bayaj as delayed gain", () => {
-    for (const i of [4, 9, 15]) expect(sample("2.1", i)).toMatch(/delay/);
-    for (const i of [4, 9, 15]) expect(sample("2.7", i)).toMatch(/work hard/);
-    expect(sample("2.7", 7)).toMatch(/Loss/);
-  });
-  it("2.6 follows the book: Ukla and Naki cannot recover the loan", () => {
+  it("2.6: Ukla and Naki cannot recover the loan", () => {
     for (const i of [6, 13]) expect(sample("2.6", i)).toMatch(/impossible/);
     for (const i of [3, 12]) expect(sample("2.6", i)).toMatch(/partial/);
   });
@@ -65,13 +67,26 @@ describe("Ramal Notes Revision gap-fills (book wins on conflicts)", () => {
     for (const i of [2, 4, 11, 14, 15]) expect(matches(r.parts![0].outcomes![0].when, i) && !matches(r.parts![0].outcomes![1].when, i)).toBe(true);
     for (const i of [1, 5, 10, 16]) expect(matches(r.parts![0].outcomes![1].when, i)).toBe(true);
   });
-  it("4.2 / 4.7 / 4.9 follow the book, not the narrower Revision lists", () => {
-    for (const i of [4, 7, 8, 15]) expect(matches(rule("4.2").parts![0].outcomes![0].when, i)).toBe(true);
-    expect(matches(rule("4.7").parts![0].outcomes![0].when, 8)).toBe(true);
-    expect(matches(rule("4.9").parts![0].outcomes![0].when, 4)).toBe(true);
+  it("4.x: the book's lists", () => {
+    for (const i of [4, 7, 8, 15]) expect(answersFor("4.2", i)).toBe(true);
+    expect(answersFor("4.7", 8)).toBe(true);
+    expect(answersFor("4.9", 4)).toBe(true);
     expect(sample("4.4", 11)).toMatch(/not last/);
     expect(sample("4.5", 12)).toMatch(/low/);
-    expect(sample("4.5", 14)).toMatch(/return home safely/);
+    expect(answersFor("4.5", 14)).toBe(false);
+  });
+  it("9.4: Utpatul Kharij takes Pukhraj and Naki takes Gomed", () => {
+    expect(rule("9.4").parts![0].table![12]).toMatch(/Pukhraj/);
+    expect(rule("9.4").parts![0].table![13]).toMatch(/Gomed/);
+  });
+  it("9.8 and 10.1: the lines printed in Jamaat's position belong to Jamaat", () => {
+    expect(rule("9.8").parts![0].table![4]).toMatch(/children/);
+    expect(rule("9.8").parts![0].table![5]).toBeUndefined();
+    expect(rule("10.1").parts![1].table![4]).toMatch(/medicine/);
+  });
+  it("11.4: every other figure gives a friend as the helper", () => {
+    for (const i of [2, 4, 7, 9]) expect(sample("11.4", i)).toMatch(/relative/);
+    for (const i of [1, 3, 6, 13, 16]) expect(sample("11.4", i)).toMatch(/friend/);
   });
 });
 describe("classical Prashna Samooh rules: coverage", () => {
@@ -87,7 +102,7 @@ describe("classical Prashna Samooh rules: coverage", () => {
   it("every figure the notes name in a rule is encoded in it, and nothing else (list rules)", () => {
     // Tables drawn from book-lookups.ts are checked in multi-cast.test.ts; rules computed in code are tested below.
     // REVISED = rules deliberately changed to the Ramal Notes Revision (Dec 2026); tested in the next block.
-    const skip = new Set(["5.14", "9.8", "9.9", "11.3", ...REVISED]);
+    const skip = new Set(["5.14", "9.4", "9.8", "9.9", "11.3", ...BOOK_DIFFERS]);
     for (const r of CLASSICAL_RULES) {
       if (!r.parts || skip.has(r.key)) continue;
       const text = CLASSICAL_RULE_TEXT[r.key].join(" ").replace(/^Q\d+\.[^?]*\?/, "");
@@ -138,6 +153,7 @@ describe("classical rules: worked readings", () => {
     expect(readRule(rule("1.3"), none).lines[0].text).toMatch(/normal, ordinary/);
     const seven = chartWith({ 1: 9, 7: 9 }, 2);
     expect(readRule(rule("1.3"), seven).lines[0].text).toMatch(/no reading for House 7/);
+    expect(readRule(rule("1.3"), seven).lines.map((l) => l.text).join(" ")).not.toMatch(/spouse/);
   });
   it("1.4 lucky day: lines mod 7", () => {
     const c = chartWith({}, 4); // Jamaat everywhere: 64 lines, 64 mod 7 = 1 -> Saturn
@@ -213,5 +229,27 @@ describe("book rulings applied 2026-12-21 (the Final book is authentic)", () => 
     const w = readRule(rule("7.2"), chart, { gender: "MALE" }).working.join(" ");
     expect(w).toMatch(/H1 \+ H12/);
     expect(w).not.toMatch(/H1 \+ H2 =/);
+  });
+});
+
+describe("book questions in Ask a Question", () => {
+  it("every rule can be picked and looked up again", () => {
+    for (const r of CLASSICAL_RULES) expect(bookRule(bookSetup(r).questionKey)).toBe(r);
+    expect(bookRule("1.1")).toBeNull();
+  });
+  it("typing a book question word for word puts it first", () => {
+    for (const r of CLASSICAL_RULES) expect(search(r.question)[0].entry.title, r.key).toBe(r.question);
+  });
+  it("never says a figure is not named beside an answer for the same figure", () => {
+    for (const key of ["5.7", "5.10", "7.5"])
+      for (let id = 1; id <= 16; id++) {
+        const parts = rule(key).formula!;
+        const c = chartWith({ 1: 4 }, 4);
+        // Houses 1 and 7 (or House 5) set so that the rule's figure is `id`.
+        if (parts.length === 1) c[parts[0] as number] = getFigurePattern(id);
+        else c[7] = evalFormula([1, 7], { ...c, 7: getFigurePattern(id) });
+        const lines = readRule(rule(key), c).lines.map((l) => l.text);
+        if (lines.some((t) => t.startsWith("The book does not name"))) expect(lines, `${key} figure ${id}`).toHaveLength(1);
+      }
   });
 });

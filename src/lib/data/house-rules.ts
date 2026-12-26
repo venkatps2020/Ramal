@@ -1,7 +1,8 @@
 // Classical Prashna Samooh rules (notes x.y.6 / x.y.7, "Classical Prashna Samooh Rules & Worked Example"), one entry
-// per Q&A, encoded from the notes' answer text (verbatim in house-pages.ts CLASSICAL_RULE_TEXT). The notes are the
-// authority. Every rule was also read on the Final Ramal book page given in `book` (pp. 318-349, the notes' source);
-// `check` records what that reading found. Figure ids: 1 Lahyan, 2 Kabjatul Dakhil, 3 Kabjatul Kharij, 4 Jamaat,
+// per Q&A. Owner ruling 2026-12-26: these rules follow the Final Ramal book (pp. 318-349) exactly, with no gap-fills
+// from the notes or the Revision; a figure the book does not name gets no reading. The notes' wording is kept verbatim
+// in house-pages.ts CLASSICAL_RULE_TEXT. `check` records how each rule was read on the page given in `book`.
+// Figure ids: 1 Lahyan, 2 Kabjatul Dakhil, 3 Kabjatul Kharij, 4 Jamaat,
 // 5 Farha, 6 Ukla, 7 Ankish, 8 Humra, 9 Bayaj, 10 Nusratul Kharij, 11 Nusratul Dakhil, 12 Utpatul Kharij, 13 Naki,
 // 14 Utpatul Dakhil, 15 Ijjatama, 16 Tareekh. Tests: engines/__tests__/house-rules.test.ts checks that every figure the
 // notes name in a list rule is in the encoded lists, and the reverse.
@@ -94,10 +95,10 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     key: "1.1", house: 1, no: 1, question: "Will my life pass happily?", formula: [1, 4], book: [318],
     parts: [{ outcomes: [
       ok([2, 9, 11], "Life will be happy."),
-      mid([1, 4, 5, 10, 14, 15], "Life will be moderately happy."),
+      mid([1, 5, 10, 14], "Life will be moderately happy."),
       bad({ grade: ["ASHUBH"] }, "Life will be painful."),
     ] }],
-    check: `Book p. 318 (authority): shubh Dakhil/Sabit happy; madhyam shubh or shubh Kharij moderate. Utpatul Dakhil is only madhyam shubh, so it stays moderate (the Revision calls it happy; the book wins). Jamaat and Ijjatama are not in the book; the Revision's moderate reading fills the gap.`,
+    check: `As in book p. 318. It does not name Jamaat, Ijjatama or Tareekh, so these give no reading.`,
   },
   {
     key: "1.2", house: 1, no: 2, question: "Will my health remain good?", formula: [1, 6], book: [318],
@@ -156,7 +157,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
       12: "Occult or hidden sciences (astrology, Tantra-Mantra).",
       13: "Building construction and civil works.",
       14: "Tourism, film and TV, painting, fine arts.",
-      15: "Writing, editing, publishing, journalism, insurance, transport, computers, astrology and astronomy, mobile technology.",
+      15: "Writing, editing, publishing, journalism, advertising, transport, computers, astrology and astronomy, mobile technology.",
       16: "Agriculture or marine and ocean-related fields.",
     } }],
     check: SAME,
@@ -176,7 +177,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     parts: [{ outcomes: [ok([1, 2, 5, 16], "Success is certain.")] }, { outcomes: [ok([1, 5, 12], "This figure brings the highest level of success.")], otherwise: "" }],
     check: SAME,
   },
-  { key: "5.8", house: 5, no: 8, question: "Will the baby be a boy or a girl?", custom: "CHILD_GENDER", book: [329], check: SAME, advice: SEX_CAUTION },
+  { key: "5.8", house: 5, no: 8, question: "Will the baby be a boy or a girl?", custom: "CHILD_GENDER", book: [329], check: `As in book p. 329: a neuter figure means a daughter or a kinnar.`, advice: SEX_CAUTION },
   {
     key: "5.9", house: 5, no: 9, question: "Is the news I received true or false?", formula: [5], book: [329],
     parts: [{ outcomes: [ok({ nature: [D, S], grade: ["SHUBH"] }, "The news is true.")] }],
@@ -212,7 +213,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     key: "5.14", house: 5, no: 14, question: "Which deities should I worship (Upasana)?", formula: [5], book: [330, 331],
     parts: [{ table: tableOf(DEITY) }],
     advice: "Every person must first continue the traditional worship of their family.",
-    check: "Same table. The notes skip Utpatul Kharij; the book's line in that position names Hanuman (see book-lookups.ts).",
+    check: `As in book pp. 330-331. The line in Utpatul Kharij's position names Hanuman, though it is printed with the label Utpatul Dakhil.`,
   },
   {
     key: "5.15", house: 5, no: 15, question: "Is sudden wealth (a windfall) written in my destiny?", formula: [5], book: [331],
@@ -263,13 +264,13 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
       9: "Pearl (Moti).",
       10: "Ruby (Manik).",
       11: "Yellow Sapphire (Pukhraj).",
-      12: "Hessonite (Gomed), or Yellow Sapphire; Hessonite is traditionally associated with Rahu.",
-      13: "",
+      12: "Yellow Sapphire (Pukhraj).",
+      13: "Hessonite (Gomed).",
       14: "Diamond (Heera).",
       15: "Emerald (Panna).",
       16: "Pearl (Moti).",
-    }, otherwise: "Red Coral (Moonga). Derived from Naki's ruling planet, Mars; not printed for Naki in the book or notes." }],
-    check: "Same table. Both skip Naki; the app derives it from the ruling planet (owner, 2026-12-22). The book lists Utpatul Kharij twice (Pukhraj, then Gomed); the notes give both.",
+    } }],
+    check: `As in book pp. 339-340, read line by line in figure order: the two lines printed Utpatul Kharij are Utpatul Kharij (Pukhraj) and Naki (Gomed).`,
   },
   {
     key: "9.5", house: 9, no: 5, question: "Will I go on a pilgrimage?", formula: [1, 9], book: [340],
@@ -286,18 +287,18 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
     parts: [{ table: {
       1: "Thursday.", 11: "Thursday.",
       2: "Sunday.", 10: "Sunday.",
-      3: "Sunday (traditionally Saturday for Saturn, Rahu and Ketu figures).", 6: "Sunday (traditionally Saturday for Saturn, Rahu and Ketu figures).", 7: "Sunday (traditionally Saturday for Saturn, Rahu and Ketu figures).", 12: "Sunday (traditionally Saturday for Saturn, Rahu and Ketu figures).",
+      3: "Sunday.", 6: "Sunday.", 7: "Sunday.", 12: "Sunday.",
       5: "Friday.", 14: "Friday.",
       4: "Wednesday.", 15: "Wednesday.",
       16: "Monday.",
       8: "Tuesday.", 13: "Tuesday.",
     } }],
-    check: "Same days. The book also gives Sunday for Kabjatul Kharij, Ukla, Ankish and Utpatul Kharij; the Saturday remark is the notes' own.",
+    check: `As in book p. 340. It does not name Bayaj.`,
   },
   {
     key: "9.8", house: 9, no: 8, question: "How will today go?", formula: [9, 1], book: [341],
-    parts: [{ table: tableOf(DAILY), otherwise: "No line for Jamaat: the children line printed under it is read as Farha's (owner ruling 2026-12-22)." }],
-    check: `${SAME} Both lists skip Farha.`,
+    parts: [{ table: tableOf(DAILY), otherwise: "The book gives no line for Farha." }],
+    check: `As in book p. 341. It has no line for Farha.`,
   },
   {
     key: "9.9", house: 9, no: 9, question: "How will the New Year go?", formula: [1, 9], book: [341],
@@ -307,8 +308,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   // ======================================================================== House 2 (notes 6.1.5, book pp. 320-323)
   {
     key: "2.1", house: 2, no: 1, question: "Will I gain money today?", formula: [1, 2], book: [320],
-    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "Financial gain is certain."), mid([4, 9, 15], "Money will be gained after a delay."), bad({ nature: [M, K] }, "No money will be gained at all.")] }],
-    check: `Book p. 320: shubh Sabit gives money after a delay; Jamaat and Ijjatama are not named there. Added from the Revision (gap-fill, no conflict).`,
+    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "Financial gain is certain."), mid([9], "Money will be gained after a delay."), bad({ nature: [M, K] }, "No money will be gained at all.")] }],
+    check: `As in book p. 320. Only auspicious Dakhil, auspicious Sabit, Munqalib and Kharij figures are given a reading.`,
   },
   {
     key: "2.2", house: 2, no: 2, question: "Will I make a profit from this specific work?", formula: [2, 14], book: [320],
@@ -329,8 +330,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "2.7", house: 2, no: 7, question: "Will I make a profit by selling goods?", formula: [1, 2], book: [322],
-    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "The goods will sell immediately and bring pure profit."), mid([4, 9, 15], "There will be profit, but you will have to work hard for it."), mid({ nature: [K], grade: ["SHUBH"] }, "The profit will be very small."), bad([3, 6, 7, 8, 12, 13], "Loss or unsold stock: hold off on selling.")] }],
-    check: `Book p. 322 names only Dakhil, Sabit and Kharij outcomes. Jamaat, Ijjatama and the loss line for inauspicious figures are added from the Revision (gap-fill, no conflict).`,
+    parts: [{ outcomes: [ok({ nature: [D], grade: ["SHUBH"] }, "The goods will sell immediately and bring pure profit."), mid([9], "There will be profit, but you will have to work hard for it."), mid({ nature: [K], grade: ["SHUBH"] }, "The profit will be very small.")] }],
+    check: `As in book p. 322, which names only auspicious Dakhil, Sabit and Kharij figures.`,
   },
   {
     key: "2.8", house: 2, no: 8, question: "Can the joint family break apart?", formula: [1, 2], book: [322],
@@ -351,7 +352,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
       3: "On siblings, a stepmother, relatives and fire rituals (Havan).",
       4: "On the father, real estate, tree planting, or quarrels and disputes.",
       5: "On children, gambling and speculation, entertainment, food and drink, and clothes.",
-      6: "On illness, a mistress, paternal uncles, digging a well, or paying off debts.",
+      6: "On illness, a mistress, paternal uncles, a well, or raising a loan.",
       7: "On a spouse, court cases, travel and maintaining one's reputation.",
       8: "On business, giving loans, or paying off a partner's debt.",
       9: "On long journeys, religious work, the education of a spouse's siblings, the father's illness and charity.",
@@ -415,6 +416,7 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
         1: "A job in a religious institution.",
         2: "A job in a bank or a place dealing with money (accounting, a trust).",
         3: "A job in the transport or postal department.",
+        4: "A job in the medicine business.",
         5: "A job managing artists or entertainment.",
         6: "A job in a prison or correctional institution.",
         7: "A job in an organisation that acts as a mediator or broker.",
@@ -423,11 +425,11 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
         10: "A job as a representative or agent.",
         11: "A job in an educational institution.",
         14: "A job as a government officer.",
-        15: "A job in the medicine business, or as a writer or clerk.",
+        15: "A job as a writer or clerk.",
         16: "A job in a royal palace or government house (Raj Bhavan).",
-      }, otherwise: "Neither the notes nor the book gives a kind of job for this figure (Jamaat, Utpatul Kharij and Naki are not listed)." },
+      }, otherwise: "The book does not give a kind of job for this figure (Utpatul Kharij and Naki are not listed)." },
     ],
-    check: `${SAME} Both skip Jamaat, Utpatul Kharij and Naki in the list of job types.`,
+    check: `As in book p. 342. The medicine line is in Jamaat's position, though printed with the label Ijjatama. No kind of job is given for Utpatul Kharij or Naki.`,
   },
   {
     key: "10.2", house: 10, no: 2, question: "Will my reputation and respect remain intact?", formula: [1, 10], book: [342],
@@ -627,8 +629,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "11.4", house: 11, no: 4, question: "Will someone help me, and will the helper be a friend or a relative?", formula: [1, 11], book: [348],
-    parts: [{ outcomes: [ok([2, 4, 7, 9], "Help will definitely arrive, and the helper will be a relative."), ok({ grade: ["SHUBH"] }, "The helper will be a close friend within your family circle.")] }],
-    check: "The book says \"other figures\" give a friend as helper; the notes say \"other auspicious figures\", which the app follows.",
+    parts: [{ outcomes: [ok([2, 4], "Help will definitely arrive, and the helper will be a relative."), ok([7, 9], "The helper will be a relative.")], otherwise: "The helper will be a friend of the family.", otherwiseTone: "good" }],
+    check: `As in book p. 348.`,
   },
   // ======================================================================== House 4 (notes 8.1.7, book pp. 324-326)
   {
@@ -653,8 +655,8 @@ export const CLASSICAL_RULES: ClassicalRule[] = [
   },
   {
     key: "4.5", house: 4, no: 5, question: "A person who left home has not returned. Are they alive?", formula: [1, 4], book: [325],
-    parts: [{ outcomes: [bad([3, 6, 8, 12, 13], "The chances of their being alive seem low. Do not predict death (classical Ramal forbids it); only say that their return is not possible."), mid([1, 10, 16], "The person is alive, though unlikely to return home on their own (they must be traced)."), ok([2, 9, 11, 14], "The person is alive and will return home safely.")], otherwise: "Do not make a definite statement about life or death; return is improbable.", otherwiseTone: "info" }],
-    check: `Book p. 325 (authority) for the low-chance list (Kabjatul Kharij, Ukla, Humra, Utpatul Kharij, Naki). The Revision's alive-and-returns line for Dakhil/Bayaj agrees with the book's 4.6 and is added.`,
+    parts: [{ outcomes: [bad([3, 6, 8, 12, 13], "The chances of their being alive seem low. Do not predict death (classical Ramal forbids it); only say that their return is not possible."), mid([1, 10, 16], "The person is alive, though unlikely to return home on their own (they must be traced).")], otherwise: "The book does not name this figure here. Its next question (will they return, and from which direction) lists the figures for which the person is alive.", otherwiseTone: "info" }],
+    check: `As in book p. 325.`,
   },
   {
     key: "4.6", house: 4, no: 6, question: "If the person is alive, will they return? Which direction are they in?", formula: [1, 4], book: [325],

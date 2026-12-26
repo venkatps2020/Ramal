@@ -35,7 +35,7 @@ export default function SelectedQuestion({
               <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200">
                 House {house}: {HOUSE_THEME[house]}
               </span>
-              <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>
+              {e?.kind !== "BOOK" && <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>}
               {e?.guided && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-fuchsia-800 dark:bg-fuchsia-400/20 dark:text-fuchsia-200">Guided procedure after the answer</span>}
             </p>
           </div>
