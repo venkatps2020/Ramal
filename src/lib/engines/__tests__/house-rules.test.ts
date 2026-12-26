@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { CLASSICAL_RULES, type Sel } from "@/lib/data/house-rules";
 import { CLASSICAL_RULE_TEXT } from "@/lib/data/house-pages";
 import { buildPrashnaKundali, getFigurePattern } from "@/lib/engines/kundali";
-import { evalFormula, matches, readRule } from "@/lib/engines/house-rules";
+import { answerTables, evalFormula, matches, readRule } from "@/lib/engines/house-rules";
 import { bookRule, bookSetup } from "@/lib/book-questions";
 import { search } from "@/lib/question-index";
 import type { PrashnaChart } from "@/lib/types";
@@ -250,6 +250,17 @@ describe("book questions in Ask a Question", () => {
         else c[7] = evalFormula([1, 7], { ...c, 7: getFigurePattern(id) });
         const lines = readRule(rule(key), c).lines.map((l) => l.text);
         if (lines.some((t) => t.startsWith("The book does not name"))) expect(lines, `${key} figure ${id}`).toHaveLength(1);
+      }
+  });
+});
+
+describe("answer tables", () => {
+  it("list each of the 16 figures once and mark the row the cast formed", () => {
+    const chart = buildPrashnaKundali([1, 2, 3, 4]).chart;
+    for (const r of CLASSICAL_RULES)
+      for (const t of answerTables(r, chart, chart)) {
+        expect(t.rows.flatMap((x) => x.figures.split(", ")).length, r.key).toBe(16);
+        expect(t.rows.filter((x) => x.formed).length, r.key).toBe(1);
       }
   });
 });

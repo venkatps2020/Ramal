@@ -5,7 +5,9 @@ import { useMemo, useState } from "react";
 import Explain from "@/components/Explain";
 import NextCastEntry from "@/components/NextCastEntry";
 import QuestionPicker from "@/components/QuestionPicker";
+import RuleCard from "@/components/RuleCard";
 import SelectedQuestion from "@/components/SelectedQuestion";
+import { bookRule } from "@/lib/book-questions";
 import type { FourIds } from "@/lib/engines/casting";
 import { WITNESS_GRADE_LABEL } from "@/lib/engines/prediction";
 import { runPrediction } from "@/lib/engines/predict";
@@ -30,6 +32,8 @@ export default function ChooseQuestionTab() {
         : null,
     [setup, ids]
   );
+  // A book question is answered by the book's rule alone, never by the general Yes/No (as in the full reading).
+  const rule = bookRule(setup?.questionKey);
   const params = new URLSearchParams();
   if (setup?.questionKey) params.set("q", setup.questionKey);
   else if (setup?.scenarioIndex !== null && setup?.scenarioIndex !== undefined) params.set("s", String(setup.scenarioIndex));
@@ -58,6 +62,8 @@ export default function ChooseQuestionTab() {
             <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
               {result.status === "CANT_PREDICT_TODAY" ? "Do not give an answer with this cast (four identical symbols in Place 1 or 15). Cast again, or open the full reading to use Inqilab." : "This cast could not be calculated. Cast again."}
             </p>
+          ) : rule && result.chart ? (
+            <RuleCard key={`${rule.key}:${ids.join(",")}`} rule={rule} chart={result.chart} open />
           ) : (
             <div className={`flex items-center gap-4 rounded-2xl bg-gradient-to-r px-5 py-4 text-white shadow-lg ${tone(result)}`}>
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 text-2xl font-bold">
@@ -73,7 +79,7 @@ export default function ChooseQuestionTab() {
               </div>
             </div>
           )}
-          <Explain lines={explainResult(result, setup.house, setup.type)} label="Why this answer?" />
+          {!rule && <Explain lines={explainResult(result, setup.house, setup.type)} label="Why this answer?" />}
           <Link href={`/new-prediction?${params.toString()}`} className="btn-secondary inline-flex">
             Open the full reading
           </Link>

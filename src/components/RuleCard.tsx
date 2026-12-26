@@ -6,7 +6,7 @@ import { CLASSICAL_RULE_TEXT } from "@/lib/data/house-pages";
 import type { ClassicalRule } from "@/lib/data/house-rules";
 import { CLASS_LABEL } from "@/lib/data/class-notes";
 import { isClassRule } from "@/lib/book-questions";
-import { classNotes, readRule, type Tone } from "@/lib/engines/house-rules";
+import { answerTables, classNotes, readRule, type Tone } from "@/lib/engines/house-rules";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";
 import type { PrashnaChart } from "@/lib/types";
 
@@ -67,6 +67,19 @@ export default function RuleCard({ rule, chart, open, initialGender = null }: { 
           ))}
         </ul>
       )}
+      {answerTables(rule, chart, secondChart).map((t) => (
+        <div key={t.title} className="rounded-xl border border-black/10 p-3 dark:border-white/10" data-testid="answer-table">
+          <p className="text-xs font-semibold uppercase tracking-wide text-black/55 dark:text-white/55">All answers for this question, by the figure from {t.title}</p>
+          <ul className="mt-2 space-y-1">
+            {t.rows.map((row) => (
+              <li key={row.figures} aria-current={row.formed ? "true" : undefined} className={`rounded-lg px-2 py-1.5 text-sm ${row.formed ? "bg-indigo-100 font-semibold dark:bg-indigo-400/20" : "text-black/70 dark:text-white/70"}`}>
+                <span className="block text-xs text-black/55 dark:text-white/55">{row.figures}{row.formed ? " (your cast)" : ""}</span>
+                {row.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       {notes.length > 0 && (
         <div className="rounded-xl border border-dashed border-violet-300 p-3 dark:border-violet-400/40" data-testid="class-notes">
           <p className="text-xs font-semibold uppercase tracking-wide text-violet-800 dark:text-violet-200">{CLASS_LABEL}</p>

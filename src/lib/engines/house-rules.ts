@@ -323,3 +323,40 @@ export function classNotes(rule: ClassicalRule, chart: PrashnaChart, reading: Ru
       return [];
   }
 }
+
+export interface AnswerRow {
+  figures: string;
+  text: string;
+  /** This row is the one the cast formed. */
+  formed: boolean;
+}
+export interface AnswerTable {
+  title: string;
+  rows: AnswerRow[];
+}
+
+/** Every answer the rule gives, figure by figure. Empty for the counting and special-procedure rules. */
+export function answerTables(rule: ClassicalRule, chart: PrashnaChart, second: PrashnaChart | null = null): AnswerTable[] {
+  return (rule.parts ?? []).map((part) => {
+    const formula = part.formula ?? rule.formula!;
+    const c = part.cast === 2 ? second : chart;
+    const id = c ? idOf(evalFormula(formula, c)) : null;
+    const names = (ids: number[]) => ids.map((i) => fig(i).sourceName).join(", ");
+    const row = (ids: number[], text: string): AnswerRow => ({ figures: names(ids), text, formed: id !== null && ids.includes(id) });
+    let left = FIGURES.map((f) => f.id);
+    const rows: AnswerRow[] = [];
+    if (part.table) {
+      for (const i of left.filter((x) => part.table![x])) rows.push(row([i], part.table[i]));
+      left = left.filter((x) => !part.table![x]);
+    } else {
+      // First matching outcome wins, so a figure is listed only once.
+      for (const o of part.outcomes!) {
+        const ids = left.filter((i) => matches(o.when, i));
+        if (ids.length) rows.push(row(ids, o.text));
+        left = left.filter((i) => !ids.includes(i));
+      }
+    }
+    if (left.length) rows.push(row(left, part.otherwise || "No answer is given for these figures."));
+    return { title: `${part.label ? `${part.label}: ` : ""}${formulaText(formula)}${part.cast === 2 ? " (second chart)" : ""}`, rows };
+  });
+}

@@ -135,7 +135,7 @@ function entry(id: string, kind: EntryKind, title: string, detail: string, house
 export const INDEX: IndexEntry[] = [
   // The book's own questions (Final book pp. 318-349): answered by the book's rule, not the general Yes/No.
   ...CLASSICAL_RULES.map((r) =>
-    entry(`qbook:${r.key}`, "BOOK", r.question, `Answered as in the Final book, p. ${r.book.join(", ")}.`, r.house, false, bookSetup(r), CLASS_SEARCH_WORDS[r.key])
+    entry(`qbook:${r.key}`, "BOOK", r.question, `Cast four figures to see the answer and its details (Final book p. ${r.book.join(", ")}).`, r.house, false, bookSetup(r), CLASS_SEARCH_WORDS[r.key])
   ),
   ...CLASS_RULES.map((r) =>
     entry(`qbook:${r.key}`, "CLASS", r.question, "Taught in class, not in the book.", r.house, false, bookSetup(r), CLASS_SEARCH_WORDS[r.key])
