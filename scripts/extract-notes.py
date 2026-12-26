@@ -429,11 +429,24 @@ assert len(RELATIONSHIPS) == 124
 
 # ---------------------------------------------------------------- witness houses 9.1.1
 wit_t = nl.find_table(tables, "Sakshi House & Shakal", min_rows=5)
+# Final book p. 314 (owner, 2026-12-26): wording of the House 13 and 15 witness descriptions.
+BOOK_WITNESS_WORDING = [
+    ("wealth of speech", "conversation, an enemy's wealth"),
+    ("represents arbitrator/broker/person in a deal", "represents the person asking and the mediator (arbitrator, broker or person in a deal)"),
+]
+
+
+def book_wording(text):
+    for old, new in BOOK_WITNESS_WORDING:
+        text = text.replace(old, new)
+    return text
+
+
 WITNESS = []
 for r in wit_t[1:]:
     m = re.match(r"(\d+)th House", r[0])
     supports = [int(x) for x in re.findall(r"\d+", re.sub(r"\(.*?\)", "", r[2]))]
-    WITNESS.append({"house": int(m[1]), "heading": r[0], "patternPlanetNature": r[1], "supports": supports, "supportsLabel": r[2], "usage": r[3]})
+    WITNESS.append({"house": int(m[1]), "heading": r[0], "patternPlanetNature": r[1], "supports": supports, "supportsLabel": r[2], "usage": book_wording(r[3])})
 assert [w["house"] for w in WITNESS] == [13, 14, 15, 16]
 
 # ---------------------------------------------------------------- Chapter 10 matrix (figure x house)

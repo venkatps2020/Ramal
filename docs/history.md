@@ -1656,3 +1656,11 @@ on the page images against `data/house-rules.ts`.
 - The 101 questions are in Ask a Question (search, browse, list); `BookReport` shows the book's answer and the chart.
 - p. 315 element traits added to Reference (one unclear phrase under Earth left out). House meanings pp. 311-314 were
   not re-checked line by line.
+
+## 2026-12-26: house meanings checked line by line (Final book pp. 311-314)
+
+Added: H1 loved ones of a brother or relative, fine or minute substances; H4 walls; H10 ownership / mastery; H15 the
+person asking. Removed from H2 (they are H3's): messengers, palace and king's illness, daughter's friends, friends'
+children, stepmother. Removed "Throat" from H1. H13 "wealth of speech" now "conversation, an enemy's wealth"
+(corrected in both extraction scripts). All 16 house genders already matched. Meanings from the notes that go beyond
+these pages are kept. The book's summary on p. 314 lists 1, 3, 7, 11 for witness 15; its own entry (3, 7, 11) is used.

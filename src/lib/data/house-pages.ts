@@ -2420,7 +2420,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "13th House (1st Sakshi)Naki / Naqi (Aara)",
         "(0 - 0 0) | Jal (Water)Mars | MunqalibMadhyam Ashubh",
         "Houses 1, 5, 9(Dharma Trikona)",
-        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, wealth of speech, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
+        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, conversation, an enemy's wealth, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
        ],
        [
         "14th House (2nd Sakshi)Utbat-ul-Dakhil / Atbe Dakhil (Kavi / Dakshinya)",
@@ -2432,7 +2432,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "15th House (3rd Sakshi / Judge)Ijtima / Ijjatama (Bodhan)",
         "(- 0 0 -) | Vayu (Air)Mercury | Sabit*Neutral / Medium",
         "Houses 3, 7, 11(Kama Trikona)",
-        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents arbitrator/broker/person in a deal, and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
+        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents the person asking and the mediator (arbitrator, broker or person in a deal), and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
        ],
        [
         "16th House (4th Sakshi)Tariq / Tareekh (Sheetanshu)",
@@ -2497,7 +2497,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "13th House (1st Sakshi)Naki / Naqi (Aara)",
         "(0 - 0 0) | Jal (Water)Mars | MunqalibMadhyam Ashubh",
         "Houses 1, 5, 9(Dharma Trikona)",
-        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, wealth of speech, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
+        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, conversation, an enemy's wealth, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
        ],
        [
         "14th House (2nd Sakshi)Utbat-ul-Dakhil / Atbe Dakhil (Kavi / Dakshinya)",
@@ -2509,7 +2509,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "15th House (3rd Sakshi / Judge)Ijtima / Ijjatama (Bodhan)",
         "(- 0 0 -) | Vayu (Air)Mercury | Sabit*Neutral / Medium",
         "Houses 3, 7, 11(Kama Trikona)",
-        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents arbitrator/broker/person in a deal, and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
+        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents the person asking and the mediator (arbitrator, broker or person in a deal), and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
        ],
        [
         "16th House (4th Sakshi)Tariq / Tareekh (Sheetanshu)",
@@ -2574,7 +2574,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "13th House (1st Sakshi)Naki / Naqi (Aara)",
         "(0 - 0 0) | Jal (Water)Mars | MunqalibMadhyam Ashubh",
         "Houses 1, 5, 9(Dharma Trikona)",
-        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, wealth of speech, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
+        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, conversation, an enemy's wealth, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
        ],
        [
         "14th House (2nd Sakshi)Utbat-ul-Dakhil / Atbe Dakhil (Kavi / Dakshinya)",
@@ -2586,7 +2586,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "15th House (3rd Sakshi / Judge)Ijtima / Ijjatama (Bodhan)",
         "(- 0 0 -) | Vayu (Air)Mercury | Sabit*Neutral / Medium",
         "Houses 3, 7, 11(Kama Trikona)",
-        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents arbitrator/broker/person in a deal, and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
+        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents the person asking and the mediator (arbitrator, broker or person in a deal), and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
        ],
        [
         "16th House (4th Sakshi)Tariq / Tareekh (Sheetanshu)",
@@ -2651,7 +2651,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "13th House (1st Sakshi)Naki / Naqi (Aara)",
         "(0 - 0 0) | Jal (Water)Mars | MunqalibMadhyam Ashubh",
         "Houses 1, 5, 9(Dharma Trikona)",
-        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, wealth of speech, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
+        "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid;\nif inauspicious, shaky/average.: Considers questioner's appearance, qualities, conversation, an enemy's wealth, nature/behavior of query, and body parts of H1, H5, H9.\nAnatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
        ],
        [
         "14th House (2nd Sakshi)Utbat-ul-Dakhil / Atbe Dakhil (Kavi / Dakshinya)",
@@ -2663,7 +2663,7 @@ export const HOUSE_PAGES: Record<number, HousePage> = {
         "15th House (3rd Sakshi / Judge)Ijtima / Ijjatama (Bodhan)",
         "(- 0 0 -) | Vayu (Air)Mercury | Sabit*Neutral / Medium",
         "Houses 3, 7, 11(Kama Trikona)",
-        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents arbitrator/broker/person in a deal, and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
+        "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11).\nActs as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents the person asking and the mediator (arbitrator, broker or person in a deal), and body parts of H3, H7, H11.\nAnatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
        ],
        [
         "16th House (4th Sakshi)Tariq / Tareekh (Sheetanshu)",

@@ -35,15 +35,12 @@ export const SPECIAL_DERIVED_CATEGORY: Record<number, Record<string, CategoryFie
     ["Present condition of the querent", "healthBody"],
     ["Personal position in relation to opponent", "psychologicalSpiritual"],
     ["Context / place of the Ramal question", "travelMovement"],
+    ["Fine or minute substances", "moneyMaterial"],
   ]),
   2: toMap([
     ["Medicine", "healthBody"],
     ["Friend's father", "familyRelationships"],
     ["Secret enemy's brother", "familyRelationships"],
-    ["Children of friends", "familyRelationships"],
-    ["Daughter's friends", "familyRelationships"],
-    ["Messengers", "workCareer"],
-    ["Royal palace / king's illness", "healthBody"],
   ]),
   3: toMap([
     ["Correspondence and signatures", "workCareer"],
@@ -51,6 +48,7 @@ export const SPECIAL_DERIVED_CATEGORY: Record<number, Record<string, CategoryFie
     ["Messages", "workCareer"],
     ["Relations with colleagues", "workCareer"],
     ["Official contacts / authority-related matters", "workCareer"],
+    ["Royal palace / king's illness", "healthBody"],
   ]),
   4: toMap([
     ["Trees / plants", "moneyMaterial"],

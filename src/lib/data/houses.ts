@@ -2,6 +2,8 @@
 // the audited, de-duplicated 12-house reference that supersedes the earlier
 // "12 Houses" sheet of Ramal Calculation.xlsx for house-meaning content. Do not
 // hand-edit -- see CLAUDE.md for regeneration notes and source provenance.
+// Exception (owner, 2026-12-26): corrected by hand to match Final book pp. 311-314 (Houses 1-4, 10). Keep these if
+// the file is ever regenerated; lib/__tests__/house-book.test.ts checks them.
 import type { HouseInterpretation } from "@/lib/types";
 
 export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
@@ -11,13 +13,13 @@ export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
     primaryTheme: "Self / Querent",
     directItems: "Self; Querent",
     expandedItems: "",
-    healthBody: "Overall body and constitution; Vitality and general health; Health / illness tendency; Throat",
-    familyRelationships: "Relation with spouse / partner; Children and small-child condition; Younger siblings",
+    healthBody: "Overall body and constitution; Vitality and general health; Health / illness tendency",
+    familyRelationships: "Relation with spouse / partner; Children and small-child condition; Younger siblings; Loved ones of a brother or relative",
     moneyMaterial: "Money / wealth; Income increase; Business profit; Debt given / incurred; Shares / investments",
     workCareer: "Beginning of work or undertaking; Success / failure; Status and standing; Buying / selling",
     travelMovement: "Immediate movement / place; Change or beginning of an undertaking; East / eastern direction",
     psychologicalSpiritual: "Nature and personality; Happiness / sorrow; Hopes / disappointments; Strength and willpower; Honour / insult; Sin / virtue / ethics",
-    specialDerived: "Medicine; Diet; Present condition of the querent; Personal position in relation to opponent; Context / place of the Ramal question",
+    specialDerived: "Medicine; Diet; Present condition of the querent; Personal position in relation to opponent; Context / place of the Ramal question; Fine or minute substances",
     primaryQuestionUse: "Overall health / condition; Will I succeed in an undertaking?; Will I get money / profit?; Will a new work begin successfully?",
     secondarySupportingHouses: "7th for opponent/spouse; 5th for children; 3rd for younger siblings; 10th for profession/status; 12th for losses/foreign matters.",
   },
@@ -28,12 +30,12 @@ export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
     directItems: "Money; Wealth; Family",
     expandedItems: "",
     healthBody: "Face / mouth / throat; Food and diet; Condition of a sick person",
-    familyRelationships: "Family of origin; Family happiness; Brothers and sisters; Small children; Marriage finalisation; Stepmother / guardianship",
+    familyRelationships: "Family of origin; Family happiness; Brothers and sisters; Small children; Marriage finalisation",
     moneyMaterial: "Wealth and money; Income; Bank balance / accumulated capital; Possessions; Business profit; Shares / invested capital; Debt; Lending / charity",
     workCareer: "Means of earning; Livelihood; Financial capacity; Result of invested capital",
     travelMovement: "Short journey / movement may occur, but is not the primary theme",
     psychologicalSpiritual: "Material security; Family happiness; Generosity / attachment to possessions",
-    specialDerived: "Medicine; Friend's father; Secret enemy's brother; Children of friends; Daughter's friends; Messengers; Royal palace / king's illness",
+    specialDerived: "Medicine; Friend's father; Secret enemy's brother",
     primaryQuestionUse: "Will I get money?; Will I make a profit?; Will I get a loan?; Will debt / finances improve?; Will a marriage be finalised?",
     secondarySupportingHouses: "11th for gains; 10th for source of livelihood; 6th for debts; 8th for joint/inherited resources; 12th for expenditure.",
   },
@@ -49,7 +51,7 @@ export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
     workCareer: "Effort and initiative; Writing / journalism; Communication work; Messenger roles; Practical / manual skills; Commuting",
     travelMovement: "Short journeys; Nearby visits; Local movement; Change of residence",
     psychologicalSpiritual: "Courage; Initiative; Persistence; Willingness to make effort",
-    specialDerived: "Correspondence and signatures; Phone / internet / social media; Messages; Relations with colleagues; Official contacts / authority-related matters",
+    specialDerived: "Correspondence and signatures; Phone / internet / social media; Messages; Relations with colleagues; Official contacts / authority-related matters; Royal palace / king's illness",
     primaryQuestionUse: "Relationship with brother / sister?; Will I receive or send the expected message?; Will a document / communication succeed?; Will I make the short journey?",
     secondarySupportingHouses: "11th for elder siblings/gains; 7th for spouse/partnership; 10th for official/career matters; 4th for home/property.",
   },
@@ -61,7 +63,7 @@ export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
     expandedItems: "",
     healthBody: "Heart; Upper liver; Chest / lungs / breathing",
     familyRelationships: "Father; Home and domestic happiness; Parental support; Family residence",
-    moneyMaterial: "House / property; Agricultural land; Fixed assets; Hidden money buried in land; Vehicle",
+    moneyMaterial: "House / property; Agricultural land; Fixed assets; Walls; Hidden money buried in land; Vehicle",
     workCareer: "Agriculture; Government employment / administration; Competitive examinations; High position / promotion; Leadership / governance",
     travelMovement: "Change of residence; Home / local setting; Vehicle movement; Land / water locations",
     psychologicalSpiritual: "Peace; Comfort; Security; Happiness; Emotional rootedness",
@@ -158,7 +160,7 @@ export const HOUSE_INTERPRETATIONS: HouseInterpretation[] = [
     healthBody: "Knees; Son's illness",
     familyRelationships: "Mother; Son / child's health-related matters",
     moneyMaterial: "Career-related income / livelihood; not the main accumulated-wealth house",
-    workCareer: "Work / karma; Business; Profession / career; Job; Government service; Administration; Leadership; Promotion; High office",
+    workCareer: "Work / karma; Business; Profession / career; Job; Government service; Administration; Ownership / mastery; Leadership; Promotion; High office",
     travelMovement: "Official / career-related movement when supported by other houses",
     psychologicalSpiritual: "Ambition; Public identity; Responsibility; Authority; Achievement; Reputation",
     specialDerived: "King / state; Command; Government; Honour; Public standing; Competitive examinations; Political / administrative success",

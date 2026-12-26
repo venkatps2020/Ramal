@@ -26,7 +26,8 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
    "Overall happiness and sorrow, general health, and personal success.",
    "Whether to initiate any new work or undertaking.",
    "Social respect, honor and dishonor in society, and sin and merit (Paap-Punya).",
-   "Sale and purchase transactions, and long-distance travel of a child."
+   "Sale and purchase transactions, and long-distance travel of a child.",
+   "Loved ones of a brother or relative, and fine or minute substances."
   ],
   "student": [
    "What is my current life condition, and what is currently going on in my life?",
@@ -179,7 +180,7 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
   "core": "Unlike classical Vedic astrology (where the 10th house represents the father and the 4th represents the mother), in Ramal Shastra the Fourth House is Pitru Sthan (Father) and the Tenth House is Matru Sthan (Mother). Remember: House 4 = Papa; House 3 = Younger Siblings.",
   "significations": [
    "Father, paternal happiness, and support from the father.",
-   "Ancestral property, agricultural land, farms, buildings, plots, and residential homes.",
+   "Ancestral property, agricultural land, farms, buildings, walls, plots, and residential homes.",
    "Buried or hidden wealth/treasure inside the house or land.",
    "Trees, plants, and agricultural crop yields (whether to plant a crop and its outcome).",
    "Property belonging to a deceased person and fair share during property division.",
@@ -464,7 +465,7 @@ export const HOUSE_SUMMARY: Record<number, HouseSummary> = {
   "significations": [
    "Profession, job, business, trade, and career growth.",
    "Mother (Matru Sthan).",
-   "King, government, royal command, administrative authority, rights, and succession.",
+   "King, government, royal command, administrative authority, rights, ownership (mastery), and succession.",
    "Social prestige, honor, respect, qualification, and public reputation.",
    "Political ambitions and outcomes in politics.",
    "Outcome of departmental or government inquiries against you.",

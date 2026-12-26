@@ -12,7 +12,7 @@ export const NOTES_WITNESS_HOUSES: NotesWitnessHouse[] = [
    9
   ],
   "supportsLabel": "Houses 1, 5, 9(Dharma Trikona)",
-  "usage": "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid; if inauspicious, shaky/average.: Considers questioner's appearance, qualities, wealth of speech, nature/behavior of query, and body parts of H1, H5, H9. Anatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
+  "usage": "Supports Self (H1), Children/Speculation (H5), and Luck/Pilgrimage (H9). If auspicious, positive result is rock-solid; if inauspicious, shaky/average.: Considers questioner's appearance, qualities, conversation, an enemy's wealth, nature/behavior of query, and body parts of H1, H5, H9. Anatomy: Face (H1), Back (H5), and Thighs / Jangha (H9)."
  },
  {
   "house": 14,
@@ -36,7 +36,7 @@ export const NOTES_WITNESS_HOUSES: NotesWitnessHouse[] = [
    11
   ],
   "supportsLabel": "Houses 3, 7, 11(Kama Trikona)",
-  "usage": "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11). Acts as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents arbitrator/broker/person in a deal, and body parts of H3, H7, H11. Anatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
+  "usage": "Supports Siblings/Short Travel (H3), Marriage/Partner/Victory (H7), and Wish Fulfillment/Gains (H11). Acts as timing filter (if Amavas-Purnima appears here, postpone reading). Known as 'Ramal Tula' (Dharma-Dharm balancing scale) — decides final effect; represents the person asking and the mediator (arbitrator, broker or person in a deal), and body parts of H3, H7, H11. Anatomy: Arms (H3), Urinary Bladder (H7), and Calves / Pindariyaan (H11)."
  },
  {
   "house": 16,
