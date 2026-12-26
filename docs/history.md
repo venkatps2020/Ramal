@@ -1674,3 +1674,15 @@ an Uqla in House 5 means the pregnancy may harm the mother, and the one-card sho
 The business table is also listed in full in Reference > Class practices, and the class material is named in Reference >
 Sources.
 Owner, same day: go by the photo for figures 4 and 12 (same text for both).
+
+## 2026-12-26: follow-up questions, Agam / Nirgam corrections
+
+- Ask a Question shows all 16 places, the calculation and whether it was read as Agam or Nirgam; the type can be changed.
+- 37 two-part questions ask their first part. 36 offer the second as a follow-up (`src/lib/data/follow-ups.ts`), answered
+  from the same four figures with its own house and Agam / Nirgam; "friend or relative" was dropped (no rule).
+- Any number of further follow-ups can be picked from the app or typed (house and type chosen); each folds away and can be
+  removed. They are not stored with saved readings.
+- Incoming questions are Agam; after a check of all questions, four became Nirgam and four Agam (ruling S6, S7).
+- Known effect of keeping House 1 + House 1 (S7): the result is always Jamaat, so H1 Q18 and Q48 always answer No and
+  their follow-up is never offered; H1 Q19 always answers Yes.
+- Open: D2 in `decisions-pending.md`.

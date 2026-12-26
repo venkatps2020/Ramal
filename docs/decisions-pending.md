@@ -1,7 +1,7 @@
 # Decisions pending (owner)
 
 Open questions where the sources are silent, disagree, or need an owner ruling. Until decided, the app does what the
-"Current behaviour" column says. Last updated 2026-12-22 (after the owner's completed pending-items questionnaire). The app shows this list in Reference > Sources; after editing, run
+"Current behaviour" column says. Last updated 2026-12-26. The app shows this list in Reference > Sources; after editing, run
 `python3 scripts/extract-decisions.py` to refresh it.
 
 ## Summary (2026-12-22)
@@ -18,6 +18,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
 | D1 | Dhruvank numeric codes (such as "2,5,2") | No decoding key yet. | Not parsed or used. |
+| D2 | Follow-up houses, and H5 Q2 whose follow-up only repeats the first answer (House 5 is read alone). | The owner is reviewing Ramal follow-up questions 2026-12-26.docx. | The houses as first set; H5 Q2 unchanged. |
 
 ## Latest answers (2026-12-22)
 
@@ -33,7 +34,9 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | 14e | Rule 1.3, repeat in House 7 | No reading: the book gives none for House 7 (owner, 2026-12-26; the Revision gap-fill is removed). |
 | S2 | 26 added questions | Keep. Later (2026-12-24) five removed as repeats: 21 remain (rows 47-48). |
 | S3 | 50 removed repeat questions | None to restore. 10 more removed 2026-12-24: 60 in all (row 48). |
-| S4 | Inqilab in the quick "Find your question" tab | Keep as is: it points to the full reading. |
+| S4 | Inqilab in the quick "Find your question" tab | Superseded: the tab was removed (owner, 2026-12-26); Ask a Question covers it. |
+| S6 | Agam / Nirgam for incoming questions | Anything incoming starts on Agam (owner, 2026-12-26): job abroad, bail, student visa, frozen funds or seized goods released, encroached land regained, job transfer approval, a parcel or courier arriving, and recovery of health (a question about the illness leaving stays Nirgam). |
+| S7 | Follow-up questions and the type check across all questions | Two-part questions ask their first part and offer the second as a follow-up; its house is the app's suggestion, approved by the owner (2026-12-26), not from the notes or book. Going out (flight, shrine visit, treatment abroad, cramps resolving) is Nirgam; clarity, advancement or progress gained is Agam. Selling merchandise (H2 Q16) and rehab sobriety (H12 Q34) are unchanged. House 1 questions keep adding House 1 to House 1. |
 | S5 | Spreadsheet import inside the app | Leave it; not to be built. Workbooks are re-extracted by script. |
 | 40 (re-confirmed) | Element of Tariq | Stays Water. Book p. 97 shows Air; p. 315 lists it under Water, giving four figures per element. |
 
