@@ -5,6 +5,7 @@ import StihirKundaliTable from "@/components/StihirKundaliTable";
 import FigureExplorer from "@/components/FigureExplorer";
 import HouseExplorer from "@/components/HouseExplorer";
 import TimingsChart from "@/components/TimingsChart";
+import ClassPractices from "@/components/reference/ClassPractices";
 import GlossaryTable from "@/components/GlossaryTable";
 import RelationshipDirectory from "@/components/RelationshipDirectory";
 import { ChartTables, ClassificationTables, FigureHouseMatrix, PrastarIndex, RemedyIndex, ScenarioTable, SourcesTab, VowelChart } from "@/components/reference/ReferenceTabs";
@@ -13,7 +14,7 @@ const GROUPS = [
   { label: "Figures", tabs: ["Stihir Kundali", "Figures", "Classification", "Charts & tables"] },
   { label: "Houses", tabs: ["Houses", "Figure in house", "Relationships", "Scenarios"] },
   { label: "Time & answers", tabs: ["Timings", "Prastar index", "Vowel chart"] },
-  { label: "More", tabs: ["Remedies", "Glossary", "Sources"] },
+  { label: "More", tabs: ["Remedies", "Glossary", "Class practices", "Sources"] },
 ] as const;
 type Tab = (typeof GROUPS)[number]["tabs"][number];
 const ALL: readonly string[] = GROUPS.flatMap((g) => g.tabs);
@@ -32,6 +33,7 @@ const SHOWN: Record<string, [string, string]> = {
   "Vowel chart": ["Vowel chart", "A quick answer for 16 common questions from the vowel of the question."],
   Remedies: ["Remedies", "Simple remedies for each planet."],
   Glossary: ["Word meanings", "Plain-English meanings of the Ramal words used in this app."],
+  "Class practices": ["Class practices", "Business by figure, the pendulum and the 64 cards, as shared in class. They are not from the book and do not change any book answer."],
   Sources: ["Sources", "The books and notes behind the rules, and the choices made where they differed."],
 };
 const shown = (t: string) => SHOWN[t]?.[0] ?? t;
@@ -99,6 +101,7 @@ export default function ReferencePage() {
         {tab === "Vowel chart" && <VowelChart />}
         {tab === "Remedies" && <RemedyIndex />}
         {tab === "Glossary" && <GlossaryTable />}
+        {tab === "Class practices" && <ClassPractices />}
         {tab === "Sources" && <SourcesTab />}
       </div>
     </div>

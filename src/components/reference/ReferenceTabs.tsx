@@ -576,6 +576,7 @@ const DOCUMENTS: Array<[string, string]> = [
   ["Ramal Calculation.xlsx", "The original calculation workbook: chart construction, timings and the regression oracle."],
   ["Ramal-jyotish.pdf", "The Judgement Library (41 rules) where the notes do not give the rule."],
   ["Answers to the Vowel Letters - Trifala Ramal.xlsx / .pdf", "The 16-question Ramal Shodashi chart and its vowel answer tables."],
+  ["Class of 25 December 2026 (transcript and two table pages)", "Class points only, labelled 'From class'. Below the notes and the book, and never changes a book answer."],
 ];
 export function SourcesTab() {
   return (

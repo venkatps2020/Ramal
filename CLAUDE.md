@@ -21,6 +21,9 @@ rule that future work must follow. Code comments that cite a CLAUDE.md section n
 - Book questions (owner, 2026-12-26): the 101 rules of book pp. 318-349 (`data/house-rules.ts`) follow the Final book
   exactly, with no gap-fills from the notes or Revision. In Ask a Question a book question (`book:house.no`) shows only
   the book's answer, never the general Yes/No beside it.
+- Class teaching (2026-12-25 transcript) ranks below the book and notes. It lives in `data/class-notes.ts`, is labelled
+  "From class" on screen and never changes a book answer. The House 2 business table follows the two photos
+  (`PHOTO-2026-12-25-*.jpg`, beside the app folder) as printed.
 - Do not invent rules or readings. Where no source covers a case, say so on screen.
 - Owner rulings, gaps and derived rules: `docs/decisions-pending.md`. Keep it current; after editing it run
   `python3 scripts/extract-decisions.py`.
@@ -107,5 +110,5 @@ npm run check:installed   # expect OK
 
 ## Open items
 
-E5 (real readings), Dhruvank key.
+E5 (real readings), Dhruvank key, class business table figures 4 and 12 (same text in the photos).
 Not built: in-app workbook import. Roadmap: `docs/roadmap-phases-3-7.md`.

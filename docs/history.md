@@ -1664,3 +1664,12 @@ person asking. Removed from H2 (they are H3's): messengers, palace and king's il
 children, stepmother. Removed "Throat" from H1. H13 "wealth of speech" now "conversation, an enemy's wealth"
 (corrected in both extraction scripts). All 16 house genders already matched. Meanings from the notes that go beyond
 these pages are kept. The book's summary on p. 314 lists 1, 3, 7, 11 for witness 15; its own entry (3, 7, 11) is used.
+
+## 2026-12-26: class notes from Day 10 (25 Dec 2026)
+Added from `Day_10_25_Dec_2026_English_Translation.docx`, at the owner's request: class question "Which business or field
+will bring me profit?" (House 2, all 16 figures from the owner's two photos, supplied the same day; the photos print the same text for figures 4 and 12); class notes under book questions 5.1,
+5.2, 5.8, 5.16, 6.4, 7.1; "bank guarantee" search words; Reference tab "Class practices" (pendulum, 64 cards).
+The 5.16 sector lists are Claude's selection from the planet descriptions in the notes. Left out: the class remark that
+an Uqla in House 5 means the pregnancy may harm the mother, and the one-card shortcut for House 5.
+The business table is also listed in full in Reference > Class practices, and the class material is named in Reference >
+Sources.

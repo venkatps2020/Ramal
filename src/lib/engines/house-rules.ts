@@ -1,6 +1,7 @@
 // Classical Prashna Samooh rules (Phase 3): the short Q&A rules at the end of each house section of the notes
 // (x.y.6 / x.y.7), computed on a chart. Rule data: data/house-rules.ts, which follows the Final Ramal book
 // pp. 318-349 exactly (owner ruling 2026-12-26).
+import { PLANET_SECTORS } from "@/lib/data/class-notes";
 import { FIGURES } from "@/lib/data/figures";
 import { GRADE_ORDER, SUPERIORITY_RANK } from "@/lib/data/book-lookups";
 import { NOTES_MATRIX } from "@/lib/data/notes-matrix";
@@ -293,4 +294,32 @@ export function readRule(rule: ClassicalRule, chart: PrashnaChart, opts: ReadOpt
 }
 export function rulesForHouse(house: number): ClassicalRule[] {
   return CLASSICAL_RULES.filter((r) => r.house === house);
+}
+
+/** Class points that apply to this question on this chart. Shown apart from the book's answer, never merged into it. */
+export function classNotes(rule: ClassicalRule, chart: PrashnaChart, reading: RuleReading): string[] {
+  const at = (formula: Formula) => fig(idOf(evalFormula(formula, chart)));
+  switch (rule.key) {
+    case "5.1":
+      return reading.lines.some((l) => l.tone === "good")
+        ? []
+        : [`If you are not giving a clear Yes, do not say "never". Say there is no combination for a child just now, suggest asking again after six months to a year, and meanwhile worship of ${at([5]).lord}, the planet of House 5.`];
+    case "5.2":
+      return ["For present-day families, a count of 2 may be read as 1, and 3 as 2. Use your judgement."];
+    case "5.8":
+      return ["A neuter figure does not have to mean a transgender child. It can mean mixed traits: a gentle, soft-natured boy or a bold, boyish girl."];
+    case "5.16": {
+      const planet = at([5]).lord;
+      const sectors = PLANET_SECTORS[planet];
+      return sectors ? [`Sector to watch: House 5 holds a ${planet} figure, so expect more movement in ${sectors}. This does not say whether it goes up or down.`] : [];
+    }
+    case "6.4":
+      return ["The same reading applies before you stand as someone's bank guarantor."];
+    case "7.1": {
+      const f = at([1, 7]);
+      return (f.nature === "DAKHIL" || f.nature === "SABIT") && ashubh(f.id) ? ["The class reads an inauspicious Dakhil or Sabit figure here as: the marriage will happen, but with difficulty."] : [];
+    }
+    default:
+      return [];
+  }
 }

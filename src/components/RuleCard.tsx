@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import NextCastEntry from "@/components/NextCastEntry";
 import { CLASSICAL_RULE_TEXT } from "@/lib/data/house-pages";
 import type { ClassicalRule } from "@/lib/data/house-rules";
-import { readRule, type Tone } from "@/lib/engines/house-rules";
+import { CLASS_LABEL } from "@/lib/data/class-notes";
+import { isClassRule } from "@/lib/book-questions";
+import { classNotes, readRule, type Tone } from "@/lib/engines/house-rules";
 import { buildPrashnaKundali } from "@/lib/engines/kundali";
 import type { PrashnaChart } from "@/lib/types";
 
@@ -24,11 +26,13 @@ export default function RuleCard({ rule, chart, open, initialGender = null }: { 
   const [showText, setShowText] = useState(false);
   const secondChart = useMemo(() => (second ? buildPrashnaKundali(second).chart : null), [second]);
   const r = readRule(rule, chart, { second: secondChart, gender: gender ?? undefined });
+  const notes = classNotes(rule, chart, r);
+  const fromClass = isClassRule(rule);
   const needsSecond = rule.parts?.some((p) => p.cast === 2);
   return (
     <details open={open} className="card" data-testid={`rule-${rule.key}`}>
       <summary className="flex cursor-pointer items-start gap-3">
-        <span className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 px-2 text-sm font-bold text-white shadow-md">Q{rule.no}</span>
+        <span className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 px-2 text-sm font-bold text-white shadow-md">{fromClass ? "C" : "Q"}{rule.no}</span>
         <h3 className="pt-1 font-semibold leading-snug">{rule.question}</h3>
       </summary>
       <div className="mt-3 space-y-3">
@@ -63,6 +67,14 @@ export default function RuleCard({ rule, chart, open, initialGender = null }: { 
           ))}
         </ul>
       )}
+      {notes.length > 0 && (
+        <div className="rounded-xl border border-dashed border-violet-300 p-3 dark:border-violet-400/40" data-testid="class-notes">
+          <p className="text-xs font-semibold uppercase tracking-wide text-violet-800 dark:text-violet-200">{CLASS_LABEL}</p>
+          {notes.map((n) => (
+            <p key={n} className="mt-1 text-sm text-black/75 dark:text-white/75">{n}</p>
+          ))}
+        </div>
+      )}
       {needsSecond && (
         <div className="rounded-xl bg-violet-50/70 p-3 dark:bg-white/5">
           <p className="text-xs font-semibold text-violet-800 dark:text-violet-200">
@@ -73,14 +85,18 @@ export default function RuleCard({ rule, chart, open, initialGender = null }: { 
           </div>
         </div>
       )}
-      <footer className="flex flex-wrap items-center gap-2 text-xs">
-        <button type="button" onClick={() => setShowText((v) => !v)} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-100 hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
-          {showText ? "Hide the original notes" : "Show the original notes"}
-        </button>
-        <span className="rounded-full bg-amber-50 px-3 py-1 font-medium text-amber-900 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20">
-          Checked against the Final book (p. {rule.book.join(", ")}): {rule.check}
-        </span>
-      </footer>
+      {fromClass ? (
+        <p className="text-xs font-medium text-amber-900 dark:text-amber-200">{CLASS_LABEL}. {rule.check}</p>
+      ) : (
+        <footer className="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onClick={() => setShowText((v) => !v)} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-100 hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
+            {showText ? "Hide the original notes" : "Show the original notes"}
+          </button>
+          <span className="rounded-full bg-amber-50 px-3 py-1 font-medium text-amber-900 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-400/20">
+            Checked against the Final book (p. {rule.book.join(", ")}): {rule.check}
+          </span>
+        </footer>
+      )}
       {showText && (
         <blockquote className="space-y-1 border-l-4 border-indigo-200 pl-3 text-sm text-black/70 dark:border-indigo-400/40 dark:text-white/70">
           {CLASSICAL_RULE_TEXT[rule.key].map((t, i) => (

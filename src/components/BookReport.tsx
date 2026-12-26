@@ -6,6 +6,7 @@ import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import ChartExplanation from "@/components/ChartExplanation";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
 import { FIGURES } from "@/lib/data/figures";
+import { isClassRule } from "@/lib/book-questions";
 import type { ClassicalRule } from "@/lib/data/house-rules";
 import type { PredictionResult } from "@/lib/types";
 
@@ -50,7 +51,7 @@ export default function BookReport({
       <BanNotice result={result} onInqilab={onInqilab} />
       {readable && (
         <div id="rep-answer" className="scroll-mt-24">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">The book&apos;s answer</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">{isClassRule(rule) ? "The answer taught in class" : "The book's answer"}</p>
           <RuleCard rule={rule} chart={result.chart!} open initialGender={gender} />
         </div>
       )}

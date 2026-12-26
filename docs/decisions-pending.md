@@ -11,13 +11,14 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | Not planned | Spreadsheet import inside the app (owner, 2026-12-22: leave it) |
 | Needs a ruling | None |
 | Source gaps | 14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now read from the book) |
-| Waiting on a source | Dhruvank numeric codes |
+| Waiting on a source | Dhruvank numeric codes; class business table, figures 4 and 12 |
 
 ## Still open
 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
 | D1 | Dhruvank numeric codes (such as "2,5,2") | No decoding key yet. | Not parsed or used. |
+| C1 | Class business table (House 2): figures 4 and 12 | The class pages print the same work areas for Jamaat and Utpatul Kharij; possibly a misprint. | Shown as printed. |
 
 ## Latest answers (2026-12-22)
 

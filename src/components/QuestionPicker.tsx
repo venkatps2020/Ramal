@@ -11,6 +11,7 @@ import type { HistoryEntry } from "@/lib/history";
 
 const KIND_STYLE: Record<EntryKind, string> = {
   BOOK: "bg-sky-100 text-sky-900 dark:bg-sky-400/20 dark:text-sky-200",
+  CLASS: "bg-violet-100 text-violet-900 dark:bg-violet-400/20 dark:text-violet-200",
   QUESTION: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200",
   SCENARIO: "bg-violet-100 text-violet-800 dark:bg-violet-400/20 dark:text-violet-200",
   TOPIC: "bg-amber-100 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200",
@@ -52,7 +53,7 @@ function Badges({ e }: { e: IndexEntry }) {
       <span className={`rounded-full px-2 py-0.5 ${KIND_STYLE[e.kind]}`}>{KIND_LABEL[e.kind]}</span>
       <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">House {s.house}</span>
       {s.formulaHouses && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.formulaHouses.map((h) => `H${h}`).join(" + ")}</span>}
-      {e.kind !== "BOOK" && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>}
+      {e.kind !== "BOOK" && e.kind !== "CLASS" && <span className="rounded-full bg-black/5 px-2 py-0.5 text-black/70 dark:bg-white/10 dark:text-white/70">{s.type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>}
       {e.guided && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-fuchsia-800 dark:bg-fuchsia-400/20 dark:text-fuchsia-200">Guided procedure</span>}
     </span>
   );

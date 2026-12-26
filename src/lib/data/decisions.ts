@@ -27,7 +27,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Waiting on a source",
-    "Dhruvank numeric codes"
+    "Dhruvank numeric codes; class business table, figures 4 and 12"
    ]
   ],
   "text": []
@@ -46,6 +46,12 @@ export const DECISIONS: DecisionSection[] = [
     "Dhruvank numeric codes (such as \"2,5,2\")",
     "No decoding key yet.",
     "Not parsed or used."
+   ],
+   [
+    "C1",
+    "Class business table (House 2): figures 4 and 12",
+    "The class pages print the same work areas for Jamaat and Utpatul Kharij; possibly a misprint.",
+    "Shown as printed."
    ]
   ],
   "text": []
