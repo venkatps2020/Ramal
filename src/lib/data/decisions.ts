@@ -111,7 +111,7 @@ export const DECISIONS: DecisionSection[] = [
    [
     "S4",
     "Inqilab in the quick \"Find your question\" tab",
-    "Keep as is: it points to the full reading."
+    "Superseded: the tab was removed (owner, 2026-12-26); Ask a Question covers it."
    ],
    [
     "S5",

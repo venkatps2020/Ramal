@@ -1,23 +1,20 @@
 "use client";
-import { QUESTION_COUNT } from "@/lib/data/all-questions";
 import { useEffect, useState } from "react";
 import Explain from "@/components/Explain";
 import FigurePicker from "@/components/FigurePicker";
 import { FIGURES } from "@/lib/data/figures";
 import { QUICK } from "@/lib/data/quick-methods";
-import ChooseQuestionTab from "@/components/quick/ChooseQuestionTab";
 import AnnualTakrarTab from "@/components/quick/AnnualTakrarTab";
 import Answers31Tab from "@/components/quick/Answers31Tab";
 import { SEX_CAUTION } from "@/lib/data/house-rules";
 import { SHODASHI_SWAP_NOTE, firstFigure, numberGrid, shodashi, shodashiQuestions, yantraReading } from "@/lib/engines/quick-methods";
 
-type Tab = "first" | "shodashi" | "grid" | "yantra" | "annual" | "answers31" | "choose";
+type Tab = "first" | "shodashi" | "grid" | "yantra" | "annual" | "answers31";
 const TABS: Array<[Tab, string, string]> = [
   ["first", "One figure", "Draw a single figure for a quick reading"],
   ["shodashi", "16 questions", "Pick one of 16 common questions, draw a figure"],
   ["answers31", "31 classic questions", "Answers to 31 set questions for your four figures"],
   ["annual", "Year ahead", "How will the coming year go for you?"],
-  ["choose", "Find your question", `Search ${QUESTION_COUNT} questions, scenarios and relationships`],
   ["grid", "Number grid", "Choose two numbers from 1 to 5"],
   ["yantra", "Number squares", "Choose one number in each of four squares"],
 ];
@@ -44,7 +41,7 @@ export default function QuickMethodsPage() {
           Short answers without a full reading. Pick a method below; each tells you what to do. For a complete answer to a specific question use Ask a Question.
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
+      <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {TABS.map(([t, label, sub]) => (
           <button
             key={t}
@@ -66,7 +63,6 @@ export default function QuickMethodsPage() {
       {tab === "yantra" && <YantraTab />}
       {tab === "annual" && <AnnualTakrarTab />}
       {tab === "answers31" && <Answers31Tab />}
-      {tab === "choose" && <ChooseQuestionTab />}
     </div>
   );
 }
