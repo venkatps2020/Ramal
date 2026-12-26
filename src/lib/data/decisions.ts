@@ -27,7 +27,7 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "Waiting on a source",
-    "Dhruvank numeric codes; class business table, figures 4 and 12"
+    "Dhruvank numeric codes"
    ]
   ],
   "text": []
@@ -46,12 +46,6 @@ export const DECISIONS: DecisionSection[] = [
     "Dhruvank numeric codes (such as \"2,5,2\")",
     "No decoding key yet.",
     "Not parsed or used."
-   ],
-   [
-    "C1",
-    "Class business table (House 2): figures 4 and 12",
-    "The class pages print the same work areas for Jamaat and Utpatul Kharij; possibly a misprint.",
-    "Shown as printed."
    ]
   ],
   "text": []
@@ -317,6 +311,11 @@ export const DECISIONS: DecisionSection[] = [
     "50",
     "Book questions, pp. 318-349 (2026-12-26, owner)",
     "The 101 classical questions follow the Final book exactly, with no gap-fills from the notes or Revision, and are answered in Ask a Question. A figure the book does not name gets no answer. Obvious misprints stay corrected (1.4 Venus 5, 5.2 Moon 3, 7.2 H1 + H12, 7.6 7th house)."
+   ],
+   [
+    "51",
+    "Class business table, figures 4 and 12 (2026-12-26, owner)",
+    "Go by the photo: Jamaat and Utpatul Kharij keep the same work areas, as printed."
    ]
   ],
   "text": []

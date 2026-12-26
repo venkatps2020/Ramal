@@ -110,5 +110,5 @@ npm run check:installed   # expect OK
 
 ## Open items
 
-E5 (real readings), Dhruvank key, class business table figures 4 and 12 (same text in the photos).
+E5 (real readings), Dhruvank key.
 Not built: in-app workbook import. Roadmap: `docs/roadmap-phases-3-7.md`.

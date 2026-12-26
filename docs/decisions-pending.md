@@ -11,14 +11,13 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | Not planned | Spreadsheet import inside the app (owner, 2026-12-22: leave it) |
 | Needs a ruling | None |
 | Source gaps | 14 figures a rule does not cover: confirmed, shown as no reading (9.4 Naki now read from the book) |
-| Waiting on a source | Dhruvank numeric codes; class business table, figures 4 and 12 |
+| Waiting on a source | Dhruvank numeric codes |
 
 ## Still open
 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
 | D1 | Dhruvank numeric codes (such as "2,5,2") | No decoding key yet. | Not parsed or used. |
-| C1 | Class business table (House 2): figures 4 and 12 | The class pages print the same work areas for Jamaat and Utpatul Kharij; possibly a misprint. | Shown as printed. |
 
 ## Latest answers (2026-12-22)
 
@@ -88,3 +87,4 @@ for the current chart (one at a time or all on one page, grouped, printable, eac
 | 48 | Second tidy of repeats (2026-12-24, owner approved) | Removed: extras 1.51, 1.52, 4.52, 11.52; notes repeats 3.42, 4.45, 5.48, 6.47, 8.44, 9.50, 10.45, 11.49, 12.41, 12.48. 21 extras remain (none in House 1); 60 notes repeats listed in `duplicate-questions.ts`. |
 | 49 | Question numbers on screen (2026-12-24, owner: no gaps) | Screens show a continuous 1, 2, 3... per house (`displayNo`). The internal `house.no` is unchanged (links, saved readings, removed list). |
 | 50 | Book questions, pp. 318-349 (2026-12-26, owner) | The 101 classical questions follow the Final book exactly, with no gap-fills from the notes or Revision, and are answered in Ask a Question. A figure the book does not name gets no answer. Obvious misprints stay corrected (1.4 Venus 5, 5.2 Moon 3, 7.2 H1 + H12, 7.6 7th house). |
+| 51 | Class business table, figures 4 and 12 (2026-12-26, owner) | Go by the photo: Jamaat and Utpatul Kharij keep the same work areas, as printed. |

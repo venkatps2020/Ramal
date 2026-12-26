@@ -1673,3 +1673,4 @@ The 5.16 sector lists are Claude's selection from the planet descriptions in the
 an Uqla in House 5 means the pregnancy may harm the mother, and the one-card shortcut for House 5.
 The business table is also listed in full in Reference > Class practices, and the class material is named in Reference >
 Sources.
+Owner, same day: go by the photo for figures 4 and 12 (same text for both).
