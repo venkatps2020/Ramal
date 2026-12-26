@@ -92,7 +92,7 @@ export default function AnnualTakrarTab() {
       <div>
         <p className="field-label">Cast Attempt 1 (H1 to H4)</p>
         <div className="mt-2">
-          <NextCastEntry initial={[1, 2, 3, 4]} buttonLabel="Run the forecast" onAdd={setSeed} />
+          <NextCastEntry buttonLabel="Run the forecast" onAdd={setSeed} />
         </div>
       </div>
 

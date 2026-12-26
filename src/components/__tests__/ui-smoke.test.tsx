@@ -50,7 +50,7 @@ describe("new UI renders", () => {
     const { chart } = buildPrashnaKundali([2, 13, 14, 5]);
     expect(renderToStaticMarkup(<PrastarPanel chart={chart} highlightTopic={3} />)).toContain("How was the Prastar found?");
     expect(renderToStaticMarkup(<CastInputs mode="NUMBERS" onUse={() => {}} />)).toContain("Four numbers");
-    expect(renderToStaticMarkup(<NewPredictionPage />)).toContain("Card 1 chosen");
+    expect(renderToStaticMarkup(<NewPredictionPage />)).toContain("Not cast yet");
   });
   it("PrastarPanel shows topic 13's answer with its note (ruling 22a) and the answer for topic 3", () => {
     const { chart } = buildPrashnaKundali([2, 13, 14, 5]);

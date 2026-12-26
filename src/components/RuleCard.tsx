@@ -94,7 +94,7 @@ export default function RuleCard({ rule, chart, open, initialGender = null }: { 
             {second ? "Second chart recorded." : "The book asks for a new chart for the second part. Cast again and record it here."}
           </p>
           <div className="mt-2">
-            <NextCastEntry initial={second ?? [1, 2, 3, 5]} buttonLabel={second ? "Replace the second chart" : "Record the second chart"} onAdd={setSecond} />
+            <NextCastEntry resetAfter buttonLabel={second ? "Replace the second chart" : "Record the second chart"} onAdd={setSecond} />
           </div>
         </div>
       )}

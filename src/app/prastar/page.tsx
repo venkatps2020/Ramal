@@ -114,7 +114,6 @@ export default function PrastarWalkthrough() {
         {banned && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{banned} The answers below are shown for reference.</p>}
         {editCast && (
           <NextCastEntry
-            initial={ids}
             buttonLabel="Use this cast"
             onAdd={(n) => {
               setIds(n);

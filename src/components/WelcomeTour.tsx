@@ -7,8 +7,8 @@ const EVENT = "ramal:show-welcome";
 
 const SLIDES = [
   { title: "Welcome to Ramal", text: "Ramal is an old method of answering a question from four figures. You think of a question, draw four figures, and the app works out a Yes or No and explains it in plain words. You do not need to know any astrology.", cta: null },
-  { title: "1. Draw four figures", text: "While thinking calmly of your question, draw the four starting figures with cards, dice or numbers. In a hurry? Press Draw random and the app draws them for you.", cta: null },
-  { title: "2. Pick your question", text: "Type what you want to know, or browse by area of life: money, health, marriage, career and more. The app fills in the rest, so you can leave Advanced settings alone.", cta: null },
+  { title: "1. Pick your question", text: "Type what you want to know, or browse by area of life: money, health, marriage, career and more. The app fills in the rest, so you can leave Advanced settings alone.", cta: null },
+  { title: "2. Draw four figures", text: "While keeping your question calmly in mind, draw the four starting figures with cards, dice or numbers. In a hurry? Press Draw random and the app draws them for you.", cta: null },
   { title: "3. Read your answer", text: "Press Calculate. The answer is at the top in plain words. Underlined Ramal words explain themselves when you hover over or tap them, and every result has a button that shows exactly how it was worked out. You can save a reading and open it again later.", cta: { href: "/new-prediction", label: "Ask my first question" } },
 ];
 

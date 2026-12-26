@@ -3,8 +3,8 @@ import BackupPanel from "@/components/BackupPanel";
 import DailyCard from "@/components/DailyCard";
 
 const STEPS = [
-  { n: 1, title: "Draw four figures", text: "Think of your question and draw four figures with cards, dice or numbers. Or let the app draw them for you.", tone: "from-amber-400 to-orange-500" },
-  { n: 2, title: "Pick your question", text: "Type what you want to know, or browse by area of life such as money, health, marriage or career.", tone: "from-indigo-500 to-violet-600" },
+  { n: 1, title: "Pick your question", text: "Type what you want to know, or browse by area of life such as money, health, marriage or career.", tone: "from-amber-400 to-orange-500" },
+  { n: 2, title: "Draw four figures", text: "Keep your question in mind and draw four figures with cards, dice or numbers. Or let the app draw them for you.", tone: "from-indigo-500 to-violet-600" },
   { n: 3, title: "Read the answer", text: "You get a Yes or No in plain words, how strong it is, a time estimate where possible, and the working if you want to see it.", tone: "from-emerald-500 to-teal-600" },
 ];
 

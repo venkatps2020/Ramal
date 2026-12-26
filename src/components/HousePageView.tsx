@@ -276,7 +276,6 @@ export default function HousePageView({ house }: { house: number }) {
             {banned && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{banned}</p>}
             {editCast && (
               <NextCastEntry
-                initial={ids}
                 buttonLabel="Use this cast"
                 onAdd={(n) => {
                   setIds(n);

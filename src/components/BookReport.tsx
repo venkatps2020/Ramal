@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import RuleCard from "@/components/RuleCard";
 import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import ChartExplanation from "@/components/ChartExplanation";
@@ -23,11 +24,12 @@ export default function BookReport({
   rule: ClassicalRule;
   result: PredictionResult;
   figureIds: [number, number, number, number];
-  gender: "FEMALE" | "MALE";
+  gender: "FEMALE" | "MALE" | null;
   onInqilab: () => void;
   onPrint: () => void;
   onAskAnother: () => void;
 }) {
+  const [chartOpen, setChartOpen] = useState(false);
   const readable = result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR";
   return (
     <div className="space-y-6" data-testid="book-report">
@@ -41,9 +43,6 @@ export default function BookReport({
         <button type="button" onClick={onPrint} className="btn-secondary">
           Export PDF
         </button>
-        <button type="button" onClick={onAskAnother} className="btn-secondary">
-          Ask another question
-        </button>
         <a href="#saved-readings" className="self-center text-xs font-semibold text-indigo-600 underline dark:text-indigo-300">
           Save this reading
         </a>
@@ -55,22 +54,30 @@ export default function BookReport({
           <RuleCard rule={rule} chart={result.chart!} open initialGender={gender} />
         </div>
       )}
-      {result.inqilabApplied ? (
-        <div>
-          <InqilabCharts result={result} />
-          <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
-        </div>
-      ) : (
-        result.chart && (
+      <button type="button" onClick={() => setChartOpen((v) => !v)} aria-expanded={chartOpen} className="btn-secondary w-full print:hidden" data-testid="working-toggle">
+        {chartOpen ? "Hide the chart" : "Show the chart this was read on"}
+      </button>
+      <div className={chartOpen ? "" : "hidden print:block"}>
+        {result.inqilabApplied ? (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">16-place Prashna Kundali</h3>
-            <div className="mt-2">
-              <PrashnaKundaliChart chart={result.chart} />
-            </div>
-            <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
+            <InqilabCharts result={result} />
+            <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
           </div>
-        )
-      )}
+        ) : (
+          result.chart && (
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">16-place Prashna Kundali</h3>
+              <div className="mt-2">
+                <PrashnaKundaliChart chart={result.chart} />
+              </div>
+              <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
+            </div>
+          )
+        )}
+      </div>
+      <button type="button" onClick={onAskAnother} className="btn-primary w-full print:hidden">
+        New question
+      </button>
     </div>
   );
 }

@@ -15,7 +15,7 @@ export interface PredictionExportInput {
   questionHouse: number;
   questionType: AgamNirgam;
   shortTiming: boolean;
-  gender: "MALE" | "FEMALE";
+  gender: "MALE" | "FEMALE" | null;
   result: PredictionResult;
   /** Optional context about how the question was set up (all shown in the CSV when present). */
   method?: "AUTO" | "ADD_H1" | "DIRECT";
@@ -73,7 +73,7 @@ export function buildPredictionCsv(input: PredictionExportInput): string {
   if (result.inqilabApplied) lines.push(csvRow(["Inqilab re-cast", "Yes"]));
   lines.push(csvRow(["Question Type", input.questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"]));
   lines.push(csvRow(["Short Timing", input.shortTiming ? "Yes" : "No"]));
-  lines.push(csvRow(["Gender", input.gender === "FEMALE" ? "Female" : "Male"]));
+  lines.push(csvRow(["Gender", input.gender === null ? "Not given" : input.gender === "FEMALE" ? "Female" : "Male"]));
   lines.push(csvRow(["Status", result.status]));
   if (result.witnessGrade) lines.push(csvRow(["Witness grade (notes 9.1)", WITNESS_GRADE_LABEL[result.witnessGrade]]));
   lines.push(csvRow(["Sthan Bali", result.sthanBali ? "Yes" : "No"]));
@@ -127,7 +127,7 @@ export function buildPredictionCsv(input: PredictionExportInput): string {
   lines.push("");
 
   if (result.chart) {
-    const ctx: JudgementContext = { gender: input.gender, motherFigureIds: input.motherFigureIds };
+    const ctx: JudgementContext = { gender: input.gender ?? undefined, motherFigureIds: input.motherFigureIds };
     lines.push(csvRow(["Judgement Library"]));
     lines.push(csvRow(["Item", "Category", "Question", "Answer", "Detail", "Source Status"]));
     for (const { category, rows } of groupedJudgementRows(result.chart, ctx)) {

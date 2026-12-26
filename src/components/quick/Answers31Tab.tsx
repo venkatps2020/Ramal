@@ -29,7 +29,7 @@ export default function Answers31Tab() {
         Every cast falls on one of the 128 Prastars of Ramal Jyotish Sangraha. Each Prastar answers the same 31 classic questions. Cast four figures while
         thinking of your question, then pick the question.
       </p>
-      <NextCastEntry initial={[1, 2, 3, 4]} buttonLabel="Find the answers" onAdd={(n) => { setIds(n); setAll(false); }} />
+      <NextCastEntry buttonLabel="Find the answers" onAdd={(n) => { setIds(n); setAll(false); }} />
       {ids && chart && !prastar && <p className="text-sm">No Prastar matches this cast.</p>}
       {ids && chart && prastar && (
         <>

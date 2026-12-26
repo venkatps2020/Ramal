@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { FIGURES } from "@/lib/data/figures";
 import { patternToFigureId, type FourIds } from "@/lib/engines/casting";
 import type { FigurePattern, Symbol } from "@/lib/types";
@@ -19,8 +20,31 @@ export function applyDie(ids: FourIds, throwIndex: number, dieIndex: number, sym
   return next;
 }
 
-export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (ids: FourIds) => void }) {
-  const setDie = (t: number, d: number, symbol: Symbol) => onChange(applyDie(ids, t, d, symbol));
+export default function DiceEntry({
+  ids,
+  onChange,
+  entered,
+  onEntered,
+}: {
+  ids: FourIds;
+  onChange: (ids: FourIds) => void;
+  /** Shakals already cast. A Shakal not yet cast starts with no die marked. Omitted = all cast. */
+  entered?: boolean[];
+  onEntered?: (t: number) => void;
+}) {
+  const [marks, setMarks] = useState<Array<Array<Symbol | null>>>(() => Array.from({ length: 4 }, () => [null, null, null, null]));
+  const isCast = (t: number) => entered?.[t] ?? true;
+  function setDie(t: number, d: number, symbol: Symbol) {
+    if (isCast(t)) return onChange(applyDie(ids, t, d, symbol));
+    const column = marks[t].map((m, i) => (i === d ? symbol : m));
+    setMarks((prev) => prev.map((c, i) => (i === t ? column : c)));
+    if (column.every((m) => m !== null)) {
+      const next = [...ids] as FourIds;
+      next[t] = patternToFigureId(column as FigurePattern);
+      onChange(next);
+      onEntered?.(t);
+    }
+  }
   // Right to left: House 1 at the right edge of the grid.
   const order = [3, 2, 1, 0];
   return (
@@ -46,10 +70,10 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
                       <button
                         key={s}
                         type="button"
-                        aria-pressed={f.pattern[d] === s}
+                        aria-pressed={(isCast(t) ? f.pattern[d] : marks[t][d]) === s}
                         onClick={() => setDie(t, d, s)}
                         className={`rounded-lg border px-2 py-1 text-xs ${
-                          f.pattern[d] === s
+                          (isCast(t) ? f.pattern[d] : marks[t][d]) === s
                             ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
                             : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
                         }`}
@@ -61,7 +85,7 @@ export default function DiceEntry({ ids, onChange }: { ids: FourIds; onChange: (
                 ))}
               </div>
               <div className="mt-2 rounded-lg bg-[#4f46e5]/5 px-2 py-1 text-sm font-medium dark:bg-[#a5b4fc]/10">
-                Shakal #{f.id} {f.sourceName}
+                {isCast(t) ? `Shakal #${f.id} ${f.sourceName}` : "Set all four dice"}
               </div>
             </div>
           );

@@ -104,7 +104,7 @@ interface CalculatedInputs {
   scenarioIndex: number | null;
   questionLabel: string | null;
   shortTiming: boolean;
-  gender: "FEMALE" | "MALE";
+  gender: "FEMALE" | "MALE" | null;
 }
 
 /** Mirrors layout.tsx's DARK_MODE_INIT script -- the single source of truth for "what theme should this page be in right now", used to restore the real theme after exportPdf's print-only light-mode override, instead of trusting a value captured before the print dialog opened (which can go stale if the user toggles theme while the dialog is up). */
@@ -115,6 +115,12 @@ function resolveDarkPreference(): boolean {
 
 export default function NewPredictionPage() {
   const [figureIds, setFigureIds] = useState<[number, number, number, number]>([1, 2, 3, 4]);
+  // Which of the four cards the person has actually cast: Calculate stays off until all four are.
+  const [entered, setEntered] = useState([false, false, false, false]);
+  const castDone = entered.every(Boolean);
+  const markAllEntered = () => setEntered([true, true, true, true]);
+  const [confirmNoQuestion, setConfirmNoQuestion] = useState(false);
+  const [castMore, setCastMore] = useState(false);
   const [questionHouse, setQuestionHouse] = useState(1);
   const [questionType, setQuestionType] = useState<AgamNirgam>("AGAM");
   const [castMethod, setCastMethod] = useState<CastMethod>("CARDS");
@@ -125,7 +131,7 @@ export default function NewPredictionPage() {
   const [scenarioIndex, setScenarioIndex] = useState<number | null>(null);
   const [pickedLabel, setPickedLabel] = useState<string | null>(null);
   const [shortTiming, setShortTiming] = useState(false);
-  const [gender, setGender] = useState<"FEMALE" | "MALE">("FEMALE");
+  const [gender, setGender] = useState<"FEMALE" | "MALE" | null>(null);
   const [houseDetailOpen, setHouseDetailOpen] = useState(false);
   const [result, setResult] = useState<PredictionResult | null>(null);
   // The exact inputs runPrediction() was actually called with for the current
@@ -141,14 +147,15 @@ export default function NewPredictionPage() {
   const [traceOpen, setTraceOpen] = useState(false);
   const [runId, setRunId] = useState(0);
   const [judgementOpen, setJudgementOpen] = useState(false);
+  const [workingOpen, setWorkingOpen] = useState(false);
   const reportRef = useRef<HTMLElement | null>(null);
-  // Guided mode: one step at a time with Back / Next (remembered between visits). Off by default: all three steps show.
-  const [guided, setGuided] = useState(false);
+  // One step at a time with Back / Next, unless "Show all steps" was chosen (remembered between visits).
+  const [guided, setGuided] = useState(true);
   const [step, setStep] = useState(1);
   const [copied, setCopied] = useState<"" | "yes" | "no">("");
   useEffect(() => {
     try {
-      setGuided(window.localStorage.getItem("ramal.guided.v1") === "1");
+      setGuided(window.localStorage.getItem("ramal.guided.v1") !== "0");
     } catch {}
   }, []);
   function toggleGuided() {
@@ -173,9 +180,26 @@ export default function NewPredictionPage() {
   }, [step, guided]);
   // After Calculate, bring the answer into view (the report sits below the three steps).
   useEffect(() => {
-    if (runId > 0) reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const report = reportRef.current;
+    if (runId === 0 || !report) return;
+    // The header stays on screen on wider displays: stop below it, or it covers the answer.
+    const header = document.querySelector("header");
+    const covered = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+    window.scrollTo({ top: report.getBoundingClientRect().top + window.scrollY - covered - 8, behavior: "smooth" });
   }, [runId]);
-  function askAnother() {
+  // Bumped by "New question" so the cast entry boxes start empty again.
+  const [castRound, setCastRound] = useState(0);
+  function newQuestion() {
+    chooseHouse(1);
+    setTopicNo(null);
+    setQuestionType("AGAM");
+    setShortTiming(false);
+    setGender(null);
+    setFigureIds([1, 2, 3, 4]);
+    setEntered([false, false, false, false]);
+    setConfirmNoQuestion(false);
+    setStep(1);
+    setCastRound((n) => n + 1);
     setResult(null);
     setCalculatedInputs(null);
     setTraceOpen(false);
@@ -192,7 +216,10 @@ export default function NewPredictionPage() {
     // Links from the house pages: ?q=house.no (a notes question), ?s=index (a scenario), ?cast=a,b,c,d (Cards 1-4).
     const params = new URLSearchParams(window.location.search);
     const cast = (params.get("cast") ?? "").split(",").map(Number);
-    if (cast.length === 4 && cast.every((x) => Number.isInteger(x) && x >= 1 && x <= 16)) setFigureIds(cast as [number, number, number, number]);
+    if (cast.length === 4 && cast.every((x) => Number.isInteger(x) && x >= 1 && x <= 16)) {
+      setFigureIds(cast as [number, number, number, number]);
+      markAllEntered();
+    }
     const qk = params.get("q");
     const q = qk ? ALL_QUESTIONS.find((x) => `${x.house}.${x.no}` === qk) : undefined;
     if (q)
@@ -210,6 +237,7 @@ export default function NewPredictionPage() {
         // unknown scenario index: ignore
       }
     }
+    if (q || (tk >= 1 && tk <= 31) || si !== null) setStep(params.get("cast") ? 3 : 2);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -224,6 +252,7 @@ export default function NewPredictionPage() {
 
   function openSaved(r: SavedReading) {
     setFigureIds(r.figureIds);
+    markAllEntered();
     setQuestionHouse(r.questionHouse);
     setQuestionType(r.questionType);
     setMethod(r.method);
@@ -234,6 +263,7 @@ export default function NewPredictionPage() {
     setPickedLabel(r.questionLabel);
     setShortTiming(r.shortTiming);
     setGender(r.gender);
+    setStep(3);
     setPendingRun(true);
   }
 
@@ -251,6 +281,7 @@ export default function NewPredictionPage() {
       next[index] = id;
       return next;
     });
+    setEntered((prev) => prev.map((x, i) => x || i === index));
   }
 
   function applySetup(setup: QuestionSetup) {
@@ -274,6 +305,7 @@ export default function NewPredictionPage() {
   }
   function drawRandom() {
     setFigureIds([randomFigureId(), randomFigureId(), randomFigureId(), randomFigureId()]);
+    markAllEntered();
   }
 
   function clearAllHistory() {
@@ -377,6 +409,7 @@ export default function NewPredictionPage() {
     window.localStorage.setItem(LAST_CAST_KEY, r.motherFigureIds.join(","));
     setCalculatedInputs({ figureIds: r.motherFigureIds, questionHouse, questionType, method, formulaHouses, topicNo, questionKey, scenarioIndex, questionLabel: pickedLabel, shortTiming, gender });
     setTraceOpen(false);
+    setWorkingOpen(Boolean(opts.inqilab));
     setHistory(
       saveHistoryEntry({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -398,7 +431,7 @@ export default function NewPredictionPage() {
         scenarioIndex,
         inqilabApplied: r.inqilabApplied,
         witnessGrade: r.witnessGrade ?? null,
-        gender,
+        gender: gender ?? undefined,
       })
     );
   }
@@ -407,7 +440,7 @@ export default function NewPredictionPage() {
   const pickedRule = bookRule(calculatedInputs?.questionKey);
   const bookAnswer =
     pickedRule && result?.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR"
-      ? readRule(pickedRule, result.chart, { gender: calculatedInputs!.gender }).lines[0]?.text ?? "See the reading"
+      ? readRule(pickedRule, result.chart, { gender: calculatedInputs!.gender ?? undefined }).lines[0]?.text ?? "See the reading"
       : null;
 
   const strengthCounts =
@@ -424,14 +457,15 @@ export default function NewPredictionPage() {
 
   return (
     <div className="space-y-8">
+      <div className="space-y-8">
       <div ref={stepsTopRef} className="scroll-mt-4 print:hidden">
         <h1 className="font-display text-3xl font-semibold tracking-tight">Ask a Question</h1>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
-          Three simple steps: draw four figures while thinking of your question, pick the question, then press Calculate. Each step explains what to do.
+          Three simple steps: pick your question, draw four figures while thinking of it, then press Calculate. Each step explains what to do.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ol className="flex flex-wrap gap-2 text-xs font-semibold">
-            {["Draw your four figures", "Pick your question", "Get the answer"].map((t, i) => (
+            {["Pick your question", "Draw your four figures", "Get the answer"].map((t, i) => (
               <li key={t}>
                 <button
                   type="button"
@@ -449,113 +483,14 @@ export default function NewPredictionPage() {
             ))}
           </ol>
           <button type="button" onClick={toggleGuided} aria-pressed={guided} className="btn-secondary text-xs" data-testid="guided-toggle">
-            {guided ? "Guided mode: on (show all steps)" : "Guided mode: one step at a time"}
+            {guided ? "Show all steps" : "One step at a time"}
           </button>
         </div>
       </div>
 
       <section className={`card space-y-4 print:hidden ${showStep(1) ? "" : "hidden"}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="step-header">
-            <span className="step-badge">1</span>
-            <div>
-              <h2 className="section-title">Your four starting figures</h2>
-              <p className="text-xs text-black/55 dark:text-white/55">Think of your question calmly, then draw the four <Term name="Mother Figures">Mother Figures</Term> by any method below, or press Draw random.</p>
-            </div>
-          </div>
-          <button type="button" onClick={drawRandom} className="btn-secondary">
-            Draw random
-          </button>
-        </div>
-        <div>
-          <div className="mb-3 space-y-2">
-            <CastingDayMessage />
-            <BeforeCasting />
-          </div>
-          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">1. Casting method</label>
-          <div className="mt-1 flex flex-wrap gap-2">
-            {CAST_METHODS.map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setCastMethod(m)}
-                aria-pressed={castMethod === m}
-                className={`rounded-lg border px-3 py-1.5 text-sm ${
-                  castMethod === m
-                    ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
-                    : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">2. Enter the cast</label>
-          <div className="mt-1">
-            {castMethod === "CARDS" && (
-              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
-                {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
-                  <div key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                      Card {i + 1} (House {i + 1})
-                    </label>
-                    <select
-                      aria-label={`Card ${i + 1}`}
-                      value={id}
-                      onChange={(e) => setFigureAt(i, Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
-                    >
-                      {FIGURES.map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {f.id} -- {f.sourceName}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ))}
-              </div>
-            )}
-            {castMethod === "DICE" && <DiceEntry ids={figureIds} onChange={setFigureIds} />}
-            {(castMethod === "NUMBERS" || castMethod === "DIGITS" || castMethod === "CIRCLES") && (
-              <CastInputs mode={castMethod} onUse={(ids) => setFigureIds(ids)} />
-            )}
-          </div>
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">3. Shakals cast</label>
-          <div className="mt-1 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
-            {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
-              <div key={i} className="rounded-lg border border-black/10 p-3 text-center dark:border-white/10">
-                <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                  Card {i + 1} (House {i + 1})
-                </div>
-                <div className="mt-1 flex justify-center text-[#4f46e5] dark:text-[#a5b4fc]">
-                  <FigureGlyph pattern={figureById(id).pattern} />
-                </div>
-                <div className="mt-1 text-sm font-medium">
-                  #{id} {figureById(id).sourceName}
-                </div>
-                <p className="mt-1 text-left text-xs font-medium leading-snug text-indigo-800/80 dark:text-indigo-200/80" data-testid="figure-oneliner">
-                  {figureOneLiner(id)}
-                </p>
-                <p className="mt-1 text-left text-xs leading-snug text-black/50 dark:text-white/50">
-                  {explainCastCard(castMethod, id)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <p className="text-xs text-black/45 dark:text-white/45">
-          Read right to left: Card 1 (House 1) is at the right, as in the notes. Repetition is allowed -- the same figure
-          may be drawn more than once. "Draw random" replaces the four figures at once.
-        </p>
-      </section>
-
-      <section className={`card space-y-4 print:hidden ${showStep(2) ? "" : "hidden"}`}>
         <div className="step-header">
-          <span className="step-badge">2</span>
+          <span className="step-badge">1</span>
           <div>
             <h2 className="section-title">Your question</h2>
             <p className="text-xs text-black/55 dark:text-white/55">Search in your own words, or browse by area of life. The app fills in the rest.</p>
@@ -575,6 +510,9 @@ export default function NewPredictionPage() {
           <p className="rounded-xl bg-indigo-50/70 px-4 py-3 text-sm text-indigo-900 ring-1 ring-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-100 dark:ring-indigo-400/20">
             No question chosen yet: the answer will use House {questionHouse} with the standard rule. Search or browse below to pick one.
           </p>
+        )}
+        {bookRule(questionKey)?.custom === "SECOND_MARRIAGE" && (
+          <GenderChoice label="Who is asking? This question is read differently for a woman and a man." value={gender} onChange={setGender} />
         )}
         <p className="rounded-xl bg-black/[0.03] px-4 py-2 text-xs text-black/70 dark:bg-white/5 dark:text-white/70" data-testid="house-oneliner">
           {houseOneLiner(questionHouse)}
@@ -682,27 +620,6 @@ export default function NewPredictionPage() {
               {shortTiming ? "Yes" : "No"}
             </button>
           </div>
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-              Gender (for second marriage and one extra check)
-            </label>
-            <div className="mt-1 flex gap-2">
-              {(["FEMALE", "MALE"] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => setGender(g)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${
-                    gender === g
-                      ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
-                      : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
-                  }`}
-                >
-                  {g === "FEMALE" ? "Female" : "Male"}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
           <div className="mt-4">
             <ChainCalculator
@@ -721,38 +638,204 @@ export default function NewPredictionPage() {
         </div>
       </section>
 
-      <div className={`card flex flex-wrap items-center justify-between gap-4 print:hidden ${showStep(3) ? "" : "hidden"}`}>
-        <div className="step-header">
-          <span className="step-badge">3</span>
-          <div>
-            <h2 className="section-title">Calculate</h2>
-            <p className="text-xs text-black/55 dark:text-white/55">
-              House {questionHouse} -- {questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
-              {pickedLabel ? ` -- ${pickedLabel}` : ""}
-            </p>
-            {!pickedLabel && (
-              <p className="text-xs text-amber-700 dark:text-amber-400" data-testid="no-question-hint">
-                No question picked in step 2, so the answer will be for House {questionHouse} as shown here. Pick a question above to get a reading for it.
-              </p>
+      <section className={`card space-y-4 print:hidden ${showStep(2) ? "" : "hidden"}`}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="step-header">
+            <span className="step-badge">2</span>
+            <div>
+              <h2 className="section-title">Your four starting figures</h2>
+              <p className="text-xs text-black/55 dark:text-white/55">Keep your question in mind, then draw the four <Term name="Mother Figures">Mother Figures</Term> by any method below, or press Draw random.</p>
+            </div>
+          </div>
+          <button type="button" onClick={drawRandom} className="btn-secondary">
+            Draw random
+          </button>
+        </div>
+        <div>
+          <div className="mb-3 space-y-2">
+            <CastingDayMessage />
+            <BeforeCasting />
+          </div>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">1. Casting method</label>
+          <div className="mt-1 flex flex-wrap gap-2">
+            {CAST_METHODS.map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setCastMethod(m)}
+                aria-pressed={castMethod === m}
+                className={`rounded-lg border px-3 py-1.5 text-sm ${
+                  castMethod === m
+                    ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
+                    : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">2. Enter the cast</label>
+          <div className="mt-1">
+            {castMethod === "CARDS" && (
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
+                {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
+                  <div key={i} className="rounded-lg border border-black/10 p-3 dark:border-white/10">
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+                      Card {i + 1} (House {i + 1})
+                    </label>
+                    <select
+                      aria-label={`Card ${i + 1}`}
+                      value={entered[i] ? id : ""}
+                      onChange={(e) => setFigureAt(i, Number(e.target.value))}
+                      className="mt-1 w-full rounded-lg border border-black/15 bg-transparent px-2 py-1 text-sm dark:border-white/15"
+                    >
+                      <option value="" disabled>
+                        Choose...
+                      </option>
+                      {FIGURES.map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.id} -- {f.sourceName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+              </div>
+            )}
+            {castMethod === "DICE" && (
+              <DiceEntry key={castRound} ids={figureIds} onChange={setFigureIds} entered={entered} onEntered={(t) => setEntered((prev) => prev.map((x, i) => x || i === t))} />
+            )}
+            {(castMethod === "NUMBERS" || castMethod === "DIGITS" || castMethod === "CIRCLES") && (
+              <CastInputs
+                key={castRound}
+                mode={castMethod}
+                onUse={(ids) => {
+                  setFigureIds(ids);
+                  markAllEntered();
+                }}
+              />
             )}
           </div>
         </div>
-        <button type="button" onClick={() => calculate()} className="btn-primary px-8 text-base">
-          Calculate
-        </button>
-      </div>
-
-      {guided && (
-        <div className="flex items-center justify-between gap-3 print:hidden" data-testid="guided-nav">
-          <button type="button" disabled={step === 1} onClick={() => setStep((n) => Math.max(1, n - 1))} className="btn-secondary disabled:opacity-40">
-            Back
-          </button>
-          <span className="text-xs font-semibold text-black/55 dark:text-white/55">Step {step} of 3</span>
-          <button type="button" disabled={step === 3} onClick={() => setStep((n) => Math.min(3, n + 1))} className="btn-primary px-6 disabled:opacity-40">
-            Next
-          </button>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">3. Shakals cast</label>
+          <div className="mt-1 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
+            {RIGHT_TO_LEFT.map((i) => ({ id: figureIds[i], i })).map(({ id, i }) => (
+              <div key={i} className="rounded-lg border border-black/10 p-3 text-center dark:border-white/10">
+                <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+                  Card {i + 1} (House {i + 1})
+                </div>
+                {entered[i] ? (
+                  <>
+                  <div className="mt-1 flex justify-center text-[#4f46e5] dark:text-[#a5b4fc]">
+                    <FigureGlyph pattern={figureById(id).pattern} />
+                  </div>
+                  <div className="mt-1 text-sm font-medium">
+                    #{id} {figureById(id).sourceName}
+                  </div>
+                    {castMore && (
+                      <>
+                      <p className="mt-1 text-left text-xs font-medium leading-snug text-indigo-800/80 dark:text-indigo-200/80" data-testid="figure-oneliner">
+                        {figureOneLiner(id)}
+                      </p>
+                      <p className="mt-1 text-left text-xs leading-snug text-black/50 dark:text-white/50">
+                        {explainCastCard(castMethod, id)}
+                      </p>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <p className="mt-3 text-sm text-black/45 dark:text-white/45">Not cast yet</p>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
+        <button type="button" onClick={() => setCastMore((v) => !v)} aria-expanded={castMore} className="text-xs font-semibold text-indigo-600 underline dark:text-indigo-300" data-testid="cast-more">
+          {castMore ? "Less" : "More about these figures"}
+        </button>
+        {castMore && (
+          <p className="text-xs text-black/45 dark:text-white/45">
+            Read right to left: Card 1 (House 1) is at the right, as in the notes. Repetition is allowed -- the same figure
+            may be drawn more than once. "Draw random" replaces the four figures at once.
+          </p>
+        )}
+      </section>
+
+      {guided && step === 3 && (
+        <section className="card space-y-2 print:hidden" data-testid="step-review">
+          <div className="step-header">
+            <span className="step-badge">3</span>
+            <h2 className="section-title">Get the answer</h2>
+          </div>
+          <p className="text-sm">Question: {pickedLabel ?? `none picked (House ${questionHouse})`}</p>
+          <p className="text-sm">
+            Cast:{" "}
+            {castDone ? RIGHT_TO_LEFT.map((i) => `Card ${i + 1} ${figureById(figureIds[i]).sourceName}`).join(", ") : "not complete. Go back to draw your four figures."}
+          </p>
+          <p className="text-xs text-black/55 dark:text-white/55">Press Calculate below.</p>
+        </section>
       )}
+
+      <div className="sticky bottom-2 z-20 space-y-2 rounded-2xl border border-indigo-200 bg-white p-3 shadow-xl print:hidden dark:border-indigo-400/30 dark:bg-[#17172a]" data-testid="action-bar">
+        {confirmNoQuestion && !pickedLabel && castDone && (
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
+            <span>You have not picked a question. Answer for House {questionHouse} anyway?</span>
+            <span className="flex gap-2">
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setConfirmNoQuestion(false);
+                  setStep(1);
+                  stepsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                Pick a question
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setConfirmNoQuestion(false);
+                  calculate();
+                }}
+              >
+                Answer for House {questionHouse}
+              </button>
+            </span>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 basis-48">
+            <p className="line-clamp-2 text-sm font-semibold">{pickedLabel ?? <span data-testid="no-question-hint">No question picked (House {questionHouse})</span>}</p>
+            <p className="text-xs text-black/55 dark:text-white/55">
+              {castDone ? "Four figures cast" : <span data-testid="no-cast-hint">Cast your four figures ({entered.filter(Boolean).length} of 4 done)</span>}
+              {guided && ` -- step ${step} of 3`}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2" data-testid={guided ? "guided-nav" : undefined}>
+            {guided && step > 1 && (
+              <button type="button" onClick={() => setStep(step - 1)} className="btn-secondary">
+                Back
+              </button>
+            )}
+            {guided && (step === 1 || (step === 2 && !castDone)) && (
+              <button type="button" onClick={() => setStep(step + 1)} className="btn-primary px-6">
+                Next
+              </button>
+            )}
+            {(!guided || step === 3 || (step === 2 && castDone)) && (
+              <button type="button" disabled={!castDone} onClick={() => (pickedLabel ? calculate() : setConfirmNoQuestion(true))} className="btn-primary px-8 text-base disabled:cursor-not-allowed disabled:opacity-40">
+                Calculate
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+      </div>
 
       {result && pickedRule && (
         <section ref={reportRef} id="report" className="card scroll-mt-24">
@@ -764,7 +847,7 @@ export default function NewPredictionPage() {
             gender={calculatedInputs!.gender}
             onInqilab={() => calculate({ inqilab: true })}
             onPrint={exportPdf}
-            onAskAnother={askAnother}
+            onAskAnother={newQuestion}
           />
         </section>
       )}
@@ -780,7 +863,7 @@ export default function NewPredictionPage() {
               {result.formulaHouses.length > 0 ? ` (${result.formulaHouses.map((h) => `H${h}`).join(" + ")})` : ""} --{" "}
               {calculatedInputs!.questionType === "AGAM" ? "Agam" : "Nirgam"} -- Short Timing:{" "}
               {calculatedInputs!.shortTiming ? "Yes" : "No"} -- Gender:{" "}
-              {calculatedInputs!.gender === "FEMALE" ? "Female" : "Male"}
+              {calculatedInputs!.gender === null ? "Not given" : calculatedInputs!.gender === "FEMALE" ? "Female" : "Male"}
             </p>
             {(() => {
               const ps = plainSummary(result, calculatedInputs!.questionHouse, calculatedInputs!.questionType);
@@ -798,46 +881,6 @@ export default function NewPredictionPage() {
               );
             })()}
           </div>
-
-          <div className="flex flex-wrap gap-2 print:hidden">
-            <Link href={`/houses/${calculatedInputs!.questionHouse}?cast=${calculatedInputs!.figureIds.join(",")}`} className="btn-secondary">
-              House {calculatedInputs!.questionHouse} page with this chart
-            </Link>
-            <button type="button" onClick={exportCsv} className="btn-secondary">
-              Download CSV
-            </button>
-            <button type="button" onClick={exportPdf} className="btn-secondary">
-              Export PDF
-            </button>
-            <button type="button" onClick={copySummary} className="btn-secondary" data-testid="copy-summary">
-              {copied === "yes" ? "Copied" : copied === "no" ? "Copy failed" : "Copy summary"}
-            </button>
-            <button type="button" onClick={askAnother} className="btn-secondary">
-              Ask another question
-            </button>
-          </div>
-
-          <nav aria-label="Jump to a part of the report" className="flex flex-wrap items-center gap-1.5 text-xs print:hidden">
-            <span className="font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">Jump to</span>
-            {(() => {
-              const ok = result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR";
-              const yes = result.status === "YES";
-              return [
-                [ok, "rep-answer", "Answer"],
-                [!!result.chart, "rep-chart", "Chart"],
-                [ok && !!result.chart && !!result.resultFigure, "rep-strength", "Strength"],
-                [yes && (shortTiming ? !!result.quickDuration : !!result.timing), "rep-timing", "Timing"],
-                [true, "rep-working", "Working"],
-                [!!result.chart, "rep-checks", "Extra checks"],
-              ]
-                .filter(([show]) => show)
-                .map(([, id, label]) => [id, label] as [string, string]);
-            })().map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 ring-1 ring-indigo-100 hover:bg-indigo-100 dark:bg-indigo-400/10 dark:text-indigo-200 dark:ring-indigo-400/20">
-                {label}
-              </a>
-            ))}
-          </nav>
 
           {result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
             <div id="rep-answer" className={`flex scroll-mt-24 items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg print:hidden ${outcomeTone(result)}`} data-testid="answer-at-a-glance">
@@ -859,7 +902,7 @@ export default function NewPredictionPage() {
                     How firm: {reportStrength.label} <span className="font-normal text-white/85">&middot; {reportStrength.detail}</span>
                   </p>
                 )}
-                <p className="text-sm text-white/85">Scroll down for the chart, the strength of the answer, the timing and the full working. <a href="#saved-readings" className="font-semibold underline">Save this reading</a></p>
+                <p className="text-sm text-white/85"><a href="#saved-readings" className="font-semibold underline">Save this reading</a></p>
               </div>
             </div>
           )}
@@ -879,8 +922,110 @@ export default function NewPredictionPage() {
             </div>
           )}
 
-          {remediesFirst && <div data-testid="remedies-first">{remedyBlock}</div>}
           <BanNotice key={runId} result={result} onInqilab={() => calculate({ inqilab: true })} />
+          {result.timing && !shortTiming && result.status === "YES" && (
+            <div id="rep-timing" className="scroll-mt-24">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+                How long it may take
+              </h3>
+              {result.timing.unavailable ? (
+                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
+              ) : result.timing.noPlaceMatch ? (
+                <>
+                  <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
+                    No exact time can be read from this chart, so a rough estimate is given instead.
+                  </p>
+                  {result.quickDuration && result.quickDuration.unitLabel && (
+                    <p className="mt-1 font-mono text-sm">
+                      Rough estimate: {result.quickDuration.count} {result.quickDuration.unitLabel}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  {(() => {
+                    const tt = { years: result.timing.totalYears, months: result.timing.totalMonths, days: result.timing.totalDays };
+                    const words = plainTiming(tt);
+                    return (
+                      <>
+                        <p className="mt-1 text-base font-semibold" data-testid="timing-plain">
+                          {words[0].toUpperCase() + words.slice(1)}{" "}
+                          <span className="text-sm font-normal text-black/60 dark:text-white/60">({approxDate(tt)}, counted from today)</span>
+                        </p>
+                        <p className="font-mono text-xs text-black/50 dark:text-white/50">
+                          {tt.years}y {tt.months}m {tt.days}d
+                        </p>
+                      </>
+                    );
+                  })()}
+                  <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+                    Read from the timing table (figure {result.timing.sthirHouseId}), found in place
+                    {result.timing.matches.length === 1 ? "" : "s"}{" "}
+                    {result.timing.matches.map((m) => m.place).join(", ")}.
+                  </p>
+                </>
+              )}
+              <VijadahLine chart={result.chart!} result={result.resultFigure!} />
+              <Explain
+                lines={[
+                  ...explainTiming(result.timing, result.resultFigure!),
+                  ...(result.timing.noPlaceMatch && result.quickDuration
+                    ? explainQuickDuration(result.quickDuration, result.resultFigure!)
+                    : []),
+                ]}
+                label="How was the timing worked out?"
+              />
+            </div>
+          )}
+
+          {result.quickDuration && shortTiming && result.status === "YES" && (
+            <div id="rep-timing" className="scroll-mt-24">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+                How soon (within a day)
+              </h3>
+              {result.quickDuration.sthirHouseId === null ? (
+                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
+              ) : (
+                <p className="mt-1 font-mono text-sm">
+                  {result.quickDuration.count} {result.quickDuration.unitLabel}
+                </p>
+              )}
+              <Explain
+                lines={explainQuickDuration(result.quickDuration, result.resultFigure!)}
+                label="How was the duration worked out?"
+              />
+            </div>
+          )}
+
+          {remedyBlock && <div data-testid={remediesFirst ? "remedies-first" : undefined}>{remedyBlock}</div>}
+          {result.chart && calculatedInputs!.scenarioIndex !== null && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <ScenarioPanel index={calculatedInputs!.scenarioIndex} chart={result.chart} type={calculatedInputs!.questionType} />
+          )}
+          {result.chart && calculatedInputs!.questionKey && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <GuidedProcedurePanel questionKey={calculatedInputs!.questionKey} chart={result.chart} />
+          )}
+          {calculatedInputs!.topicNo !== null && result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+            <PrastarPanel chart={result.chart} highlightTopic={calculatedInputs!.topicNo} />
+          )}
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <Link href={`/houses/${calculatedInputs!.questionHouse}?cast=${calculatedInputs!.figureIds.join(",")}`} className="btn-secondary">
+              House {calculatedInputs!.questionHouse} page with this chart
+            </Link>
+            <button type="button" onClick={exportCsv} className="btn-secondary">
+              Download CSV
+            </button>
+            <button type="button" onClick={exportPdf} className="btn-secondary">
+              Export PDF
+            </button>
+            <button type="button" onClick={copySummary} className="btn-secondary" data-testid="copy-summary">
+              {copied === "yes" ? "Copied" : copied === "no" ? "Copy failed" : "Copy summary"}
+            </button>
+          </div>
+
+          <button type="button" onClick={() => setWorkingOpen((v) => !v)} aria-expanded={workingOpen} className="btn-secondary w-full print:hidden" data-testid="working-toggle">
+            {workingOpen ? "Hide how this was worked out" : "Show how this was worked out (chart, strength, working, extra checks)"}
+          </button>
+          <div className={`space-y-6 ${workingOpen ? "" : "hidden print:block"}`} data-testid="working">
           {result.inqilabApplied ? (
             <div id="rep-chart" className="scroll-mt-24">
               <InqilabCharts result={result} />
@@ -994,88 +1139,7 @@ export default function NewPredictionPage() {
               <StrengthPanel chart={result.chart} house={calculatedInputs!.questionHouse} result={result.resultFigure} />
             </div>
           )}
-          {!remediesFirst && remedyBlock}
-          {result.timing && !shortTiming && result.status === "YES" && (
-            <div id="rep-timing" className="scroll-mt-24">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                How long it may take
-              </h3>
-              {result.timing.unavailable ? (
-                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
-              ) : result.timing.noPlaceMatch ? (
-                <>
-                  <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
-                    No exact time can be read from this chart, so a rough estimate is given instead.
-                  </p>
-                  {result.quickDuration && result.quickDuration.unitLabel && (
-                    <p className="mt-1 font-mono text-sm">
-                      Rough estimate: {result.quickDuration.count} {result.quickDuration.unitLabel}
-                    </p>
-                  )}
-                </>
-              ) : (
-                <>
-                  {(() => {
-                    const tt = { years: result.timing.totalYears, months: result.timing.totalMonths, days: result.timing.totalDays };
-                    const words = plainTiming(tt);
-                    return (
-                      <>
-                        <p className="mt-1 text-base font-semibold" data-testid="timing-plain">
-                          {words[0].toUpperCase() + words.slice(1)}{" "}
-                          <span className="text-sm font-normal text-black/60 dark:text-white/60">({approxDate(tt)}, counted from today)</span>
-                        </p>
-                        <p className="font-mono text-xs text-black/50 dark:text-white/50">
-                          {tt.years}y {tt.months}m {tt.days}d
-                        </p>
-                      </>
-                    );
-                  })()}
-                  <p className="mt-1 text-xs text-black/50 dark:text-white/50">
-                    Read from the timing table (figure {result.timing.sthirHouseId}), found in place
-                    {result.timing.matches.length === 1 ? "" : "s"}{" "}
-                    {result.timing.matches.map((m) => m.place).join(", ")}.
-                  </p>
-                </>
-              )}
-              <VijadahLine chart={result.chart!} result={result.resultFigure!} />
-              <Explain
-                lines={[
-                  ...explainTiming(result.timing, result.resultFigure!),
-                  ...(result.timing.noPlaceMatch && result.quickDuration
-                    ? explainQuickDuration(result.quickDuration, result.resultFigure!)
-                    : []),
-                ]}
-                label="How was the timing worked out?"
-              />
-            </div>
-          )}
-
-          {result.quickDuration && shortTiming && result.status === "YES" && (
-            <div id="rep-timing" className="scroll-mt-24">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                How soon (within a day)
-              </h3>
-              {result.quickDuration.sthirHouseId === null ? (
-                <p className="mt-1 text-sm text-black/60 dark:text-white/60">No time estimate is available for this figure.</p>
-              ) : (
-                <p className="mt-1 font-mono text-sm">
-                  {result.quickDuration.count} {result.quickDuration.unitLabel}
-                </p>
-              )}
-              <Explain
-                lines={explainQuickDuration(result.quickDuration, result.resultFigure!)}
-                label="How was the duration worked out?"
-              />
-            </div>
-          )}
-
-          {result.chart && calculatedInputs!.scenarioIndex !== null && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
-            <ScenarioPanel index={calculatedInputs!.scenarioIndex} chart={result.chart} type={calculatedInputs!.questionType} />
-          )}
-          {result.chart && calculatedInputs!.questionKey && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
-            <GuidedProcedurePanel questionKey={calculatedInputs!.questionKey} chart={result.chart} />
-          )}
-          {result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
+          {calculatedInputs!.topicNo === null && result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR" && (
             <PrastarPanel chart={result.chart} highlightTopic={calculatedInputs!.topicNo} />
           )}
           <div id="rep-working" className="scroll-mt-24">
@@ -1111,15 +1175,27 @@ export default function NewPredictionPage() {
                 41 ready-made checks for common situations (loans, property, marriage, theft and more), worked out from your same four figures.
               </p>
               {judgementOpen && (
-                <div className="mt-3">
+                <div className="mt-3 space-y-3">
+                  <GenderChoice
+                    label="Who is asking? Used only by the second-marriage check (no. 21); the woman's formula is used until you choose."
+                    value={calculatedInputs!.gender}
+                    onChange={(g) => {
+                      setGender(g);
+                      setCalculatedInputs((c) => c && { ...c, gender: g });
+                    }}
+                  />
                   <JudgementResults
                     chart={result.chart}
-                    ctx={{ gender: calculatedInputs!.gender, motherFigureIds: calculatedInputs!.figureIds }}
+                    ctx={{ gender: calculatedInputs!.gender ?? undefined, motherFigureIds: calculatedInputs!.figureIds }}
                   />
                 </div>
               )}
             </div>
           )}
+          </div>
+          <button type="button" onClick={newQuestion} className="btn-primary w-full print:hidden">
+            New question
+          </button>
         </section>
       )}
 
@@ -1147,6 +1223,25 @@ export default function NewPredictionPage() {
       <div className="print:hidden">
         <HistorySummary entries={history} onClear={clearAllHistory} />
       </div>
+    </div>
+  );
+}
+
+function GenderChoice({ label, value, onChange }: { label: string; value: "FEMALE" | "MALE" | null; onChange: (g: "FEMALE" | "MALE") => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 rounded-xl bg-violet-50/70 px-4 py-3 text-sm dark:bg-white/5 print:hidden" data-testid="gender-choice">
+      <span className="font-medium">{label}</span>
+      {(["FEMALE", "MALE"] as const).map((g) => (
+        <button
+          key={g}
+          type="button"
+          aria-pressed={value === g}
+          onClick={() => onChange(g)}
+          className={`rounded-lg border px-3 py-1.5 text-sm ${value === g ? "border-indigo-600 bg-indigo-600 text-white" : "border-black/15 bg-white dark:border-white/15 dark:bg-white/5"}`}
+        >
+          {g === "FEMALE" ? "Woman" : "Man"}
+        </button>
+      ))}
     </div>
   );
 }

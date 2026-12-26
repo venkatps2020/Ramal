@@ -17,7 +17,7 @@ export interface SavedReading {
   scenarioIndex: number | null;
   questionLabel: string | null;
   shortTiming: boolean;
-  gender: "FEMALE" | "MALE";
+  gender: "FEMALE" | "MALE" | null;
   /** Answer when saved, for the list ("Yes", "No", ...). */
   answer: string;
 }

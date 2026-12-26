@@ -18,16 +18,35 @@ const METHODS: Array<[Method, string]> = [
 export default function NextCastEntry({
   onAdd,
   buttonLabel = "Record this cast",
-  initial = [1, 2, 3, 4],
+  resetAfter = false,
 }: {
   onAdd: (ids: FourIds) => void;
   buttonLabel?: string;
-  /** Starting figures shown in the entry (the previous cast), so only the changed cards need setting. */
-  initial?: FourIds;
+  /** Blank the boxes once a cast is recorded, ready for the next one. */
+  resetAfter?: boolean;
 }) {
   const [method, setMethod] = useState<Method>("CARDS");
-  const [ids, setIds] = useState<FourIds>(initial);
-  const setAt = (i: number, id: number) => setIds((prev) => prev.map((x, j) => (j === i ? id : x)) as FourIds);
+  // Every box starts blank: nothing counts until the person has chosen it.
+  const [ids, setIds] = useState<FourIds>([1, 2, 3, 4]);
+  const [entered, setEntered] = useState([false, false, false, false]);
+  const [round, setRound] = useState(0);
+  const done = entered.every(Boolean);
+  const mark = (i: number) => setEntered((prev) => prev.map((x, j) => x || j === i));
+  const setAt = (i: number, id: number) => {
+    setIds((prev) => prev.map((x, j) => (j === i ? id : x)) as FourIds);
+    mark(i);
+  };
+  const useAll = (next: FourIds) => {
+    setIds(next);
+    setEntered([true, true, true, true]);
+  };
+  function add() {
+    onAdd(ids);
+    if (resetAfter) {
+      setEntered([false, false, false, false]);
+      setRound((n) => n + 1);
+    }
+  }
   return (
     <div className="space-y-2 rounded-lg border border-black/10 p-3 dark:border-white/10">
       <div className="flex flex-wrap gap-1.5">
@@ -52,10 +71,13 @@ export default function NextCastEntry({
               Card {i + 1} (House {i + 1})
               <select
                 aria-label={`Next cast card ${i + 1}`}
-                value={ids[i]}
+                value={entered[i] ? ids[i] : ""}
                 onChange={(e) => setAt(i, Number(e.target.value))}
                 className="mt-0.5 w-full rounded-lg border border-black/15 bg-transparent px-1 py-1 text-sm normal-case tracking-normal text-current dark:border-white/15"
               >
+                <option value="" disabled>
+                  Choose...
+                </option>
                 {FIGURES.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.id} -- {f.sourceName}
@@ -66,13 +88,13 @@ export default function NextCastEntry({
           ))}
         </div>
       )}
-      {method === "DICE" && <DiceEntry ids={ids} onChange={setIds} />}
-      {(method === "NUMBERS" || method === "DIGITS" || method === "CIRCLES") && <CastInputs mode={method} onUse={setIds} />}
+      {method === "DICE" && <DiceEntry key={round} ids={ids} onChange={setIds} entered={entered} onEntered={mark} />}
+      {(method === "NUMBERS" || method === "DIGITS" || method === "CIRCLES") && <CastInputs key={round} mode={method} onUse={useAll} />}
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="text-black/50 dark:text-white/50">
-          Cast, Card 4 to Card 1 (Card 1 at the right): {[3, 2, 1, 0].map((i) => `#${ids[i]}`).join(" ")}
+          Cast, Card 4 to Card 1 (Card 1 at the right): {[3, 2, 1, 0].map((i) => (entered[i] ? `#${ids[i]}` : "--")).join(" ")}
         </span>
-        <button type="button" onClick={() => onAdd(ids)} className="rounded-lg bg-[#4f46e5] px-3 py-1 font-medium text-white hover:bg-[#4338ca]">
+        <button type="button" disabled={!done} onClick={add} className="rounded-lg bg-[#4f46e5] px-3 py-1 font-medium text-white hover:bg-[#4338ca] disabled:cursor-not-allowed disabled:opacity-40">
           {buttonLabel}
         </button>
       </div>

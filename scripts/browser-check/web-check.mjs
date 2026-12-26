@@ -19,10 +19,21 @@ function ok(name, cond, detail = "") {
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
 await ctx.addInitScript((key) => window.localStorage.setItem(key, "1"), "ramal.welcomeSeen.v1"); // skip the first-visit welcome tour
+// Most checks read all three steps at once; the one-step default is checked on its own below.
+await ctx.addInitScript(() => window.localStorage.setItem("ramal.guided.v1", "0"));
 const page = await ctx.newPage();
 page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 
+// Calculate needs a full cast; with no question picked it asks for confirmation first.
+const calculate = async () => {
+  await page.getByRole("button", { name: "Calculate", exact: true }).click();
+  const anyway = page.getByRole("button", { name: /^Answer for House/ });
+  if (await anyway.count()) await anyway.click();
+  // Most checks read the chart and working, which start folded away.
+  const fold = page.getByTestId("working-toggle");
+  if ((await fold.count()) && (await fold.getAttribute("aria-expanded")) === "false") await fold.click();
+};
 const shot = (n) => page.screenshot({ path: `${OUT}/${n}.png`, fullPage: true });
 // Owner ruling: English only on screen. Every text read also records any Devanagari that reaches the page.
 const hindiSeen = new Set();
@@ -32,6 +43,42 @@ const text = async () => {
   return t.toLowerCase();
 };
 const has = async (t) => (await text()).includes(t.toLowerCase());
+
+// ---- One step at a time is the default, with the action bar kept on screen (iPad size)
+{
+  const c = await browser.newContext({ viewport: { width: 820, height: 1180 } });
+  await c.addInitScript(() => window.localStorage.setItem("ramal.welcomeSeen.v1", "1"));
+  const p = await c.newPage();
+  await p.goto(BASE + "/new-prediction");
+  await p.waitForLoadState("networkidle");
+  const bar = p.getByTestId("action-bar");
+  const calc = p.getByRole("button", { name: "Calculate", exact: true });
+  const inView = async () => { const b = await bar.boundingBox(); return b && b.y >= 0 && b.y + b.height <= 1181; };
+  ok("starts on step 1 only", (await p.getByLabel("What do you want to ask?").isVisible()) && !(await p.getByText("1. Casting method").isVisible()));
+  ok("action bar on screen at step 1", await inView());
+  await p.screenshot({ path: `${OUT}/ipad-step1.png` });
+  await bar.getByRole("button", { name: "Next" }).click();
+  for (const [i, v] of [[1, "2"], [2, "8"], [3, "4"], [4, "9"]]) await p.getByLabel(`Card ${i}`, { exact: true }).selectOption(v);
+  await p.waitForTimeout(600);
+  ok("Calculate offered once cast, bar on screen", (await calc.isEnabled()) && (await inView()));
+  await p.screenshot({ path: `${OUT}/ipad-step2.png` });
+  await calc.click();
+  ok("asks before answering without a question", await p.getByRole("alert").filter({ hasText: "not picked a question" }).isVisible());
+  await p.getByRole("button", { name: /^Answer for House/ }).click();
+  await p.waitForTimeout(800);
+  ok("answer shown in one-step mode", await p.getByTestId("answer-at-a-glance").isVisible());
+  await p.waitForTimeout(800);
+  const head = await p.locator("header").first().boundingBox(), answer = await p.getByTestId("answer-at-a-glance").boundingBox();
+  ok("header does not cover the answer", answer.y >= head.y + head.height, `${Math.round(answer.y)} below ${Math.round(head.y + head.height)}`);
+  ok("working starts folded away", !(await p.getByTestId("working").isVisible()));
+  await p.screenshot({ path: `${OUT}/ipad-answer.png` });
+  await p.getByTestId("working-toggle").click();
+  ok("working opens on request", await p.getByTestId("outcome-banner").isVisible());
+  await p.getByRole("button", { name: "New question" }).click();
+  await p.waitForTimeout(800);
+  ok("New question clears the reading and the cast", (await p.getByTestId("answer-at-a-glance").count()) === 0 && (await p.getByText("0 of 4 done").count()) > 0);
+  await c.close();
+}
 
 // ---- Home
 await page.goto(BASE + "/");
@@ -43,10 +90,25 @@ await page.waitForLoadState("networkidle");
 ok("casting step 1 shown", await page.getByText("1. Casting method").isVisible());
 await shot("01-new-prediction");
 
+ok("Calculate is off before a cast", await page.getByRole("button", { name: "Calculate", exact: true }).isDisabled());
+ok("question step comes before the cast", (await text()).indexOf("your question") < (await text()).indexOf("your four starting figures"));
+// Dice: a Shakal not yet cast starts blank and counts once its four dice are set
+await page.getByRole("button", { name: "Dice marks" }).click();
+{
+  const s2 = page.getByText("Shakal 2 (House 2)", { exact: true }).locator("..");
+  ok("uncast Shakal has no die marked", (await s2.locator('[aria-pressed="true"]').count()) === 0);
+  for (let i = 0; i < 4; i++) await s2.getByRole("button", { name: "1 dot" }).nth(i).click();
+  ok("four dice complete a Shakal", (await has("1 of 4 done")));
+}
+await page.getByRole("button", { name: "16 cards" }).click();
+for (const i of [1, 2, 3, 4]) await page.getByLabel(`Card ${i}`, { exact: true }).selectOption(String(i));
+
 // Cards: choose card 9 for Card 1
 const firstSelect = page.getByLabel("Card 1", { exact: true });
 await firstSelect.selectOption("9");
 ok("card choice updates Shakals cast", (await has("#9 Bayaz")));
+ok("figure descriptions start hidden", !(await has("Card 9 chosen")));
+await page.getByTestId("cast-more").click();
 ok("card explanation line", (await has("Card 9 chosen")));
 
 // Dice
@@ -127,7 +189,7 @@ ok("scenario sets formula", (await has("formula H12 + H10 + H1")));
 }
 
 // Calculate
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 ok("result shown", (await page.getByTestId("outcome-banner").count()) > 0);
 ok("scenario panel shown", (await has("Scenario: House 12")));
@@ -156,7 +218,7 @@ await shot("03-result-scenario");
 // guided question: 5-step check
 await page.getByPlaceholder(/job abroad/).fill("deposits investments safe");
 await page.getByRole("button", { name: /Safety & Profit of Deposits/ }).first().click();
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 ok("guided procedure panel", (await has("Guided procedure: 5-step H9 & H2 investment check")));
 await shot("04-guided");
@@ -164,7 +226,7 @@ await shot("04-guided");
 // multi-cast: comparison of two job offers (H10.3), one cast per option
 await page.getByPlaceholder(/job abroad/).fill("two job offers");
 await page.getByRole("button", { name: /Choosing Between Two Job Offers/ }).first().click();
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 {
   const tool = page.getByTestId("comparison-tool");
@@ -178,7 +240,7 @@ await page.waitForTimeout(300);
 // multi-cast: seat bracketing (H5.9)
 await page.getByPlaceholder(/job abroad/).fill("seat benchmark");
 await page.getByRole("button", { name: /Election Seat Count/ }).first().click();
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 {
   const tool = page.getByTestId("bracket-tool");
@@ -186,6 +248,8 @@ await page.waitForTimeout(300);
   await tool.getByLabel("First value").fill("250");
   const h1 = await page.getByTestId("bracket-headline").innerText();
   ok("bracketing suggests the next value", /(240|260)/.test(h1), h1);
+  ok("next cast starts blank", await tool.getByRole("button", { name: /Record the cast for/ }).isDisabled());
+  for (const [i, v] of [[1, "9"], [2, "4"], [3, "8"], [4, "2"]]) await tool.getByLabel(`Next cast card ${i}`).selectOption(v);
   await tool.getByRole("button", { name: /Record the cast for/ }).click();
   const n = await tool.locator("ol li").count();
   ok("bracketing records a second cast", n === 2, `${n} steps`);
@@ -272,6 +336,7 @@ await page.waitForTimeout(300);
   ok("house 5 page shows 16 classical rules", (await page.locator('[data-testid^="rule-5."]').count()) === 16);
   const deity = await page.getByTestId("rule-5.14").innerText();
   ok("house 5 rule 14 reads the deity from House 5", /Worship|Lord|Goddess/.test(deity) && /House 5 holds Jamaat/.test(deity), deity.split("\n").slice(1, 3).join(" / "));
+  for (const i of [1, 2, 3, 4]) await page.getByTestId("rule-5.13").getByLabel(`Next cast card ${i}`).selectOption(String(i === 4 ? 5 : i));
   await page.getByTestId("rule-5.13").getByRole("button", { name: "Record the second chart" }).click();
   ok("second chart recorded for a two-chart rule", /Second chart:/.test(await page.getByTestId("rule-5.13").innerText()));
   await page.getByRole("button", { name: "About this house" }).click();
@@ -297,7 +362,7 @@ const combo = page.getByPlaceholder(/Search by keyword/);
 await combo.click();
 await combo.fill("witness");
 await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 14/ }).first().click();
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 ok("witness house shows the notes grade, not Yes/No", (await has("Witness grade:")) && (await has("does not answer Yes/No")) && (await page.getByTestId("outcome-banner").count()) > 0 && !(await has("Answer: Yes")) && !(await has("Answer: No")));
 {
@@ -316,7 +381,7 @@ await combo.click();
 await combo.fill("spouse");
 await page.locator("#house-combobox-listbox").getByRole("option", { name: /House 7/ }).first().click();
 await page.getByRole("button", { name: "Agam (incoming)" }).click();
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 const t = await text();
 if (t.includes("Answer: Yes")) {
@@ -336,7 +401,7 @@ ok("CSV has method and formula", csv.includes("Method,") && csv.includes("Formul
 // ---- Amavasya/Purnima ban + Inqilab flow
 await page.getByRole("button", { name: "16 cards" }).click();
 for (const [i, v] of [[0, "1"], [1, "1"], [2, "4"], [3, "9"]]) await sels(i).selectOption(v);
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 ok("ban: refuses to answer", await has("Do not give an answer today."));
 ok("ban: names figure and moon phase (Final book)", (await has("holds Jamaat")) ? await has("Amavasya") : await has("holds Tariq") && await has("Purnima"));
@@ -347,7 +412,7 @@ ok("ask: Inqilab question", await has("Do you want to use the Inqilab method?"))
 await page.getByRole("button", { name: "No, postpone" }).click();
 ok("No: reading postponed", await has("Reading postponed"));
 // calculate again: the notice resets to the refusal
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 ok("recalculate resets the notice", await has("I still want to proceed"));
 await page.getByRole("button", { name: "I still want to proceed" }).click();
@@ -363,7 +428,7 @@ ok("Inqilab: addition explained", await has("same, so Rekha") || await has("diff
 await shot("06-inqilab");
 // ban repeats after Inqilab: 4,4,4,4
 for (let i = 0; i < 4; i++) await sels(i).selectOption("4");
-await page.getByRole("button", { name: "Calculate", exact: true }).click();
+await calculate();
 await page.waitForTimeout(300);
 await page.getByRole("button", { name: "I still want to proceed" }).click();
 await page.getByRole("button", { name: "Yes, use Inqilab" }).click();
