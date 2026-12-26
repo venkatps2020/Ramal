@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { INDEX, HOUSE_THEME, KIND_LABEL } from "@/lib/question-index";
-import type { AgamNirgam } from "@/lib/types";
 
 /** The question chosen for this prediction, in plain words, with what it will be read on. */
 export default function SelectedQuestion({
@@ -8,7 +7,6 @@ export default function SelectedQuestion({
   questionKey,
   scenarioIndex,
   house,
-  type,
   formulaHouses,
   onClear,
 }: {
@@ -16,7 +14,6 @@ export default function SelectedQuestion({
   questionKey: string | null;
   scenarioIndex: number | null;
   house: number;
-  type: AgamNirgam;
   formulaHouses: number[] | null;
   onClear: () => void;
 }) {
@@ -35,7 +32,6 @@ export default function SelectedQuestion({
               <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-indigo-800 dark:bg-indigo-400/20 dark:text-indigo-200">
                 House {house}: {HOUSE_THEME[house]}
               </span>
-              {e?.kind !== "BOOK" && e?.kind !== "CLASS" && <span className="rounded-full bg-black/5 px-2 py-0.5 dark:bg-white/10">{type === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}</span>}
               {e?.guided && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-fuchsia-800 dark:bg-fuchsia-400/20 dark:text-fuchsia-200">Guided procedure after the answer</span>}
             </p>
           </div>

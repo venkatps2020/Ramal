@@ -124,6 +124,8 @@ export default function NewPredictionPage() {
   const [questionHouse, setQuestionHouse] = useState(1);
   const [questionType, setQuestionType] = useState<AgamNirgam>("AGAM");
   const [castMethod, setCastMethod] = useState<CastMethod>("CARDS");
+  // The type the chosen question comes with, so a change by the person can be pointed out.
+  const [suggestedType, setSuggestedType] = useState<AgamNirgam>("AGAM");
   const [method, setMethod] = useState<MethodChoice>("AUTO");
   const [formulaHouses, setFormulaHouses] = useState<number[] | null>(null);
   const [topicNo, setTopicNo] = useState<number | null>(null);
@@ -255,6 +257,7 @@ export default function NewPredictionPage() {
     markAllEntered();
     setQuestionHouse(r.questionHouse);
     setQuestionType(r.questionType);
+    setSuggestedType(r.questionType);
     setMethod(r.method);
     setFormulaHouses(r.formulaHouses);
     setTopicNo(r.topicNo);
@@ -287,6 +290,7 @@ export default function NewPredictionPage() {
   function applySetup(setup: QuestionSetup) {
     setQuestionHouse(setup.house);
     setQuestionType(setup.type);
+    setSuggestedType(setup.type);
     setMethod(setup.method === "DIRECT" ? "DIRECT" : "AUTO");
     setFormulaHouses(setup.formulaHouses);
     setTopicNo(setup.topicNo);
@@ -502,7 +506,6 @@ export default function NewPredictionPage() {
             questionKey={questionKey}
             scenarioIndex={scenarioIndex}
             house={questionHouse}
-            type={questionType}
             formulaHouses={formulaHouses}
             onClear={() => chooseHouse(questionHouse)}
           />
@@ -511,6 +514,23 @@ export default function NewPredictionPage() {
             No question chosen yet: the answer will use House {questionHouse} with the standard rule. Search or browse below to pick one.
           </p>
         )}
+        {pickedLabel &&
+          (bookRule(questionKey) ? (
+            <p className="rounded-xl bg-violet-50/70 px-4 py-3 text-sm dark:bg-white/5" data-testid="type-not-used">
+              Agam / Nirgam is not used for this question: it is answered by its own rule.
+            </p>
+          ) : (
+            <div className="rounded-xl bg-violet-50/70 px-4 py-3 text-sm dark:bg-white/5" data-testid="type-choice">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">This question is read as</span>
+                <TypeButtons value={questionType} onChange={setQuestionType} />
+              </div>
+              <p className="mt-1 text-xs text-black/60 dark:text-white/60">
+                <Term name="Agam">Agam</Term>: something coming to you, a line on top means Yes. <Term name="Nirgam">Nirgam</Term>: something leaving you, a dot on top means Yes.
+                {questionType !== suggestedType && ` You changed this; the question's own setting is ${suggestedType === "AGAM" ? "Agam" : "Nirgam"}.`}
+              </p>
+            </div>
+          ))}
         {bookRule(questionKey)?.custom === "SECOND_MARRIAGE" && (
           <GenderChoice label="Who is asking? This question is read differently for a woman and a man." value={gender} onChange={setGender} />
         )}
@@ -582,28 +602,17 @@ export default function NewPredictionPage() {
               </p>
             </div>
           )}
+          {!pickedLabel && (
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">Type</label>
-            <div className="mt-1 flex gap-2">
-              {(["AGAM", "NIRGAM"] as AgamNirgam[]).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setQuestionType(t)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${
-                    questionType === t
-                      ? "border-indigo-600 bg-indigo-600 text-white shadow-sm dark:border-indigo-400 dark:bg-indigo-500 dark:text-white"
-                      : "border-black/15 bg-white hover:border-indigo-300 hover:bg-indigo-50 dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
-                  }`}
-                >
-                  {t === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
-                </button>
-              ))}
+            <div className="mt-1">
+              <TypeButtons value={questionType} onChange={setQuestionType} />
             </div>
             <p className="mt-1 max-w-xs text-xs text-black/45 dark:text-white/45">
               Is it something coming to you (<Term name="Agam">Agam</Term>) or leaving you (<Term name="Nirgam">Nirgam</Term>)?
             </p>
           </div>
+          )}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
               Quick timing (within one day)
@@ -626,6 +635,7 @@ export default function NewPredictionPage() {
               onUse={(h, desc) => {
                 setQuestionHouse(h);
                 setMethod("ADD_H1");
+                setSuggestedType(questionType);
                 setFormulaHouses(null);
                 setTopicNo(null);
                 setQuestionKey(null);
@@ -1243,6 +1253,24 @@ function GenderChoice({ label, value, onChange }: { label: string; value: "FEMAL
         </button>
       ))}
     </div>
+  );
+}
+
+function TypeButtons({ value, onChange }: { value: AgamNirgam; onChange: (t: AgamNirgam) => void }) {
+  return (
+    <span className="flex gap-2">
+      {(["AGAM", "NIRGAM"] as AgamNirgam[]).map((t) => (
+        <button
+          key={t}
+          type="button"
+          aria-pressed={value === t}
+          onClick={() => onChange(t)}
+          className={`rounded-lg border px-3 py-1.5 text-sm ${value === t ? "border-indigo-600 bg-indigo-600 text-white shadow-sm" : "border-black/15 bg-white hover:border-indigo-300 dark:border-white/15 dark:bg-white/5"}`}
+        >
+          {t === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
+        </button>
+      ))}
+    </span>
   );
 }
 

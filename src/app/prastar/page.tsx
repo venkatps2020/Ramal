@@ -36,7 +36,7 @@ const toPattern = (s: string) => s.split("") as FigurePattern;
 const nameOf = (p: string) => FIGURES.find((f) => f.pattern.join("") === p)?.sourceName ?? "?";
 
 export default function PrastarWalkthrough() {
-  const [ids, setIds] = useState<FourIds>([2, 8, 4, 9]);
+  const [ids, setIds] = useState<FourIds | null>(null);
   const [editCast, setEditCast] = useState(false);
   const [mode, setMode] = useState<"steps" | "list">("steps");
   const [current, setCurrent] = useState(1);
@@ -48,11 +48,12 @@ export default function PrastarWalkthrough() {
     const t = Number(q.get("q"));
     if (t >= 1 && t <= 31) setCurrent(t);
   }, []);
-  const chart = useMemo(() => buildPrashnaKundali(ids).chart, [ids]);
-  const prastar = prastarForChart(chart);
-  const banned = unreadableReason(ids);
+  // No sample chart: no answers until the person has cast.
+  const chart = useMemo(() => (ids ? buildPrashnaKundali(ids).chart : null), [ids]);
+  const prastar = chart ? prastarForChart(chart) : null;
+  const banned = ids ? unreadableReason(ids) : null;
   const topics = group ? GROUPS.find((g) => g.label === group)!.topics : SANGRAHA_QUESTIONS.map((q) => q.no);
-  const cast = ids.join(",");
+  const cast = ids?.join(",") ?? "";
 
   const Card = ({ no }: { no: number }) => {
     const q = SANGRAHA_QUESTIONS[no - 1];
@@ -95,24 +96,27 @@ export default function PrastarWalkthrough() {
       </div>
 
       <section className="card space-y-3 print:hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            {[3, 2, 1, 0].map((i) => {
-              const f = FIGURES.find((x) => x.id === ids[i])!;
-              return (
-                <span key={i} className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-1.5 text-sm ring-1 ring-indigo-100 dark:bg-white/5 dark:ring-white/10">
-                  <FigureGlyph pattern={f.pattern} className="text-indigo-600 dark:text-indigo-300" />
-                  Card {i + 1}: #{f.id} {f.sourceName}
-                </span>
-              );
-            })}
+        {!ids && <p className="text-sm font-semibold">Cast your four figures to see the answers.</p>}
+        {ids && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {[3, 2, 1, 0].map((i) => {
+                const f = FIGURES.find((x) => x.id === ids[i])!;
+                return (
+                  <span key={i} className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-1.5 text-sm ring-1 ring-indigo-100 dark:bg-white/5 dark:ring-white/10">
+                    <FigureGlyph pattern={f.pattern} className="text-indigo-600 dark:text-indigo-300" />
+                    Card {i + 1}: #{f.id} {f.sourceName}
+                  </span>
+                );
+              })}
+            </div>
+            <button type="button" className="btn-secondary" onClick={() => setEditCast((v) => !v)}>
+              {editCast ? "Close" : "Change the cast"}
+            </button>
           </div>
-          <button type="button" className="btn-secondary" onClick={() => setEditCast((v) => !v)}>
-            {editCast ? "Close" : "Change the cast"}
-          </button>
-        </div>
+        )}
         {banned && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{banned} The answers below are shown for reference.</p>}
-        {editCast && (
+        {(!ids || editCast) && (
           <NextCastEntry
             buttonLabel="Use this cast"
             onAdd={(n) => {
@@ -124,7 +128,7 @@ export default function PrastarWalkthrough() {
         )}
       </section>
 
-      {!prastar ? (
+      {!ids ? null : !prastar ? (
         <p className="card text-sm">No Prastar matches this chart.</p>
       ) : (
         <>
@@ -151,7 +155,7 @@ export default function PrastarWalkthrough() {
             </div>
           </section>
           <div className="print:hidden">
-            <Explain lines={explainPrastar(chart, prastar.number)} label="How was the Prastar found?" />
+            <Explain lines={explainPrastar(chart!, prastar.number)} label="How was the Prastar found?" />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">

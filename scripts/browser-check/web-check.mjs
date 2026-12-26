@@ -80,6 +80,27 @@ const has = async (t) => (await text()).includes(t.toLowerCase());
   await c.close();
 }
 
+// ---- House pages and classic answers ask for a cast when there is none
+{
+  const c = await browser.newContext({ viewport: { width: 820, height: 1180 } });
+  await c.addInitScript(() => window.localStorage.setItem("ramal.welcomeSeen.v1", "1"));
+  const p = await c.newPage();
+  p.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  const pick = async () => { for (const i of [1, 2, 3, 4]) await p.getByLabel(`Next cast card ${i}`).selectOption(String([2, 8, 4, 9][i - 1])); await p.getByRole("button", { name: "Use this cast" }).click(); };
+  await p.goto(BASE + "/houses/5");
+  await p.waitForLoadState("networkidle");
+  await p.getByRole("button", { name: /Readings for your chart/ }).click();
+  ok("house page without a cast shows questions, no readings", (await p.getByTestId("rules-without-cast").isVisible()) && (await p.locator('[data-testid^="rule-5."]').count()) === 0);
+  await pick();
+  ok("house page reads the cast entered", (await p.locator('[data-testid^="rule-5."]').count()) === 16);
+  await p.goto(BASE + "/prastar");
+  await p.waitForLoadState("networkidle");
+  ok("classic answers without a cast show none", (await p.getByTestId("prastar-hero").count()) === 0 && (await p.locator('[data-testid^="answer-"]').count()) === 0);
+  await pick();
+  ok("classic answers appear once cast", await p.getByTestId("prastar-hero").isVisible());
+  await c.close();
+}
+
 // ---- Home
 await page.goto(BASE + "/");
 ok("home page loads", (await page.title()).length > 0 && (await text()).length > 20);
@@ -162,6 +183,13 @@ const hit = page.getByRole("button", { name: /Getting a job abroad \(Querent\)/ 
 ok("search finds scenarios", await hit.isVisible());
 await hit.click();
 ok("scenario sets formula", (await has("formula H12 + H10 + H1")));
+{
+  const choice = page.getByTestId("type-choice");
+  ok("chosen question shows Agam", (await choice.getByRole("button", { name: "Agam (incoming)" }).getAttribute("aria-pressed")) === "true");
+  await choice.getByRole("button", { name: "Nirgam (outgoing)" }).click();
+  ok("type can be changed, and says so", /Nirgam/.test(await page.locator("body").innerText()) && /You changed this/.test(await choice.innerText()));
+  await choice.getByRole("button", { name: "Agam (incoming)" }).click();
+}
 
 // friendlier question picking: everyday words, keyboard, life areas, houses
 {

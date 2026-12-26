@@ -80,13 +80,14 @@ describe("new UI renders", () => {
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="5.17" chart={chart} />)).toContain('data-testid="dob-tool"');
     expect(renderToStaticMarkup(<GuidedProcedurePanel questionKey="11.16" chart={chart} />)).toContain("Lucky colour:");
   });
-  it("House pages: index lists 16 houses; a house page shows its classical rules on a chart", () => {
+  it("House pages: index lists 16 houses; a house page lists its classical rules and asks for a cast", () => {
     const idx = renderToStaticMarkup(<HousesIndex />);
     for (let h = 1; h <= 16; h++) expect(idx).toContain(`href="/houses/${h}"`);
     const h5 = renderToStaticMarkup(<HousePageView house={5} />);
     expect(h5).toContain("Readings for your chart (16)");
     expect(h5).toContain("About this house");
     expect(h5).toContain('data-testid="at-a-glance"');
+    expect(h5).not.toContain("Card 1: #");
     const h13 = renderToStaticMarkup(<HousePageView house={13} />);
     expect(h13).toContain("About this house");
     expect(h13).not.toContain("Readings for your chart");

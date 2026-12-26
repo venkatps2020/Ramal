@@ -114,7 +114,7 @@ const WITNESS_TOPIC: Record<number, string> = {
 };
 
 export default function HousePageView({ house }: { house: number }) {
-  const [ids, setIds] = useState<FourIds>([2, 8, 4, 9]);
+  const [ids, setIds] = useState<FourIds | null>(null);
   const [editCast, setEditCast] = useState(false);
   const [allOpen, setAllOpen] = useState(false);
   const [tab, setTab] = useState<Tab>("about");
@@ -130,8 +130,9 @@ export default function HousePageView({ house }: { house: number }) {
       if (house <= 12) setTab("rules");
     }
   }, [house]);
-  const chart = useMemo(() => buildPrashnaKundali(ids).chart, [ids]);
-  const banned = unreadableReason(ids);
+  // No sample chart: nothing is read until the person has cast.
+  const chart = useMemo(() => (ids ? buildPrashnaKundali(ids).chart : null), [ids]);
+  const banned = ids ? unreadableReason(ids) : null;
   const page = HOUSE_PAGES[house];
   const sthir = FIGURES.find((f) => f.id === house)!;
   const tri = trikonaOf(house);
@@ -139,7 +140,7 @@ export default function HousePageView({ house }: { house: number }) {
   const questions = ALL_QUESTIONS.filter((q) => q.house === house);
   const scenarios = NOTES_SCENARIOS.map((s, i) => ({ s, i })).filter(({ s }) => s.house === house);
   const relations = NOTES_RELATIONSHIPS.filter((r) => r.targetHouse === house);
-  const castParam = ids.join(",");
+  const castQuery = ids ? `&cast=${ids.join(",")}` : "";
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (text: string) => terms.every((t) => text.toLowerCase().includes(t));
   const shownRules = rules.filter((r) => matches(r.question));
@@ -258,23 +259,29 @@ export default function HousePageView({ house }: { house: number }) {
               <div>
                 <h2 className="section-title">The chart these readings use</h2>
                 <p className="text-xs text-black/55 dark:text-white/55">
-                  Each rule below is worked out on this chart. It is your last calculated cast, or the one passed from Ask a Question.
+                  {ids
+                    ? "Each rule below is worked out on this chart. It is your last calculated cast, or the one you brought from Ask a Question."
+                    : "Cast your four figures to see the readings for these questions."}
                 </p>
               </div>
-              <button type="button" className="btn-secondary" onClick={() => setEditCast((v) => !v)}>
-                {editCast ? "Close" : "Change the cast"}
-              </button>
+              {ids && (
+                <button type="button" className="btn-secondary" onClick={() => setEditCast((v) => !v)}>
+                  {editCast ? "Close" : "Change the cast"}
+                </button>
+              )}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {[3, 2, 1, 0].map((i) => (
-                <span key={i} className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-1.5 text-sm ring-1 ring-indigo-100 dark:bg-white/5 dark:ring-white/10">
-                  <FigureGlyph pattern={FIGURES.find((f) => f.id === ids[i])!.pattern} className="text-indigo-600 dark:text-indigo-300" />
-                  Card {i + 1}: #{ids[i]} {FIGURES.find((f) => f.id === ids[i])!.sourceName}
-                </span>
-              ))}
-            </div>
+            {ids && (
+              <div className="flex flex-wrap gap-2">
+                {[3, 2, 1, 0].map((i) => (
+                  <span key={i} className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-1.5 text-sm ring-1 ring-indigo-100 dark:bg-white/5 dark:ring-white/10">
+                    <FigureGlyph pattern={FIGURES.find((f) => f.id === ids[i])!.pattern} className="text-indigo-600 dark:text-indigo-300" />
+                    Card {i + 1}: #{ids[i]} {FIGURES.find((f) => f.id === ids[i])!.sourceName}
+                  </span>
+                ))}
+              </div>
+            )}
             {banned && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{banned}</p>}
-            {editCast && (
+            {(!ids || editCast) && (
               <NextCastEntry
                 buttonLabel="Use this cast"
                 onAdd={(n) => {
@@ -284,15 +291,27 @@ export default function HousePageView({ house }: { house: number }) {
               />
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-black/60 dark:text-white/60">Tap a question to see its reading.</p>
-            <button type="button" className="btn-secondary" onClick={() => setAllOpen((v) => !v)}>
-              {allOpen ? "Close all" : "Open all"}
-            </button>
-          </div>
-          {shownRules.map((r) => (
-            <RuleCard key={r.key} rule={r} chart={chart} open={allOpen} />
-          ))}
+          {chart ? (
+            <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-black/60 dark:text-white/60">Tap a question to see its reading.</p>
+              <button type="button" className="btn-secondary" onClick={() => setAllOpen((v) => !v)}>
+                {allOpen ? "Close all" : "Open all"}
+              </button>
+            </div>
+            {shownRules.map((r) => (
+              <RuleCard key={r.key} rule={r} chart={chart} open={allOpen} />
+            ))}
+            </>
+          ) : (
+            <ol className="card list-decimal space-y-1 pl-9 text-sm" data-testid="rules-without-cast">
+              {shownRules.map((r) => (
+                <li key={r.key} value={r.no}>
+                  {r.question}
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
       )}
 
@@ -321,7 +340,7 @@ export default function HousePageView({ house }: { house: number }) {
                     {q.note ? " -- guided procedure" : ""}
                   </p>
                 </div>
-                <Link href={`/new-prediction?q=${q.house}.${q.no}&cast=${castParam}`} className="btn-secondary shrink-0">
+                <Link href={`/new-prediction?q=${q.house}.${q.no}${castQuery}`} className="btn-secondary shrink-0">
                   Ask this
                 </Link>
               </li>
@@ -344,7 +363,7 @@ export default function HousePageView({ house }: { house: number }) {
                       {s.rule} -- witness {s.witness}
                     </p>
                   </div>
-                  <Link href={`/new-prediction?s=${i}&cast=${castParam}`} className="btn-secondary shrink-0">
+                  <Link href={`/new-prediction?s=${i}${castQuery}`} className="btn-secondary shrink-0">
                     Ask this
                   </Link>
                 </li>
