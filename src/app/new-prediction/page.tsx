@@ -30,6 +30,7 @@ import { scenarioSetupToQuestion, setupForTopic, type QuestionSetup } from "@/li
 import { displayNo, ALL_QUESTIONS } from "@/lib/data/all-questions";
 import { LAST_CAST_KEY } from "@/lib/house-page-helpers";
 import BookReport from "@/components/BookReport";
+import FollowUps from "@/components/FollowUps";
 import { bookRule } from "@/lib/book-questions";
 import { readRule } from "@/lib/engines/house-rules";
 import Link from "next/link";
@@ -975,6 +976,7 @@ export default function NewPredictionPage() {
               </div>
             </div>
           )}
+          <FollowUps key={`follow-${runId}`} first={result} questionKey={calculatedInputs!.questionKey} gender={calculatedInputs!.gender} />
           {result.inqilabApplied ? (
             <div id="rep-chart" className="scroll-mt-24">
               <InqilabCharts result={result} />

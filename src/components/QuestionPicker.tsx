@@ -97,7 +97,7 @@ function setupFromHistory(h: HistoryEntry): QuestionSetup | null {
  * "What do you want to ask?": one search over the standard questions, 102 scenarios, 31 classic topics, 124 relatives and
  * 16 houses, plus browsing by life area or by house, and the recently asked questions.
  */
-export default function QuestionPicker({ onPick, history = [], compact = false }: { onPick: (setup: QuestionSetup) => void; history?: HistoryEntry[]; compact?: boolean }) {
+export default function QuestionPicker({ onPick, history = [], compact = false, idPrefix = "" }: { onPick: (setup: QuestionSetup) => void; history?: HistoryEntry[]; compact?: boolean; /** Keeps ids unique when a second picker is on the page. */ idPrefix?: string }) {
   const [browseOpen, setBrowseOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<EntryKind | null>(null);
@@ -155,7 +155,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor="question-search" className="field-label">
+        <label htmlFor={`${idPrefix}question-search`} className="field-label">
           What do you want to ask?
         </label>
         <div className="relative mt-1.5">
@@ -166,7 +166,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
             </svg>
           </span>
           <input
-            id="question-search"
+            id={`${idPrefix}question-search`}
             ref={inputRef}
             type="text"
             value={query}
@@ -176,7 +176,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
               setKindFilter(null);
             }}
             onKeyDown={onKey}
-            aria-controls="question-results"
+            aria-controls={`${idPrefix}question-results`}
             autoComplete="off"
             placeholder="Type in your own words, e.g. job abroad, loan, court case, will my wife come back"
             className="w-full rounded-2xl border-2 border-indigo-200 bg-white py-3 pl-11 pr-24 text-base shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-indigo-400/30 dark:bg-white/5"
@@ -201,7 +201,7 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
       </div>
 
       {query.trim() ? (
-        <div id="question-results" aria-label="Matching questions" aria-live="polite" className="space-y-3">
+        <div id={`${idPrefix}question-results`} aria-label="Matching questions" aria-live="polite" className="space-y-3">
           {allHits.length === 0 ? (
             <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
               Nothing matched. Try fewer or simpler words, or browse by life area or by house below.
@@ -290,11 +290,11 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
             </div>
           </div>
           <div>
-            <label className="field-label" htmlFor="book-select">
+            <label className="field-label" htmlFor={`${idPrefix}book-select`}>
               Or one of the book&apos;s {CLASSICAL_RULES.length} questions
             </label>
             <select
-              id="book-select"
+              id={`${idPrefix}book-select`}
               defaultValue=""
               onChange={(e) => {
                 const rule = bookRule(e.target.value);
@@ -316,11 +316,11 @@ export default function QuestionPicker({ onPick, history = [], compact = false }
             </select>
           </div>
           <div>
-            <label className="field-label" htmlFor="topic-select">
+            <label className="field-label" htmlFor={`${idPrefix}topic-select`}>
               Or one of the 31 classic questions
             </label>
             <select
-              id="topic-select"
+              id={`${idPrefix}topic-select`}
               defaultValue=""
               onChange={(e) => {
                 const s = e.target.value ? setupForTopic(Number(e.target.value)) : null;

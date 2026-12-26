@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import RuleCard from "@/components/RuleCard";
+import FollowUps from "@/components/FollowUps";
 import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import ChartExplanation from "@/components/ChartExplanation";
 import { BanNotice, InqilabCharts } from "@/components/InqilabFlow";
@@ -52,7 +53,8 @@ export default function BookReport({
           <RuleCard rule={rule} chart={result.chart!} open initialGender={gender} />
         </div>
       )}
-        {result.inqilabApplied ? (
+        {readable && <FollowUps first={result} questionKey={null} gender={gender} />}
+      {result.inqilabApplied ? (
           <div>
             <InqilabCharts result={result} />
             <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />

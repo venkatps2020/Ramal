@@ -114,6 +114,16 @@ export const DECISIONS: DecisionSection[] = [
     "Superseded: the tab was removed (owner, 2026-12-26); Ask a Question covers it."
    ],
    [
+    "S6",
+    "Agam / Nirgam for incoming questions",
+    "Anything incoming starts on Agam (owner, 2026-12-26): job abroad, bail, student visa, frozen funds or seized goods released, encroached land regained, job transfer approval, a parcel or courier arriving, and recovery of health (a question about the illness leaving stays Nirgam)."
+   ],
+  [
+    "S7",
+    "Follow-up questions and the type check across all questions",
+    "Two-part questions ask their first part and offer the second as a follow-up; its house is the app's suggestion, approved by the owner (2026-12-26), not from the notes or book. Going out (flight, shrine visit, treatment abroad, cramps resolving) is Nirgam; clarity, advancement or progress gained is Agam. Selling merchandise (H2 Q16) and rehab sobriety (H12 Q34) are unchanged. House 1 questions keep adding House 1 to House 1."
+   ],
+  [
     "S5",
     "Spreadsheet import inside the app",
     "Leave it; not to be built. Workbooks are re-extracted by script."

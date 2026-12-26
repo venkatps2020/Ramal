@@ -467,6 +467,57 @@ ok("4,4,4,4 after Inqilab still blocked", await has("Can't Predict Today"));
 ok("4,4,4,4 after Inqilab says the reading is abandoned", await has("abandon the reading"));
 await shot("06b-abandoned");
 
+// two-part question: the follow-up has its own answer and Agam / Nirgam choice
+{
+  await page.goto(BASE + "/new-prediction?q=12.11&cast=2,8,4,9");
+  await page.waitForLoadState("networkidle");
+  await calculate();
+  await page.waitForTimeout(500);
+  const offered = (await page.getByTestId("follow-up").count()) === 1;
+  const yes = /yes/i.test(await page.getByTestId("answer-at-a-glance").innerText());
+  ok("follow-up offered only after a Yes", offered === yes, `yes=${yes}`);
+  await page.goto(BASE + "/new-prediction?q=4.1&cast=2,8,4,9");
+  await page.waitForLoadState("networkidle");
+  await calculate();
+  await page.waitForTimeout(500);
+  const panel = page.getByTestId("follow-up");
+  await panel.getByRole("button", { name: "Answer the follow-up" }).click();
+  const agam = await panel.getByTestId("follow-up-answer").innerText();
+  await panel.getByRole("button", { name: "Nirgam (outgoing)" }).click();
+  const nirgam = await panel.getByTestId("follow-up-answer").innerText();
+  ok("follow-up answers by Agam or Nirgam", /^(Yes|No)$/.test(agam) && /^(Yes|No)$/.test(nirgam) && agam !== nirgam && /Read as Nirgam/.test(await panel.innerText()), `${agam} / ${nirgam}`);
+}
+
+// any number of follow-ups: from the app or typed, each foldable
+{
+  await page.goto(BASE + "/new-prediction?q=4.1&cast=2,8,4,9");
+  await page.waitForLoadState("networkidle");
+  await calculate();
+  await page.waitForTimeout(500);
+  const box = page.getByTestId("follow-ups");
+  for (const [i, q] of ["Will the company pay for my move?", "Will my family join me?"].entries()) {
+    await box.getByRole("button", { name: "Type your own" }).click();
+    await box.getByPlaceholder(/company pay/).fill(q);
+    ok("house must be chosen for a typed follow-up", await box.getByRole("button", { name: "Get the answer" }).isDisabled());
+    await box.getByLabel("House it belongs to").selectOption("10");
+    await box.getByRole("button", { name: "Get the answer" }).click();
+    ok(`typed follow-up ${i + 1} answered`, /^(Yes|No)$/.test(await box.getByTestId("follow-up-answer").nth(i).innerText()));
+  }
+  await box.getByRole("button", { name: "Choose from the app" }).click();
+  await box.getByPlaceholder(/job abroad/).fill("job abroad");
+  await box.getByRole("button", { name: /Getting a job abroad \(Querent\)/ }).first().click();
+  ok("follow-up chosen from the app", (await box.getByTestId("follow-up-answer").count()) === 3);
+  const one = box.getByTestId("follow-up").filter({ hasText: "company pay" });
+  await one.locator("summary").click();
+  await page.waitForTimeout(300);
+  ok("an answered follow-up folds and keeps its answer in view", !(await one.getByTestId("follow-up-answer").isVisible()) && /\b(Yes|No)\b/.test(await one.locator("summary").innerText()));
+  await one.locator("summary").click();
+  await page.waitForTimeout(300);
+  await one.getByRole("button", { name: "Remove this follow-up" }).click();
+  ok("a follow-up can be removed", (await box.getByTestId("follow-up-answer").count()) === 2);
+  await shot("08-follow-ups");
+}
+
 // history
 await page.getByRole("button", { name: /Show recent predictions/ }).click();
 ok("history lists formula", (await has("Formula H")));

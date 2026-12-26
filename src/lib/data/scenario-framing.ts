@@ -32,7 +32,7 @@ export const SCENARIO_FRAMING: Record<string, ScenarioFraming> = {
   "Job promotion, transfer, resignation & boss/Guru favor": { type: "AGAM", basis: "a promotion is incoming", other: "Nirgam: transfer or resignation (H10.5, H10.22)" },
   "Buying a house or property abroad (Multi-house)": { type: "AGAM", basis: "acquiring property is incoming (H12.6: Aagam)" },
   "Child overcoming addiction (alcohol/drugs — Multi-house)": { type: "NIRGAM", basis: "the addiction leaves (H12.8: Dot = addiction leaves)" },
-  "Child's overseas education / foreign student visa (Multi-house)": { type: "NIRGAM", basis: "leaving to study abroad (H12.22: Dot = departs smoothly)" },
+  "Child's overseas education / foreign student visa (Multi-house)": { type: "AGAM", basis: "getting the student visa is incoming (notes 2.2.2: visa approval; owner 2026-12-26)", other: "Nirgam: leaving to study abroad" },
   "Elder brother getting a job abroad (Multi-house)": { type: "AGAM", basis: "getting a job is incoming (notes 2.2.2)", other: "Nirgam: leaving for abroad (H12.4 lists both)" },
   "Father getting a job abroad (Multi-house)": { type: "AGAM", basis: "getting a job is incoming (notes 2.2.2)", other: "Nirgam: leaving for abroad (H12.4 lists both)" },
   "Foreign travel, visa, migration & overseas settlement": { type: "NIRGAM", basis: "a foreign trip is outgoing (notes 2.2.2; H12.2, H12.3)" },
