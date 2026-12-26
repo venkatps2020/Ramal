@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import RuleCard from "@/components/RuleCard";
 import PrashnaKundaliChart from "@/components/PrashnaKundaliChart";
 import ChartExplanation from "@/components/ChartExplanation";
@@ -29,7 +28,6 @@ export default function BookReport({
   onPrint: () => void;
   onAskAnother: () => void;
 }) {
-  const [chartOpen, setChartOpen] = useState(false);
   const readable = result.chart && result.status !== "CANT_PREDICT_TODAY" && result.status !== "CALCULATION_ERROR";
   return (
     <div className="space-y-6" data-testid="book-report">
@@ -54,10 +52,6 @@ export default function BookReport({
           <RuleCard rule={rule} chart={result.chart!} open initialGender={gender} />
         </div>
       )}
-      <button type="button" onClick={() => setChartOpen((v) => !v)} aria-expanded={chartOpen} className="btn-secondary w-full print:hidden" data-testid="working-toggle">
-        {chartOpen ? "Hide the chart" : "Show the chart this was read on"}
-      </button>
-      <div className={chartOpen ? "" : "hidden print:block"}>
         {result.inqilabApplied ? (
           <div>
             <InqilabCharts result={result} />
@@ -74,7 +68,6 @@ export default function BookReport({
             </div>
           )
         )}
-      </div>
       <button type="button" onClick={onAskAnother} className="btn-primary w-full print:hidden">
         New question
       </button>

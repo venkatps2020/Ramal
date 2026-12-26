@@ -933,6 +933,67 @@ export default function NewPredictionPage() {
           )}
 
           <BanNotice key={runId} result={result} onInqilab={() => calculate({ inqilab: true })} />
+          {result.resultFigure && (
+            <div className="rounded-xl p-4 ring-1 ring-black/10 dark:ring-white/10" data-testid="calculation">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">How the answer was calculated</h3>
+              <p className="mt-1 text-sm font-semibold" data-testid="reading-type">
+                Read as {calculatedInputs!.questionType === "AGAM" ? "Agam (incoming)" : "Nirgam (outgoing)"}
+              </p>
+              <p className="mt-1 font-mono text-base font-semibold" data-testid="reading-sum">
+                {result.formulaHouses.join(" + ")} = {shakalName(result.resultFigure)}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                {result.formulaHouses.map((h, i) => (
+                  <span key={`${h}-${i}`} className="flex items-center gap-1.5">
+                    {i > 0 && <span className="text-black/40 dark:text-white/40">+</span>}
+                    <span className="flex items-center gap-1.5 rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
+                      <FigureGlyph pattern={result.chart![h]} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
+                      House {h}: {shakalName(result.chart![h])}
+                    </span>
+                  </span>
+                ))}
+                <span className="text-black/40 dark:text-white/40">=</span>
+                <span className="flex items-center gap-1.5 rounded-lg border border-[#4f46e5]/30 bg-[#4f46e5]/5 px-2 py-1 dark:border-[#a5b4fc]/30 dark:bg-[#a5b4fc]/10">
+                  <FigureGlyph pattern={result.resultFigure} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
+                  Result: {shakalName(result.resultFigure)}
+                </span>
+              </div>
+              {result.formulaHouses.length === 1 && (
+                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
+                  {result.formulaHouses[0] === 5
+                    ? "House 5 is never added to House 1 -- the house's own figure is the result."
+                    : "Read directly -- no House 1 added; the house's own figure is the result."}
+                </p>
+              )}
+              {result.inqilabApplied && (
+                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
+                  Read from the new 16 Shakals after Inqilab; the old 16 stay on screen for reference (new H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10).
+                </p>
+              )}
+              <div className="mt-1 flex items-center gap-3">
+                <span className="font-mono text-sm">{result.resultFigure.join(" ")}</span>
+              </div>
+            </div>
+          )}
+          {result.inqilabApplied ? (
+            <div id="rep-chart" className="scroll-mt-24">
+              <InqilabCharts result={result} />
+              <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
+            </div>
+          ) : (
+            result.chart && (
+              <div id="rep-chart" className="scroll-mt-24">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
+                  16-place Prashna Kundali
+                </h3>
+                <div className="mt-2">
+                  <PrashnaKundaliChart chart={result.chart} />
+                </div>
+                <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
+              </div>
+            )
+          )}
+
           {result.timing && !shortTiming && result.status === "YES" && (
             <div id="rep-timing" className="scroll-mt-24">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
@@ -1033,62 +1094,11 @@ export default function NewPredictionPage() {
           </div>
 
           <button type="button" onClick={() => setWorkingOpen((v) => !v)} aria-expanded={workingOpen} className="btn-secondary w-full print:hidden" data-testid="working-toggle">
-            {workingOpen ? "Hide how this was worked out" : "Show how this was worked out (chart, strength, working, extra checks)"}
+            {workingOpen ? "Hide how this was worked out" : "Show more working (strength, step by step, extra checks)"}
           </button>
           <div className={`space-y-6 ${workingOpen ? "" : "hidden print:block"}`} data-testid="working">
-          {result.inqilabApplied ? (
-            <div id="rep-chart" className="scroll-mt-24">
-              <InqilabCharts result={result} />
-              <ChartExplanation chart={result.chart!} motherIds={result.motherFigureIds} inqilab />
-            </div>
-          ) : (
-            result.chart && (
-              <div id="rep-chart" className="scroll-mt-24">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">
-                  16-place Prashna Kundali
-                </h3>
-                <div className="mt-2">
-                  <PrashnaKundaliChart chart={result.chart} />
-                </div>
-                <ChartExplanation chart={result.chart} motherIds={result.motherFigureIds} />
-              </div>
-            )
-          )}
-
           {result.resultFigure && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-700/80 dark:text-indigo-300/80">The figure that decides the answer</h3>
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-                {result.formulaHouses.map((h, i) => (
-                  <span key={`${h}-${i}`} className="flex items-center gap-1.5">
-                    {i > 0 && <span className="text-black/40 dark:text-white/40">+</span>}
-                    <span className="flex items-center gap-1.5 rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
-                      <FigureGlyph pattern={result.chart![h]} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
-                      House {h}: {shakalName(result.chart![h])}
-                    </span>
-                  </span>
-                ))}
-                <span className="text-black/40 dark:text-white/40">=</span>
-                <span className="flex items-center gap-1.5 rounded-lg border border-[#4f46e5]/30 bg-[#4f46e5]/5 px-2 py-1 dark:border-[#a5b4fc]/30 dark:bg-[#a5b4fc]/10">
-                  <FigureGlyph pattern={result.resultFigure} className="text-[#4f46e5] dark:text-[#a5b4fc]" />
-                  Result: {shakalName(result.resultFigure)}
-                </span>
-              </div>
-              {result.formulaHouses.length === 1 && (
-                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  {result.formulaHouses[0] === 5
-                    ? "House 5 is never added to House 1 -- the house's own figure is the result."
-                    : "Read directly -- no House 1 added; the house's own figure is the result."}
-                </p>
-              )}
-              {result.inqilabApplied && (
-                <p className="mt-1 text-xs italic text-black/45 dark:text-white/45">
-                  Read from the new 16 Shakals after Inqilab; the old 16 stay on screen for reference (new H1 = H13 + H1, H2 = H14 + H4, H3 = H15 + H7, H4 = H16 + H10).
-                </p>
-              )}
-              <div className="mt-1 flex items-center gap-3">
-                <span className="font-mono text-sm">{result.resultFigure.join(" ")}</span>
-              </div>
               <div
                 data-testid="outcome-banner"
                 className={`mt-3 flex items-center gap-4 rounded-2xl px-5 py-4 text-white shadow-lg ${outcomeTone(result)}`}
