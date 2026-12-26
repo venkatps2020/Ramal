@@ -49,9 +49,9 @@ export const DECISIONS: DecisionSection[] = [
    ],
    [
     "D2",
-    "Follow-up houses, and H5 Q2 whose follow-up only repeats the first answer (House 5 is read alone).",
-    "The owner is reviewing Ramal follow-up questions 2026-12-26.docx.",
-    "The houses as first set; H5 Q2 unchanged."
+    "Follow-up houses (the app's suggestion, not from the notes or book).",
+    "Owner's audit sheet applied 2026-12-26; its page references were not all checked.",
+    "As in the audit sheet, with H5 Q2 moved to House 11."
    ]
   ],
   "text": []

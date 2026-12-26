@@ -2,20 +2,24 @@
 
 import { useState } from "react";
 import FollowUpAnswer from "@/components/FollowUpAnswer";
+import RuleCard from "@/components/RuleCard";
+import { bookRule } from "@/lib/book-questions";
 import type { FollowUp } from "@/lib/data/follow-ups";
 import type { PredictionResult } from "@/lib/types";
 
 /** The second part of a two-part question, offered according to the answer to the first. */
 export default function FollowUpPanel({ followUp, first }: { followUp: FollowUp; first: PredictionResult }) {
   const [asked, setAsked] = useState(false);
-  const offered = followUp.follow !== "" && (first.status === "YES" || first.status === "NO") && (followUp.when === "ALWAYS" || followUp.when === first.status);
+  const offered = (first.status === "YES" || first.status === "NO") && (followUp.when === "ALWAYS" || followUp.when === first.status);
   if (!offered) return null;
+  const rule = followUp.book ? bookRule(`book:${followUp.book}`) : null;
   if (asked)
     return (
       <FollowUpAnswer
         text={followUp.follow}
         first={first}
         kind={followUp.answer}
+        body={rule && first.chart ? <RuleCard rule={rule} chart={first.chart} open /> : null}
         setup={{ house: followUp.house, type: followUp.followType, method: followUp.direct ? "DIRECT" : "ADD_H1", formulaHouses: null }}
       />
     );

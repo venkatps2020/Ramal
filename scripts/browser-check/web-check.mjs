@@ -518,6 +518,24 @@ await shot("06b-abandoned");
   await shot("08-follow-ups");
 }
 
+// follow-ups that are answered by a book rule
+for (const [q, name] of [["7.14", "thief"], ["11.8", "helper"]]) {
+  let shown = false;
+  for (const cast of ["2,8,4,9", "1,2,3,5", "4,4,2,7", "9,11,14,15", "5,6,2,2", "7,9,2,4"]) {
+    await page.goto(BASE + `/new-prediction?q=${q}&cast=${cast}`);
+    await page.waitForLoadState("networkidle");
+    await calculate();
+    await page.waitForTimeout(500);
+    const panel = page.getByTestId("follow-ups").getByTestId("follow-up");
+    if (!(await panel.count())) continue;
+    await panel.getByRole("button", { name: "Answer the follow-up" }).click();
+    const text = await panel.innerText();
+    shown = name === "thief" ? /The thief|No reading/.test(text) : /relative|friend of the family/.test(text);
+    break;
+  }
+  ok(`${name} follow-up is answered by the book rule`, shown);
+}
+
 // history
 await page.getByRole("button", { name: /Show recent predictions/ }).click();
 ok("history lists formula", (await has("Formula H")));

@@ -18,7 +18,7 @@ Open questions where the sources are silent, disagree, or need an owner ruling. 
 | # | Topic | Gap | Current behaviour |
 |---|---|---|---|
 | D1 | Dhruvank numeric codes (such as "2,5,2") | No decoding key yet. | Not parsed or used. |
-| D2 | Follow-up houses, and H5 Q2 whose follow-up only repeats the first answer (House 5 is read alone). | The owner is reviewing Ramal follow-up questions 2026-12-26.docx. | The houses as first set; H5 Q2 unchanged. |
+| D2 | Follow-up houses (the app's suggestion, not from the notes or book). | Owner's audit sheet applied 2026-12-26; its page references were not all checked. | As in the audit sheet, with H5 Q2 moved to House 11. |
 
 ## Latest answers (2026-12-22)
 

@@ -1686,3 +1686,11 @@ Owner, same day: go by the photo for figures 4 and 12 (same text for both).
 - Known effect of keeping House 1 + House 1 (S7): the result is always Jamaat, so H1 Q18 and Q48 always answer No and
   their follow-up is never offered; H1 Q19 always answers Yes.
 - Open: D2 in `decisions-pending.md`.
+
+## 2026-12-26: follow-up audit sheet applied
+
+From `Ramal_follow-up_houses_2026-12-26_Updated.xlsx`, checked against the notes:
+- Thief insider / outsider uses the book rule (p. 336), and friend or relative is restored with the book rule (p. 348).
+  Both had wrongly been described as having no rule.
+- Betrayal follow-up (H7 Q10) is Nirgam in House 12; the planet follow-up (H9 Q1) takes the lord of the House 9 figure.
+- H5 Q2 follow-up moved to House 11: House 5 is read alone, so it could only repeat the first answer.
